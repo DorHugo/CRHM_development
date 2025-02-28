@@ -1,6 +1,6 @@
 ﻿namespace BurgerPanelDomain.Recruitment;
 
-public class Randomizer
+public class Criteria
 {
     
 }
