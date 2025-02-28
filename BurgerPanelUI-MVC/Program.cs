@@ -1,7 +1,13 @@
+using BurgerPanelDAL;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+string connectionString = builder.Configuration.GetConnectionString("PostgresConnection") ?? throw new Exception("No connection string");
+builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseNpgsql(connectionString));
 
 var app = builder.Build();
 
