@@ -1,6 +1,5 @@
 ﻿namespace BurgerPanelDomain.Panel;
 
-public class Panel
+public class PanelClass
 {
-    
 }

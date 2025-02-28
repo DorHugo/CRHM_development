@@ -4,13 +4,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL;
 
-public class BurgerPanelDbContext : IdentityDbContext<User>
+public class BurgerPanelDbContext : IdentityDbContext<UserClass>
 {
     public BurgerPanelDbContext(DbContextOptions options) : base(options)
     {
     }
-    
-    public DbSet<User> Users { get; set; }
+
+    public DbSet<UserClass> Users { get; set; }
     public DbSet<Roles> Roles { get; set; }
-    
 }
