@@ -4,10 +4,10 @@ namespace BurgerPanelDomain.Organization;
 
 public class Admin
 {
-    public Admin(UserClass user, Organization organization)
+    public Admin(UserClass user, OrganizationClass organizationClass)
     {
         User = user;
-        Organization = organization;
+        OrganizationClass = organizationClass;
     }
 
     public Admin()
@@ -15,5 +15,5 @@ public class Admin
     }
 
     private UserClass User { get; set; }
-    private Organization Organization { get; set; }
+    private OrganizationClass OrganizationClass { get; set; }
 }

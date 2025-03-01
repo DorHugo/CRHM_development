@@ -4,16 +4,16 @@ namespace BurgerPanelDomain.Organization;
 
 public class OrganizationUser
 {
-    public OrganizationUser(List<Organization> organazations, List<UserClass> users)
+    public OrganizationUser(OrganizationClass organization, UserClass user)
     {
-        Organazations = organazations;
-        Users = users;
+        Organization = organization;
+        User = user;
     }
 
     public OrganizationUser()
     {
     }
 
-    private List<Organization> Organazations { get; set; }
-    private List<UserClass> Users { get; set; }
+    public OrganizationClass Organization { get; set; }
+    public UserClass User { get; set; }
 }

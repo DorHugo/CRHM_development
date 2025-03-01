@@ -1,13 +1,13 @@
 ﻿namespace BurgerPanelDomain.User;
 
-public class AdminRole : Roles
+public sealed class AdminRole : Roles
 {
     public AdminRole()
     {
-        Id = Guid.NewGuid();
+        Id = Guid.NewGuid().ToString();
     }
 
-    public AdminRole(Guid id)
+    public AdminRole(string id)
     {
         Id = id;
     }

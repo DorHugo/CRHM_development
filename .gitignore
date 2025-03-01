@@ -43,4 +43,10 @@ msbuild.log
 msbuild.err
 msbuild.wrn
 
-Oracle
+# database files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-*
+*.db-*

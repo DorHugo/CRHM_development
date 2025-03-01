@@ -2,20 +2,20 @@
 
 namespace BurgerPanelDomain.User;
 
-public class PanelLidRole : Roles
+public sealed class PanelLidRole : Roles
 {
-    [Required(AllowEmptyStrings = false, ErrorMessage = "Please Enter your unique code")]
-    public string UniqueCode { get; set; }
-
     public PanelLidRole(string uniqueCode)
     {
-        Id = Guid.NewGuid();
+        Id = Guid.NewGuid().ToString();
         UniqueCode = uniqueCode;
     }
 
-    public PanelLidRole(string uniqueCode, Guid id)
+    public PanelLidRole(string uniqueCode, string id)
     {
         Id = id;
         UniqueCode = uniqueCode;
     }
+
+    [Required(AllowEmptyStrings = false, ErrorMessage = "Please Enter your unique code")]
+    public string UniqueCode { get; set; }
 }

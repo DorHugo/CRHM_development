@@ -1,12 +1,14 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using BurgerPanelDomain.Organization;
 using Microsoft.AspNetCore.Identity;
 
 namespace BurgerPanelDomain.User;
 
 public sealed class UserClass : IdentityUser
 {
-    public UserClass(string userName, string id, Roles role, bool isActive, string email) : base(userName)
+    public UserClass(string userName, string id, Role role, bool isActive, string email, Roles roles) : base(userName)
     {
+        Roles = roles;
         Role = role;
         IsActive = isActive;
         Id = id;
@@ -14,15 +16,25 @@ public sealed class UserClass : IdentityUser
         Email = email;
     }
 
-    public UserClass(Roles role, bool isActive)
+    public UserClass()
     {
+    }
+
+    public UserClass(Role role, bool isActive, Roles roles)
+    {
+        Roles = roles;
+        Id = Guid.NewGuid().ToString();
         Role = role;
         IsActive = isActive;
     }
 
     [Key] public override string Id { get; set; }
 
-    [Required] public Roles Role { get; set; }
+    [Required] public Role Role { get; set; }
 
     public bool IsActive { get; set; }
+
+    public Roles Roles { get; set; }
+
+    public OrganizationUser? Organization { get; set; }
 }

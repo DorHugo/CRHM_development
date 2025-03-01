@@ -1,0 +1,14 @@
+﻿
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>Login with a code</h2>
+
+<form asp-controller="Home" asp-action="LoginWithCode" method="post"></form>
+<div>
+    <strong>Code:</strong>
+    <input type="text" name="code" as/>
+</div>
+<div asp-validation-summary="All"></div>

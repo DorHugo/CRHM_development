@@ -2,11 +2,9 @@
 
 namespace BurgerPanelDomain.User;
 
-public class BurgerRole : Roles
+public sealed class BurgerRole : Roles
 {
-    public List<Feedback> Feedbacks { get; set; }
-
-    public BurgerRole(List<Feedback> feedbacks, Guid id)
+    public BurgerRole(List<Feedback> feedbacks, string id)
     {
         Id = id;
         Feedbacks = feedbacks;
@@ -15,6 +13,8 @@ public class BurgerRole : Roles
     public BurgerRole()
     {
         Feedbacks = new List<Feedback>();
-        Id = Guid.NewGuid();
+        Id = Guid.NewGuid().ToString();
     }
+
+    public List<Feedback> Feedbacks { get; set; }
 }

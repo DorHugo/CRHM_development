@@ -1,25 +1,29 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using BurgerPanelDomain.Organization;
 
 namespace BurgerPanelDomain.User;
 
-public class OrganisatieRole : Roles
+public sealed class OrganisatieRole : Roles
 {
-    [Required(AllowEmptyStrings = false)]
-    public string OrganizationName { get; set; }
-    
-    public string ContactPerson { get; set; }
+    public OrganisatieRole()
+    {
+    }
 
-    public OrganisatieRole(Guid id, string organizationName, string contactPerson)
+    public OrganisatieRole(string id, OrganizationUser organization, string contactPerson)
     {
         Id = id;
-        OrganizationName = organizationName;
+        Organization = organization;
         ContactPerson = contactPerson;
     }
 
-    public OrganisatieRole(string organizationName, string contactPerson)
+    public OrganisatieRole(OrganizationUser organization, string contactPerson)
     {
-        Id = Guid.NewGuid();
-        OrganizationName = organizationName;
+        Id = Guid.NewGuid().ToString();
+        Organization = organization;
         ContactPerson = contactPerson;
-    }   
+    }
+
+    [Required] public OrganizationUser Organization { get; set; }
+
+    public string ContactPerson { get; set; }
 }

@@ -1,9 +1,11 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 
 namespace BurgerPanelDomain.User;
 
-public abstract class Roles
+public abstract class Roles : IdentityRole
 {
     [Key]
-    public Guid Id { get; set; }
+    [Required(AllowEmptyStrings = false)]
+    public override string Id { get; set; }
 }

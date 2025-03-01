@@ -1,4 +1,5 @@
-﻿using BurgerPanelDomain.Panel;
+﻿using System.ComponentModel.DataAnnotations;
+using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.User;
 
 namespace BurgerPanelDomain.ContentManagement;
@@ -18,9 +19,10 @@ public class Feedback
     {
     }
 
-    private Guid FeedbackId { get; set; }
-    private UserClass Author { get; set; }
-    private Phase phase { get; set; }
-    private string Message { get; set; }
-    private int Rating { get; set; }
+    [Key] [Required] public Guid FeedbackId { get; set; }
+
+    public UserClass Author { get; set; }
+    public Phase phase { get; set; }
+    public string Message { get; set; }
+    public int Rating { get; set; }
 }

@@ -1,5 +1,9 @@
 using System.Diagnostics;
+using BurgerPanelBL;
+using BurgerPanelDAL;
+using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers;
@@ -7,15 +11,38 @@ namespace BurgerPanelUI_MVC.Controllers;
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
+    private readonly SignInManager<UserClass> _signInManager;
+    private readonly UserManager _userManager;
 
-    public HomeController(ILogger<HomeController> logger)
+    public HomeController(ILogger<HomeController> logger, BurgerPanelDbContext burgerPanelDbContext,
+        SignInManager<UserClass> signInManager)
     {
         _logger = logger;
+        _userManager = new UserManager(burgerPanelDbContext);
+        _signInManager = signInManager;
     }
 
     public IActionResult Index()
     {
         return View();
+    }
+
+    public IActionResult LoginWithCode()
+    {
+        return View();
+    }
+
+    public async Task<IActionResult> LoginWithCodeAsync(string code)
+    {
+        var user = _userManager.CheckCodeExists(code).Result;
+        if (user == null)
+        {
+            ModelState.AddModelError("", "Invalid code");
+            return LoginWithCode();
+        }
+
+        await _signInManager.SignInAsync(user, false);
+        return RedirectToAction("Index", "Home");
     }
 
     public IActionResult Privacy()
