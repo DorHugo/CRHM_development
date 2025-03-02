@@ -5,20 +5,12 @@ namespace BurgerPanelDomain.User;
 
 public sealed class OrganisatieRole : Roles
 {
-    public OrganisatieRole()
+    public OrganisatieRole() : base("Organisatie")
     {
     }
 
-    public OrganisatieRole(string id, OrganizationUser organization, string contactPerson)
+    public OrganisatieRole(OrganizationUser organization, string contactPerson) : base("Organisatie")
     {
-        Id = id;
-        Organization = organization;
-        ContactPerson = contactPerson;
-    }
-
-    public OrganisatieRole(OrganizationUser organization, string contactPerson)
-    {
-        Id = Guid.NewGuid().ToString();
         Organization = organization;
         ContactPerson = contactPerson;
     }

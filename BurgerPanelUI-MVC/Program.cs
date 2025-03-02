@@ -1,4 +1,5 @@
 using BurgerPanelDAL;
+using BurgerPanelDAL.Seeders;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -24,7 +25,7 @@ else
         optionsbuilder.UseSqlite(connectionString));
 }
 
-builder.Services.AddIdentity<UserClass, Roles>(options =>
+builder.Services.AddIdentity<UserClass, IdentityRole>(options =>
     {
         options.SignIn.RequireConfirmedAccount = true;
         options.User.RequireUniqueEmail = false;
@@ -37,12 +38,16 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var appDbContext = scope.ServiceProvider.GetService<BurgerPanelDbContext>();
+    var userManager = scope.ServiceProvider.GetService<UserManager<UserClass>>();
+    var roleManager = scope.ServiceProvider.GetService<RoleManager<IdentityRole>>();
     const bool dropDatabase = true;
     if (dropDatabase)
         appDbContext.Database.EnsureDeleted();
     var isDbCreated = appDbContext.Database.EnsureCreated(); // Code First-trigger
     if (isDbCreated)
     {
+        var seeder = new UserSeeder(userManager, roleManager);
+        await seeder.SeedAsync();
     }
 }
 

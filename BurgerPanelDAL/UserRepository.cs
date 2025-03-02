@@ -14,9 +14,7 @@ public class UserRepository
 
     public Task<UserClass?> CheckCodeExists(string code)
     {
-        return _context.Users.FirstOrDefaultAsync(userClass =>
-            userClass.Role == Role.PanelLid &&
-            ((PanelLidRole)userClass.Roles).UniqueCode == code
-        );
+        return _context.Users.Include(u => u.Roles)
+            .Where(u => u.Roles is PanelLidRole && ((PanelLidRole)u.Roles).UniqueCode == code).FirstOrDefaultAsync();
     }
 }

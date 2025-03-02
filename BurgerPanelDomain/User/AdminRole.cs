@@ -2,13 +2,7 @@
 
 public sealed class AdminRole : Roles
 {
-    public AdminRole()
+    public AdminRole() : base("Admin")
     {
-        Id = Guid.NewGuid().ToString();
-    }
-
-    public AdminRole(string id)
-    {
-        Id = id;
     }
 }

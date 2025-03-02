@@ -4,15 +4,8 @@ namespace BurgerPanelDomain.User;
 
 public sealed class PanelLidRole : Roles
 {
-    public PanelLidRole(string uniqueCode)
+    public PanelLidRole(string uniqueCode) : base("PanelLid")
     {
-        Id = Guid.NewGuid().ToString();
-        UniqueCode = uniqueCode;
-    }
-
-    public PanelLidRole(string uniqueCode, string id)
-    {
-        Id = id;
         UniqueCode = uniqueCode;
     }
 

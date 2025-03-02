@@ -58,9 +58,16 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .WithOne(u => u.Organization)
             .HasForeignKey<OrganizationUser>("fkUserId");
 
-        builder.Entity<PanelLidRole>().ToTable("AspNetRoles");
-        builder.Entity<OrganisatieRole>().ToTable("AspNetRoles");
-        builder.Entity<BurgerRole>().ToTable("AspNetRoles");
-        builder.Entity<AdminRole>().ToTable("AspNetRoles");
+        builder.Entity<Roles>()
+            .HasDiscriminator<string>("RoleType")
+            .HasValue<AdminRole>("Admin")
+            .HasValue<BurgerRole>("Burger")
+            .HasValue<PanelLidRole>("PanelLid")
+            .HasValue<OrganisatieRole>("Organisatie");
+
+        builder.Entity<UserClass>()
+            .HasOne(u => u.Roles)
+            .WithMany()
+            .HasForeignKey("RoleId");
     }
 }

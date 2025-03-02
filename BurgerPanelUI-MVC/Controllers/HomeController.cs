@@ -27,11 +27,15 @@ public class HomeController : Controller
         return View();
     }
 
+    [HttpGet("Home/LoginWithCode")]
     public IActionResult LoginWithCode()
     {
         return View();
     }
 
+    [HttpPost("Home/LoginWithCode/{code}")]
+    [HttpPost("Home/LoginWithCode")]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> LoginWithCodeAsync(string code)
     {
         var user = _userManager.CheckCodeExists(code).Result;
