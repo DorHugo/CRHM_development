@@ -1,11 +1,10 @@
-﻿namespace BurgerPanelDAL;
+﻿using BurgerPanelDomain.Recruitment;
 
-public class RecruitmentRepository
+namespace BurgerPanelDAL;
+
+public class RecruitmentRepository : BaseRepository<Recruitment>
 {
-    private readonly BurgerPanelDbContext _context;
-
-    public RecruitmentRepository(BurgerPanelDbContext context)
+    public RecruitmentRepository(BurgerPanelDbContext context) : base(context)
     {
-        _context = context;
     }
 }

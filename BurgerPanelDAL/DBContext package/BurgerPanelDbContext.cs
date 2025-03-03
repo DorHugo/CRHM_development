@@ -69,5 +69,8 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .HasOne(u => u.Roles)
             .WithMany()
             .HasForeignKey("RoleId");
+
+        //Last fail safe to ensure that the Unique Code is indeed unique
+        builder.Entity<PanelLidRole>().HasIndex(p => p.UniqueCode).IsUnique();
     }
 }

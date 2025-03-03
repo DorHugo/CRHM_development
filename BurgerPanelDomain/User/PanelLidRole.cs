@@ -9,6 +9,6 @@ public sealed class PanelLidRole : Roles
         UniqueCode = uniqueCode;
     }
 
-    [Required(AllowEmptyStrings = false, ErrorMessage = "Please Enter your unique code")]
+    [Required(AllowEmptyStrings = false, ErrorMessage = "Please Enter an unique code")]
     public string UniqueCode { get; set; }
 }
