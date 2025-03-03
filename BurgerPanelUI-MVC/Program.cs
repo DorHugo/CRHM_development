@@ -7,6 +7,14 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+/*
+ * // Voor de generieke BaseRepository (als je die direct wilt gebruiken)
+builder.Services.AddScoped(typeof(IRepository<>), typeof(BaseRepository<>));
+
+// Of voor entiteit-specifieke repositories (bijv. PanelLidRoleRepository)
+builder.Services.AddScoped<PanelLidRoleRepository>();
+ */
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
