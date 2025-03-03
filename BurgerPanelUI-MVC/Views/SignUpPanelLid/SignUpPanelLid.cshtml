@@ -1,0 +1,37 @@
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h1>CRMH solutions BurgerPanel</h1>@* CRHM solutions(naam van burger panel) apart kunnen inladen*@
+<h2>Wil je deelnemen aan het burgerpanel?</h2>
+<form asp-controller="SignUpPanelLid" asp-action="SignUpPanelLid" method="post">
+    <span>
+        We horen graag jouw mening!<br>
+        Kies hieronder of je wilt meedoen:
+    </span><br>
+    <input type="radio" name="JaOfNee" value="optie1"> Ja<br>
+    <input type="radio" name="JaOfNee" value="optie2"> Nee<br>
+
+    <h3>Jouw gegevens</h3>
+
+    <label for="voornaam">Voornaam:</label>
+    <input type="text" id="voornaam" name="voornaam" required>
+
+    <label for="achternaam">Achternaam:</label>
+    <input type="text" id="achternaam" name="achternaam" required>
+
+    <label for="email">E-mail:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="geboortedatum">Geboortedatum:</label>
+    <input type="date" id="geboortedatum" name="geboortedatum" required>
+
+    <label for="geslacht">Geslacht:</label>
+    <input type="text" id="geslacht" name="geslacht" value="Man" readonly>
+
+    <label for="gemeente">Gemeente:</label>
+    <input type="text" id="gemeente" name="gemeente" value="Amsterdam" readonly>
+
+    <input type="submit" name="submit" value="Submit">
+</form>
