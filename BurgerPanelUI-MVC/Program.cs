@@ -1,3 +1,4 @@
+using BurgerPanelBL;
 using BurgerPanelDAL;
 using BurgerPanelDAL.Seeders;
 using BurgerPanelDomain.User;
@@ -32,6 +33,10 @@ builder.Services.AddIdentity<UserClass, IdentityRole>(options =>
     })
     .AddEntityFrameworkStores<BurgerPanelDbContext>()
     .AddDefaultTokenProviders();
+
+builder.Services.Configure<IAppSettings>(builder.Configuration.GetSection("AppSettings"));
+
+builder.Services.AddScoped<UserManager>();
 
 var app = builder.Build();
 
