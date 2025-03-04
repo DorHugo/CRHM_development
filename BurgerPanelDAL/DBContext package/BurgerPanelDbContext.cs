@@ -20,6 +20,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public DbSet<QuestionGroup> QuestionGroups { get; set; }
     public DbSet<Draw> Draws { get; set; }
     public DbSet<PanelClass> Panels { get; set; }
+    public DbSet<PanelParticipant> PanelParticipants { get; set; }
 
     public bool CreateDatabase(bool dropDatabase = false)
     {

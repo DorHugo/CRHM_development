@@ -1,6 +1,8 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelDAL;
 using BurgerPanelDomain.User;
+using BurgerPanelUI_MVC.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
@@ -8,6 +10,7 @@ using Microsoft.Extensions.Options;
 namespace BurgerPanelUI_MVC.Controllers;
 
 [Route("/SignUpWithPanelLid/")]
+[Authorize]
 public class SignUpPanelLidController : Controller
 {
     private readonly ILogger<HomeController> _logger;
@@ -23,6 +26,7 @@ public class SignUpPanelLidController : Controller
     }
 
     [HttpGet("/LoginWithCode")]
+    [AllowAnonymous]
     public IActionResult LoginWithCode()
     {
         return View();
@@ -31,9 +35,10 @@ public class SignUpPanelLidController : Controller
     [HttpPost("/LoginWithCode/{code}")]
     [HttpPost("/LoginWithCode")]
     [ValidateAntiForgeryToken]
+    [AllowAnonymous]
     public async Task<IActionResult> LoginWithCodeAsync(string code)
     {
-        var user = _userManager.CheckCodeExists(code).Result;
+        var user = await _userManager.CheckCodeExists(code);
         if (user == null)
         {
             ModelState.AddModelError("", "Invalid code");
@@ -47,11 +52,11 @@ public class SignUpPanelLidController : Controller
     [Route("/SignUpWithPanelLid/{userId}")]
     public ViewResult SignUpPanelLid()
     {
-        return View();
+        return View(new SignupViewModel());
     }
 
     [HttpPost("/SignUpWithPanelLid/{userId}")]
-    public ViewResult SignUpWithPanelLid()
+    public ViewResult SignUpWithPanelLid([FromBody] SignupViewModel signupViewModel)
     {
         return View();
     }

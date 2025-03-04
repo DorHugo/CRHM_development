@@ -7,13 +7,13 @@ public class Admin
     public Admin(UserClass user, OrganizationClass organizationClass)
     {
         User = user;
-        OrganizationClass = organizationClass;
+        Organization = organizationClass;
     }
 
     public Admin()
     {
     }
 
-    private UserClass User { get; set; }
-    private OrganizationClass OrganizationClass { get; set; }
+    public UserClass User { get; set; }
+    public OrganizationClass Organization { get; set; }
 }

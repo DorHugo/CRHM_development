@@ -16,9 +16,9 @@ public class UserManager
         _appSettings = appSettings.Value;
     }
 
-    public async Task<UserClass?> CheckCodeExists(string code)
+    public Task<UserClass?> CheckCodeExists(string code)
     {
-        return await _userRepository.CheckCodeExists(code);
+        return _userRepository.CheckCodeExists(code);
     }
 
     public byte[] GenerateQrCode(string code)

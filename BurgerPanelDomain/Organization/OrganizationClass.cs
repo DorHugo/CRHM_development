@@ -6,10 +6,10 @@ namespace BurgerPanelDomain.Organization;
 
 public class OrganizationClass
 {
-    public OrganizationClass(Guid id, string name, List<OrganizationUser> organizationUsers,
+    public OrganizationClass(Guid organizationId, string name, List<OrganizationUser> organizationUsers,
         UserClass contactPersoon)
     {
-        Id = id;
+        OrganizationId = organizationId;
         Name = name;
         OrganizationUsers = organizationUsers;
         ContactPersoon = contactPersoon;
@@ -19,7 +19,7 @@ public class OrganizationClass
     {
     }
 
-    [Key] [Required] public Guid Id { get; set; }
+    [Key] [Required] public Guid OrganizationId { get; set; }
 
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter the name of your organization")]
     public string Name { get; set; }

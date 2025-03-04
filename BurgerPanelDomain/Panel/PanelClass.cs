@@ -5,10 +5,10 @@ namespace BurgerPanelDomain.Panel;
 
 public class PanelClass
 {
-    public PanelClass(Guid id, string topic, OrganizationClass organization, List<PanelParticipant> participants,
+    public PanelClass(Guid panelId, string topic, OrganizationClass organization, List<PanelParticipant> participants,
         List<Phase> phases, List<Recommendation> recommendations, Phase currentPhase)
     {
-        Id = id;
+        PanelId = panelId;
         Topic = topic;
         Organization = organization;
         Participants = participants;
@@ -19,7 +19,7 @@ public class PanelClass
 
     public PanelClass(string topic, OrganizationClass organization, List<Phase> phases)
     {
-        Id = Guid.NewGuid();
+        PanelId = Guid.NewGuid();
         Topic = topic;
         Organization = organization;
         Phases = phases;
@@ -43,7 +43,7 @@ public class PanelClass
     {
     }
 
-    [Key] [Required] public Guid Id { get; set; }
+    [Key] [Required] public Guid PanelId { get; set; }
 
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter the topic of the panel")]
     public string Topic { get; set; }
