@@ -47,6 +47,17 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .WithMany(qg => qg.RecruitmentsWithExtraQuestions)
             .UsingEntity(j => j.ToTable("RecruitmentExtraQuestions"));
 
+        builder.Entity<PanelParticipant>()
+            .HasKey("UserId", "PanelId");
+
+        builder.Entity<PanelParticipant>()
+            .Property(pp => pp.IsAnonymous)
+            .IsRequired();
+
+        builder.Entity<PanelParticipant>()
+            .Property(pp => pp.IsAnonymous)
+            .IsRequired();
+
         builder.Entity<OrganizationUser>().HasKey("fkOrganizationId", "fkUserId");
 
         builder.Entity<OrganizationUser>()
@@ -71,7 +82,17 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .WithMany()
             .HasForeignKey("RoleId");
 
-        //Last fail safe to ensure that the Unique Code is indeed unique
+        builder.Entity<Question>()
+            .HasMany(q => q.Answers)
+            .WithOne()
+            .HasForeignKey(qo => qo.QuestionId);
+
+        builder.Entity<QuestionOption>()
+            .HasOne(qo => qo.Option)
+            .WithMany()
+            .HasForeignKey(qo => qo.OptionId);
+
+        //Last failsafe to ensure that the Unique Code is indeed unique
         builder.Entity<PanelLidRole>().HasIndex(p => p.UniqueCode).IsUnique();
     }
 }

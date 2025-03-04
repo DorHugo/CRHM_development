@@ -1,12 +1,13 @@
-@Model SignupViewModel
+@model SignupViewModel
 @{
     ViewBag.Title = "title";
     Layout = "_Layout";
 }
 
-<h1>CRMH solutions BurgerPanel</h1>@* CRHM solutions(naam van burger panel) apart kunnen inladen*@
+<h1>CRMH solutions BurgerPanel</h1> @* naam van burgerpanel apart kunnen inladen *@
 <h2>Wil je deelnemen aan het burgerpanel?</h2>
-<form asp-controller="SignUpPanelLid" asp-action="SignUpPanelLid" method="post">
+
+<form asp-controller="Account" asp-action="SignUpWithPanelLid" method="post">
     <span>
         We horen graag jouw mening!<br>
         Kies hieronder of je wilt meedoen:

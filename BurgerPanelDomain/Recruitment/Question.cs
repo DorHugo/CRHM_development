@@ -34,6 +34,6 @@ public class Question
 
     [Required] public List<Option> Options { get; set; }
 
-    public KeyValuePair<Guid, Option> Answers { get; set; }
+    public List<QuestionOption> Answers { get; set; }
     public Criteria? Criteria { get; set; }
 }

@@ -11,13 +11,13 @@ namespace BurgerPanelUI_MVC.Controllers;
 
 [Route("/SignUpWithPanelLid/")]
 [Authorize]
-public class SignUpPanelLidController : Controller
+public class AccountController : Controller
 {
     private readonly ILogger<HomeController> _logger;
     private readonly SignInManager<UserClass> _signInManager;
     private readonly UserManager _userManager;
 
-    public SignUpPanelLidController(ILogger<HomeController> logger, BurgerPanelDbContext burgerPanelDbContext,
+    public AccountController(ILogger<HomeController> logger, BurgerPanelDbContext burgerPanelDbContext,
         SignInManager<UserClass> signInManager, IOptions<AppSettings> appSettings)
     {
         _logger = logger;
