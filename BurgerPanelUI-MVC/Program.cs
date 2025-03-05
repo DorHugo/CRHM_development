@@ -59,8 +59,10 @@ using (var scope = app.Services.CreateScope())
     var isDbCreated = appDbContext.Database.EnsureCreated(); // Code First-trigger
     if (isDbCreated)
     {
-        var seeder = new UserSeeder(userManager, roleManager);
-        await seeder.SeedAsync();
+        var userSeeder = new UserSeeder(userManager, roleManager);
+        await userSeeder.SeedAsync();
+        var dataSeeder = new DataSeeder(appDbContext);
+        dataSeeder.Seed();
     }
 }
 
