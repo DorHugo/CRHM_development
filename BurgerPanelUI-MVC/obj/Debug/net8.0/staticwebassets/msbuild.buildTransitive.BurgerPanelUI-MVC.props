@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\buildMultiTargeting\BurgerPanelUI-MVC.props" />
+</Project>

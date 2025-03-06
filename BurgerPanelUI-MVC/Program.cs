@@ -1,46 +1,30 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using BurgerPanelBL;
 using BurgerPanelDAL;
 using BurgerPanelDAL.Seeders;
 using BurgerPanelDomain.User;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-
-/*
- * // Voor de generieke BaseRepository (als je die direct wilt gebruiken)
-builder.Services.AddScoped(typeof(IRepository<>), typeof(BaseRepository<>));
-
-// Of voor entiteit-specifieke repositories (bijv. PanelLidRoleRepository)
-builder.Services.AddScoped<PanelLidRoleRepository>();
- */
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Check whether to connect with Google database or use local one
-if (builder.Configuration.GetValue<bool>("UsePostgres"))
-{
-    var connectionString = builder.Configuration.GetConnectionString("PostgresConnection") ??
-                           throw new Exception("No or wrong connection string");
-    builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseNpgsql(connectionString));
-}
-else
-{
-    var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
-                           throw new InvalidOperationException(
-                               "Connection string 'BurgerPanelDbContextConnection' not found.");
-    builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
-        optionsbuilder.UseSqlite(connectionString));
-}
+// Haal de connection string uit de omgevingsvariabele
+var connectionString = Environment.GetEnvironmentVariable("ConnectionDB") ??
+                       throw new Exception("Connection string not found in environment variables");
 
+// Voeg DbContext toe voor PostgreSQL
+builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseNpgsql(connectionString));
+
+// Voeg Identity toe voor de gebruikersauthenticatie
 builder.Services.AddIdentity<UserClass, IdentityRole>(options =>
-    {
-        options.SignIn.RequireConfirmedAccount = true;
-        options.User.RequireUniqueEmail = false;
-    })
-    .AddEntityFrameworkStores<BurgerPanelDbContext>()
-    .AddDefaultTokenProviders();
+{
+    options.SignIn.RequireConfirmedAccount = true;
+    options.User.RequireUniqueEmail = false;
+})
+.AddEntityFrameworkStores<BurgerPanelDbContext>()
+.AddDefaultTokenProviders();
 
 builder.Services.Configure<IAppSettings>(builder.Configuration.GetSection("AppSettings"));
 
@@ -48,14 +32,17 @@ builder.Services.AddScoped<UserManager>();
 
 var app = builder.Build();
 
+// Code om database aan te maken, rollen en gebruikers in te vullen (seeding)
 using (var scope = app.Services.CreateScope())
 {
     var appDbContext = scope.ServiceProvider.GetService<BurgerPanelDbContext>();
     var userManager = scope.ServiceProvider.GetService<UserManager<UserClass>>();
     var roleManager = scope.ServiceProvider.GetService<RoleManager<IdentityRole>>();
     const bool dropDatabase = true;
+    
     if (dropDatabase)
         appDbContext.Database.EnsureDeleted();
+
     var isDbCreated = appDbContext.Database.EnsureCreated(); // Code First-trigger
     if (isDbCreated)
     {
