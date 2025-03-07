@@ -11,10 +11,11 @@ using System;
 using System.Reflection;
 
 [assembly: Microsoft.AspNetCore.Identity.UI.UIFrameworkAttribute("Bootstrap5")]
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("ab3fc736-22ee-41b5-a839-07151490f3e5")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("BurgerPanelUI-MVC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ebfa0f82546660d8ed39df650ecca13a8a0ff2af")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d2b85df6a8206dc5eae614693057b2173eec6739")]
 [assembly: System.Reflection.AssemblyProductAttribute("BurgerPanelUI-MVC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BurgerPanelUI-MVC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

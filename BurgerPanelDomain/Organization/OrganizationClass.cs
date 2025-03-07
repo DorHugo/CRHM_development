@@ -19,6 +19,11 @@ public class OrganizationClass
     {
     }
 
+    public OrganizationClass(string name)
+    {
+        Name = name;
+    }
+
     [Key] [Required] public Guid OrganizationId { get; set; }
 
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter the name of your organization")]
@@ -26,14 +31,4 @@ public class OrganizationClass
 
     public List<OrganizationUser> OrganizationUsers { get; set; }
     public UserClass ContactPersoon { get; set; }
-
-    private bool AddUser(UserClass user)
-    {
-        throw new NotImplementedException();
-    }
-
-    private bool CreatePanel(PanelClass panel)
-    {
-        throw new NotImplementedException();
-    }
 }

@@ -1,21 +1,23 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
     <PropertyGroup>
         <TargetFramework>net8.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <RootNamespace>BurgerPanelUI_MVC</RootNamespace>
-    </PropertyGroup>
+      <UserSecretsId>ab3fc736-22ee-41b5-a839-07151490f3e5</UserSecretsId>
+  </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\BurgerPanelBL\BurgerPanelBL.csproj"/>
-        <ProjectReference Include="..\BurgerPanelDAL\BurgerPanelDAL.csproj"/>
+        <ProjectReference Include="..\BurgerPanelBL\BurgerPanelBL.csproj" />
+        <ProjectReference Include="..\BurgerPanelDAL\BurgerPanelDAL.csproj" />
+        <ProjectReference Include="..\BurgerPanelDomain\BurgerPanelDomain.csproj" />
     </ItemGroup>
 
     <ItemGroup>
       <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.13" />
-        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.13"/>
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.13"/>
+        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.13" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.13" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.13">
         <PrivateAssets>all</PrivateAssets>
         <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -24,7 +26,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <_ContentIncludedByDefault Remove="wwwroot\js\site.js"/>
+        <_ContentIncludedByDefault Remove="wwwroot\js\site.js" />
     </ItemGroup>
 
 </Project>

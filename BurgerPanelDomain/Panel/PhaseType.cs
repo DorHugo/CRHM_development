@@ -1,6 +1,13 @@
 ﻿namespace BurgerPanelDomain.Panel;
 
-public class PhaseType
+public enum PhaseType
 {
-    //TODO fill in this class
+    Planningsgroep,
+    Rekrutering,
+    BetrekkingPubliek,
+    Voorbereiding,
+    Bijeenkomsten,
+    Communicatie,
+    Reflectie,
+    Opvolging
 }

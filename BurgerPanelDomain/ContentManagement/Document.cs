@@ -1,4 +1,6 @@
-﻿namespace BurgerPanelDomain.ContentManagement;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace BurgerPanelDomain.ContentManagement;
 
 public class Document
 {
@@ -16,11 +18,13 @@ public class Document
     public Document()
     {
     }
-
-    private Guid DocumentId { get; set; }
-    private string Title { get; set; }
-    private string Content { get; set; }
-    private string FileType { get; set; }
-    private string FilePath { get; set; }
-    private Visibility visibility { get; set; }
+    
+    [Key]
+    [Required]
+    public Guid DocumentId { get; set; }
+    public string Title { get; set; }
+    public string Content { get; set; }
+    public string FileType { get; set; }
+    public string FilePath { get; set; }
+    public Visibility visibility { get; set; }
 }

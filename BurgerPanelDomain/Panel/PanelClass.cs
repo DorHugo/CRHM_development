@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using BurgerPanelDomain.Organization;
 
 namespace BurgerPanelDomain.Panel;
@@ -50,12 +51,15 @@ public class PanelClass
 
     [Required] public OrganizationClass Organization { get; set; }
     [Required] public List<PanelParticipant> Participants { get; set; }
-    [Required] public List<Phase> Phases { get; set; }
+    [Required] [Column(Order = 0)] public List<Phase> Phases { get; set; }
     public List<Recommendation> Recommendations { get; set; }
-    public Phase CurrentPhase { get; private set; }
+    [Column(Order = 1)] public Phase? CurrentPhase { get; private set; }
 
     public void NextPhase()
     {
-        CurrentPhase = Phases.ElementAt(Phases.IndexOf(CurrentPhase) + 1);
+        if (CurrentPhase != null)
+        {
+            CurrentPhase = Phases.ElementAt(Phases.IndexOf(CurrentPhase) + 1);
+        }
     }
 }

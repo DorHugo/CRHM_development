@@ -10,4 +10,9 @@ public class QuestionGroup
     public List<Recruitment> RecruitmentsWithExtraQuestions { get; set; } = new();
 
     public int Percentage { get; set; }
+
+    public QuestionGroup()
+    {
+        QuestionGroupId = Guid.NewGuid();
+    }
 }

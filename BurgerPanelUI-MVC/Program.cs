@@ -10,12 +10,22 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Haal de connection string uit de omgevingsvariabele
-var connectionString = Environment.GetEnvironmentVariable("ConnectionDB") ??
-                       throw new Exception("Connection string not found in environment variables");
 
-// Voeg DbContext toe voor PostgreSQL
-builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseNpgsql(connectionString));
+// Check whether to connect with Google database or use local one
+if (builder.Configuration.GetValue<bool>("UsePostgres"))
+{
+    var connectionString = builder.Configuration.GetConnectionString("PostgresConnection") ??
+                           throw new Exception("No or wrong connection string");
+    builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseNpgsql(connectionString));
+}
+else
+{
+    var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
+                           throw new InvalidOperationException(
+                               "Connection string 'BurgerPanelDbContextConnection' not found.");
+    builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
+        optionsbuilder.UseSqlite(connectionString));
+}
 
 // Voeg Identity toe voor de gebruikersauthenticatie
 builder.Services.AddIdentity<UserClass, IdentityRole>(options =>
