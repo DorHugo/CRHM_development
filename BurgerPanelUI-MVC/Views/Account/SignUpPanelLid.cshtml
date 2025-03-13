@@ -1,39 +1,66 @@
 @model SignupViewModel
 @{
-    ViewBag.Title = "title";
+    ViewBag.Title = "Sign Up";
     Layout = "_Layout";
 }
 
-<h1>CRMH solutions BurgerPanel</h1> @* naam van burgerpanel apart kunnen inladen *@
-<h2>Wil je deelnemen aan het burgerpanel?</h2>
-
+<h1 class="text-center">CRMH solutions BurgerPanel</h1>@* CRHM solutions(naam van burger panel) apart kunnen inladen*@
 <form asp-controller="Account" asp-action="SignUpWithPanelLid" method="post">
-    <span>
-        We horen graag jouw mening!<br>
-        Kies hieronder of je wilt meedoen:
-    </span><br>
-    <input type="radio" name="WantsToSignup" value="true" asp-for="WantsToSignup"/> Ja<br>
-    <input type="radio" name="WantsToSignup" value="false" asp-for="WantsToSignup"/> Nee<br>
+    <div class="d-flex justify-content-center align-items-center">
 
-    <h3>Jouw gegevens</h3>
+        <div class="container" style="max-width: 1000px;">
+            <!-- Eerste sectie -->
+            <section class="mb-4">
+                <h2>Wil je deelnemen aan het burgerpanel?</h2>
+                <div class="ms-3">
+                <span>
+                    We horen graag jouw mening!<br>
+                    Kies hieronder of je wilt meedoen:
+                </span><br>
+                    <input type="radio" name="WantsToSignup" value="true" asp-for="WantsToSignup"/> Ja<br>
+                    <input type="radio" name="WantsToSignup" value="false" asp-for="WantsToSignup"/> Nee<br>
+                </div>
 
-    <label for="voornaam">Voornaam:</label>
-    <input type="text" id="voornaam" name="voornaam" asp-for="Voornaam" required>
+            </section>
 
-    <label for="achternaam">Achternaam:</label>
-    <input type="text" id="achternaam" name="achternaam" asp-for="Achternaam" required>
-
-    <label for="email">E-mail:</label>
-    <input type="email" id="email" name="email" asp-for="Email" required>
-
-    <label for="geboortedatum">Geboortedatum:</label>
-    <input type="date" id="geboortedatum" name="geboortedatum" asp-for="BirthDate" required>
-
-    <label for="geslacht">Geslacht:</label>
-    <input type="text" id="geslacht" name="geslacht" value="Man" asp-for="Gender" readonly>
-
-    <label for="gemeente">Gemeente:</label>
-    <input type="text" id="gemeente" name="gemeente" value="Amsterdam" asp-for="City" readonly>
-
-    <input type="submit" name="submit" value="Submit">
+            <!-- Tweede sectie -->
+            <section>
+                <h3>Contact Gegevens</h3>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm">
+                            <label for="voornaam">Voornaam</label>
+                            <input type="text" id="voornaam" name="voornaam" asp-for="Voornaam" class="form-control" required>
+                        </div>
+                        <div class="col-sm">
+                            <label for="achternaam">Achternaam</label>
+                            <input type="text" id="achternaam" name="achternaam" asp-for="Achternaam" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm">
+                            <label for="email">E-mail:</label>
+                            <input type="email" id="email" name="email" asp-for="Email" class="form-control" required>
+                        </div>
+                        <div class="col-sm">
+                            <label for="geboortedatum">Geboortedatum:</label>
+                            <input type="date" id="geboortedatum" name="geboortedatum" asp-for="BirthDate" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm">
+                            <label for="geslacht">Geslacht:</label>
+                            <input type="text" id="geslacht" name="geslacht" value="Man" asp-for="Gender" class="form-control" readonly>
+                        </div>
+                        <div class="col-sm">
+                            <label for="gemeente">Gemeente:</label>
+                            <input type="text" id="gemeente" name="gemeente" value="Amsterdam" asp-for="City" class="form-control" readonly>
+                        </div>
+                    </div>
+                </div>
+                <input type="submit" name="submit" value="Submit" class="btn btn-info btn-md mt-3">
+            </section>
+        </div>
+    </div>
 </form>
+

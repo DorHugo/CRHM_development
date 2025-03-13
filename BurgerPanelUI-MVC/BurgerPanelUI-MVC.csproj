@@ -5,40 +5,27 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <RootNamespace>BurgerPanelUI_MVC</RootNamespace>
-<<<<<<< HEAD
         <IsPackable>false</IsPackable>
         <MpaRoot>ClientApp\</MpaRoot>
         <WWWRoot>wwwroot\</WWWRoot>
         <DefaultItemExcludes>$(DefaultItemExcludes);$(MpaRoot)node_modules\**</DefaultItemExcludes>
     </PropertyGroup>
-=======
-      <UserSecretsId>ab3fc736-22ee-41b5-a839-07151490f3e5</UserSecretsId>
-  </PropertyGroup>
->>>>>>> origin/DatabaseStartup
 
     <ItemGroup>
-        <ProjectReference Include="..\BurgerPanelBL\BurgerPanelBL.csproj" />
-        <ProjectReference Include="..\BurgerPanelDAL\BurgerPanelDAL.csproj" />
-        <ProjectReference Include="..\BurgerPanelDomain\BurgerPanelDomain.csproj" />
+        <ProjectReference Include="..\BurgerPanelBL\BurgerPanelBL.csproj"/>
+        <ProjectReference Include="..\BurgerPanelDAL\BurgerPanelDAL.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.13" />
-        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.13" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.13" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.13" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.13"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.13"/>
         <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.13">
-        <PrivateAssets>all</PrivateAssets>
-        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      </PackageReference>
-      <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
-    </ItemGroup>
-
-    <ItemGroup>
-<<<<<<< HEAD
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
         <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="6.0.3"/>
-=======
-        <_ContentIncludedByDefault Remove="wwwroot\js\site.js" />
->>>>>>> origin/DatabaseStartup
     </ItemGroup>
 
     <ItemGroup>
@@ -59,10 +46,10 @@
         <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map" />
         <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
         <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
+        <_ContentIncludedByDefault Remove="Views\SignUpPanelLid\SignUpPanelLid.cshtml" />
     </ItemGroup>
 
     <Target Name="NpmInstall" BeforeTargets="Build" Condition=" !Exists('$(MpaRoot)node_modules') ">
-        <!-- Ensure Node.js is installed -->
         <Exec Command="node --version" ContinueOnError="true">
             <Output TaskParameter="ExitCode" PropertyName="ErrorCode"/>
         </Exec>
@@ -76,10 +63,8 @@
     </Target>
 
     <Target Name="PublishRunWebpack" AfterTargets="ComputeFilesToPublish">
-        <!-- As part of publishing, ensure the JS resources are freshly built in production mode -->
         <Exec WorkingDirectory="$(MpaRoot)" Command="npm install"/>
         <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build"/>
-        <!-- Include the newly-built files in the publish output -->
         <ItemGroup>
             <DistFiles Include="$(WWWRoot)dist\**"/>
             <ResolvedFileToPublish Include="@(DistFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
