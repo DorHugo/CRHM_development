@@ -4,9 +4,9 @@ namespace BurgerPanelDomain.Recruitment;
 
 public class Option
 {
-    public Option(Guid id, string optionText)
+    public Option(Guid optionId, string optionText)
     {
-        Id = id;
+        OptionId = optionId;
         OptionText = optionText;
     }
 
@@ -15,7 +15,7 @@ public class Option
         OptionText = optionText;
     }
 
-    [Key] [Required] public Guid Id { get; set; }
+    [Key] [Required] public Guid OptionId { get; set; }
 
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter an option")]
     public string OptionText { get; set; }

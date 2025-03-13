@@ -9,10 +9,10 @@ public class Recruitment
     {
     }
 
-    public Recruitment(Guid id, PanelClass panel, List<QuestionGroup> defaultQuestions,
+    public Recruitment(Guid recruitmentId, PanelClass panel, List<QuestionGroup> defaultQuestions,
         List<QuestionGroup> extraQuestions, List<Draw> draws)
     {
-        Id = id;
+        RecruitmentId = recruitmentId;
         Panel = panel;
         DefaultQuestions = defaultQuestions;
         ExtraQuestions = extraQuestions;
@@ -21,14 +21,14 @@ public class Recruitment
 
     public Recruitment(PanelClass panel, List<QuestionGroup> defaultQuestions, List<QuestionGroup> extraQuestions)
     {
-        Id = Guid.NewGuid();
+        RecruitmentId = Guid.NewGuid();
         Panel = panel;
         DefaultQuestions = defaultQuestions;
         ExtraQuestions = extraQuestions;
         Draws = new List<Draw>();
     }
 
-    [Key] [Required] public Guid Id { get; set; }
+    [Key] [Required] public Guid RecruitmentId { get; set; }
     [Required] public PanelClass Panel { get; set; }
     public List<QuestionGroup> DefaultQuestions { get; set; }
     public List<QuestionGroup> ExtraQuestions { get; set; }

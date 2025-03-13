@@ -4,9 +4,9 @@ namespace BurgerPanelDomain.Recruitment;
 
 public class Question
 {
-    public Question(Guid id, string questionText, List<Option> options, Criteria? criteria)
+    public Question(Guid questionId, string questionText, List<Option> options, Criteria? criteria)
     {
-        Id = id;
+        QuestionId = questionId;
         QuestionText = questionText;
         Options = options;
         Criteria = criteria;
@@ -14,7 +14,7 @@ public class Question
 
     public Question(string questionText, List<Option> options, Criteria? criteria)
     {
-        Id = Guid.NewGuid();
+        QuestionId = Guid.NewGuid();
         QuestionText = questionText;
         Options = options;
         Criteria = criteria;
@@ -22,16 +22,18 @@ public class Question
 
     public Question(string questionText)
     {
-        Id = Guid.NewGuid();
+        QuestionId = Guid.NewGuid();
         QuestionText = questionText;
         Options = new List<Option>();
     }
 
-    [Key] [Required] public Guid Id { get; set; }
+    [Key] [Required] public Guid QuestionId { get; set; }
 
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter the question")]
     public string QuestionText { get; set; }
 
     [Required] public List<Option> Options { get; set; }
+
+    public List<QuestionOption> Answers { get; set; }
     public Criteria? Criteria { get; set; }
 }

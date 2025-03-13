@@ -25,21 +25,22 @@ public abstract class BaseRepository<TEntity> : IRepository<TEntity> where TEnti
         return addedEntity.Entity;
     }
 
-    public async Task UpdateAsync(TEntity entity)
+    public async Task<bool> UpdateAsync(TEntity entity)
     {
         _dbSet.Update(entity);
-        await _context.SaveChangesAsync();
+        return await _context.SaveChangesAsync() > 0;
     }
 
-    public async Task DeleteAsync(TEntity entity)
+    public async Task<bool> DeleteAsync(TEntity entity)
     {
         _dbSet.Remove(entity);
-        await _context.SaveChangesAsync();
+        return await _context.SaveChangesAsync() > 0;
     }
 
-    public async Task<IEnumerable<TEntity>> ReadAllAsync()
+    //TODO Vraag aan docent of dit mag
+    public async IAsyncEnumerable<TEntity> ReadAllAsync()
     {
-        return await _dbSet.ToListAsync();
+        await foreach (var tEntity in _context.Set<TEntity>().AsAsyncEnumerable()) yield return tEntity;
     }
 
     public async Task<IEnumerable<TEntity>> ReadAsync(Expression<Func<TEntity, bool>> predicate)

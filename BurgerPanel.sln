@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BurgerPanelUI-MVC", "BurgerPanelUI-MVC\BurgerPanelUI-MVC.csproj", "{5F4319AC-2F84-4170-9DA5-43A04EB70932}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BurgerPanelDomain", "BurgerPanelDomain\BurgerPanelDomain.csproj", "{7EE1A78A-EF51-4ECF-B1D1-E16913200A0C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BurgerPanelDAL", "BurgerPanelDAL\BurgerPanelDAL.csproj", "{9B475EFC-2975-4D0B-8C27-E2E2F0D8D421}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BurgerPanelBL", "BurgerPanelBL\BurgerPanelBL.csproj", "{9379C58A-BB58-48C4-863E-4A8EE365C02D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5F4319AC-2F84-4170-9DA5-43A04EB70932}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F4319AC-2F84-4170-9DA5-43A04EB70932}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F4319AC-2F84-4170-9DA5-43A04EB70932}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F4319AC-2F84-4170-9DA5-43A04EB70932}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7EE1A78A-EF51-4ECF-B1D1-E16913200A0C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7EE1A78A-EF51-4ECF-B1D1-E16913200A0C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7EE1A78A-EF51-4ECF-B1D1-E16913200A0C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7EE1A78A-EF51-4ECF-B1D1-E16913200A0C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9B475EFC-2975-4D0B-8C27-E2E2F0D8D421}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B475EFC-2975-4D0B-8C27-E2E2F0D8D421}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B475EFC-2975-4D0B-8C27-E2E2F0D8D421}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B475EFC-2975-4D0B-8C27-E2E2F0D8D421}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9379C58A-BB58-48C4-863E-4A8EE365C02D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9379C58A-BB58-48C4-863E-4A8EE365C02D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9379C58A-BB58-48C4-863E-4A8EE365C02D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9379C58A-BB58-48C4-863E-4A8EE365C02D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

@@ -5,9 +5,9 @@ namespace BurgerPanelDomain.Recruitment;
 
 public class Draw
 {
-    public Draw(Guid id, bool isDefault, int amount, List<UserClass> users)
+    public Draw(Guid drawId, bool isDefault, int amount, List<UserClass> users)
     {
-        Id = id;
+        DrawId = drawId;
         IsDefault = isDefault;
         Amount = amount;
         Users = users;
@@ -15,7 +15,7 @@ public class Draw
 
     public Draw(bool isDefault, int amount, List<UserClass> users)
     {
-        Id = Guid.NewGuid();
+        DrawId = Guid.NewGuid();
         IsDefault = isDefault;
         Amount = amount;
         Users = users;
@@ -23,13 +23,13 @@ public class Draw
 
     public Draw(bool isDefault, int amount)
     {
-        Id = Guid.NewGuid();
+        DrawId = Guid.NewGuid();
         Users = new List<UserClass>();
         IsDefault = isDefault;
         Amount = amount;
     }
 
-    [Key] [Required] public Guid Id { get; set; }
+    [Key] [Required] public Guid DrawId { get; set; }
 
     public bool IsDefault { get; set; }
 
