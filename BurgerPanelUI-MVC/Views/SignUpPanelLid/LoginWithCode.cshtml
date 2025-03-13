@@ -1,5 +1,4 @@
-﻿
-@{
+﻿@{
     ViewBag.Title = "Login with Code";
     Layout = "_Layout";
 }
@@ -10,11 +9,11 @@
         <p>Je vindt deze code in de brief of e-mail die je van ons hebt ontvangen.</p>
 
         <form asp-controller="SignUpPanelLid" asp-action="LoginWithCode" method="post">
-            <div class="mb-3">
-                <label for="code" class="form-label"><strong>Code:</strong></label>
+            <div class="mb-3 text-start">
+                <label for="code" class="form-label"><strong>Code</strong></label>
                 <input type="text" id="code" name="code" class="form-control" required/>
             </div>
-            <div asp-validation-summary="All" class="text-danger"></div>
+            <div asp-validation-summary="All" class="text-danger text-start"></div>
             <button type="submit" class="btn btn-outline-info btn-lg">Verzenden</button>
         </form>
     </div>

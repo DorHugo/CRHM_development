@@ -36,7 +36,7 @@ public class SignUpPanelLidController : Controller
         var user = _userManager.CheckCodeExists(code).Result;
         if (user == null)
         {
-            ModelState.AddModelError("", "Invalid code");
+            ModelState.AddModelError("", "Invalid code - Probeer nog een keer");
             return LoginWithCode();
         }
 
@@ -45,8 +45,16 @@ public class SignUpPanelLidController : Controller
     }
 
     [Route("/SignUpWithPanelLid/{userId}")]
-    public ViewResult SignUpPanelLid()
+    public ViewResult SignUpPanelLid(string userId)
     {
+        /* TO DO: var BurgerPanelVragen = _userManager.GetBurgerPanelWithQuestions(userId) */
+        List<string> ExtraVragen = new List<string>();
+        List<string> options = new List<string>();
+        ExtraVragen.Add("Hier komt je vraag tekst");
+        options.Add("optie1");
+        options.Add("optie2");
+        options.Add("optie3");
+
         return View();
     }
 
