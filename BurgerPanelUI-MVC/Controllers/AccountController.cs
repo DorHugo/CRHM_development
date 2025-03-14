@@ -1,6 +1,5 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelBL.Settings;
 using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.User;
@@ -12,7 +11,7 @@ using Microsoft.Extensions.Options;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
-[Route("/SignUpWithPanelLid/")]
+[Route("/SignUpWithPanelLid")]
 [Authorize]
 public class AccountController : Controller
 {
@@ -22,10 +21,10 @@ public class AccountController : Controller
     private readonly IRecruitmentManager _recruitmentManager;
 
     public AccountController(ILogger<HomeController> logger, BurgerPanelDbContext burgerPanelDbContext,
-        SignInManager<UserClass> signInManager, IRecruitmentManager recruitmentManager, IOptions<AppSettings> appSettings)
+        SignInManager<UserClass> signInManager, IRecruitmentManager recruitmentManager, IHttpContextAccessor httpContextAccessor)
     {
         _logger = logger;
-        _userManager = new UserManager(burgerPanelDbContext, appSettings);
+        _userManager = new UserManager(burgerPanelDbContext, httpContextAccessor);
         _signInManager = signInManager;
         _recruitmentManager = recruitmentManager;
     }
@@ -37,9 +36,8 @@ public class AccountController : Controller
         return View();
     }
 
-    [HttpPost("/LoginWithCode/{code}")]
+    [HttpGet("/LoginWithCode/{code}")]
     [HttpPost("/LoginWithCode")]
-    [ValidateAntiForgeryToken]
     [AllowAnonymous]
     public async Task<IActionResult> LoginWithCodeAsync(string code)
     {
@@ -58,10 +56,14 @@ public class AccountController : Controller
     public ViewResult SignUpPanelLid(string userId)
     {
         var recruitment = _recruitmentManager.GetRecruitmentWithPanel(userId);
+        if (recruitment == null)
+        {
+            return View(new SignupViewModel());
+        }
         ViewBag.Recuitment = recruitment;
         return View(new SignupViewModel());
     }
-    [HttpPost("/SignUpWithPanelLi")]
+    [HttpPost("/SignUpWithPanelLid")]
     [ValidateAntiForgeryToken]
     [AllowAnonymous]
     public async Task<IActionResult>  SignUpWithPanelLid([FromBody] SignupViewModel signupViewModel)
@@ -73,6 +75,8 @@ public class AccountController : Controller
         }
         return RedirectToAction("ExtraVragen");
     }
+    
+    [AllowAnonymous]
     [Route("/extraVragen")]
     public IActionResult  ExtraVragen()
     {

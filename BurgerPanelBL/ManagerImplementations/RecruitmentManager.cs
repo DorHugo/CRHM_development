@@ -8,7 +8,7 @@ namespace BurgerPanelBL.ManagerImplementations;
 
 public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepository>, IRecruitmentManager
 {
-    protected RecruitmentManager(IRecruitmentRepository repository) : base(repository)
+    public RecruitmentManager(IRecruitmentRepository repository) : base(repository)
     {
     }
 

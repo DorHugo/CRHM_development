@@ -1,5 +1,8 @@
 ﻿using BurgerPanelBL;
+using BurgerPanelBL.ManagerImplementations;
+using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Controllers;
 using BurgerPanelUI_MVC.Models;
@@ -13,22 +16,20 @@ namespace BurgerPanelUI_MVC.Views.Rekruting;
 public class RekrutingController : Controller
 {
     private readonly ILogger<HomeController> _logger;
-    private readonly SignInManager<UserClass> _signInManager;
-    private readonly UserManager _userManager;
+    private readonly IRecruitmentManager _recruitmentManager;
 
-    public RekrutingController(ILogger<HomeController> logger, BurgerPanelDbContext burgerPanelDbContext,
-        SignInManager<UserClass> signInManager, IOptions<AppSettings> appSettings)
+    public RekrutingController(ILogger<HomeController> logger,
+        IRecruitmentManager recruitmentManager)
     {
         _logger = logger;
-        _userManager = new UserManager(burgerPanelDbContext, appSettings);
-        _signInManager = signInManager;
+        _recruitmentManager = recruitmentManager;
     }
 
     [HttpGet("/Rekruting")]
     [AllowAnonymous]
     public IActionResult Rekruting()
     {
-        var DefaultQuestions = _userManager.GetDefaultQuestions();
+        var DefaultQuestions = _recruitmentManager.GetDefaultQuestionGroups();
         return View(DefaultQuestions);
     }
 
@@ -40,6 +41,4 @@ public class RekrutingController : Controller
         var questions = SelectedOptions;
         return Redirect("/Rekruting");
     }
-    
-    
 }

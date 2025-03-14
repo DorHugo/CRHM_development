@@ -25,6 +25,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
             .ThenInclude(qg => qg.Questions)
             .ThenInclude(q => q.Options)
             .Include(r => r.Draws)
+            .Include(r => r.Panel)
             .SingleOrDefault(r => r.Draws.Any(d => d.Users.Contains(user)));
     }
 

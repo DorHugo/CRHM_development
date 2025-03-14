@@ -1,8 +1,8 @@
-﻿using BurgerPanelBL.Settings;
-using BurgerPanelDAL;
+﻿using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 using QRCoder;
 
@@ -10,13 +10,13 @@ namespace BurgerPanelBL;
 
 public class UserManager
 {
-    private readonly IAppSettings _appSettings;
     private readonly UserRepository _userRepository;
+    private readonly IHttpContextAccessor _httpContextAccessor;
 
-    public UserManager(BurgerPanelDbContext burgerPanelDbContext, IOptions<AppSettings> appSettings)
+    public UserManager(BurgerPanelDbContext burgerPanelDbContext, IHttpContextAccessor httpContextAccessor)
     {
+        _httpContextAccessor = httpContextAccessor;
         _userRepository = new UserRepository(burgerPanelDbContext);
-        _appSettings = appSettings.Value;
     }
 
     public Task<UserClass?> CheckCodeExists(string code)
@@ -26,16 +26,24 @@ public class UserManager
 
     public byte[] GenerateQrCode(string code)
     {
-        var url = $"{_appSettings.BaseUrl}/Home/LoginWithCode/{code}";
-        using (var qrGenerator = new QRCodeGenerator())
+        var request = _httpContextAccessor.HttpContext?.Request;
+        if (request != null)
         {
-            using (var qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q))
+            var url = $"{request.Scheme}://{request.Host}/loginWithCode/{code}";
+            using (var qrGenerator = new QRCodeGenerator())
             {
-                using (var qrCode = new PngByteQRCode(qrCodeData))
+                using (var qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q))
                 {
-                    return qrCode.GetGraphic(20);
+                    using (var qrCode = new PngByteQRCode(qrCodeData))
+                    {
+                        return qrCode.GetGraphic(20);
+                    }
                 }
             }
+        }
+        else
+        {
+            throw new Exception("HttpContext is null");
         }
     }
 }
