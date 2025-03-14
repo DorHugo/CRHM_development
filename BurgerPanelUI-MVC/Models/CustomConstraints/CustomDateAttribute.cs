@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace CA.Validation;
+namespace BurgerPanelUI_MVC.Models.CustomConstraints;
 
 public class CustomDateAttribute : ValidationAttribute
 {

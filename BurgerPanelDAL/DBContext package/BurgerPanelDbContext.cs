@@ -5,7 +5,7 @@ using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace BurgerPanelDAL;
+namespace BurgerPanelDAL.DBContext_package;
 
 public class BurgerPanelDbContext : IdentityDbContext<UserClass>
 {
@@ -71,16 +71,6 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
 
     builder.Entity<OrganizationUser>().Property<Guid>("fkOrganizationId");
     builder.Entity<OrganizationUser>().Property<string>("fkUserId");
-
-    builder.Entity<Recruitment>()
-        .HasMany(r => r.DefaultQuestions)
-        .WithMany(qg => qg.RecruitmentsWithDefaultQuestions)
-        .UsingEntity(j => j.ToTable("RecruitmentDefaultQuestions"));
-
-    builder.Entity<Recruitment>()
-        .HasMany(r => r.ExtraQuestions)
-        .WithMany(qg => qg.RecruitmentsWithExtraQuestions)
-        .UsingEntity(j => j.ToTable("RecruitmentExtraQuestions"));
 
     builder.Entity<PanelParticipant>()
         .HasKey("UserId", "PanelId");

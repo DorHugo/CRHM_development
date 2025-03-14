@@ -1,6 +1,6 @@
 ﻿using System.Linq.Expressions;
 
-namespace BurgerPanelDAL;
+namespace BurgerPanelDAL.GenericRepository;
 
 public interface IRepository<TEntity> where TEntity : class
 {

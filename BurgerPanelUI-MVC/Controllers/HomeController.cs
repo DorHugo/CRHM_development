@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using BurgerPanelBL;
 using BurgerPanelDAL;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Identity;
@@ -12,15 +13,10 @@ namespace BurgerPanelUI_MVC.Controllers;
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
-    private readonly SignInManager<UserClass> _signInManager;
-    private readonly UserManager _userManager;
 
-    public HomeController(ILogger<HomeController> logger, BurgerPanelDbContext burgerPanelDbContext,
-        SignInManager<UserClass> signInManager, IOptions<AppSettings> appSettings)
+    public HomeController(ILogger<HomeController> logger)
     {
         _logger = logger;
-        _userManager = new UserManager(burgerPanelDbContext, appSettings);
-        _signInManager = signInManager;
     }
 
     public IActionResult Index()
