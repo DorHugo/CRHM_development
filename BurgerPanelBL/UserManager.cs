@@ -1,4 +1,6 @@
 ﻿using BurgerPanelDAL;
+using BurgerPanelDomain.Panel;
+using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.Extensions.Options;
 using QRCoder;
@@ -34,5 +36,16 @@ public class UserManager
                 }
             }
         }
+    }
+
+
+    public Recruitment GetRecruitmentWithPanel(string userId)
+    {
+        return _userRepository.ReadRecruitmentWithPanel(userId);
+    }
+
+    public QuestionGroup GetDefaultQuestions()
+    {
+        return _userRepository.ReadDefaultQuestions();
     }
 }

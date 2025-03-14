@@ -19,72 +19,88 @@ public class DataSeeder
     {
         #region DefaultQuestions
         List<Question> defaultQuestions = new List<Question>();
-        #region DefaultQuestion1
+        
+        #region Geslacht
 
         var options = new List<Option>();
-        options.Add(new Option("Ja"));
-        options.Add(new Option("Nee"));
-        var defaultQuestion1 = new Question("Wil je deelnemen aan deze panel?", options, null);
+        options.Add(new Option("Man"));
+        options.Add(new Option("Vrouw"));
+        var defaultQuestion1 = new Question("Geslacht", options, null);
         _context.Questions.Add(defaultQuestion1);
         defaultQuestions.Add(defaultQuestion1);
 
         #endregion
-
-        #region DefaultQuestion2
+        #region Huidige nationaliteit
 
         options = new List<Option>();
-        options.Add(new Option("Voornaam"));
-        var defaultQuestion2 = new Question("Wat is je voornaam?", options, null);
+        options.Add(new Option("Belgische"));
+        options.Add(new Option("niet-belgische(EU nationaliteit)"));
+        options.Add(new Option("niet-belgische(niet EU nationaliteit)"));
+
+        var defaultQuestion2 = new Question("Huidige nationaliteit", options, null);
         _context.Questions.Add(defaultQuestion2);
         defaultQuestions.Add(defaultQuestion2);
         
         #endregion
-        #region DefaultQuestion3
+        #region Geboorte nationaliteit
         
         options = new List<Option>();
-        options.Add(new Option("Achternaam"));
-        var defaultQuestion3 = new Question("Wat is je achternaam?", options, null);
+        options.Add(new Option("Belgische"));
+        options.Add(new Option("niet-belgische(EU nationaliteit)"));
+        options.Add(new Option("niet-belgische(niet EU nationaliteit)"));
+        var defaultQuestion3 = new Question("Geboorte nationaliteit", options, null);
         _context.Questions.Add(defaultQuestion3);
         defaultQuestions.Add(defaultQuestion3);
         
         #endregion
-        #region DefaultQuestion4
+        #region Herkomst
         
         options = new List<Option>();
-        options.Add(new Option("Email"));
-        var defaultQuestion4 = new Question("Wat is je email?", options, null);
+        options.Add(new Option("Belgische"));
+        options.Add(new Option("niet-belgische(EU nationaliteit)"));
+        options.Add(new Option("niet-belgische(niet EU nationaliteit)"));
+        
+        var defaultQuestion4 = new Question("Herkomst", options, null);
         _context.Questions.Add(defaultQuestion4);
         defaultQuestions.Add(defaultQuestion4);
         
         #endregion
-        #region DefaultQuestion5
+        #region Positie in huishouden
         
         options = new List<Option>();
-        options.Add(new Option("Man"));
-        options.Add(new Option("Vrouw"));
-        var defaultQuestion5 = new Question("Wat is je geslacht?", options, null);
+        options.Add(new Option("alleenwoned"));
+        options.Add(new Option("aleenstaande ouder kind bij alleenstaande"));
+        options.Add(new Option("ouder gehuwd zonder kinderen"));
+        options.Add(new Option("kind bij gehuwd paar"));
+        options.Add(new Option("ongehuwd samenwonend met kind(eren)"));
+        options.Add(new Option("ongehuwd samenwonend zonder kind(eren)"));
+        options.Add(new Option("kind bij ongehuwd samenwonend paar"));
+        options.Add(new Option("inwonende andere persoon andere persoon"));
+
+        var defaultQuestion5 = new Question("Positie in huishouden", options, null);
         _context.Questions.Add(defaultQuestion5);
         defaultQuestions.Add(defaultQuestion5);
         
         #endregion
-        #region DefaultQuestion6
+        #region Leeftijd
         
         options = new List<Option>();
-        options.Add(new Option("Geboortedatum"));
-        var defaultQuestion6 = new Question("Wat is je geboortedatum?", options, null);
+        options.Add(new Option("0-11"));
+        options.Add(new Option("12-17"));
+        options.Add(new Option("18-24"));
+        options.Add(new Option("25-49"));
+        options.Add(new Option("50-64"));
+        options.Add(new Option("65+"));
+
+
+        var defaultQuestion6 = new Question("Leeftijd", options, null);
         _context.Questions.Add(defaultQuestion6);
         defaultQuestions.Add(defaultQuestion6);
         
         #endregion
-        #region DefaultQuestion7
+
+        defaultQuestions.Reverse();
         
-        options = new List<Option>();
-        options.Add(new Option("Gemeente"));
-        var defaultQuestion7 = new Question("In welke gemeente ben je woonachtig?", options, null);
-        _context.Questions.Add(defaultQuestion7);
-        defaultQuestions.Add(defaultQuestion7);
-        
-        #endregion
         _context.SaveChanges();
         #endregion
 
@@ -120,13 +136,23 @@ public class DataSeeder
         
         #endregion
 
+        #region Draw
+        
+        Draw draw = new Draw(true, 1);
+        draw.Users.Add(_context.Users.FirstOrDefault());
+
+        #endregion
+
         #region Recruitments
         
         Recruitment recruitment1 = new Recruitment(panel, recruitmentQuestionGroup , new List<QuestionGroup>());
+        recruitment1.Draws.Add(draw);
         _context.Recruitments.Add(recruitment1);
         _context.SaveChanges();
         
         #endregion
+        
+        
         
         _context.ChangeTracker.Clear();
     }

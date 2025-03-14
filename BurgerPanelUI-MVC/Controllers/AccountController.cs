@@ -50,14 +50,17 @@ public class AccountController : Controller
     }
 
     [Route("/SignUpWithPanelLid/{userId}")]
-    public ViewResult SignUpPanelLid()
+    public ViewResult SignUpPanelLid(string userId)
     {
+        var recruitment = _userManager.GetRecruitmentWithPanel(userId);
+        ViewBag.Recuitment = recruitment;
         return View(new SignupViewModel());
     }
 
     [HttpPost("/SignUpWithPanelLid/{userId}")]
     public ViewResult SignUpWithPanelLid([FromBody] SignupViewModel signupViewModel)
     {
+        
         return View();
     }
 }
