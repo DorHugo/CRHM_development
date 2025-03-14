@@ -51,7 +51,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Models\Dto\" />
       <Folder Include="wwwroot\dist\heyµ\" />
     </ItemGroup>
 

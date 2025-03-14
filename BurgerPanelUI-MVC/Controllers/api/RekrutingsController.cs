@@ -1,12 +1,15 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelDAL;
+using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
+using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
-
+[ApiController]
+[Route("api/Rekrutings")]
 public class RekrutingsController : Controller
 {
     private readonly ILogger<HomeController> _logger;
@@ -21,8 +24,13 @@ public class RekrutingsController : Controller
         _signInManager = signInManager;
     }
 
-    public async Task<IActionResult> MakeExtraQuestion()
+    [HttpPost("newQuestion")]
+    public ActionResult<Question> newQuestion(List<QuestionDto>? questions)
     {
-        return View();
+        if (questions == null)
+        {
+            return BadRequest();
+        }
+        return Ok();
     }
 }

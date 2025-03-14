@@ -67,6 +67,7 @@ public class AccountController : Controller
     [Route("/ExtraVragen/")]
     public ViewResult ExtraVragen()
     {
+        
         return View();
     }
 }
