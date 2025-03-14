@@ -1,4 +1,5 @@
 ﻿using BurgerPanelBL;
+using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelBL.Settings;
 using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
@@ -18,13 +19,15 @@ public class AccountController : Controller
     private readonly ILogger<HomeController> _logger;
     private readonly SignInManager<UserClass> _signInManager;
     private readonly UserManager _userManager;
+    private readonly IRecruitmentManager _recruitmentManager;
 
     public AccountController(ILogger<HomeController> logger, BurgerPanelDbContext burgerPanelDbContext,
-        SignInManager<UserClass> signInManager, IOptions<AppSettings> appSettings)
+        SignInManager<UserClass> signInManager, IRecruitmentManager recruitmentManager, IOptions<AppSettings> appSettings)
     {
         _logger = logger;
         _userManager = new UserManager(burgerPanelDbContext, appSettings);
         _signInManager = signInManager;
+        _recruitmentManager = recruitmentManager;
     }
 
     [HttpGet("/LoginWithCode")]
@@ -54,7 +57,7 @@ public class AccountController : Controller
     [Route("/SignUpWithPanelLid/{userId}")]
     public ViewResult SignUpPanelLid(string userId)
     {
-        var recruitment = _userManager.GetRecruitmentWithPanel(userId);
+        var recruitment = _recruitmentManager.GetRecruitmentWithPanel(userId);
         ViewBag.Recuitment = recruitment;
         return View(new SignupViewModel());
     }

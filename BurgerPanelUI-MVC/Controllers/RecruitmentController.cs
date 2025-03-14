@@ -1,4 +1,5 @@
 ﻿using BurgerPanelBL;
+using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelBL.Settings;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.User;
@@ -9,32 +10,30 @@ using Microsoft.Extensions.Options;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
-public class RekrutingController : Controller
+[Authorize]
+public class RecruitmentController : Controller
 {
     private readonly ILogger<HomeController> _logger;
-    private readonly SignInManager<UserClass> _signInManager;
-    private readonly UserManager _userManager;
+    private readonly IRecruitmentManager _recruitmentManager;
 
-    public RekrutingController(ILogger<HomeController> logger, BurgerPanelDbContext burgerPanelDbContext,
-        SignInManager<UserClass> signInManager, IOptions<AppSettings> appSettings)
+    public RecruitmentController(ILogger<HomeController> logger, IRecruitmentManager recruitmentManager)
     {
         _logger = logger;
-        _userManager = new UserManager(burgerPanelDbContext, appSettings);
-        _signInManager = signInManager;
+        _recruitmentManager = recruitmentManager;
     }
 
     [HttpGet("/Rekruting")]
     [AllowAnonymous]
     public IActionResult Rekruting()
     {
-        var DefaultQuestions = _userManager.GetDefaultQuestions();
+        var DefaultQuestions = _recruitmentManager.GetDefaultQuestionGroups();
         return View(DefaultQuestions);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     [AllowAnonymous]
-    public async Task<IActionResult> DeelgroepAanmaken(List<Guid> SelectedOptions)
+    public IActionResult DeelgroepAanmaken(List<Guid> SelectedOptions)
     {
         var questions = SelectedOptions;
         return Redirect("/Rekruting");
