@@ -4,4 +4,7 @@
 }
 
 <h2>Extra Vragen</h2>
-<img src="/generate-qr-code" alt="QR Code" />
+<form method="post" asp-action="SubmitExtraVragen">
+    <input type="text" name="extraQuestion" placeholder="Beantwoord de extra vraag" />
+    <button type="submit">Verstuur</button>
+</form>

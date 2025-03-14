@@ -54,25 +54,19 @@ public class AccountController : Controller
     {
         var recruitment = _userManager.GetRecruitmentWithPanel(userId);
         ViewBag.Recuitment = recruitment;
-        return View(new SignupViewModel());
+        return View();
     }
-    [HttpPost("/SignUpWithPanelLi")]
+    [HttpPost("/SignUpWithPanelLid/")]
     [ValidateAntiForgeryToken]
     [AllowAnonymous]
-    public async Task<IActionResult>  SignUpWithPanelLid([FromBody] SignupViewModel signupViewModel)
+    public Task<IActionResult>  SignUpWithPanelLid(SignupViewModel model)
     {
-        if (!ModelState.IsValid)
-        {
-            // Als het model niet geldig is, herlaad de view met de model-fouten.
-            return View(signupViewModel);
-        }
-        return RedirectToAction("ExtraVragen");
+        return Task.FromResult<IActionResult>(RedirectToAction("ExtraVragen"));
     }
-    [Route("/extraVragen")]
-    public IActionResult  ExtraVragen()
+    
+    [Route("/ExtraVragen/")]
+    public ViewResult ExtraVragen()
     {
-        var qrCode = _userManager.GenerateQrCode("test56");
-        
-        return File(qrCode, "image/png");
+        return View();
     }
 }
