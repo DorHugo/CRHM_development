@@ -26,7 +26,7 @@ public class UserManager
 
     public byte[] GenerateQrCode(string code)
     {
-        var url = $"{_appSettings.BaseUrl}/Home/LoginWithCode/${code}";
+        var url = $"{_appSettings.BaseUrl}/Home/LoginWithCode/{code}";
         using (var qrGenerator = new QRCodeGenerator())
         {
             using (var qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q))
