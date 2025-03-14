@@ -56,11 +56,23 @@ public class AccountController : Controller
         ViewBag.Recuitment = recruitment;
         return View(new SignupViewModel());
     }
-
-    [HttpPost("/SignUpWithPanelLid/{userId}")]
-    public ViewResult SignUpWithPanelLid([FromBody] SignupViewModel signupViewModel)
+    [HttpPost("/SignUpWithPanelLi")]
+    [ValidateAntiForgeryToken]
+    [AllowAnonymous]
+    public async Task<IActionResult>  SignUpWithPanelLid([FromBody] SignupViewModel signupViewModel)
     {
+        if (!ModelState.IsValid)
+        {
+            // Als het model niet geldig is, herlaad de view met de model-fouten.
+            return View(signupViewModel);
+        }
+        return RedirectToAction("ExtraVragen");
+    }
+    [Route("/extraVragen")]
+    public IActionResult  ExtraVragen()
+    {
+        var qrCode = _userManager.GenerateQrCode("test56");
         
-        return View();
+        return File(qrCode, "image/png");
     }
 }

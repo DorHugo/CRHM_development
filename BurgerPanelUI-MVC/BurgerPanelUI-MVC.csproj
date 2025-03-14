@@ -50,6 +50,11 @@
         <_ContentIncludedByDefault Remove="Views\SignUpPanelLid\SignUpPanelLid.cshtml" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Models\Dto\" />
+      <Folder Include="wwwroot\dist\heyµ\" />
+    </ItemGroup>
+
     <Target Name="NpmInstall" BeforeTargets="Build" Condition=" !Exists('$(MpaRoot)node_modules') ">
         <Exec Command="node --version" ContinueOnError="true">
             <Output TaskParameter="ExitCode" PropertyName="ErrorCode" />

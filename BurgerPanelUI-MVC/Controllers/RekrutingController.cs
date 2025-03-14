@@ -41,5 +41,11 @@ public class RekrutingController : Controller
         return Redirect("/Rekruting");
     }
     
-    
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [AllowAnonymous]
+    public async Task<IActionResult> GemeenteInformatie()
+    {
+        return Redirect("/Rekruting");
+    }
 }

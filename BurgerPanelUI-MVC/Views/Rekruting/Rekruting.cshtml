@@ -2,22 +2,49 @@
 @{
     ViewBag.Title = "title";
     Layout = "_Layout";
-    var rows = 0;
 }
 
 <h1>Rekruting</h1>
-<h2>Algemene Informatie BurgerPanel</h2>
+<h2>Algemene Informatie gemeente/Deelgemeente</h2>
+
+<form asp-controller="Rekruting" asp-action="GemeenteInformatie" method="post">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm">
+                <label for="Gemeente">Gemeente</label>
+                <input type="text" id="Gemeente" name="Gemeente" class="form-control" required>
+            </div>
+            <div class="col-sm">
+                <label for="Inwoners">Totaal aantal Inwoners</label>
+                <input type="number" id="Inwoners" name="Inwoners" class="form-control" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm">
+                <label for="AantalDeelnemers">Aantal Deelnemers</label>
+                <input type="text" id="AantalDeelnemers" name="AantalDeelnemers" class="form-control" required>
+            </div>
+            <div class="col-sm">
+                <label for="deelgemeente">Grootte per deelgemeente</label>
+                <input type="text" id="deelgemeente" name="deelgemeente" class="form-control" required>
+            </div>
+        </div>
+    </div>
+</form>
+
+<h2>Vaste loting criteria</h2>
 <form asp-action="DeelgroepAanmaken" method="post">
     <div class="container">
         @foreach (var question in @Model.Questions)
-        {   
+        {
             <div>
                 <label>@question.QuestionText</label>
                 <div>
                     @foreach (var option in question.Options)
                     {
                         <div class="form-check">
-                            <input type="checkbox" class="form-check-input" id="@option.OptionId" name="SelectedOptions" value="@option.OptionId" />
+                            <input type="checkbox" class="form-check-input" id="@option.OptionId" name="SelectedOptions"
+                                   value="@option.OptionId"/>
                             <label class="form-check-label" for="@option.OptionId">@option.OptionText</label>
                         </div>
                     }
@@ -27,3 +54,13 @@
     </div>
     <input type="submit" name="submit" value="Submit" class="btn btn-info btn-md mt-3">
 </form>
+<h2>Extra vragen bij het aanloggen</h2>
+<div id="ExtraQuestions" class="container">
+    
+</div>
+<button id="newQuestion" class="btn btn-info btn-md mt-3">nieuwe vraag toevoegen</button>
+
+@section Scripts
+{
+    <script src="~/dist/RekruteringIndex.entry.js" type="module"></script>
+}
