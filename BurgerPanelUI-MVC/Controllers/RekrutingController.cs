@@ -1,14 +1,13 @@
 ﻿using BurgerPanelBL;
-using BurgerPanelDAL;
+using BurgerPanelBL.Settings;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.User;
-using BurgerPanelUI_MVC.Controllers;
-using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
-namespace BurgerPanelUI_MVC.Views.Rekruting;
+namespace BurgerPanelUI_MVC.Controllers;
 
 public class RekrutingController : Controller
 {

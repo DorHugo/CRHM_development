@@ -303,8 +303,6 @@ C:\Users\christoph_vandamme\project\development\BurgerPanelUI-MVC\obj\Debug\net8
 C:\Users\christoph_vandamme\project\development\BurgerPanelUI-MVC\obj\Debug\net8.0\ref\BurgerPanelUI-MVC.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\appsettings.Development.json
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\appsettings.json
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\ClientApp\package.json
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\ClientApp\package-lock.json
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\BurgerPanelUI-MVC.staticwebassets.runtime.json
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\BurgerPanelUI-MVC.staticwebassets.endpoints.json
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\BurgerPanelUI-MVC.exe
@@ -591,9 +589,7 @@ C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\Burg
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.RazorAssemblyInfo.cache
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.RazorAssemblyInfo.cs
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.sourcelink.json
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\scopedcss\bundle\BurgerPanelUI-MVC.styles.css
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\scopedcss\projectbundle\BurgerPanelUI-MVC.bundle.scp.css
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\staticwebassets.build.json
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\staticwebassets.development.json
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\staticwebassets.build.endpoints.json
@@ -911,3 +907,4 @@ C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\obj\Debug\net
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.pdb
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.genruntimeconfig.cache
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\obj\Debug\net8.0\ref\BurgerPanelUI-MVC.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.SpaServices.Extensions.dll

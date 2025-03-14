@@ -1,12 +1,14 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDAL.GenericRepository;
+using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Recruitment;
 
-namespace BurgerPanelBL;
+namespace BurgerPanelBL.ManagerImplementations;
 
-public class RecruitmentManager : BaseManager<Recruitment>, IRecruitmentManager
+public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepository>, IRecruitmentManager
 {
-    protected RecruitmentManager(BaseRepository<Recruitment> repository) : base(repository)
+    protected RecruitmentManager(IRecruitmentRepository repository) : base(repository)
     {
     }
 
@@ -17,5 +19,15 @@ public class RecruitmentManager : BaseManager<Recruitment>, IRecruitmentManager
         }
 
         throw new NotImplementedException();
+    }
+
+    public Recruitment? GetRecruitmentWithPanel(string userId)  
+    {
+        return Repository.ReadRecruitmentWithPanel(userId);
+    }
+
+    public List<QuestionGroup> GetDefaultQuestionGroups()
+    {
+        return Repository.ReadDefaultQuestionGroups();
     }
 }

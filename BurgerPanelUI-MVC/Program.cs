@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using BurgerPanelBL;
+using BurgerPanelBL.Settings;
 using BurgerPanelDAL;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.Seeders;
 using BurgerPanelDomain.User;
 

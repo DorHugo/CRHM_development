@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Configuration;
 
-namespace BurgerPanelBL;
+namespace BurgerPanelBL.Settings;
 
 public class AppSettings : IAppSettings
 {

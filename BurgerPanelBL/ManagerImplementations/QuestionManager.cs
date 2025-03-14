@@ -1,12 +1,14 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDAL.GenericRepository;
+using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Recruitment;
 
-namespace BurgerPanelBL;
+namespace BurgerPanelBL.ManagerImplementations;
 
-public class QuestionManager : BaseManager<Question>, IQuestionManager
+public class QuestionManager : BaseManager<Question, IQuestionRepository>, IQuestionManager
 {
-    protected QuestionManager(BaseRepository<Question> repository) : base(repository)
+    protected QuestionManager(IQuestionRepository repository) : base(repository)
     {
     }
 }

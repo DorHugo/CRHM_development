@@ -1,5 +1,7 @@
 ﻿using BurgerPanelBL;
+using BurgerPanelBL.Settings;
 using BurgerPanelDAL;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;

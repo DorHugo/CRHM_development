@@ -1,4 +1,4 @@
-﻿namespace BurgerPanelBL;
+﻿namespace BurgerPanelBL.Settings;
 
 public interface IAppSettings
 {

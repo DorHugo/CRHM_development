@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using CA.Validation;
+using BurgerPanelUI_MVC.Models.CustomConstraints;
 
 namespace BurgerPanelUI_MVC.Models;
 
