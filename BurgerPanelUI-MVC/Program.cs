@@ -12,13 +12,13 @@ builder.Services.AddControllersWithViews();
 
 
 // Check whether to connect with Google database or use local one
-if (builder.Configuration.GetValue<bool>("UsePostgres"))
+/*if (builder.Configuration.GetValue<bool>("UsePostgres"))
 {
     var connectionString = builder.Configuration.GetConnectionString("PostgresConnection") ??
                            throw new Exception("No or wrong connection string");
     builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseNpgsql(connectionString));
 }
-else
+else*/
 {
     var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
                            throw new InvalidOperationException(
@@ -83,3 +83,5 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
+
+public partial class Program { }
