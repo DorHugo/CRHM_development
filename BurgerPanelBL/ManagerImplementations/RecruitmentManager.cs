@@ -26,7 +26,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         return Repository.ReadRecruitmentWithPanel(userId);
     }
 
-    public List<QuestionGroup> GetDefaultQuestionGroups()
+    public QuestionGroup GetDefaultQuestionGroups()
     {
         return Repository.ReadDefaultQuestionGroups();
     }

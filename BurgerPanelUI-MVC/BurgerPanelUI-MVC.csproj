@@ -15,9 +15,11 @@
     <ItemGroup>
         <ProjectReference Include="..\BurgerPanelBL\BurgerPanelBL.csproj" />
         <ProjectReference Include="..\BurgerPanelDAL\BurgerPanelDAL.csproj" />
+        <ProjectReference Include="..\BurgerPanelDomain\BurgerPanelDomain.csproj" />
     </ItemGroup>
 
     <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.0" />
         <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.13" />
         <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.13" />
         <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.10" />
@@ -55,6 +57,7 @@
         <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
         <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
         <_ContentIncludedByDefault Remove="Views\SignUpPanelLid\SignUpPanelLid.cshtml" />
+        <_ContentIncludedByDefault Remove="Views\Recruitment\Rekruting.cshtml" />
     </ItemGroup>
 
     <ItemGroup>

@@ -29,9 +29,9 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
             .SingleOrDefault(r => r.Draws.Any(d => d.Users.Contains(user)));
     }
 
-    public List<QuestionGroup> ReadDefaultQuestionGroups()
+    public QuestionGroup ReadDefaultQuestionGroups()
     {
         return _context.Recruitments.Include(r => r.DefaultQuestions).ThenInclude(qg => qg.Questions)
-            .ThenInclude(q => q.Options).First().DefaultQuestions;
+            .ThenInclude(q => q.Options).First().DefaultQuestions.SingleOrDefault();
     }
 }

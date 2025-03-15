@@ -2,6 +2,7 @@
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
+using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 using QRCoder;
@@ -10,10 +11,10 @@ namespace BurgerPanelBL;
 
 public class UserManager
 {
-    private readonly UserRepository _userRepository;
     private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly UserRepository _userRepository;
 
-    public UserManager(BurgerPanelDbContext burgerPanelDbContext, IHttpContextAccessor httpContextAccessor)
+    public UserManager(BurgerPanelDbContext burgerPanelDbContext,IHttpContextAccessor httpContextAccessor )
     {
         _httpContextAccessor = httpContextAccessor;
         _userRepository = new UserRepository(burgerPanelDbContext);
