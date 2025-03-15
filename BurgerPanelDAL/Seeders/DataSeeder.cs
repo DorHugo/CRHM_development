@@ -1,4 +1,5 @@
-﻿using BurgerPanelDomain.Organization;
+﻿using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 

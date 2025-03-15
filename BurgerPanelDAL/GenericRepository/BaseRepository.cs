@@ -1,6 +1,8 @@
 ﻿using System.Linq.Expressions;
-using BurgerPanelDAL;
+using BurgerPanelDAL.DBContext_package;
 using Microsoft.EntityFrameworkCore;
+
+namespace BurgerPanelDAL.GenericRepository;
 
 public abstract class BaseRepository<TEntity> : IRepository<TEntity> where TEntity : class
 {

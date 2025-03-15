@@ -1,5 +1,7 @@
 ﻿using BurgerPanelBL;
+using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -15,14 +17,16 @@ public class AccountController : Controller
 {
     private readonly ILogger<HomeController> _logger;
     private readonly SignInManager<UserClass> _signInManager;
+    private readonly IRecruitmentManager _recruitmentManager;
     private readonly UserManager _userManager;
 
     public AccountController(ILogger<HomeController> logger, BurgerPanelDbContext burgerPanelDbContext,
-        SignInManager<UserClass> signInManager, IOptions<AppSettings> appSettings)
+        SignInManager<UserClass> signInManager,IRecruitmentManager recruitmentManager,IHttpContextAccessor httpContextAccessor)
     {
         _logger = logger;
-        _userManager = new UserManager(burgerPanelDbContext, appSettings);
+        _userManager = new UserManager(burgerPanelDbContext,httpContextAccessor);
         _signInManager = signInManager;
+        _recruitmentManager = recruitmentManager;
     }
 
     [HttpGet("/LoginWithCode")]
@@ -52,22 +56,27 @@ public class AccountController : Controller
     [Route("/SignUpWithPanelLid/{userId}")]
     public ViewResult SignUpPanelLid(string userId)
     {
-        var recruitment = _userManager.GetRecruitmentWithPanel(userId);
+        var recruitment = _recruitmentManager.GetRecruitmentWithPanel(userId);
         ViewBag.Recuitment = recruitment;
-        return View();
+        return View(new SignupViewModel());
     }
-    [HttpPost("/SignUpWithPanelLid/")]
+    [HttpPost("/SignUpWithPanelLi")]
     [ValidateAntiForgeryToken]
     [AllowAnonymous]
-    public Task<IActionResult>  SignUpWithPanelLid(SignupViewModel model)
+    public async Task<IActionResult>  SignUpWithPanelLid([FromBody] SignupViewModel signupViewModel)
     {
-        return Task.FromResult<IActionResult>(RedirectToAction("ExtraVragen"));
+        if (!ModelState.IsValid)
+        {
+            // Als het model niet geldig is, herlaad de view met de model-fouten.
+            return View(signupViewModel);
+        }
+        return RedirectToAction("ExtraVragen");
     }
-    
-    [Route("/ExtraVragen/")]
-    public ViewResult ExtraVragen()
+    [Route("/extraVragen")]
+    public IActionResult  ExtraVragen()
     {
+        var qrCode = _userManager.GenerateQrCode("test56");
         
-        return View();
+        return File(qrCode, "image/png");
     }
 }

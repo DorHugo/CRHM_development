@@ -1,15 +1,20 @@
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using BurgerPanelBL;
+using BurgerPanelBL.ManagerImplementations;
+using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL;
+using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDAL.RepositoryImplementations;
+using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
 using BurgerPanelDomain.User;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-
+builder.Services.AddHttpContextAccessor();
 
 // Check whether to connect with Google database or use local one
 /*if (builder.Configuration.GetValue<bool>("UsePostgres"))
@@ -36,9 +41,10 @@ builder.Services.AddIdentity<UserClass, IdentityRole>(options =>
 .AddEntityFrameworkStores<BurgerPanelDbContext>()
 .AddDefaultTokenProviders();
 
-builder.Services.Configure<IAppSettings>(builder.Configuration.GetSection("AppSettings"));
 
 builder.Services.AddScoped<UserManager>();
+builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
+builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
 
 var app = builder.Build();
 

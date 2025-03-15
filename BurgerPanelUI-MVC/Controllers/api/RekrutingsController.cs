@@ -1,11 +1,12 @@
-﻿using BurgerPanelBL;
-using BurgerPanelDAL;
+﻿
+
+using BurgerPanelBL;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 [ApiController]
@@ -17,10 +18,10 @@ public class RekrutingsController : Controller
     private readonly UserManager _userManager;
 
     public RekrutingsController(ILogger<HomeController> logger, BurgerPanelDbContext burgerPanelDbContext,
-        SignInManager<UserClass> signInManager, IOptions<AppSettings> appSettings)
+        SignInManager<UserClass> signInManager,IHttpContextAccessor httpContextAccessor)
     {
         _logger = logger;
-        _userManager = new UserManager(burgerPanelDbContext, appSettings);
+        _userManager = new UserManager(burgerPanelDbContext, httpContextAccessor);
         _signInManager = signInManager;
     }
 

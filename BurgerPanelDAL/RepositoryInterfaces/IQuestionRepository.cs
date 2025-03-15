@@ -1,4 +1,5 @@
-﻿using BurgerPanelDomain.Recruitment;
+﻿using BurgerPanelDAL.GenericRepository;
+using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelDAL.RepositoryInterfaces;
 
