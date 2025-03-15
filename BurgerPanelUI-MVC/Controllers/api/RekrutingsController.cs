@@ -1,11 +1,8 @@
-﻿
-
-using BurgerPanelBL;
+﻿using BurgerPanelBL;
+using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.Recruitment;
-using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
@@ -13,25 +10,47 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 [Route("api/Rekrutings")]
 public class RekrutingsController : Controller
 {
-    private readonly ILogger<HomeController> _logger;
-    private readonly SignInManager<UserClass> _signInManager;
-    private readonly UserManager _userManager;
+    private readonly IRecruitmentManager _recruitmentManager;
+    private readonly BurgerPanelDbContext _context;
 
-    public RekrutingsController(ILogger<HomeController> logger, BurgerPanelDbContext burgerPanelDbContext,
-        SignInManager<UserClass> signInManager,IHttpContextAccessor httpContextAccessor)
+    public RekrutingsController(IRecruitmentManager recruitmentManager, BurgerPanelDbContext context)
     {
-        _logger = logger;
-        _userManager = new UserManager(burgerPanelDbContext, httpContextAccessor);
-        _signInManager = signInManager;
+        _recruitmentManager = recruitmentManager;
+        _context = context;
     }
 
-    [HttpPost("newQuestion")]
-    public ActionResult<Question> newQuestion(List<QuestionDto>? questions)
+    [HttpPost("NewQuestion")]
+    public async Task<ActionResult<Question>> NewQuestion(List<QuestionDto>? questions)
     {
+        
         if (questions == null)
         {
             return BadRequest();
         }
         return Ok();
+    }
+
+    [HttpPost("GenerateCodes")]
+    public async Task<ActionResult<List<string>>>  GenerateCodes(int amount, QuestionGroup group)
+    {
+        var result = _recruitmentManager.GenerateCode(amount, group);
+        
+        return Ok(result);
+    }
+    
+    [HttpPost("AddQuestionGroup")]
+    public async Task<IActionResult> AddQuestionGroup(QuestionGroupDto dto)
+    {
+        if (string.IsNullOrEmpty(dto.Name))return BadRequest("Naam is required");
+
+        var questionGroup = new QuestionGroup
+        {
+            Name = dto.Name
+        };
+        
+        _context.QuestionGroups.Add(questionGroup);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(AddQuestionGroup), new { id = questionGroup.QuestionGroupId }, questionGroup);
     }
 }

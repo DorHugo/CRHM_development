@@ -1,7 +1,14 @@
-﻿const buttonNewQuestion = document.getElementById("newQuestion");
+﻿import {c} from "vite/dist/node/moduleRunnerTransport.d-CXw_Ws6P";
+
+const buttonNewQuestion = document.getElementById("newQuestion");
 const extraQuestionsDiv = document.getElementById("ExtraQuestions");
 const addExtraQuestions = document.getElementById("addExtraQuestions");
+const button = document.getElementById("Submit");
 let amountOfQuestions = 0;
+
+interface QuestionGroup {
+    name: string;
+}
 
 buttonNewQuestion?.addEventListener("click", async () => {
     (extraQuestionsDiv as HTMLDivElement).innerHTML += `
@@ -21,6 +28,38 @@ buttonNewQuestion?.addEventListener("click", async () => {
     </div>
 </div>`;
     amountOfQuestions++;
+});
+
+button?.addEventListener("click", async () => {
+    const groupName = prompt("Geef een naam voor de questiongroup")
+    if (!groupName) {
+        alert("Geef een naam voor de questiongroup");
+        return;
+    }
+    
+    const requestBody: QuestionGroup = {
+        name: groupName,
+    }
+    
+    try {
+        const response = await fetch("/api/Rekrutings/AddQuestionGroup",{
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(requestBody),
+        });
+        
+        if (!response.ok) {
+            throw new Error(`Fout bij het toevoegen van QuestionGroup ${response.status}`);
+        }
+        
+        const data: QuestionGroup = await response.json();
+        alert(`QuestionGroup '${data.name}' successvol toegevoegd!`);
+    }catch (error) {
+        console.error("Fout bij verzenden");
+        alert("Er is een fout bij het toevoegen van QuestionGroup opgetreden")
+    }
 });
 
 addExtraQuestions?.addEventListener("click", async () => {
@@ -46,7 +85,7 @@ addExtraQuestions?.addEventListener("click", async () => {
     }
     
     try {
-        let response = await fetch('/api/Rekrutings/newQuestion', {
+        let response = await fetch('/api/Rekrutings/NewQuestion', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

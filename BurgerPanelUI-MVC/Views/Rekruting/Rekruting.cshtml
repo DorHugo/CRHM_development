@@ -33,7 +33,7 @@
 </form>
 
 <h2>Vaste loting criteria</h2>
-<form asp-action="DeelgroepAanmaken" method="post">
+<form id="AddQuestionGroup">
     <div class="container">
         @foreach (var question in @Model.Questions)
         {
@@ -52,7 +52,7 @@
             </div>
         }
     </div>
-    <input type="submit" name="submit" value="Submit" class="btn btn-info btn-md mt-3">
+    <input type="submit" name="submit" value="AddGroup" class="btn btn-info btn-md mt-3" id="Submit">
 </form>
 <h2>Extra vragen bij het aanloggen</h2>
 <div id="ExtraQuestions" class="container">

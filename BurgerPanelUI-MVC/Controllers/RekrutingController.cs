@@ -33,12 +33,5 @@ public class RekrutingController : Controller
         return View(DefaultQuestions);
     }
 
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    [AllowAnonymous]
-    public async Task<IActionResult> DeelgroepAanmaken(List<Guid> SelectedOptions)
-    {
-        var questions = SelectedOptions;
-        return Redirect("/Rekruting");
-    }
+    
 }

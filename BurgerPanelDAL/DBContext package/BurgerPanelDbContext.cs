@@ -115,5 +115,10 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
 
     // Last failsafe to ensure that the Unique Code is indeed unique
     builder.Entity<PanelLidRole>().HasIndex(p => p.UniqueCode).IsUnique();
+
+    builder.Entity<QuestionGroup>()
+        .HasOne(qg => qg.Recruitment)
+        .WithMany(qg => qg.ExtraQuestions)
+        .HasForeignKey("RecruitmentId");
 }
 }

@@ -104,11 +104,15 @@ public class DataSeeder
         
         _context.SaveChanges();
         #endregion
-
+        
         #region QuestionGroups
 
         var recruitmentQuestionGroup = new List<QuestionGroup>();
-        recruitmentQuestionGroup.Add(new QuestionGroup(){Questions = defaultQuestions});
+        recruitmentQuestionGroup.Add(new QuestionGroup
+        {
+            Questions = defaultQuestions,
+            Codes = null
+        });
         
         #endregion
 
