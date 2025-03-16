@@ -1,0 +1,16 @@
+﻿@{
+    var questionId = ViewData["QuestionId"];
+}
+
+    <div class="col-sm">
+        <label for="Vraag-@questionId">Vraag</label>
+        <input type="text" id="Vraag-@questionId" name="Vraag-${amountOfQuestions}" class="form-control" required>
+    </div>
+    <div class="col-sm">
+        <label for="Options-@questionId">Options</label>
+        <select id="Options-@questionId" name="Options" class="form-control" required>
+        </select>
+    </div>
+    <div class="col-sm">
+        <button type="button" class="btn btn-success ms-2" id="">add Option</button>
+    </div>

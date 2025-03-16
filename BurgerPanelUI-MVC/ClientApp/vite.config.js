@@ -16,7 +16,8 @@ export default defineConfig({
                 index: resolve(__dirname, 'src/ts/index.ts'),
                 site: resolve(__dirname, 'src/ts/site.ts'),
                 validation: resolve(__dirname, 'src/ts/validation.ts'),
-                RekruteringIndex: resolve(__dirname, 'src/ts/Rekrutering/Index.ts')
+                RekruteringIndex: resolve(__dirname, 'src/ts/Rekrutering/Index.ts'),
+                RekruteringQuestionGroup:resolve(__dirname, 'src/ts/Rekrutering/QuestionGroup.ts')
             },
             output: {
                 entryFileNames: '[name].entry.js',

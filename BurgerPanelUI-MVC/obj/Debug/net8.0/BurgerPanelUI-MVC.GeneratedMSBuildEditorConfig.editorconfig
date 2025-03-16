@@ -17,107 +17,111 @@ build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = BurgerPanelUI_MVC
 build_property.RootNamespace = BurgerPanelUI_MVC
-build_property.ProjectDir = /home/christoph_vandamme/development/BurgerPanelUI-MVC/
+build_property.ProjectDir = C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = /home/christoph_vandamme/development/BurgerPanelUI-MVC
+build_property.MSBuildProjectDirectory = C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC
 build_property._RazorSourceGeneratorDebug = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/AccessDenied.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXMvSWRlbnRpdHkvUGFnZXMvQWNjb3VudC9BY2Nlc3NEZW5pZWQuY3NodG1s
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/ConfirmEmail.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXMvSWRlbnRpdHkvUGFnZXMvQWNjb3VudC9Db25maXJtRW1haWwuY3NodG1s
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/ConfirmEmail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxDb25maXJtRW1haWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/ConfirmEmailChange.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXMvSWRlbnRpdHkvUGFnZXMvQWNjb3VudC9Db25maXJtRW1haWxDaGFuZ2UuY3NodG1s
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/ConfirmEmailChange.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxDb25maXJtRW1haWxDaGFuZ2UuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/Login.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXMvSWRlbnRpdHkvUGFnZXMvQWNjb3VudC9Mb2dpbi5jc2h0bWw=
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/Logout.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXMvSWRlbnRpdHkvUGFnZXMvQWNjb3VudC9Mb2dvdXQuY3NodG1s
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/Logout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxMb2dvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/Register.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXMvSWRlbnRpdHkvUGFnZXMvQWNjb3VudC9SZWdpc3Rlci5jc2h0bWw=
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/RegisterConfirmation.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXMvSWRlbnRpdHkvUGFnZXMvQWNjb3VudC9SZWdpc3RlckNvbmZpcm1hdGlvbi5jc2h0bWw=
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/RegisterConfirmation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxSZWdpc3RlckNvbmZpcm1hdGlvbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/ResendEmailConfirmation.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXMvSWRlbnRpdHkvUGFnZXMvQWNjb3VudC9SZXNlbmRFbWFpbENvbmZpcm1hdGlvbi5jc2h0bWw=
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/ResendEmailConfirmation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxSZXNlbmRFbWFpbENvbmZpcm1hdGlvbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/_ViewImports.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXMvSWRlbnRpdHkvUGFnZXMvQWNjb3VudC9fVmlld0ltcG9ydHMuY3NodG1s
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Areas/Identity/Pages/Account/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxfVmlld0ltcG9ydHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Areas/Identity/Pages/_ValidationScriptsPartial.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXMvSWRlbnRpdHkvUGFnZXMvX1ZhbGlkYXRpb25TY3JpcHRzUGFydGlhbC5jc2h0bWw=
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Areas/Identity/Pages/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZhbGlkYXRpb25TY3JpcHRzUGFydGlhbC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Areas/Identity/Pages/_ViewImports.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXMvSWRlbnRpdHkvUGFnZXMvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Areas/Identity/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Areas/Identity/Pages/_ViewStart.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXMvSWRlbnRpdHkvUGFnZXMvX1ZpZXdTdGFydC5jc2h0bWw=
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Areas/Identity/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Views/Account/ExtraVragen.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9FeHRyYVZyYWdlbi5jc2h0bWw=
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Account/ExtraVragen.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxFeHRyYVZyYWdlbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Views/Account/LoginWithCode.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9Mb2dpbldpdGhDb2RlLmNzaHRtbA==
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Account/LoginWithCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbldpdGhDb2RlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Views/Account/SignUpPanelLid.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9TaWduVXBQYW5lbExpZC5jc2h0bWw=
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Account/SignUpPanelLid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxTaWduVXBQYW5lbExpZC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Views/Home/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Views/Home/Privacy.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Qcml2YWN5LmNzaHRtbA==
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Views/Rekruting/Rekruting.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVrcnV0aW5nL1Jla3J1dGluZy5jc2h0bWw=
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Rekrutings/_AddExtraQuestion.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVrcnV0aW5nc1xfQWRkRXh0cmFRdWVzdGlvbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Views/Shared/Error.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Vycm9yLmNzaHRtbA==
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Rekruting/Rekruting.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVrcnV0aW5nXFJla3J1dGluZy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Views/Shared/_Layout.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Views/Shared/_LoginPartial.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19Mb2dpblBhcnRpYWwuY3NodG1s
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Views/Shared/_ValidationScriptsPartial.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Shared/_LoginPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Mb2dpblBhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Views/_ViewImports.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/christoph_vandamme/development/BurgerPanelUI-MVC/Views/_ViewStart.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 

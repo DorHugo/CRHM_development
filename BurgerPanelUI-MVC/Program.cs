@@ -22,14 +22,14 @@ var connectionString = Environment.GetEnvironmentVariable("DATABASE_CONNECTION_S
                        throw new InvalidOperationException("No valid connection string found!");
 
 // **Bepaal welke database wordt gebruikt (PostgreSQL of SQLite)**
-//if (builder.Configuration.GetValue<bool>("UsePostgres"))
-//{
+if (builder.Configuration.GetValue<bool>("UsePostgres"))
+{
     builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseNpgsql(connectionString));
-//}
-//else
-//{
- //   builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseSqlite(connectionString));
-//}  
+}
+else
+{
+    builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseSqlite(connectionString));
+}  
 
 
 
@@ -48,10 +48,7 @@ builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
 
-builder.WebHost.ConfigureKestrel(options =>
-{
-    options.ListenAnyIP(5000);
-});
+
 
 
 

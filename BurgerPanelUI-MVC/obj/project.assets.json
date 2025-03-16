@@ -10134,6 +10134,7 @@
       "Microsoft.AspNetCore.Identity.UI >= 8.0.13",
       "Microsoft.AspNetCore.Mvc.Testing >= 8.0.10",
       "Microsoft.AspNetCore.SpaServices.Extensions >= 6.0.3",
+      "Microsoft.EntityFrameworkCore >= 8.0.13",
       "Microsoft.EntityFrameworkCore.SqlServer >= 8.0.13",
       "Microsoft.EntityFrameworkCore.Tools >= 8.0.13",
       "Microsoft.VisualStudio.Web.CodeGeneration.Design >= 8.0.7",
@@ -10143,19 +10144,19 @@
     ]
   },
   "packageFolders": {
-    "/home/christoph_vandamme/.nuget/packages/": {}
+    "C:\\Users\\dorhu\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/christoph_vandamme/development/BurgerPanelUI-MVC/BurgerPanelUI-MVC.csproj",
+      "projectUniqueName": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
       "projectName": "BurgerPanelUI-MVC",
-      "projectPath": "/home/christoph_vandamme/development/BurgerPanelUI-MVC/BurgerPanelUI-MVC.csproj",
-      "packagesPath": "/home/christoph_vandamme/.nuget/packages/",
-      "outputPath": "/home/christoph_vandamme/development/BurgerPanelUI-MVC/obj/",
+      "projectPath": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
+      "packagesPath": "C:\\Users\\dorhu\\.nuget\\packages\\",
+      "outputPath": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/home/christoph_vandamme/.nuget/NuGet/NuGet.Config"
+        "C:\\Users\\dorhu\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -10167,14 +10168,14 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/home/christoph_vandamme/development/BurgerPanelBL/BurgerPanelBL.csproj": {
-              "projectPath": "/home/christoph_vandamme/development/BurgerPanelBL/BurgerPanelBL.csproj"
+            "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelBL\\BurgerPanelBL.csproj": {
+              "projectPath": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelBL\\BurgerPanelBL.csproj"
             },
-            "/home/christoph_vandamme/development/BurgerPanelDAL/BurgerPanelDAL.csproj": {
-              "projectPath": "/home/christoph_vandamme/development/BurgerPanelDAL/BurgerPanelDAL.csproj"
+            "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
+              "projectPath": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
             },
-            "/home/christoph_vandamme/development/BurgerPanelDomain/BurgerPanelDomain.csproj": {
-              "projectPath": "/home/christoph_vandamme/development/BurgerPanelDomain/BurgerPanelDomain.csproj"
+            "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
+              "projectPath": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
             }
           }
         }
@@ -10213,6 +10214,10 @@
           "Microsoft.AspNetCore.SpaServices.Extensions": {
             "target": "Package",
             "version": "[6.0.3, )"
+          },
+          "Microsoft.EntityFrameworkCore": {
+            "target": "Package",
+            "version": "[8.0.13, )"
           },
           "Microsoft.EntityFrameworkCore.SqlServer": {
             "target": "Package",
@@ -10262,7 +10267,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/8.0.407/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

@@ -1,8 +1,13 @@
-﻿using BurgerPanelBL;
+﻿
+
+using BurgerPanelBL;
+using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
@@ -10,19 +15,18 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 [Route("api/Rekrutings")]
 public class RekrutingsController : Controller
 {
-    private readonly IRecruitmentManager _recruitmentManager;
-    private readonly BurgerPanelDbContext _context;
 
-    public RekrutingsController(IRecruitmentManager recruitmentManager, BurgerPanelDbContext context)
+    private readonly IRecruitmentManager _recruitmentManager;
+   
+
+    public RekrutingsController(IRecruitmentManager _recruitmentManager)
     {
-        _recruitmentManager = recruitmentManager;
-        _context = context;
+        this._recruitmentManager = _recruitmentManager;
     }
 
-    [HttpPost("NewQuestion")]
-    public async Task<ActionResult<Question>> NewQuestion(List<QuestionDto>? questions)
+    [HttpPost("newQuestion")]
+    public ActionResult<Question> newQuestion(List<QuestionDto>? questions)
     {
-        
         if (questions == null)
         {
             return BadRequest();
@@ -30,12 +34,20 @@ public class RekrutingsController : Controller
         return Ok();
     }
 
-    [HttpPost("GenerateCodes")]
-    public async Task<ActionResult<List<string>>>  GenerateCodes(int amount, QuestionGroup group)
+    [HttpGet("DefaultQuestion")]
+    public async Task<ActionResult<Question>> GetDefaultQuestion()
     {
-        var result = _recruitmentManager.GenerateCode(amount, group);
-        
-        return Ok(result);
+        var DefaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();
+        return Ok(DefaultQuestion.Questions.Select(Dq => new QuestionDto()
+        {
+            QuestionId = Dq.QuestionId.ToString(),
+            QuestionText = Dq.QuestionText,
+            OptionIds = Dq.Options.Select(o => new OptionsInfo()
+            {
+                OptionIds = o.OptionId.ToString(),
+                text = o.OptionText
+            }).ToList()
+        }));
     }
     
     [HttpPost("AddQuestionGroup")]
@@ -43,14 +55,17 @@ public class RekrutingsController : Controller
     {
         if (string.IsNullOrEmpty(dto.Name))return BadRequest("Naam is required");
 
+        /* TO DO: var listOfQuestions = _recruitmentManager.GetQuestionWithSelectedOptions(dto.Questions); */
+        
         var questionGroup = new QuestionGroup
         {
-            Name = dto.Name
+            Name = dto.Name,
+            Percentage = dto.Percentage,
         };
         
-        _context.QuestionGroups.Add(questionGroup);
-        await _context.SaveChangesAsync();
+        
 
         return CreatedAtAction(nameof(AddQuestionGroup), new { id = questionGroup.QuestionGroupId }, questionGroup);
     }
+
 }
