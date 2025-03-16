@@ -18,10 +18,9 @@ public class Document
     public Document()
     {
     }
-    
-    [Key]
-    [Required]
-    public Guid DocumentId { get; set; }
+
+    [Key] [Required] public Guid DocumentId { get; set; }
+
     public string Title { get; set; }
     public string Content { get; set; }
     public string FileType { get; set; }

@@ -3,7 +3,8 @@ using BurgerPanelDAL.GenericRepository;
 
 namespace BurgerPanelBL.GenericManager;
 
-public class BaseManager<TEntity, TRepository> : IManager<TEntity> where TEntity : class where TRepository : IRepository<TEntity>
+public class BaseManager<TEntity, TRepository> : IManager<TEntity>
+    where TEntity : class where TRepository : IRepository<TEntity>
 {
     protected readonly TRepository Repository;
 

@@ -1,11 +1,6 @@
-﻿using BurgerPanelBL;
-using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDAL.DBContext_package;
-using BurgerPanelDomain.User;
+﻿using BurgerPanelBL.ManagerInterfaces;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -37,6 +32,4 @@ public class RecruitmentController : Controller
         var questions = SelectedOptions;
         return Redirect("/Rekruting");
     }
-    
-    
 }

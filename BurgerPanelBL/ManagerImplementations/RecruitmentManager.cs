@@ -1,6 +1,5 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Recruitment;
 
@@ -21,7 +20,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         throw new NotImplementedException();
     }
 
-    public Recruitment? GetRecruitmentWithPanel(string userId)  
+    public Recruitment? GetRecruitmentWithPanel(string userId)
     {
         return Repository.ReadRecruitmentWithPanel(userId);
     }

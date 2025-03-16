@@ -6,17 +6,6 @@ namespace BurgerPanelDomain.Panel;
 
 public class Phase
 {
-    [Key, Column(Order = 0)]
-    [Required]
-    public Guid PhaseId { get; set; }
-    [Required(AllowEmptyStrings = false)]
-    public string PhaseName { get; set; }
-    public DateTime StartDate { get; set; }
-    public DateTime EndDate { get; set; }
-    [Required]
-    public PhaseType PhaseType { get; set; }
-    public List<Document> Documents { get; set; }
-
     public Phase(Guid phaseId, string phaseName, DateTime startDate, DateTime endDate, PhaseType phaseType)
     {
         PhaseId = phaseId;
@@ -34,4 +23,15 @@ public class Phase
         PhaseType = phaseType;
         Documents = new List<Document>();
     }
+
+    [Key] [Column(Order = 0)] [Required] public Guid PhaseId { get; set; }
+
+    [Required(AllowEmptyStrings = false)] public string PhaseName { get; set; }
+
+    public DateTime StartDate { get; set; }
+    public DateTime EndDate { get; set; }
+
+    [Required] public PhaseType PhaseType { get; set; }
+
+    public List<Document> Documents { get; set; }
 }

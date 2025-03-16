@@ -9,7 +9,7 @@
 <h2>Algemene Informatie BurgerPanel</h2>
 <form asp-action="DeelgroepAanmaken" method="post">
     <div class="container">
-        @foreach (var questionGroup in @Model)
+        @foreach (var questionGroup in Model)
         {
             @foreach (var question in questionGroup.Questions)
             {

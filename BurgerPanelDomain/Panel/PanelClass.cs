@@ -57,9 +57,6 @@ public class PanelClass
 
     public void NextPhase()
     {
-        if (CurrentPhase != null)
-        {
-            CurrentPhase = Phases.ElementAt(Phases.IndexOf(CurrentPhase) + 1);
-        }
+        if (CurrentPhase != null) CurrentPhase = Phases.ElementAt(Phases.IndexOf(CurrentPhase) + 1);
     }
 }

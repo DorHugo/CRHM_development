@@ -1,14 +1,13 @@
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
 using BurgerPanelDomain.User;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,12 +33,13 @@ else
 
 // Voeg Identity toe voor de gebruikersauthenticatie
 builder.Services.AddIdentity<UserClass, IdentityRole>(options =>
-{
-    options.SignIn.RequireConfirmedAccount = true;
-    options.User.RequireUniqueEmail = false;
-})
-.AddEntityFrameworkStores<BurgerPanelDbContext>()
-.AddDefaultTokenProviders();
+    {
+        options.SignIn.RequireConfirmedAccount = true;
+        options.User.RequireUniqueEmail = false;
+    })
+    .AddEntityFrameworkStores<BurgerPanelDbContext>()
+    .AddDefaultTokenProviders()
+    .AddUserManager<UserManager>();;
 
 
 builder.Services.AddScoped<UserManager>();
@@ -55,7 +55,7 @@ using (var scope = app.Services.CreateScope())
     var userManager = scope.ServiceProvider.GetService<UserManager<UserClass>>();
     var roleManager = scope.ServiceProvider.GetService<RoleManager<IdentityRole>>();
     const bool dropDatabase = true;
-    
+
     if (dropDatabase)
         appDbContext.Database.EnsureDeleted();
 
@@ -85,7 +85,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    "default",
+    "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

@@ -13,13 +13,10 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
 {
     public Recruitment? ReadRecruitmentWithPanel(string userId)
     {
-        var user =  userManager.FindByIdAsync(userId).ConfigureAwait(false).GetAwaiter().GetResult();
+        var user = userManager.FindByIdAsync(userId).ConfigureAwait(false).GetAwaiter().GetResult();
 
-        if (user == null)
-        {
-            return null;
-        }
-        
+        if (user == null) return null;
+
         return _context.Recruitments
             .Include(r => r.ExtraQuestions)
             .ThenInclude(qg => qg.Questions)

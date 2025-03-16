@@ -1,30 +1,52 @@
 ﻿using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
-using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using QRCoder;
 
 namespace BurgerPanelBL;
 
-public class UserManager
+public class UserManager : UserManager<UserClass>
 {
-    private readonly UserRepository _userRepository;
     private readonly IHttpContextAccessor _httpContextAccessor;
-
-    public UserManager(BurgerPanelDbContext burgerPanelDbContext, IHttpContextAccessor httpContextAccessor)
+    private readonly UserRepository _userRepository;
+    
+    public UserManager(
+        IUserStore<UserClass> store,
+        IHttpContextAccessor httpContextAccessor,
+        BurgerPanelDbContext dbContext,
+        IOptions<IdentityOptions> optionsAccessor,
+        IPasswordHasher<UserClass> passwordHasher,
+        IEnumerable<IUserValidator<UserClass>> userValidators,
+        IEnumerable<IPasswordValidator<UserClass>> passwordValidators,
+        ILookupNormalizer keyNormalizer,
+        IdentityErrorDescriber errors,
+        IServiceProvider services,
+        ILogger<UserManager<UserClass>> logger)
+        : base(
+            store,
+            optionsAccessor,
+            passwordHasher,
+            userValidators,
+            passwordValidators,
+            keyNormalizer,
+            errors,
+            services,
+            logger)
     {
         _httpContextAccessor = httpContextAccessor;
-        _userRepository = new UserRepository(burgerPanelDbContext);
+        _userRepository = new UserRepository(dbContext);
     }
 
-    public Task<UserClass?> CheckCodeExists(string code)
+    public virtual Task<UserClass?> CheckCodeExists(string code)
     {
         return _userRepository.CheckCodeExists(code);
     }
 
-    public byte[] GenerateQrCode(string code)
+    public virtual byte[] GenerateQrCode(string code)
     {
         var request = _httpContextAccessor.HttpContext?.Request;
         if (request != null)
@@ -41,9 +63,7 @@ public class UserManager
                 }
             }
         }
-        else
-        {
-            throw new Exception("HttpContext is null");
-        }
+
+        throw new Exception("HttpContext is null");
     }
 }
