@@ -1,4 +1,7 @@
 ﻿const Form = document.getElementById("FormId") as HTMLFormElement;
+const PercentageQuestionGroup = document.getElementById("PercentageQuestionGroup") as HTMLInputElement;
+const NaamQuestionGroup = document.getElementById("NaamQuestionGroup") as HTMLInputElement;
+
 let QuestionNumber = 0
 
 interface OptionInfo {
@@ -72,8 +75,8 @@ Form?.addEventListener("submit", async () => {
         allQuestions.push(group)
     }
     const bodytje:QuestionGroupDto = {
-        Name: "pls werk",
-        Percentage: 3000,
+        Name: NaamQuestionGroup.value,
+        Percentage: Number(PercentageQuestionGroup.value),
         Questions: allQuestions
     } 
 
