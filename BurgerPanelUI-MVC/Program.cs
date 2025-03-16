@@ -16,21 +16,23 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddHttpContextAccessor();
 
-// Check whether to connect with Google database or use local one
-/*if (builder.Configuration.GetValue<bool>("UsePostgres"))
-{
-    var connectionString = builder.Configuration.GetConnectionString("PostgresConnection") ??
-                           throw new Exception("No or wrong connection string");
+// **Gebruik een omgevingsvariabele voor de database-connection string**
+var connectionString = Environment.GetEnvironmentVariable("DATABASE_CONNECTION_STRING") ??
+                       builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
+                       throw new InvalidOperationException("No valid connection string found!");
+
+// **Bepaal welke database wordt gebruikt (PostgreSQL of SQLite)**
+//if (builder.Configuration.GetValue<bool>("UsePostgres"))
+//{
     builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseNpgsql(connectionString));
-}
-else*/
-{
-    var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
-                           throw new InvalidOperationException(
-                               "Connection string 'BurgerPanelDbContextConnection' not found.");
-    builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
-        optionsbuilder.UseSqlite(connectionString));
-}
+//}
+//else
+//{
+ //   builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseSqlite(connectionString));
+//}  
+
+
+
 
 // Voeg Identity toe voor de gebruikersauthenticatie
 builder.Services.AddIdentity<UserClass, IdentityRole>(options =>
@@ -45,6 +47,13 @@ builder.Services.AddIdentity<UserClass, IdentityRole>(options =>
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
+
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ListenAnyIP(5000);
+});
+
+
 
 var app = builder.Build();
 

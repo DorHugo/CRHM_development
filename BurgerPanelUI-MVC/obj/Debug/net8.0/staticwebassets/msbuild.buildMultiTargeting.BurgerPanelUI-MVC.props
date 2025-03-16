@@ -1,3 +1,3 @@
 ﻿<Project>
-  <Import Project="..\build\BurgerPanelUI-MVC.props" />
+  <Import Project="../build/BurgerPanelUI-MVC.props" />
 </Project>
