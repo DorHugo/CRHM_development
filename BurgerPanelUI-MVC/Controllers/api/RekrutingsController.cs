@@ -9,7 +9,7 @@ using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis.Elfie.Serialization;
+using Microsoft.Extensions.Options;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 [ApiController]
@@ -60,24 +60,20 @@ public class RekrutingsController : Controller
     {
         if (string.IsNullOrEmpty(dto.Name))return BadRequest("Naam is required");
 
-        /* TO DO: var listOfQuestions = _recruitmentManager.GetQuestionWithSelectedOptions(dto.Questions); */
-        
+
+        List<Question> questionOption = new();
+        foreach (var question in dto.Questions)
+        {
+            var quest = _questionManager.GetQuestionWithId(question.QuestionId);
+        }
+
         var newQuestionGroup = new QuestionGroup
         {
             Name = dto.Name,
             Percentage = dto.Percentage,
+            Questions = questionOption
         };
-        var questions = new List<Question>();
-        foreach (var question in _recruitmentManager.GetDefaultQuestionGroups().Questions)
-        {
-            /*question.QuestionId
-            _questionManager.AddOptionToQuestion(question., newQuestionGroup);
-            questions.Add(question);*/
-        }
-        foreach (var question in questions)
-        {
-            _questionManager.AddToQuestionGroup(question, newQuestionGroup);
-        }
+       
         await _questionGroupManager.AddAsync(newQuestionGroup);
         return CreatedAtAction(nameof(AddQuestionGroup), new { id = newQuestionGroup.QuestionGroupId }, newQuestionGroup);
     }

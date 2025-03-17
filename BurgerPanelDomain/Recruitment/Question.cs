@@ -20,11 +20,16 @@ public class Question
         Criteria = criteria;
     }
 
-    public Question(string questionText)
+    public Question(string questionText,List<Option> options)
     {
         QuestionId = Guid.NewGuid();
         QuestionText = questionText;
-        Options = new List<Option>();
+        Options = options;
+    }
+
+    public Question()
+    {
+        
     }
 
     [Key] [Required] public Guid QuestionId { get; set; }
@@ -33,6 +38,6 @@ public class Question
     public string QuestionText { get; set; }
 
     public Guid? idQuestionGroup { get; set; }
-    [Required] public List<Option> Options { get; set; }
+    [Required] public List<Option> Options { get; set; } = new();
     public Criteria? Criteria { get; set; }
 }
