@@ -1,7 +1,7 @@
 ﻿const Form = document.getElementById("FormId") as HTMLFormElement;
 const PercentageQuestionGroup = document.getElementById("PercentageQuestionGroup") as HTMLInputElement;
 const NaamQuestionGroup = document.getElementById("NaamQuestionGroup") as HTMLInputElement;
-
+const QuestionGroups = document.getElementById("QuestionGroups") as HTMLHtmlElement;
 let QuestionNumber = 0
 
 interface OptionInfo {
@@ -38,65 +38,67 @@ addEventListener("DOMContentLoaded", async () => {
             `);
         }
 
-        QuestionNumber++; 
+        QuestionNumber++;
     }
 });
+async function LoadQuestion (){
 
+}
 
 interface QuestionOptionPairDto {
-    QuestionId?: string; 
-    OptionIds?: string[]; 
+    QuestionId?: string;
+    OptionIds?: string[];
 }
 
 interface QuestionGroupDto {
-    Name: string; 
-    Percentage: number; 
-    Questions?: QuestionOptionPairDto[]; 
+    Name: string;
+    Percentage: number;
+    Questions?: QuestionOptionPairDto[];
 }
 
-Form?.addEventListener("submit", async () => {
-    const allQuestions:QuestionOptionPairDto[]=[];
-    
+Form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const allQuestions: QuestionOptionPairDto[] = [];
+
     for (let i = 0; i < QuestionNumber; i++) {
-        let question = document.getElementById(`Question-${i}`) as HTMLInputElement;
-        
+        let question = document.getElementById(`Question-${i}`) as HTMLLabelElement;
+
         const selectedOptions: string[] = [];
-        const checkboxes = document.querySelectorAll<HTMLInputElement>('input[name="SelectedOptions"]:checked');
-        
-        checkboxes.forEach((checkbox) => {
-            if(checkbox.id === `option-${i}`) {
-                selectedOptions.push(checkbox.value);
-            }
-        });
-        const group: QuestionOptionPairDto={
+        const checkboxes = document.querySelectorAll<HTMLInputElement>(`input[name="SelectedOptions"]:checked[id="option-${i}"]`);
+        const selectedOpions = Array.from(checkboxes, checkbox => checkbox.value)
+        selectedOptions.push(...selectedOpions);
+
+        const group: QuestionOptionPairDto = {
             QuestionId: question.dataset.questionId?.toString(),
             OptionIds: selectedOptions,
         };
         allQuestions.push(group)
     }
-    const bodytje:QuestionGroupDto = {
+    const bodytje: QuestionGroupDto = {
         Name: NaamQuestionGroup.value,
         Percentage: Number(PercentageQuestionGroup.value),
         Questions: allQuestions
-    } 
-
-    try {
-        const response = await fetch("/api/Rekrutings/AddQuestionGroup", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(bodytje),
-        });
-
-        if (!response.ok) {
-            throw new Error(`Fout bij het toevoegen van QuestionGroup ${response.status}`);
-        }
-
-        const data = await response.json();
-        alert(`QuestionGroup '${data.name}' successvol toegevoegd!`);
-    } catch (error) {
-        console.error("Fout bij verzenden");
-        alert("Er is een fout bij het toevoegen van QuestionGroup opgetreden")
     }
+
+    const response = await fetch("/api/Rekrutings/AddQuestionGroup", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(bodytje),
+    });
+
+    if (!response.ok) {
+        throw new Error(`Fout bij het toevoegen van QuestionGroup ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    QuestionGroups.insertAdjacentHTML("beforebegin", `
+     <div class="d-flex align-items-center border rounded p-2 gap-3 mt-3">
+        <label data-QuestionGroup-Id="1" class="fw-bold flex-grow-1">${bodytje.Name}</label>
+        <label for="GroupsPercentage" class="mb-0 small">Percentage:</label>
+        <input type="number" id="GroupsPercentage" value="${bodytje.Percentage}" class="form-control form-control-sm text-center" style="width: 70px;">
+    </div>
+    `)
 });

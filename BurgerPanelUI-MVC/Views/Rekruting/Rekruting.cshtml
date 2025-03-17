@@ -33,15 +33,25 @@
 </form>
 
 <h2>Vaste loting criteria</h2>
-<form id="FormId">
-    <input type="text" placeholder="Schrijf hier de naam van je deelgroep" id="NaamQuestionGroup">
-    <input type="number" placeholder="Schrijf hier voor hvl percentage deze zal tellen" id="PercentageQuestionGroup">
-
-    <div id="Vrage">
-
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+            <input type="text" class="form-control" placeholder="Schrijf hier de naam van je deelgroep" id="NaamQuestionGroup" required>
+        </div>
+        <div class="col-sm">
+            <input type="number" class="form-control" placeholder="Schrijf hier voor hvl percentage deze zal tellen" id="PercentageQuestionGroup" required>
+        </div>
     </div>
+</div>
+
+<form id="FormId">
+
+    
     <input type="submit" name="submit" value="AddGroup" class="btn btn-info btn-md mt-3">
 </form>
+<section class="mt-3" id="QuestionGroups">
+    
+</section>
 <h2>Extra vragen bij het aanloggen</h2>
 <div id="ExtraQuestions" class="container">
     
