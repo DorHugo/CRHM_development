@@ -58,27 +58,31 @@ public class RekrutingsController : Controller
     [HttpPost("AddQuestionGroup")]
     public async Task<IActionResult> AddQuestionGroup(QuestionGroupDto dto)
     {
-        if (string.IsNullOrEmpty(dto.Name))return BadRequest("Naam is required");
-
-        /* TO DO: var listOfQuestions = _recruitmentManager.GetQuestionWithSelectedOptions(dto.Questions); */
+        if (string.IsNullOrEmpty(dto.Name)) return BadRequest("Naam is required");
         
         var newQuestionGroup = new QuestionGroup
         {
             Name = dto.Name,
-            Percentage = dto.Percentage,
         };
-        var questions = new List<Question>();
-        foreach (var question in _recruitmentManager.GetDefaultQuestionGroups().Questions)
+        
+        foreach (var questionDto in dto.Questions)
         {
-            /*question.QuestionId
-            _questionManager.AddOptionToQuestion(question., newQuestionGroup);
-            questions.Add(question);*/
-        }
-        foreach (var question in questions)
-        {
-            _questionManager.AddToQuestionGroup(question, newQuestionGroup);
+            var newQuestion = new Question
+            {
+                QuestionText = questionDto.QuestionText,
+            };
+            
+            foreach (var newOption in questionDto.Options.Select(optionDto => new Option
+                     {
+                         OptionText = optionDto.OptionText
+                     }))
+            {
+                _questionManager.AddOptionToQuestion(newOption,newQuestion,newQuestionGroup);
+            }
+            _questionManager.AddToQuestionGroup(newQuestion,newQuestionGroup);
         }
         await _questionGroupManager.AddAsync(newQuestionGroup);
         return CreatedAtAction(nameof(AddQuestionGroup), new { id = newQuestionGroup.QuestionGroupId }, newQuestionGroup);
     }
+
 }

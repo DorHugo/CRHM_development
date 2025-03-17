@@ -51,6 +51,9 @@ builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
 builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
 builder.Services.AddScoped<IQuestionGroupManager, QuestionGroupManager>();
+builder.Services.AddScoped<IQuestionManager, QuestionManager>();
+builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
+
 
 var app = builder.Build();
 

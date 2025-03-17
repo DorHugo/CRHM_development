@@ -16,8 +16,8 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>, IQues
         Repository.AddToQuestionGroup(question, questionGroup);
     }
     
-    public void AddOptionToQuestion(Option option, Question question)
+    public void AddOptionToQuestion(Option option, Question question, QuestionGroup questionGroup)
     {
-        Repository.AddOptionToQuestion(option, question);
+        Repository.AddOptionToQuestion(option, question, questionGroup);
     }
 }

@@ -15,6 +15,10 @@ public class Option
         OptionText = optionText;
     }
 
+    public Option()
+    {
+    }
+
     [Key] [Required] public Guid OptionId { get; set; }
 
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter an option")]

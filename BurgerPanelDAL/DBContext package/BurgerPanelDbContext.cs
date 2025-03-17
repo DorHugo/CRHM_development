@@ -24,6 +24,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public DbSet<PanelClass> Panels { get; set; }
     public DbSet<PanelParticipant> PanelParticipants { get; set; }
 
+    public DbSet<Option> Options { get; set; }
     public bool CreateDatabase(bool dropDatabase = false)
     {
         if (dropDatabase)

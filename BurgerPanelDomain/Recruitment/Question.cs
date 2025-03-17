@@ -27,6 +27,10 @@ public class Question
         Options = new List<Option>();
     }
 
+    public Question()
+    {
+    }
+
     [Key] [Required] public Guid QuestionId { get; set; }
 
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter the question")]

@@ -7,7 +7,7 @@ public class QuestionDto
 { 
     public string QuestionId { get; set; }
     public string QuestionText { get; set; }
-    public List<OptionsInfo> OptionIds { get; set; } = new(); 
+    public IEnumerable<OptionsInfo> OptionIds { get; set; } 
 }
 
 public class OptionsInfo
