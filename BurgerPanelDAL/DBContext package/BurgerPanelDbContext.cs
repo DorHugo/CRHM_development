@@ -102,12 +102,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
         .HasOne(u => u.Roles)
         .WithMany()
         .HasForeignKey("RoleId");
-
-    builder.Entity<Question>()
-        .HasMany(q => q.Answers)
-        .WithOne()
-        .HasForeignKey(qo => qo.QuestionId);
-
+    
     builder.Entity<QuestionOption>()
         .HasOne(qo => qo.Option)
         .WithMany()

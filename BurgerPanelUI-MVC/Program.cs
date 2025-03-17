@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using BurgerPanelBL;
+using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL;
@@ -7,6 +8,7 @@ using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
+using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.EntityFrameworkCore;
 
@@ -45,12 +47,10 @@ builder.Services.AddIdentity<UserClass, IdentityRole>(options =>
 
 
 builder.Services.AddScoped<UserManager>();
-builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
-
-
-
-
+builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
+builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
+builder.Services.AddScoped<IQuestionGroupManager, QuestionGroupManager>();
 
 var app = builder.Build();
 

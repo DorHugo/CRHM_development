@@ -32,8 +32,7 @@ public class Question
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter the question")]
     public string QuestionText { get; set; }
 
+    public Guid? idQuestionGroup { get; set; }
     [Required] public List<Option> Options { get; set; }
-
-    public List<QuestionOption> Answers { get; set; }
     public Criteria? Criteria { get; set; }
 }

@@ -9,6 +9,7 @@ using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.CodeAnalysis.Elfie.Serialization;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 [ApiController]
@@ -17,11 +18,15 @@ public class RekrutingsController : Controller
 {
 
     private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IQuestionGroupManager _questionGroupManager;
+    private readonly IQuestionManager _questionManager;
    
 
-    public RekrutingsController(IRecruitmentManager _recruitmentManager)
+    public RekrutingsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager, IQuestionManager questionManager)
     {
-        this._recruitmentManager = _recruitmentManager;
+        _recruitmentManager = recruitmentManager;
+        _questionGroupManager = questionGroupManager;
+        _questionManager = questionManager;
     }
 
     [HttpPost("newQuestion")]
@@ -37,12 +42,12 @@ public class RekrutingsController : Controller
     [HttpGet("DefaultQuestion")]
     public async Task<ActionResult<Question>> GetDefaultQuestion()
     {
-        var DefaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();
-        return Ok(DefaultQuestion.Questions.Select(Dq => new QuestionDto()
+         var defaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();
+        return Ok(defaultQuestion.Questions.Select(dq => new QuestionDto()
         {
-            QuestionId = Dq.QuestionId.ToString(),
-            QuestionText = Dq.QuestionText,
-            OptionIds = Dq.Options.Select(o => new OptionsInfo()
+            QuestionId = dq.QuestionId.ToString(),
+            QuestionText = dq.QuestionText,
+            OptionIds = dq.Options.Select(o => new OptionsInfo()
             {
                 OptionIds = o.OptionId.ToString(),
                 text = o.OptionText
@@ -57,15 +62,23 @@ public class RekrutingsController : Controller
 
         /* TO DO: var listOfQuestions = _recruitmentManager.GetQuestionWithSelectedOptions(dto.Questions); */
         
-        var questionGroup = new QuestionGroup
+        var newQuestionGroup = new QuestionGroup
         {
             Name = dto.Name,
             Percentage = dto.Percentage,
         };
-        
-        
-
-        return CreatedAtAction(nameof(AddQuestionGroup), new { id = questionGroup.QuestionGroupId }, questionGroup);
+        var questions = new List<Question>();
+        foreach (var question in _recruitmentManager.GetDefaultQuestionGroups().Questions)
+        {
+            /*question.QuestionId
+            _questionManager.AddOptionToQuestion(question., newQuestionGroup);
+            questions.Add(question);*/
+        }
+        foreach (var question in questions)
+        {
+            _questionManager.AddToQuestionGroup(question, newQuestionGroup);
+        }
+        await _questionGroupManager.AddAsync(newQuestionGroup);
+        return CreatedAtAction(nameof(AddQuestionGroup), new { id = newQuestionGroup.QuestionGroupId }, newQuestionGroup);
     }
-
 }

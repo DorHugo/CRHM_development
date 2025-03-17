@@ -19,4 +19,6 @@ public class Option
 
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter an option")]
     public string OptionText { get; set; }
+    
+    public Guid? idQuestion { get; set; }
 }
