@@ -18,15 +18,13 @@ public class RekrutingsController : Controller
 {
 
     private readonly IRecruitmentManager _recruitmentManager;
-    private readonly IQuestionGroupManager _questionGroupManager;
-    private readonly IQuestionManager _questionManager;
+  
    
 
-    public RekrutingsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager, IQuestionManager questionManager)
+    public RekrutingsController(IRecruitmentManager recruitmentManager)
     {
         _recruitmentManager = recruitmentManager;
-        _questionGroupManager = questionGroupManager;
-        _questionManager = questionManager;
+      
     }
 
     [HttpPost("newQuestion")]
@@ -38,6 +36,7 @@ public class RekrutingsController : Controller
         }
         return Ok();
     }
+    
 
     [HttpGet("DefaultQuestion")]
     public async Task<ActionResult<Question>> GetDefaultQuestion()
@@ -61,20 +60,22 @@ public class RekrutingsController : Controller
         if (string.IsNullOrEmpty(dto.Name))return BadRequest("Naam is required");
 
 
-        List<Question> questionOption = new();
-        foreach (var question in dto.Questions)
-        {
-            var quest = _questionManager.GetQuestionWithId(question.QuestionId);
-        }
+        
 
         var newQuestionGroup = new QuestionGroup
         {
             Name = dto.Name,
-            Percentage = dto.Percentage,
-            Questions = questionOption
+            Percentage = dto.Percentage
         };
        
-        await _questionGroupManager.AddAsync(newQuestionGroup);
         return CreatedAtAction(nameof(AddQuestionGroup), new { id = newQuestionGroup.QuestionGroupId }, newQuestionGroup);
+    }
+    [HttpPost("finishRekruitment")]
+    public async Task<ActionResult<Question>> finishRekruitment(RekrutingDto dto)
+    {
+        if(!ModelState.IsValid)
+            return BadRequest();
+        
+        return Ok();
     }
 }

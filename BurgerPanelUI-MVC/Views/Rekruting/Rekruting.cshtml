@@ -14,19 +14,11 @@
                 <label for="Gemeente">Gemeente</label>
                 <input type="text" id="Gemeente" name="Gemeente" class="form-control" required>
             </div>
-            <div class="col-sm">
-                <label for="Inwoners">Totaal aantal Inwoners</label>
-                <input type="number" id="Inwoners" name="Inwoners" class="form-control" required>
-            </div>
         </div>
         <div class="row">
             <div class="col-sm">
                 <label for="AantalDeelnemers">Aantal Deelnemers</label>
                 <input type="text" id="AantalDeelnemers" name="AantalDeelnemers" class="form-control" required>
-            </div>
-            <div class="col-sm">
-                <label for="deelgemeente">Grootte per deelgemeente</label>
-                <input type="text" id="deelgemeente" name="deelgemeente" class="form-control" required>
             </div>
         </div>
     </div>
@@ -52,12 +44,15 @@
 <section class="mt-3" id="QuestionGroups">
     
 </section>
+<section>
 <h2>Extra vragen bij het aanloggen</h2>
 <div id="ExtraQuestions" class="container">
     
 </div>
 <button id="newQuestion" class="btn btn-info btn-md mt-3">nieuwe vraag toevoegen</button>
-<button id="addExtraQuestions" class="btn btn-info btn-md mt-3">vragen toevoegen</button>
+</section>
+<button id="SubmitRecruitment" class="btn btn-info btn-md mt-3">Submit Recruitment</button>
+
 @section Scripts
 {
     <script src="~/dist/RekruteringIndex.entry.js" type="module"></script>

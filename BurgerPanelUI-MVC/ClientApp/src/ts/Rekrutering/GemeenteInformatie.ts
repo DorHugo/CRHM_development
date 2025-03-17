@@ -1,1 +1,0 @@
-﻿const informaties = document.getElementsByClassName("informatie");
