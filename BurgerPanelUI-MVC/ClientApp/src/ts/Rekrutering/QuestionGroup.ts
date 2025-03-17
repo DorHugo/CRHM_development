@@ -41,9 +41,7 @@ addEventListener("DOMContentLoaded", async () => {
         QuestionNumber++;
     }
 });
-async function LoadQuestion (){
 
-}
 
 interface QuestionOptionPairDto {
     QuestionId?: string;
@@ -101,4 +99,10 @@ Form?.addEventListener("submit", async (event) => {
         <input type="number" id="GroupsPercentage" value="${bodytje.Percentage}" class="form-control form-control-sm text-center" style="width: 70px;">
     </div>
     `)
+
+    const checkboxes = document.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+    checkboxes.forEach(checkbox => checkbox.checked = false);
+    NaamQuestionGroup.value = "";
+    PercentageQuestionGroup.value = "";
 });
+
