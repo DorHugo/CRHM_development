@@ -20,4 +20,9 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>, IQues
     {
         Repository.AddOptionToQuestion(option, question, questionGroup);
     }
+
+    public Question GetQuestionWithId(string? questionQuestionId)
+    {
+        return Repository.ReadQuestionWithId(questionQuestionId);
+    }
 }

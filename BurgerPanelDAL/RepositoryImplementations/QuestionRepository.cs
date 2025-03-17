@@ -35,4 +35,12 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
         _context.Options.Add(newOption);
         _context.SaveChanges();
     }
+
+    public Question ReadQuestionWithId(string? questionQuestionId)
+    {
+        return _context.Questions.
+            Include(o => o.Options)
+            .SingleOrDefault(Q => Q.QuestionId.ToString() == questionQuestionId);
+        
+    }
 }
