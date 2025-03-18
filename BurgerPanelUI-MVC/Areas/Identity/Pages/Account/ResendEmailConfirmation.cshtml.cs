@@ -6,6 +6,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using System.Text.Encodings.Web;
+using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -19,9 +20,9 @@ namespace BurgerPanelUI_MVC.Areas.Identity.Pages.Account;
 public class ResendEmailConfirmationModel : PageModel
 {
     private readonly IEmailSender _emailSender;
-    private readonly UserManager<IdentityUser> _userManager;
+    private readonly UserManager<UserClass> _userManager;
 
-    public ResendEmailConfirmationModel(UserManager<IdentityUser> userManager, IEmailSender emailSender)
+    public ResendEmailConfirmationModel(UserManager<UserClass> userManager, IEmailSender emailSender)
     {
         _userManager = userManager;
         _emailSender = emailSender;

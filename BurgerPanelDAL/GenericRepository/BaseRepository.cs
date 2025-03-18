@@ -39,7 +39,6 @@ public abstract class BaseRepository<TEntity> : IRepository<TEntity> where TEnti
         return await _context.SaveChangesAsync() > 0;
     }
 
-    //TODO Vraag aan docent of dit mag
     public async IAsyncEnumerable<TEntity> ReadAllAsync()
     {
         await foreach (var tEntity in _context.Set<TEntity>().AsAsyncEnumerable()) yield return tEntity;

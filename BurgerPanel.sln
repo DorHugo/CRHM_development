@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BurgerPanelDAL", "BurgerPan
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BurgerPanelBL", "BurgerPanelBL\BurgerPanelBL.csproj", "{9379C58A-BB58-48C4-863E-4A8EE365C02D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests", "Tests\Tests.csproj", "{D49C298E-293C-464D-91BE-F87528D931F0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,5 +38,9 @@ Global
 		{9379C58A-BB58-48C4-863E-4A8EE365C02D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9379C58A-BB58-48C4-863E-4A8EE365C02D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9379C58A-BB58-48C4-863E-4A8EE365C02D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D49C298E-293C-464D-91BE-F87528D931F0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D49C298E-293C-464D-91BE-F87528D931F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D49C298E-293C-464D-91BE-F87528D931F0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D49C298E-293C-464D-91BE-F87528D931F0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

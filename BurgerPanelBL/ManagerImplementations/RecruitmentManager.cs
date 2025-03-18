@@ -13,7 +13,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
     {
     }
 
-    public List<Code> GenerateCode(int amount, QuestionGroup group)
+    public List<Code> GenerateCodes(int amount, QuestionGroup group)
     {
        List<Code> codes = new List<Code>();
        HashSet<string> uniqueCodes = new HashSet<string>();

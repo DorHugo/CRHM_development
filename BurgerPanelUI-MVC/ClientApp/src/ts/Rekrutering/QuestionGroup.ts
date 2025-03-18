@@ -116,7 +116,6 @@ Form.addEventListener("submit", async (event) => {
         options: usedOptions
     }
 
-    try {
         const response = await fetch("/api/Rekrutings/AddQuestionGroup", {
             method: "POST",
             headers: {
@@ -132,10 +131,7 @@ Form.addEventListener("submit", async (event) => {
 
         alert("QuestionGroup succesvol toegevoegd!");
         Form.reset();
-    } catch (error) {
-        console.error("Error:", error);
-        alert("Er is een fout opgetreden bij het toevoegen van de QuestionGroup.");
-    }
+   
 });
 
 

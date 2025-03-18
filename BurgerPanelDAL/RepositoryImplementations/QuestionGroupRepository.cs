@@ -2,7 +2,6 @@
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Recruitment;
-using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
@@ -11,5 +10,4 @@ public class QuestionGroupRepository : BaseRepository<QuestionGroup>, IQuestionG
     public QuestionGroupRepository(BurgerPanelDbContext context) : base(context)
     {
     }
-    
 }

@@ -5,10 +5,10 @@ namespace BurgerPanelDAL.Seeders;
 
 public class UserSeeder
 {
-    private readonly RoleManager<IdentityRole> _roleManager;
+    private readonly RoleManager<Roles> _roleManager;
     private readonly UserManager<UserClass> _userManager;
 
-    public UserSeeder(UserManager<UserClass> userManager, RoleManager<IdentityRole> roleManager)
+    public UserSeeder(UserManager<UserClass> userManager, RoleManager<Roles> roleManager)
     {
         _userManager = userManager;
         _roleManager = roleManager;

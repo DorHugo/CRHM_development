@@ -1,15 +1,7 @@
-﻿using BurgerPanelBL;
-using BurgerPanelBL.ManagerImplementations;
-using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDAL;
-using BurgerPanelDAL.DBContext_package;
-using BurgerPanelDomain.User;
+﻿using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelUI_MVC.Controllers;
-using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
 
 namespace BurgerPanelUI_MVC.Views.Rekruting;
 

@@ -1,6 +1,4 @@
 ﻿using BurgerPanelDAL.DBContext_package;
-using BurgerPanelDomain.Panel;
-using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.EntityFrameworkCore;
 
