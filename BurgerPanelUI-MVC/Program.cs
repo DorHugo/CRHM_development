@@ -32,15 +32,13 @@ else
         optionsbuilder.UseSqlite(connectionString));
 }
 
-// Voeg Identity toe voor de gebruikersauthenticatie
-builder.Services.AddIdentity<UserClass, IdentityRole>(options =>
+builder.Services.AddIdentity<UserClass, Roles>(options =>
 {
     options.SignIn.RequireConfirmedAccount = true;
     options.User.RequireUniqueEmail = false;
 })
 .AddEntityFrameworkStores<BurgerPanelDbContext>()
 .AddDefaultTokenProviders();
-
 
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
@@ -59,7 +57,7 @@ using (var scope = app.Services.CreateScope())
 {
     var appDbContext = scope.ServiceProvider.GetService<BurgerPanelDbContext>();
     var userManager = scope.ServiceProvider.GetService<UserManager<UserClass>>();
-    var roleManager = scope.ServiceProvider.GetService<RoleManager<IdentityRole>>();
+    var roleManager = scope.ServiceProvider.GetService<RoleManager<Roles>>();
     const bool dropDatabase = true;
     
     if (dropDatabase)

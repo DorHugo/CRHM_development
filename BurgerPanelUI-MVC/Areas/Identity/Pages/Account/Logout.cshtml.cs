@@ -3,6 +3,7 @@
 
 #nullable disable
 
+using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -12,9 +13,9 @@ namespace BurgerPanelUI_MVC.Areas.Identity.Pages.Account;
 public class LogoutModel : PageModel
 {
     private readonly ILogger<LogoutModel> _logger;
-    private readonly SignInManager<IdentityUser> _signInManager;
+    private readonly SignInManager<UserClass> _signInManager;
 
-    public LogoutModel(SignInManager<IdentityUser> signInManager, ILogger<LogoutModel> logger)
+    public LogoutModel(SignInManager<UserClass> signInManager, ILogger<LogoutModel> logger)
     {
         _signInManager = signInManager;
         _logger = logger;

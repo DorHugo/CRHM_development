@@ -4,6 +4,7 @@
 #nullable disable
 
 using System.Text;
+using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -13,9 +14,9 @@ namespace BurgerPanelUI_MVC.Areas.Identity.Pages.Account;
 
 public class ConfirmEmailModel : PageModel
 {
-    private readonly UserManager<IdentityUser> _userManager;
+    private readonly UserManager<UserClass> _userManager;
 
-    public ConfirmEmailModel(UserManager<IdentityUser> userManager)
+    public ConfirmEmailModel(UserManager<UserClass> userManager)
     {
         _userManager = userManager;
     }

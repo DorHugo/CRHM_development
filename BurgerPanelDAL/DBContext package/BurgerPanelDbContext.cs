@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.DBContext_package;
 
-public class BurgerPanelDbContext : IdentityDbContext<UserClass>
+public class BurgerPanelDbContext : IdentityDbContext<UserClass, Roles, string>
 {
     public BurgerPanelDbContext(DbContextOptions options) : base(options)
     {
