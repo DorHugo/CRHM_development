@@ -4,12 +4,14 @@
 #nullable disable
 
 using BurgerPanelDomain.User;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BurgerPanelUI_MVC.Areas.Identity.Pages.Account;
 
+[AllowAnonymous]
 public class LogoutModel : PageModel
 {
     private readonly ILogger<LogoutModel> _logger;

@@ -1,14 +1,13 @@
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
 using BurgerPanelDomain.User;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -32,13 +31,15 @@ else
         optionsbuilder.UseSqlite(connectionString));
 }
 
+builder.Services.AddRazorPages();
+
 builder.Services.AddIdentity<UserClass, Roles>(options =>
-{
-    options.SignIn.RequireConfirmedAccount = true;
-    options.User.RequireUniqueEmail = false;
-})
-.AddEntityFrameworkStores<BurgerPanelDbContext>()
-.AddDefaultTokenProviders();
+    {
+        options.SignIn.RequireConfirmedAccount = true;
+        options.User.RequireUniqueEmail = false;
+    })
+    .AddEntityFrameworkStores<BurgerPanelDbContext>()
+    .AddDefaultTokenProviders();
 
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
@@ -59,7 +60,7 @@ using (var scope = app.Services.CreateScope())
     var userManager = scope.ServiceProvider.GetService<UserManager<UserClass>>();
     var roleManager = scope.ServiceProvider.GetService<RoleManager<Roles>>();
     const bool dropDatabase = true;
-    
+
     if (dropDatabase)
         appDbContext.Database.EnsureDeleted();
 
@@ -92,6 +93,10 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
+app.MapRazorPages();
+
 app.Run();
 
-public partial class Program { }
+public partial class Program
+{
+}
