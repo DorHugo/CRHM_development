@@ -1,66 +1,90 @@
-﻿const buttonNewQuestion = document.getElementById("newQuestion");
-const extraQuestionsDiv = document.getElementById("ExtraQuestions");
-const addExtraQuestions = document.getElementById("addExtraQuestions");
+﻿
 const SubmitRecruitment = document.getElementById("SubmitRecruitment") as HTMLButtonElement;
-let amountOfQuestions = 0;
 
+interface option {
+    id: number;
+    text: string;
+}
 
-buttonNewQuestion?.addEventListener("click", async () => {
-        (extraQuestionsDiv as HTMLHtmlElement).insertAdjacentHTML("beforeend", `
-<div class="row" id="question-${amountOfQuestions}">$<div class="col-sm">
-        <label for="Vraag-${amountOfQuestions}">Vraag</label>
-        <input type="text" id="Vraag-${amountOfQuestions}" name="Vraag-${amountOfQuestions}" class="form-control" required>
-    </div>
-    <div class="col-sm">
-        <label for="Options-${amountOfQuestions}">Options</label>
-        <select id="Options-${amountOfQuestions}" name="Options" class="form-control" required>
-        </select>
-    </div>
-    <div class="col-sm">
-        <button type="button" class="btn btn-success ms-2" id="">add Option</button>
-    </div>
-    </div>`);
+interface question {
+    id: number;
+    text: string;
+    options: option[];
+}
 
-        amountOfQuestions++;
+let questions: question[] = [];
+let questionIdCounter = 0;
+let optionIdCounter = 0;
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("newQuestionBtn")?.addEventListener("click", addQuestion);
 });
 
+function addQuestion() {
+    const questionId = questionIdCounter++;
+    const questionContainer = document.createElement("div");
+    questionContainer.classList.add("card", "p-3", "mb-3", "shadow-sm");
+    questionContainer.dataset.id = questionId.toString();
 
-addExtraQuestions?.addEventListener("click", async () => {
+    questionContainer.innerHTML = `
+        <div class="row g-2">
+            <div class="col-md-8">
+                <input type="text" class="form-control question-input mb-2" placeholder="Voer een vraag in">
+                <div class="input-group">
+                    <input type="text" class="form-control option-input" placeholder="Nieuwe optie">
+                    <button class="btn btn-secondary add-option-btn">Toevoegen</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="options-container border rounded p-2"></div>
+         </div>
+        </div>
+       
+    `;
 
-    let questions = [];
+    const optionsContainer = questionContainer.querySelector(".options-container")! as HTMLElement;
+    const addOptionBtn = questionContainer.querySelector(".add-option-btn")! as HTMLButtonElement;
+    const optionInput = questionContainer.querySelector(".option-input")! as HTMLInputElement;
 
-    for (let i = 0; i < amountOfQuestions; i++) {
-        let question = document.getElementById(`Vraag-${i}`) as HTMLInputElement;
-        let optionCount = document.getElementById(`Options-${i}`) as HTMLSelectElement;
-
-
-        // Add to the questions array
-        let options = [];
-
-        options.push("1")
-
-        questions.push({
-            QuestionText: question.value,
-            Options: options
-        });
-    }
-
-    try {
-        let response = await fetch('/api/Rekrutings/NewQuestion', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(questions)
-        });
-        if (response.ok) {
-        } else {
+    addOptionBtn.addEventListener("click", () => {
+        if (optionInput.value.trim() !== "") {
+            addOption(optionsContainer, optionInput.value, questionId);
+            optionInput.value = "";
         }
-    } catch (error) {
-        console.error("Error submitting questions:", error);
-        alert("An error occurred.");
+    });
+
+    document.getElementById("questionsContainer")?.appendChild(questionContainer);
+    questions.push({ id: questionId, text: "", options: [] });
+}
+
+function addOption(container: HTMLElement, text: string, questionId: number) {
+    const optionId = optionIdCounter++;
+
+    const optionElement = document.createElement("div");
+    optionElement.classList.add("d-flex", "align-items-center", "mb-2", "border", "p-2", "rounded");
+    optionElement.dataset.id = optionId.toString();
+    optionElement.innerHTML = `
+        <span class="flex-grow-1">${text}</span>
+        <button class="btn btn-danger btn-sm ms-2 remove-option-btn">X</button>
+    `;
+
+    container.appendChild(optionElement);
+
+    const question = questions.find(q => q.id === questionId);
+    question?.options.push({ id: optionId, text });
+
+    optionElement.querySelector(".remove-option-btn")?.addEventListener("click", () => {
+        removeOption(optionElement, questionId, optionId);
+    });
+}
+
+function removeOption(optionElement: HTMLElement, questionId: number, optionId: number) {
+    optionElement.remove();
+    const question = questions.find(q => q.id === questionId);
+    if (question) {
+        question.options = question.options.filter(opt => opt.id !== optionId);
     }
-})
+}
 interface Recruitment {
     Gemeente: string;
     SizeOfRecruitment: number;
