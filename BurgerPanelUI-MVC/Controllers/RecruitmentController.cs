@@ -16,12 +16,12 @@ public class RecruitmentController : Controller
         _recruitmentManager = recruitmentManager;
     }
 
-    [HttpGet("/Rekruting")]
+    [HttpGet]
     [AllowAnonymous]
     public IActionResult Rekruting()
     {
-        var DefaultQuestions = _recruitmentManager.GetDefaultQuestionGroups();
-        return View(DefaultQuestions);
+        var defaultQuestions = _recruitmentManager.GetDefaultQuestionGroups();
+        return View(defaultQuestions);
     }
 
     [HttpPost]

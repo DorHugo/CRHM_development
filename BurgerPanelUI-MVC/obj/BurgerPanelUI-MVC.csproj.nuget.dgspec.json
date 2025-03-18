@@ -1,20 +1,24 @@
 {
   "format": 1,
   "restore": {
-    "A:\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj": {}
+    "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj": {}
   },
   "projects": {
-    "A:\\development\\BurgerPanelBL\\BurgerPanelBL.csproj": {
+    "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelBL\\BurgerPanelBL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "A:\\development\\BurgerPanelBL\\BurgerPanelBL.csproj",
+        "projectUniqueName": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelBL\\BurgerPanelBL.csproj",
         "projectName": "BurgerPanelBL",
-        "projectPath": "A:\\development\\BurgerPanelBL\\BurgerPanelBL.csproj",
-        "packagesPath": "C:\\Users\\32472\\.nuget\\packages\\",
-        "outputPath": "A:\\development\\BurgerPanelBL\\obj\\",
+        "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelBL\\BurgerPanelBL.csproj",
+        "packagesPath": "C:\\Users\\ftlbv\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelBL\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\32472\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\ftlbv\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -22,14 +26,15 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
-                "projectPath": "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
+              "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
+                "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
               }
             }
           }
@@ -43,7 +48,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.100"
       },
       "frameworks": {
         "net8.0": {
@@ -74,21 +80,25 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.102/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
+    "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj",
+        "projectUniqueName": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj",
         "projectName": "BurgerPanelDAL",
-        "projectPath": "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj",
-        "packagesPath": "C:\\Users\\32472\\.nuget\\packages\\",
-        "outputPath": "A:\\development\\BurgerPanelDAL\\obj\\",
+        "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj",
+        "packagesPath": "C:\\Users\\ftlbv\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\32472\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\ftlbv\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -96,14 +106,15 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
-                "projectPath": "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
+              "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
+                "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
               }
             }
           }
@@ -117,7 +128,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.100"
       },
       "frameworks": {
         "net8.0": {
@@ -156,21 +168,25 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.102/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
+    "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj",
+        "projectUniqueName": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj",
         "projectName": "BurgerPanelDomain",
-        "projectPath": "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj",
-        "packagesPath": "C:\\Users\\32472\\.nuget\\packages\\",
-        "outputPath": "A:\\development\\BurgerPanelDomain\\obj\\",
+        "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj",
+        "packagesPath": "C:\\Users\\ftlbv\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\32472\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\ftlbv\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -178,6 +194,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -195,7 +212,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.100"
       },
       "frameworks": {
         "net8.0": {
@@ -226,21 +244,25 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.102/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "A:\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj": {
+    "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "A:\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
+        "projectUniqueName": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
         "projectName": "BurgerPanelUI-MVC",
-        "projectPath": "A:\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
-        "packagesPath": "C:\\Users\\32472\\.nuget\\packages\\",
-        "outputPath": "A:\\development\\BurgerPanelUI-MVC\\obj\\",
+        "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
+        "packagesPath": "C:\\Users\\ftlbv\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\32472\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\ftlbv\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -248,20 +270,21 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "A:\\development\\BurgerPanelBL\\BurgerPanelBL.csproj": {
-                "projectPath": "A:\\development\\BurgerPanelBL\\BurgerPanelBL.csproj"
+              "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelBL\\BurgerPanelBL.csproj": {
+                "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelBL\\BurgerPanelBL.csproj"
               },
-              "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
-                "projectPath": "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
+              "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
+                "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
               },
-              "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
-                "projectPath": "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
+              "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
+                "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
               }
             }
           }
@@ -275,7 +298,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.100"
       },
       "frameworks": {
         "net8.0": {
@@ -353,7 +377,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.102/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

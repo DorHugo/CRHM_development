@@ -16,18 +16,19 @@ namespace BurgerPanelUI_MVC.Controllers;
 public class AccountController : Controller
 {
     private readonly ILogger<HomeController> _logger;
+    private readonly IRecruitmentManager _recruitmentManager;
     private readonly SignInManager<UserClass> _signInManager;
     private readonly UserManager _userManager;
-    private readonly IRecruitmentManager _recruitmentManager;
 
-    public AccountController(ILogger<HomeController> logger, BurgerPanelDbContext burgerPanelDbContext,
-        SignInManager<UserClass> signInManager, IRecruitmentManager recruitmentManager, IHttpContextAccessor httpContextAccessor)
+    public AccountController(ILogger<HomeController> logger, UserManager userManager,
+        SignInManager<UserClass> signInManager, IRecruitmentManager recruitmentManager)
     {
         _logger = logger;
-        _userManager = new UserManager(burgerPanelDbContext, httpContextAccessor);
         _signInManager = signInManager;
         _recruitmentManager = recruitmentManager;
+        _userManager = userManager;
     }
+
 
     [HttpGet("/LoginWithCode")]
     [AllowAnonymous]
