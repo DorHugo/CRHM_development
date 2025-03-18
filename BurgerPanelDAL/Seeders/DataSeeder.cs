@@ -19,9 +19,8 @@ public class DataSeeder
     public void Seed()
     {
         #region DefaultQuestions
-
         List<Question> defaultQuestions = new List<Question>();
-
+        
         #region Geslacht
 
         var options = new List<Option>();
@@ -32,7 +31,6 @@ public class DataSeeder
         defaultQuestions.Add(defaultQuestion1);
 
         #endregion
-
         #region Huidige nationaliteit
 
         options = new List<Option>();
@@ -43,11 +41,10 @@ public class DataSeeder
         var defaultQuestion2 = new Question("Huidige nationaliteit", options, null);
         _context.Questions.Add(defaultQuestion2);
         defaultQuestions.Add(defaultQuestion2);
-
+        
         #endregion
-
         #region Geboorte nationaliteit
-
+        
         options = new List<Option>();
         options.Add(new Option("Belgische"));
         options.Add(new Option("niet-belgische(EU nationaliteit)"));
@@ -55,24 +52,22 @@ public class DataSeeder
         var defaultQuestion3 = new Question("Geboorte nationaliteit", options, null);
         _context.Questions.Add(defaultQuestion3);
         defaultQuestions.Add(defaultQuestion3);
-
+        
         #endregion
-
         #region Herkomst
-
+        
         options = new List<Option>();
         options.Add(new Option("Belgische"));
         options.Add(new Option("niet-belgische(EU nationaliteit)"));
         options.Add(new Option("niet-belgische(niet EU nationaliteit)"));
-
+        
         var defaultQuestion4 = new Question("Herkomst", options, null);
         _context.Questions.Add(defaultQuestion4);
         defaultQuestions.Add(defaultQuestion4);
-
+        
         #endregion
-
         #region Positie in huishouden
-
+        
         options = new List<Option>();
         options.Add(new Option("alleenwoned"));
         options.Add(new Option("aleenstaande ouder kind bij alleenstaande"));
@@ -86,11 +81,10 @@ public class DataSeeder
         var defaultQuestion5 = new Question("Positie in huishouden", options, null);
         _context.Questions.Add(defaultQuestion5);
         defaultQuestions.Add(defaultQuestion5);
-
+        
         #endregion
-
         #region Leeftijd
-
+        
         options = new List<Option>();
         options.Add(new Option("0-11"));
         options.Add(new Option("12-17"));
@@ -103,64 +97,67 @@ public class DataSeeder
         var defaultQuestion6 = new Question("Leeftijd", options, null);
         _context.Questions.Add(defaultQuestion6);
         defaultQuestions.Add(defaultQuestion6);
-
+        
         #endregion
 
         defaultQuestions.Reverse();
-
+        
         _context.SaveChanges();
-
         #endregion
 
         #region QuestionGroups
 
         var recruitmentQuestionGroup = new List<QuestionGroup>();
-        recruitmentQuestionGroup.Add(new QuestionGroup { Questions = defaultQuestions });
-
+        recruitmentQuestionGroup.Add(new QuestionGroup
+        {
+            Questions = defaultQuestions,
+            Codes = null
+        });
+        
         #endregion
 
         #region Organizations
 
-        var organization = new OrganizationClass("TestOrganization");
+        OrganizationClass organization = new OrganizationClass("TestOrganization");
         _context.Organizations.Add(organization);
         _context.SaveChanges();
-
+        
         #endregion
-
+        
         #region Phases
-
+        
         var phases = new List<Phase>();
         phases.Add(new Phase("Rekrutering", PhaseType.Rekrutering));
         _context.Phases.AddRange(phases);
         _context.SaveChanges();
-
+        
         #endregion
 
         #region Panels
 
-        var panel = new PanelClass("Test", organization, phases);
+        PanelClass panel = new PanelClass("Test", organization, phases);
         _context.Panels.Add(panel);
         _context.SaveChanges();
-
+        
         #endregion
 
         #region Draw
-
-        var draw = new Draw(true, 1);
+        
+        Draw draw = new Draw(true, 1);
         draw.Users.Add(_context.Users.FirstOrDefault());
 
         #endregion
 
         #region Recruitments
-
-        var recruitment1 = new Recruitment(panel, recruitmentQuestionGroup, recruitmentQuestionGroup);
+        Recruitment recruitment1 = new Recruitment(panel, recruitmentQuestionGroup , recruitmentQuestionGroup);
         recruitment1.Draws.Add(draw);
         _context.Recruitments.Add(recruitment1);
         _context.SaveChanges();
-
+        
         #endregion
-
-
+        
+        
+        
         _context.ChangeTracker.Clear();
     }
 }

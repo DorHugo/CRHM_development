@@ -1,4 +1,5 @@
-﻿using System.Linq.Expressions;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Linq.Expressions;
 using BurgerPanelDAL.GenericRepository;
 
 namespace BurgerPanelBL.GenericManager;
@@ -20,11 +21,13 @@ public class BaseManager<TEntity, TRepository> : IManager<TEntity>
 
     public async Task<TEntity> AddAsync(TEntity entity)
     {
+        ValidateModel(entity);
         return await Repository.CreateAsync(entity);
     }
 
     public async Task<bool> ChangeAsync(TEntity entity)
     {
+        ValidateModel(entity);
         return await Repository.UpdateAsync(entity);
     }
 
@@ -41,5 +44,16 @@ public class BaseManager<TEntity, TRepository> : IManager<TEntity>
     public async Task<IEnumerable<TEntity>> GetAsync(Expression<Func<TEntity, bool>> predicate)
     {
         return await Repository.ReadAsync(predicate);
+    }
+    
+    private static void ValidateModel(object model)
+    {
+        var validationResults = new List<ValidationResult>();
+        var context = new ValidationContext(model);
+        if (!Validator.TryValidateObject(model, context, validationResults, true))
+        {
+            throw new ValidationException("Validation failed for the following properties: " +
+                                          string.Join(", ", validationResults));
+        }
     }
 }

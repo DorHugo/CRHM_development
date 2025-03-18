@@ -4,15 +4,19 @@ namespace BurgerPanelDomain.Recruitment;
 
 public class Code
 {
-    public Code(string selectedUserCode, Recruitment recruitment)
+    public Code(QuestionGroup group, string value)
     {
-        SelectedUserCode = selectedUserCode;
-        Recruitment = recruitment;
+        Value = value;
+        Group = group;
+    }
+
+    public Code()
+    {
     }
 
     [Key]
-    [Required(AllowEmptyStrings = false)]
-    public string SelectedUserCode { get; set; }
+    public string Value { get; set; }
 
-    [Required] public Recruitment Recruitment { get; set; }
+    [Required]
+    public QuestionGroup Group { get; set; }
 }

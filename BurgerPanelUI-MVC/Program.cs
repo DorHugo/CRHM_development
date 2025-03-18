@@ -1,13 +1,14 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
 using BurgerPanelDomain.User;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,18 +34,23 @@ else
 
 // Voeg Identity toe voor de gebruikersauthenticatie
 builder.Services.AddIdentity<UserClass, IdentityRole>(options =>
-    {
-        options.SignIn.RequireConfirmedAccount = true;
-        options.User.RequireUniqueEmail = false;
-    })
-    .AddEntityFrameworkStores<BurgerPanelDbContext>()
-    .AddDefaultTokenProviders()
-    .AddUserManager<UserManager>();;
+{
+    options.SignIn.RequireConfirmedAccount = true;
+    options.User.RequireUniqueEmail = false;
+})
+.AddEntityFrameworkStores<BurgerPanelDbContext>()
+.AddDefaultTokenProviders();
 
 
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
+builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
+builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
+builder.Services.AddScoped<IQuestionGroupManager, QuestionGroupManager>();
+builder.Services.AddScoped<IUsedQuestionManager, UsedQuestionManager>();
+builder.Services.AddScoped<IUsedQuestionRepository, UsedQuestionRepository>();
+
 
 var app = builder.Build();
 
@@ -55,7 +61,7 @@ using (var scope = app.Services.CreateScope())
     var userManager = scope.ServiceProvider.GetService<UserManager<UserClass>>();
     var roleManager = scope.ServiceProvider.GetService<RoleManager<IdentityRole>>();
     const bool dropDatabase = true;
-
+    
     if (dropDatabase)
         appDbContext.Database.EnsureDeleted();
 
@@ -85,7 +91,9 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
-    "default",
-    "{controller=Home}/{action=Index}/{id?}");
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
+
+public partial class Program { }

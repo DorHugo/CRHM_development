@@ -37,76 +37,97 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     }
 
     protected override void OnModelCreating(ModelBuilder builder)
+{
+    base.OnModelCreating(builder);
+
+    // Configureer PanelClass
+    builder.Entity<PanelClass>(entity =>
     {
-        base.OnModelCreating(builder);
+        // Primary key
+        entity.HasKey(p => p.PanelId);
 
-        // Configureer PanelClass
-        builder.Entity<PanelClass>(entity =>
-        {
-            // Primary key
-            entity.HasKey(p => p.PanelId);
+        // Relatie tussen PanelClass en Phase (CurrentPhase)
+        entity.HasOne(p => p.CurrentPhase)
+              .WithMany() // Geen inverse navigatie
+              .HasForeignKey("CurrentPhaseId") // Foreign key property
+              .OnDelete(DeleteBehavior.Restrict) // Voorkom cascade delete
+              .IsRequired(false); // Maak de relatie optioneel
 
-            // Relatie tussen PanelClass en Phase (CurrentPhase)
-            entity.HasOne(p => p.CurrentPhase)
-                .WithMany() // Geen inverse navigatie
-                .HasForeignKey("CurrentPhaseId") // Foreign key property
-                .OnDelete(DeleteBehavior.Restrict) // Voorkom cascade delete
-                .IsRequired(false); // Maak de relatie optioneel
+        // Relatie tussen PanelClass en Phase (Phases)
+        entity.HasMany(p => p.Phases)
+              .WithOne() // Geen inverse navigatie
+              .HasForeignKey("PanelId") // Foreign key property
+              .OnDelete(DeleteBehavior.Cascade); // Cascade delete voor Phases
+    });
 
-            // Relatie tussen PanelClass en Phase (Phases)
-            entity.HasMany(p => p.Phases)
-                .WithOne() // Geen inverse navigatie
-                .HasForeignKey("PanelId") // Foreign key property
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete voor Phases
-        });
+    // Configureer Phase
+    builder.Entity<Phase>(entity =>
+    {
+        // Primary key
+        entity.HasKey(ph => ph.PhaseId);
 
-        // Configureer Phase
-        builder.Entity<Phase>(entity =>
-        {
-            // Primary key
-            entity.HasKey(ph => ph.PhaseId);
+        // Relatie tussen Phase en PanelClass
+        entity.HasOne<PanelClass>() // Geen inverse navigatie
+              .WithMany(p => p.Phases)
+              .HasForeignKey("PanelId") // Foreign key property
+              .OnDelete(DeleteBehavior.Cascade); // Cascade delete voor Phases
+    });
 
-            // Relatie tussen Phase en PanelClass
-            entity.HasOne<PanelClass>() // Geen inverse navigatie
-                .WithMany(p => p.Phases)
-                .HasForeignKey("PanelId") // Foreign key property
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete voor Phases
-        });
+    builder.Entity<OrganizationUser>().Property<Guid>("fkOrganizationId");
+    builder.Entity<OrganizationUser>().Property<string>("fkUserId");
 
-        builder.Entity<OrganizationUser>().Property<Guid>("fkOrganizationId");
-        builder.Entity<OrganizationUser>().Property<string>("fkUserId");
+    builder.Entity<PanelParticipant>()
+        .HasKey("UserId", "PanelId");
 
-        builder.Entity<PanelParticipant>()
-            .HasKey("UserId", "PanelId");
+    builder.Entity<PanelParticipant>()
+        .Property(pp => pp.IsAnonymous)
+        .IsRequired();
 
-        builder.Entity<PanelParticipant>()
-            .Property(pp => pp.IsAnonymous)
-            .IsRequired();
+    builder.Entity<OrganizationUser>().HasKey("fkOrganizationId", "fkUserId");
 
-        builder.Entity<OrganizationUser>().HasKey("fkOrganizationId", "fkUserId");
+    builder.Entity<OrganizationUser>()
+        .HasOne(ou => ou.Organization)
+        .WithMany(o => o.OrganizationUsers)
+        .HasForeignKey("fkOrganizationId");
 
-        builder.Entity<OrganizationUser>()
-            .HasOne(ou => ou.Organization)
-            .WithMany(o => o.OrganizationUsers)
-            .HasForeignKey("fkOrganizationId");
+    builder.Entity<OrganizationUser>()
+        .HasOne(ou => ou.User)
+        .WithOne(u => u.Organization)
+        .HasForeignKey<OrganizationUser>("fkUserId");
 
-        builder.Entity<OrganizationUser>()
-            .HasOne(ou => ou.User)
-            .WithOne(u => u.Organization)
-            .HasForeignKey<OrganizationUser>("fkUserId");
+    builder.Entity<Roles>()
+        .HasDiscriminator<string>("RoleType")
+        .HasValue<AdminRole>("Admin")
+        .HasValue<BurgerRole>("Burger")
+        .HasValue<PanelLidRole>("PanelLid")
+        .HasValue<OrganisatieRole>("Organisatie");
 
-        builder.Entity<Roles>()
-            .HasDiscriminator<string>("RoleType")
-            .HasValue<AdminRole>("Admin")
-            .HasValue<BurgerRole>("Burger")
-            .HasValue<PanelLidRole>("PanelLid")
-            .HasValue<OrganisatieRole>("Organisatie");
+    builder.Entity<UserClass>()
+        .HasOne(u => u.Roles)
+        .WithMany()
+        .HasForeignKey("RoleId");
 
-        builder.Entity<UserClass>()
-            .HasOne(u => u.Roles)
-            .WithMany()
-            .HasForeignKey("RoleId");
-
+    builder.Entity<UsedQuestion>()
+        .HasOne(uq => uq.QuestionGroup)
+        .WithMany()
+        .HasForeignKey(uq => uq.QuestionGroupId);
+    
+    builder.Entity<UsedQuestion>()
+        .HasOne(uq => uq.Option)
+        .WithMany()
+        .HasForeignKey(uq => uq.OptionId);
+    
+    builder.Entity<Question>()
+        .HasOne(q => q.QuestionGroup)
+        .WithMany(qg => qg.Questions)
+        .HasForeignKey(q => q.QuestionGroupId);
+    
+    builder.Entity<Option>()
+        .HasOne(q => q.Question)
+        .WithMany(op => op.Options)
+        .HasForeignKey(q => q.QuestionId);
+    
+}/*
         builder.Entity<Question>()
             .HasMany(q => q.Answers)
             .WithOne()
@@ -119,5 +140,5 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
 
         // Last failsafe to ensure that the Unique Code is indeed unique
         builder.Entity<PanelLidRole>().HasIndex(p => p.UniqueCode).IsUnique();
-    }
+    }*/
 }
