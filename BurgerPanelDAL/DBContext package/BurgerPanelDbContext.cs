@@ -1,4 +1,4 @@
-﻿using BurgerPanelDomain.Organization;
+﻿﻿using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
@@ -18,6 +18,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public DbSet<Roles> Roles { get; set; }
     public DbSet<Recruitment> Recruitments { get; set; }
     public DbSet<Question> Questions { get; set; }
+    public DbSet<UsedQuestion> UsedQuestions { get; set; }
     public DbSet<QuestionGroup> QuestionGroups { get; set; }
     public DbSet<Phase> Phases { get; set; }
     public DbSet<Draw> Draws { get; set; }
@@ -104,17 +105,31 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
         .WithMany()
         .HasForeignKey("RoleId");
     
-    builder.Entity<QuestionOption>()
-        .HasOne(qo => qo.Option)
-        .WithMany()
-        .HasForeignKey(qo => qo.OptionId);
-
-    // Last failsafe to ensure that the Unique Code is indeed unique
     builder.Entity<PanelLidRole>().HasIndex(p => p.UniqueCode).IsUnique();
 
     builder.Entity<QuestionGroup>()
         .HasOne(qg => qg.Recruitment)
         .WithMany(qg => qg.ExtraQuestions)
-        .HasForeignKey("RecruitmentId");
+        .HasForeignKey(r => r.RecruitmentId);
+
+    builder.Entity<UsedQuestion>()
+        .HasOne(uq => uq.QuestionGroup)
+        .WithMany()
+        .HasForeignKey(uq => uq.QuestionGroupId);
+    
+    builder.Entity<UsedQuestion>()
+        .HasOne(uq => uq.Option)
+        .WithMany()
+        .HasForeignKey(uq => uq.OptionId);
+    
+    builder.Entity<Question>()
+        .HasOne(q => q.QuestionGroup)
+        .WithMany(qg => qg.Questions)
+        .HasForeignKey(q => q.QuestionGroupId);
+    
+    builder.Entity<Option>()
+        .HasOne(q => q.Question)
+        .WithMany(op => op.Options)
+        .HasForeignKey(q => q.QuestionId);
 }
 }

@@ -9,7 +9,6 @@ using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis.Elfie.Serialization;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 [ApiController]
@@ -19,14 +18,14 @@ public class RekrutingsController : Controller
 
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly IQuestionGroupManager _questionGroupManager;
-    private readonly IQuestionManager _questionManager;
+    private readonly IUsedQuestionManager _usedQuestionManager;
    
 
-    public RekrutingsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager, IQuestionManager questionManager)
+    public RekrutingsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager, IUsedQuestionManager usedQuestionManager)
     {
         _recruitmentManager = recruitmentManager;
         _questionGroupManager = questionGroupManager;
-        _questionManager = questionManager;
+        _usedQuestionManager = usedQuestionManager;
     }
 
     [HttpPost("newQuestion")]
@@ -43,11 +42,11 @@ public class RekrutingsController : Controller
     public async Task<ActionResult<Question>> GetDefaultQuestion()
     {
          var defaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();
-        return Ok(defaultQuestion.Questions.Select(dq => new QuestionDto()
+        return Ok(defaultQuestion.Questions.Select(dq => new QuestionDto
         {
             QuestionId = dq.QuestionId.ToString(),
             QuestionText = dq.QuestionText,
-            OptionIds = dq.Options.Select(o => new OptionsInfo()
+            OptionIds = dq.Options.Select(o => new OptionsInfo
             {
                 OptionIds = o.OptionId.ToString(),
                 text = o.OptionText
@@ -64,22 +63,19 @@ public class RekrutingsController : Controller
         {
             Name = dto.Name,
         };
-        
-        foreach (var questionDto in dto.Questions)
+        foreach (var question in dto.Questions)
         {
-            var newQuestion = new Question
+            var newUsed = new UsedQuestion
             {
-                QuestionText = questionDto.QuestionText,
+                QuestionGroup = newQuestionGroup
             };
-            
-            foreach (var newOption in questionDto.Options.Select(optionDto => new Option
-                     {
-                         OptionText = optionDto.OptionText
-                     }))
+            foreach (var option in dto.Questions)
             {
-                _questionManager.AddOptionToQuestion(newOption,newQuestion,newQuestionGroup);
+                /*newUsed.Option = option;
+                _usedQuestionManager.AddChosenOptionToUsedQuestion(option, newUsed);*/
             }
-            _questionManager.AddToQuestionGroup(newQuestion,newQuestionGroup);
+            _usedQuestionManager.AddQuestionGroupToUsedQuestion(newUsed, newQuestionGroup);
+            await _usedQuestionManager.AddAsync(newUsed);
         }
         await _questionGroupManager.AddAsync(newQuestionGroup);
         return CreatedAtAction(nameof(AddQuestionGroup), new { id = newQuestionGroup.QuestionGroupId }, newQuestionGroup);

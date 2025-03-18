@@ -1,8 +1,7 @@
 ﻿const Form = document.getElementById("FormId") as HTMLFormElement;
-const PercentageQuestionGroup = document.getElementById("PercentageQuestionGroup") as HTMLInputElement;
-const NaamQuestionGroup = document.getElementById("NaamQuestionGroup") as HTMLInputElement;
-const QuestionGroups = document.getElementById("QuestionGroups") as HTMLHtmlElement;
-let QuestionNumber = 0
+const percentageInput = document.getElementById("PercentageQuestionGroup") as HTMLInputElement;
+const nameInput = document.getElementById("NaamQuestionGroup") as HTMLInputElement;
+let QuestionNumber = 0;
 
 interface OptionInfo {
     text: string;
@@ -15,13 +14,30 @@ interface Question {
     optionIds: OptionInfo[];
 }
 
+interface OptionDto {
+    optionId: string;
+    text: string;
+}
+
+interface Question2 {
+    questionId: string;
+    questionText: string;
+    optionIds: string[];
+}
+
+interface QuestionGroupDto2 {
+    name: string;
+    percentage: number;
+    questions: Question2[];
+    options: OptionDto[];
+}
+
 addEventListener("DOMContentLoaded", async () => {
     const response = await fetch("/api/Rekrutings/DefaultQuestion");
     if (!response.ok) {
-        throw new Error(`Fout bij het toevoegen van QuestionGroup ${response.status}`);
+        throw new Error(`Fout bij het ophalen van QuestionGroup ${response.status}`);
     }
     const data: Question[] = await response.json();
-
 
     for (const question of data) {
         Form.insertAdjacentHTML("beforebegin", `
@@ -42,67 +58,57 @@ addEventListener("DOMContentLoaded", async () => {
     }
 });
 
-
-interface QuestionOptionPairDto {
-    QuestionId?: string;
-    OptionIds?: string[];
-}
-
-interface QuestionGroupDto {
-    Name: string;
-    Percentage: number;
-    Questions?: QuestionOptionPairDto[];
-}
-
-Form?.addEventListener("submit", async (event) => {
+Form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const allQuestions: QuestionOptionPairDto[] = [];
 
-    for (let i = 0; i < QuestionNumber; i++) {
-        let question = document.getElementById(`Question-${i}`) as HTMLLabelElement;
+    const questions: Question2[] = [];
+    const options: OptionDto[] = [];
+    const optionSet = new Set<string>();
 
-        const selectedOptions: string[] = [];
-        const checkboxes = document.querySelectorAll<HTMLInputElement>(`input[name="SelectedOptions"]:checked[id="option-${i}"]`);
-        const selectedOpions = Array.from(checkboxes, checkbox => checkbox.value)
-        selectedOptions.push(...selectedOpions);
+    document.querySelectorAll("[data-question-id]").forEach((questionElement) => {
+        const questionId = questionElement.getAttribute("data-question-id")!;
+        const questionText = questionElement.textContent || "";
 
-        const group: QuestionOptionPairDto = {
-            QuestionId: question.dataset.questionId?.toString(),
-            OptionIds: selectedOptions,
-        };
-        allQuestions.push(group)
-    }
-    const bodytje: QuestionGroupDto = {
-        Name: NaamQuestionGroup.value,
-        Percentage: Number(PercentageQuestionGroup.value),
-        Questions: allQuestions
-    }
+        const selectedOptionIds: string[] = [];
+        questionElement.nextElementSibling?.querySelectorAll("input[type=checkbox]:checked").forEach((checkbox) => {
+            const inputElement = checkbox as HTMLInputElement;
+            const label = inputElement.nextElementSibling as HTMLLabelElement;
+            const optionId = inputElement.value;
+            selectedOptionIds.push(optionId);
 
-    const response = await fetch("/api/Rekrutings/AddQuestionGroup", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(bodytje),
+            if (!optionSet.has(optionId)) {
+                options.push({ optionId, text: label.textContent || "" });
+                optionSet.add(optionId);
+            }
+        });
+
+        questions.push({ questionId, questionText, optionIds: selectedOptionIds });
     });
 
-    if (!response.ok) {
-        throw new Error(`Fout bij het toevoegen van QuestionGroup ${response.status}`);
+    const newQuestionGroup: QuestionGroupDto2 = {
+        name: nameInput.value,
+        percentage: Number(percentageInput.value),
+        questions,
+        options
+    };
+
+    try {
+        const response = await fetch("/api/Rekrutings/AddQuestionGroup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(newQuestionGroup),
+        });
+
+        if (!response.ok) {
+            throw new Error(`Fout bij het toevoegen van QuestionGroup: ${response.status}`);
+        }
+
+        alert("QuestionGroup succesvol toegevoegd!");
+        Form.reset();
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Er is een fout opgetreden bij het toevoegen van de QuestionGroup.");
     }
-
-    const data = await response.json();
-
-    QuestionGroups.insertAdjacentHTML("beforebegin", `
-     <div class="d-flex align-items-center border rounded p-2 gap-3 mt-3">
-        <label data-QuestionGroup-Id="1" class="fw-bold flex-grow-1">${bodytje.Name}</label>
-        <label for="GroupsPercentage" class="mb-0 small">Percentage:</label>
-        <input type="number" id="GroupsPercentage" value="${bodytje.Percentage}" class="form-control form-control-sm text-center" style="width: 70px;">
-    </div>
-    `)
-
-    const checkboxes = document.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
-    checkboxes.forEach(checkbox => checkbox.checked = false);
-    NaamQuestionGroup.value = "";
-    PercentageQuestionGroup.value = "";
 });
-

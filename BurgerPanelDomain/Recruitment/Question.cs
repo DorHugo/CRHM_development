@@ -1,15 +1,17 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace BurgerPanelDomain.Recruitment;
 
 public class Question
 {
+    
     public Question(Guid questionId, string questionText, List<Option> options, Criteria? criteria)
     {
         QuestionId = questionId;
         QuestionText = questionText;
         Options = options;
-        Criteria = criteria;
+        //Criteria = criteria;
     }
 
     public Question(string questionText, List<Option> options, Criteria? criteria)
@@ -17,7 +19,7 @@ public class Question
         QuestionId = Guid.NewGuid();
         QuestionText = questionText;
         Options = options;
-        Criteria = criteria;
+        //Criteria = criteria;
     }
 
     public Question(string questionText,List<Option> options)
@@ -32,16 +34,20 @@ public class Question
         
     }
 
-    public Question()
-    {
-    }
+
 
     [Key] [Required] public Guid QuestionId { get; set; }
 
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter the question")]
     public string QuestionText { get; set; }
 
-    public Guid? idQuestionGroup { get; set; }
-    [Required] public List<Option> Options { get; set; } = new();
-    public Criteria? Criteria { get; set; }
+    public Guid? QuestionGroupId { get; set; }
+    
+    public virtual QuestionGroup? QuestionGroup { get; set; }
+    
+    [Required]
+    [JsonPropertyName("options")]
+    public ICollection<Option> Options { get; set; } = new List<Option>();
+    
+    //public Criteria? Criteria { get; set; }
 }
