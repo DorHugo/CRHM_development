@@ -5019,3 +5019,16 @@ C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\refi
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.pdb
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.genruntimeconfig.cache
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\ref\BurgerPanelUI-MVC.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\SkiaSharp.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\runtimes\linux-arm\native\libSkiaSharp.so
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\runtimes\linux-arm\native\libSkiaSharp.so.116.0.0
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\runtimes\linux-arm64\native\libSkiaSharp.so
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\runtimes\linux-arm64\native\libSkiaSharp.so.116.0.0
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\runtimes\linux-musl-x64\native\libSkiaSharp.so
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\runtimes\linux-musl-x64\native\libSkiaSharp.so.116.0.0
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\runtimes\linux-x64\native\libSkiaSharp.so
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\runtimes\linux-x64\native\libSkiaSharp.so.116.0.0
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\runtimes\osx\native\libSkiaSharp.dylib
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\runtimes\win-arm64\native\libSkiaSharp.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\runtimes\win-x64\native\libSkiaSharp.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\runtimes\win-x86\native\libSkiaSharp.dll

@@ -1,13 +1,10 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDAL;
-using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -61,28 +58,31 @@ public class AccountController : Controller
         {
             return View(new SignupViewModel());
         }
+
         ViewBag.Recuitment = recruitment;
         return View(new SignupViewModel());
     }
+
     [HttpPost("/SignUpWithPanelLid")]
     [ValidateAntiForgeryToken]
     [AllowAnonymous]
-    public async Task<IActionResult>  SignUpWithPanelLid([FromBody] SignupViewModel signupViewModel)
+    public async Task<IActionResult> SignUpWithPanelLid([FromBody] SignupViewModel signupViewModel)
     {
         if (!ModelState.IsValid)
         {
             // Als het model niet geldig is, herlaad de view met de model-fouten.
             return View(signupViewModel);
         }
+
         return RedirectToAction("ExtraVragen");
     }
-    
+
     [AllowAnonymous]
     [Route("/extraVragen")]
-    public IActionResult  ExtraVragen()
+    public IActionResult ExtraVragen()
     {
-        var qrCode = _userManager.GenerateQrCode("test56");
-        
+        var qrCode = _userManager.GenerateQrCode("Test56");
+
         return File(qrCode, "image/png");
     }
 }

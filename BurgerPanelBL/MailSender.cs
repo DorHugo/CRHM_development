@@ -5,29 +5,22 @@ using Microsoft.Extensions.Configuration;
 
 namespace BurgerPanelBL;
 
-public class MailSender : IEmailSender
+public class MailSender(IConfiguration configuration) : IEmailSender
 {
-    private readonly IConfiguration _configuration;
-
-    public MailSender(IConfiguration configuration)
-    {
-        _configuration = configuration;
-    }
-
     public async Task SendEmailAsync(string email, string subject, string htmlMessage)
     {
-        var host = _configuration["Smtp:Host"];
-        var port = int.Parse(_configuration["Smtp:Port"] ?? "587");
-        var username = _configuration["Smtp:Username"];
-        var password = _configuration["Smtp:Password"];
-        var fromEmail = _configuration["Smtp:From"];
+        var host = configuration["Smtp:Host"];
+        var port = int.Parse(configuration["Smtp:Port"] ?? "587");
+        var username = configuration["Smtp:Username"];
+        var password = configuration["Smtp:Password"];
+        var fromEmail = configuration["Smtp:From"];
 
         if (string.IsNullOrEmpty(host))
             throw new InvalidOperationException("SMTP Host is not set in configuration");
 
         using (var message = new MailMessage())
         {
-            message.From = new MailAddress(fromEmail);
+            message.From = new MailAddress(fromEmail ?? throw new Exception("From Email is not set in configuration"));
             message.To.Add(new MailAddress(email));
             message.Subject = subject;
             message.Body = htmlMessage;
