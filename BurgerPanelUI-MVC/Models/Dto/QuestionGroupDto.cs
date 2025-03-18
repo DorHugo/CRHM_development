@@ -4,7 +4,7 @@ namespace BurgerPanelUI_MVC.Models.Dto;
 
 public class QuestionGroupDto
 {
-    public string Name { get; set; }
+    public string? Name { get; set; }
     public int Percentage { get; set; }
     public List<QuestionDto> Questions { get; set; } = new();
     public List<OptionDto> Options { get; set; } = new(); 

@@ -110,7 +110,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
 
     builder.Entity<QuestionGroup>()
         .HasOne(qg => qg.Recruitment)
-        .WithMany(qg => qg.ExtraQuestions)
+        .WithMany(qg => qg.DefaultQuestions)
         .HasForeignKey(r => r.RecruitmentId);
 
     builder.Entity<UsedQuestion>()

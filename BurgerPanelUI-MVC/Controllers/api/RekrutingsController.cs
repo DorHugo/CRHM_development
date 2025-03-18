@@ -1,14 +1,7 @@
-﻿
-
-using BurgerPanelBL;
-using BurgerPanelBL.GenericManager;
-using BurgerPanelBL.ManagerImplementations;
+﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.Recruitment;
-using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
@@ -58,22 +51,18 @@ public class RekrutingsController : Controller
     }
     
     [HttpPost("AddQuestionGroup")]
-    public async Task<IActionResult> AddQuestionGroup(QuestionGroupDto dto)
+    public async Task<IActionResult> AddQuestionGroup([FromBody] QuestionGroupDto dto)
     {
-        if (string.IsNullOrEmpty(dto.Name)) return BadRequest("hugo");
-        
         var newQuestionGroup = new QuestionGroup
         {
             Name = dto.Name,
             Percentage = dto.Percentage
         };
-        foreach (var question in dto.Questions)
+        foreach (var newUsedQuestion in dto.Questions.Select(_ => new UsedQuestion
+                 {
+                     QuestionGroupId = newQuestionGroup.QuestionGroupId,
+                 }))
         {
-            var newUsedQuestion = new UsedQuestion
-            {
-                QuestionGroup = newQuestionGroup
-            };
-            
             foreach (var option in dto.Options)
             {
                 var newUsedOption = new UsedOption
@@ -85,7 +74,6 @@ public class RekrutingsController : Controller
             }
             _usedQuestionManager.AddQuestionGroupToUsedQuestion(newUsedQuestion, newQuestionGroup);
         }
-        await _questionGroupManager.AddAsync(newQuestionGroup);
         return CreatedAtAction(nameof(AddQuestionGroup), new { id = newQuestionGroup.QuestionGroupId }, newQuestionGroup);
     }
 

@@ -19,16 +19,10 @@ interface OptionDto {
     OptionText: string;
 }
 
-interface Question2 {
-    questionId: string;
-    questionText: string;
-    optionIds: string[];
-}
-
-interface QuestionGroupDto2 {
-    Name: string;
+interface QuestionGroupDto{
+    Name: string | null;
     percentage: number;
-    questions: Question2[];
+    questions: Question[];
     options: OptionDto[];
 }
 
@@ -68,11 +62,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 Form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const Name = nameInput.value.toString(); 
+    const Name = nameInput.value
     if (!Name) {
-        alert("❌ Vul een naam in voor de QuestionGroup!");
+        alert("Vul een naam in voor de QuestionGroup!");
         return;
     }
+
+    console.log("Name Input Value:", nameInput.value);
 
     const usedQuestions: Question[] = [];
     const usedOptions: OptionDto[] = [];
@@ -80,14 +76,8 @@ Form.addEventListener("submit", async (event) => {
 
     document.querySelectorAll("[data-question-id]").forEach((questionElement) => {
         const usedQuestionId = crypto.randomUUID();
-        const questionId = questionElement.getAttribute("data-question-id")!;
         const questionText = questionElement.textContent?.trim() || "";
-
-        if (!questionId) {
-            console.warn("⚠️ Skipping element without data-question-id");
-            return;
-        }
-
+        
         const selectedOptionInfos: OptionInfo[] = [];
         const questionContainer = questionElement.nextElementSibling;
 
@@ -118,20 +108,13 @@ Form.addEventListener("submit", async (event) => {
             optionIds: selectedOptionInfos,
         });
     });
-
-    if (usedQuestions.length === 0) {
-        alert("❌ Geen vragen geselecteerd!");
-        return;
-    }
-
-    const newQuestionGroup = {
-        Name: Name, 
+    
+    const newQuestionGroupdto : QuestionGroupDto = {
+        Name: Name,
         percentage: Number(percentageInput.value),
         questions: usedQuestions,
         options: usedOptions
-    };
-
-    console.log("📌 Sending payload:", JSON.stringify(newQuestionGroup, null, 2));
+    }
 
     try {
         const response = await fetch("/api/Rekrutings/AddQuestionGroup", {
@@ -139,7 +122,7 @@ Form.addEventListener("submit", async (event) => {
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({ dto: newQuestionGroup }), 
+            body: JSON.stringify(newQuestionGroupdto)
         });
 
         if (!response.ok) {
@@ -147,10 +130,10 @@ Form.addEventListener("submit", async (event) => {
             throw new Error(`Fout bij het toevoegen van QuestionGroup: ${response.status} - ${errorText}`);
         }
 
-        alert("✅ QuestionGroup succesvol toegevoegd!");
+        alert("QuestionGroup succesvol toegevoegd!");
         Form.reset();
     } catch (error) {
-        console.error("❌ Error:", error);
+        console.error("Error:", error);
         alert("Er is een fout opgetreden bij het toevoegen van de QuestionGroup.");
     }
 });

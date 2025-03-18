@@ -149,7 +149,7 @@ public class DataSeeder
         #endregion
 
         #region Recruitments
-        Recruitment recruitment1 = new Recruitment(panel, recruitmentQuestionGroup , recruitmentQuestionGroup);
+        Recruitment recruitment1 = new Recruitment(panel, recruitmentQuestionGroup , new QuestionGroup());
         recruitment1.Draws.Add(draw);
         _context.Recruitments.Add(recruitment1);
         _context.SaveChanges();
