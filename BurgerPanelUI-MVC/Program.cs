@@ -1,16 +1,13 @@
-using Microsoft.AspNetCore.Identity;
 using BurgerPanelBL;
-using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
-using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
-using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,44 +16,42 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddHttpContextAccessor();
 
-// **Gebruik een omgevingsvariabele voor de database-connection string**
-var connectionString = Environment.GetEnvironmentVariable("DATABASE_CONNECTION_STRING") ??
-                       builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
-                       throw new InvalidOperationException("No valid connection string found!");
-
-// **Bepaal welke database wordt gebruikt (PostgreSQL of SQLite)**
+// Check whether to connect with Google database or use local one
 if (builder.Configuration.GetValue<bool>("UsePostgres"))
 {
+    var connectionString = builder.Configuration.GetConnectionString("PostgresConnection") ??
+                           throw new Exception("No or wrong connection string");
     builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseNpgsql(connectionString));
 }
 else
 {
-    builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseSqlite(connectionString));
-}  
+    var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
+                           throw new InvalidOperationException(
+                               "Connection string 'BurgerPanelDbContextConnection' not found.");
+    builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
+        optionsbuilder.UseSqlite(connectionString));
+}
 
+builder.Services.AddRazorPages();
 
+builder.Services.AddIdentity<UserClass, Roles>(options =>
+    {
+        options.SignIn.RequireConfirmedAccount = true;
+        options.User.RequireUniqueEmail = false;
+    })
+    .AddEntityFrameworkStores<BurgerPanelDbContext>()
+    .AddDefaultTokenProviders();
 
-
-// Voeg Identity toe voor de gebruikersauthenticatie
-builder.Services.AddIdentity<UserClass, IdentityRole>(options =>
-{
-    options.SignIn.RequireConfirmedAccount = true;
-    options.User.RequireUniqueEmail = false;
-})
-.AddEntityFrameworkStores<BurgerPanelDbContext>()
-.AddDefaultTokenProviders();
-
+builder.Services.AddTransient<IEmailSender, MailSender>();
 builder.Services.AddScoped<UserManager>();
+builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
 builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
 builder.Services.AddScoped<IQuestionGroupManager, QuestionGroupManager>();
 builder.Services.AddScoped<IUsedQuestionManager, UsedQuestionManager>();
 builder.Services.AddScoped<IUsedQuestionRepository, UsedQuestionRepository>();
-builder.Services.AddScoped<IOptionManager, OptionManager>();
-builder.Services.AddScoped<IOptionRepository, OptionRepository>();
-builder.Services.AddScoped<IManager<Option>, UsedQuestionManager>();
-builder.Services.AddScoped<IManager<Option>, OptionManager>();
+
 
 var app = builder.Build();
 
@@ -65,9 +60,9 @@ using (var scope = app.Services.CreateScope())
 {
     var appDbContext = scope.ServiceProvider.GetService<BurgerPanelDbContext>();
     var userManager = scope.ServiceProvider.GetService<UserManager<UserClass>>();
-    var roleManager = scope.ServiceProvider.GetService<RoleManager<IdentityRole>>();
+    var roleManager = scope.ServiceProvider.GetService<RoleManager<Roles>>();
     const bool dropDatabase = true;
-    
+
     if (dropDatabase)
         appDbContext.Database.EnsureDeleted();
 
@@ -100,6 +95,10 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
+app.MapRazorPages();
+
 app.Run();
 
-public partial class Program { }
+public partial class Program
+{
+}

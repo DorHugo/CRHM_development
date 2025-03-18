@@ -1,21 +1,37 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BurgerPanelBL;
+using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.Recruitment;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
+[Authorize]
 public class LotingController : Controller
 {
-    public LotingController()
-    {
-    }
+    private readonly IRecruitmentManager _recruitmentManager;
+    private readonly UserManager _userManager;
 
-    public ViewResult Loting()
+    public LotingController(IRecruitmentManager recruitmentManager, UserManager userManager)
     {
-        return View();
+        _recruitmentManager = recruitmentManager;
+        _userManager = userManager;
     }
-
-    public ViewResult finalSubmit()
+    //TODO further implement this
+    /*
+    public async Task<ViewResult> Loting()
     {
-        var komhier = 0;
+        if (User.Identity is { Name: not null })
+        {
+            var user = await _userManager.FindByNameWithOrganizationAsync(User.Identity.Name);
+
+            return View(user);
+        }
+    }*/
+
+    public ViewResult finalSubmit(Recruitment recruitment)
+    {
+        _recruitmentManager.SendMailsTooSelectedParticipants(recruitment);
         return View();
     }
 }
