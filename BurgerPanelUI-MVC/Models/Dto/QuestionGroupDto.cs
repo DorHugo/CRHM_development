@@ -6,11 +6,15 @@ public class QuestionGroupDto
 {
     public string Name { get; set; }
     public int Percentage { get; set; }
-    public List<Question> Questions { get; set; } = new();
+    public List<QuestionDto> Questions { get; set; } = new();
+    public List<OptionDto> Options { get; set; } = new(); 
 }
 
-public class QuestionOptionPairDto
+
+
+public class OptionDto
 {
-    public string? QuestionId { get; set; }
-    public IEnumerable<OptionsInfo> OptionIds { get; set; }
+    public Guid OptionId { get; set; }
+    public string OptionText { get; set; }
 }
+

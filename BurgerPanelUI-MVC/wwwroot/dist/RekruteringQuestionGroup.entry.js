@@ -1,16 +1,10 @@
-const c=document.getElementById("FormId"),d=document.getElementById("PercentageQuestionGroup"),l=document.getElementById("NaamQuestionGroup"),h=document.getElementById("QuestionGroups");let n=0;addEventListener("DOMContentLoaded",async()=>{var t;const s=await fetch("/api/Rekrutings/DefaultQuestion");if(!s.ok)throw new Error(`Fout bij het toevoegen van QuestionGroup ${s.status}`);const i=await s.json();for(const e of i){c.insertAdjacentHTML("beforebegin",`
-            <label id="Question-${n}" data-question-id="${e.questionId}">${e.questionText}</label>
-            <div id="${n}"></div>
-        `);for(const a of e.optionIds)(t=document.getElementById(n.toString()))==null||t.insertAdjacentHTML("beforeend",`
-                <div class="form-check">
-                    <input type="checkbox" class="form-check-input" id="option-${n}" name="SelectedOptions" value="${a.optionIds}"/>
-                    <label class="form-check-label" for="${a.optionIds}">${a.text}</label>
-                </div>
-            `);n++}});c==null||c.addEventListener("submit",async s=>{var r;s.preventDefault();const i=[];for(let o=0;o<n;o++){let p=document.getElementById(`Question-${o}`);const u=[],m=document.querySelectorAll(`input[name="SelectedOptions"]:checked[id="option-${o}"]`),b=Array.from(m,g=>g.value);u.push(...b);const f={QuestionId:(r=p.dataset.questionId)==null?void 0:r.toString(),OptionIds:u};i.push(f)}const t={Name:l.value,Percentage:Number(d.value),Questions:i},e=await fetch("/api/Rekrutings/AddQuestionGroup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(t)});if(!e.ok)throw new Error(`Fout bij het toevoegen van QuestionGroup ${e.status}`);await e.json(),h.insertAdjacentHTML("beforebegin",`
-     <div class="d-flex align-items-center border rounded p-2 gap-3 mt-3">
-        <label data-QuestionGroup-Id="1" class="fw-bold flex-grow-1">${t.Name}</label>
-        <label for="GroupsPercentage" class="mb-0 small">Percentage:</label>
-        <input type="number" id="GroupsPercentage" value="${t.Percentage}" class="form-control form-control-sm text-center" style="width: 70px;">
-    </div>
-    `),document.querySelectorAll('input[type="checkbox"]').forEach(o=>o.checked=!1),l.value="",d.value=""});
+const d=document.getElementById("FormId"),y=document.getElementById("PercentageQuestionGroup"),I=document.getElementById("NaamQuestionGroup");let n=0;document.addEventListener("DOMContentLoaded",async()=>{try{const t=await fetch("/api/Rekrutings/DefaultQuestion");if(!t.ok)throw new Error(`Fout bij het ophalen van QuestionGroup ${t.status}`);const r=await t.json();for(const o of r){d.insertAdjacentHTML("beforebegin",`
+                <label id="Question-${n}" data-question-id="${o.questionId}">${o.questionText}</label>
+                <div id="question-container-${n}" class="question-container"></div>
+            `);const s=document.getElementById(`question-container-${n}`);if(s)for(const i of o.optionIds)s.insertAdjacentHTML("beforeend",`
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="option-${n}" name="SelectedOptions" value="${i.optionIds}"/>
+                            <label class="form-check-label" for="option-${n}">${i.text}</label>
+                        </div>
+                    `);n++}}catch(t){console.error("Error loading questions:",t)}});d.addEventListener("submit",async t=>{t.preventDefault();const r=I.value.toString();if(!r){alert("❌ Vul een naam in voor de QuestionGroup!");return}const o=[],s=[],i=new Set;if(document.querySelectorAll("[data-question-id]").forEach(e=>{var f;const u=crypto.randomUUID(),b=e.getAttribute("data-question-id"),v=((f=e.textContent)==null?void 0:f.trim())||"";if(!b){console.warn("⚠️ Skipping element without data-question-id");return}const p=[],c=e.nextElementSibling;c&&c.classList.contains("question-container")&&c.querySelectorAll("input[type=checkbox]:checked").forEach(q=>{var h;const g=q,a=g.value,m=((h=g.nextElementSibling)==null?void 0:h.textContent)||"";p.push({text:m,optionIds:a}),i.has(a)||(s.push({optionId:a,OptionText:m}),i.add(a))}),o.push({questionId:u,questionText:v,optionIds:p})}),o.length===0){alert("❌ Geen vragen geselecteerd!");return}const l={Name:r,percentage:Number(y.value),questions:o,options:s};console.log("📌 Sending payload:",JSON.stringify(l,null,2));try{const e=await fetch("/api/Rekrutings/AddQuestionGroup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dto:l})});if(!e.ok){const u=await e.text();throw new Error(`Fout bij het toevoegen van QuestionGroup: ${e.status} - ${u}`)}alert("✅ QuestionGroup succesvol toegevoegd!"),d.reset()}catch(e){console.error("❌ Error:",e),alert("Er is een fout opgetreden bij het toevoegen van de QuestionGroup.")}});
 //# sourceMappingURL=RekruteringQuestionGroup.entry.js.map

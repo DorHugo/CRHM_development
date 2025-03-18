@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BurgerPanelDomain.Recruitment;
 
@@ -23,6 +24,8 @@ public class Option
 
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter an option")]
     public string OptionText { get; set; }
+    public virtual Question Question { get; set; }
     
-    public Guid? idQuestion { get; set; }
+    public Guid? QuestionId { get; set; }
+
 }

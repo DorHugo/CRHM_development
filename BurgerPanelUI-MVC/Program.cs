@@ -5,6 +5,7 @@ using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
@@ -51,8 +52,13 @@ builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
 builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
 builder.Services.AddScoped<IQuestionGroupManager, QuestionGroupManager>();
-builder.Services.AddScoped<IQuestionManager, QuestionManager>();
-builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
+builder.Services.AddScoped<IUsedQuestionManager, UsedQuestionManager>();
+builder.Services.AddScoped<IUsedQuestionRepository, UsedQuestionRepository>();
+builder.Services.AddScoped<IManager<Option>, UsedQuestionManager>();
+
+
+
+
 
 
 var app = builder.Build();

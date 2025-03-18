@@ -1,6 +1,7 @@
 ﻿
 
 using BurgerPanelBL;
+using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.DBContext_package;
@@ -9,7 +10,6 @@ using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis.Elfie.Serialization;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 [ApiController]
@@ -19,14 +19,16 @@ public class RekrutingsController : Controller
 
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly IQuestionGroupManager _questionGroupManager;
-    private readonly IQuestionManager _questionManager;
+    private readonly IUsedQuestionManager _usedQuestionManager;
+    private readonly IManager<Option> _optionManager;
    
 
-    public RekrutingsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager, IQuestionManager questionManager)
+    public RekrutingsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager, IUsedQuestionManager usedQuestionManager, IManager<Option> optionManager)
     {
         _recruitmentManager = recruitmentManager;
         _questionGroupManager = questionGroupManager;
-        _questionManager = questionManager;
+        _usedQuestionManager = usedQuestionManager;
+        _optionManager = optionManager;
     }
 
     [HttpPost("newQuestion")]
@@ -43,11 +45,11 @@ public class RekrutingsController : Controller
     public async Task<ActionResult<Question>> GetDefaultQuestion()
     {
          var defaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();
-        return Ok(defaultQuestion.Questions.Select(dq => new QuestionDto()
+        return Ok(defaultQuestion.Questions.Select(dq => new QuestionDto
         {
             QuestionId = dq.QuestionId.ToString(),
             QuestionText = dq.QuestionText,
-            OptionIds = dq.Options.Select(o => new OptionsInfo()
+            OptionIds = dq.Options.Select(o => new OptionsInfo
             {
                 OptionIds = o.OptionId.ToString(),
                 text = o.OptionText
@@ -58,28 +60,30 @@ public class RekrutingsController : Controller
     [HttpPost("AddQuestionGroup")]
     public async Task<IActionResult> AddQuestionGroup(QuestionGroupDto dto)
     {
-        if (string.IsNullOrEmpty(dto.Name)) return BadRequest("Naam is required");
+        if (string.IsNullOrEmpty(dto.Name)) return BadRequest("hugo");
         
         var newQuestionGroup = new QuestionGroup
         {
             Name = dto.Name,
+            Percentage = dto.Percentage
         };
-        
-        foreach (var questionDto in dto.Questions)
+        foreach (var question in dto.Questions)
         {
-            var newQuestion = new Question
+            var newUsedQuestion = new UsedQuestion
             {
-                QuestionText = questionDto.QuestionText,
+                QuestionGroup = newQuestionGroup
             };
             
-            foreach (var newOption in questionDto.Options.Select(optionDto => new Option
-                     {
-                         OptionText = optionDto.OptionText
-                     }))
+            foreach (var option in dto.Options)
             {
-                _questionManager.AddOptionToQuestion(newOption,newQuestion,newQuestionGroup);
+                var newUsedOption = new UsedOption
+                {
+                    OptionId = option.OptionId
+                };
+                var optionObject =  await _optionManager.GetByIdAsync(option.OptionId);
+                _usedQuestionManager.AddChosenOptionToUsedQuestion(optionObject , newUsedOption);
             }
-            _questionManager.AddToQuestionGroup(newQuestion,newQuestionGroup);
+            _usedQuestionManager.AddQuestionGroupToUsedQuestion(newUsedQuestion, newQuestionGroup);
         }
         await _questionGroupManager.AddAsync(newQuestionGroup);
         return CreatedAtAction(nameof(AddQuestionGroup), new { id = newQuestionGroup.QuestionGroupId }, newQuestionGroup);
