@@ -1,5 +1,6 @@
 ﻿using BurgerPanelBL.ManagerInterfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 
@@ -9,18 +10,26 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 public class LotingsController : Controller
 {
     private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IQuestionGroupManager _questionGroupManager;
 
-    public LotingsController(IRecruitmentManager _recruitmentManager)
+    public LotingsController(IRecruitmentManager recruitmentManager,IQuestionGroupManager questionGroupManager)
     {
-        this._recruitmentManager = _recruitmentManager;
+        _recruitmentManager = recruitmentManager;
+        _questionGroupManager = questionGroupManager;
     }
 
     [HttpGet("/GetQuestionGroups/{recruitmentId}")]
-    public IActionResult GetQuestionGroups(int recruitmentId)
+    public IActionResult GetQuestionGroups(string recruitmentId)
     {
-      /*var QuestionGroups = _recruitmentManager.GetQuestionGroupsFromRecruitentId(recruitmentId);*/
-      var questiongroups = _recruitmentManager.GetDefaultQuestionGroups();
-      
+        if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
+        {
+            return BadRequest("Ongeldige RecruitmentId.");
+        }
+      var questiongroups = _questionGroupManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
+      var AmountRecruited = 0;
+      var AmountLogedIn = 0;
+      var AmountParticapating = 0;
+
       return Ok(questiongroups);
     }
     

@@ -78,16 +78,16 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Account/ExtraVragen.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxFeHRyYVZyYWdlbi5jc2h0bWw=
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Accounts/ExtraVragen.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudHNcRXh0cmFWcmFnZW4uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Account/LoginWithCode.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbldpdGhDb2RlLmNzaHRtbA==
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Accounts/LoginWithCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudHNcTG9naW5XaXRoQ29kZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Account/SignUpPanelLid.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxTaWduVXBQYW5lbExpZC5jc2h0bWw=
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Accounts/SignUpPanelLid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudHNcU2lnblVwUGFuZWxMaWQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Home/Index.cshtml]

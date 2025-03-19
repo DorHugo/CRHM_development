@@ -5,9 +5,11 @@ namespace BurgerPanelBL.ManagerInterfaces;
 
 public interface IRecruitmentManager : IManager<Recruitment>
 {
-    public List<Code> GenerateCodes(int amount, QuestionGroup questionGroup);
+    public List<Code> GenerateCodes(int? amount, QuestionGroup questionGroup);
     public Recruitment? GetRecruitmentWithPanel(Guid userId);
     public QuestionGroup GetDefaultQuestionGroups();
     public void SendMailsTooSelectedParticipants(Recruitment recruitment);
     Recruitment GetRecruitment();
+    Recruitment GetExtraQuestionFromRecruitmentId(Guid result);
+    Recruitment GetRecruitmentFromCode(string code);
 }

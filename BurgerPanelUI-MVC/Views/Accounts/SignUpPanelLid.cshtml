@@ -1,13 +1,10 @@
-@using BurgerPanelDomain.Recruitment
-@using Microsoft.AspNetCore.Mvc.TagHelpers
-@model BurgerPanelUI_MVC.Models.SignupViewModel
+@model BurgerPanelUI_MVC.Models.Dto.LogInDto
 @{
     ViewBag.Title = "Sign Up";
     Layout = "_Layout";
-    Recruitment recruitment = ViewBag.Recuitment;
 }
 
-<h1 class="text-center">@recruitment.Panel.Topic </h1>@* CRHM solutions(naam van burger panel) apart kunnen inladen*@
+<h1 class="text-center">@Model.PanelTopic</h1>@* CRHM solutions(naam van burger panel) apart kunnen inladen*@
 <form asp-controller="Account" asp-action="SignUpWithPanelLid" method="post">
     <div class="d-flex justify-content-center align-items-center">
 
@@ -20,8 +17,8 @@
                         We horen graag jouw mening!<br>
                         Kies hieronder of je wilt meedoen:
                     </span><br>
-                    <input type="radio" name="WantsToSignup" value="true" asp-for="WantsToSignup"/> Ja<br>
-                    <input type="radio" name="WantsToSignup" value="false" asp-for="WantsToSignup"/> Nee<br>
+                    <input type="radio"/> Ja<br>
+                    <input type="radio"/> Nee<br>
                 </div>
 
             </section>
@@ -33,36 +30,31 @@
                     <div class="row">
                         <div class="col-sm">
                             <label for="voornaam">Voornaam</label>
-                            <input type="text" id="voornaam" name="voornaam" asp-for="Voornaam" class="form-control"
-                                   required>
+                            <input type="text" id="voornaam" class="form-control" required>
                         </div>
                         <div class="col-sm">
                             <label for="achternaam">Achternaam</label>
-                            <input type="text" id="achternaam" name="achternaam" asp-for="Achternaam"
-                                   class="form-control" required>
+                            <input type="text" id="achternaam" class="form-control" required>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm">
                             <label for="email">E-mail:</label>
-                            <input type="email" id="email" name="email" asp-for="Email" class="form-control" required>
+                            <input type="email" id="email" class="form-control" required>
                         </div>
                         <div class="col-sm">
                             <label for="geboortedatum">Geboortedatum</label>
-                            <input type="date" id="geboortedatum" name="geboortedatum" asp-for="BirthDate"
-                                   class="form-control" required>
+                            <input type="date" id="geboortedatum" class="form-control" required>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm">
                             <label for="geslacht">Geslacht</label>
-                            <input type="text" id="geslacht" name="geslacht" value="Man" asp-for="Gender"
-                                   class="form-control" readonly>
+                            <input type="text" id="geslacht" class="form-control" readonly>
                         </div>
                         <div class="col-sm">
                             <label for="gemeente">Gemeente</label>
-                            <input type="text" id="gemeente" name="gemeente" value="Amsterdam" asp-for="City"
-                                   class="form-control" readonly>
+                            <input type="text" id="gemeente" value="@Model.Gemeente" class="form-control" readonly>
                         </div>
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-﻿﻿using BurgerPanelDomain.Organization;
+﻿using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
@@ -12,7 +12,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public BurgerPanelDbContext(DbContextOptions options) : base(options)
     {
     }
-    
+
     public DbSet<OrganizationClass> Organizations { get; set; }
     public DbSet<UserClass> Users { get; set; }
     public DbSet<Roles> Roles { get; set; }
@@ -27,6 +27,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public DbSet<PanelParticipant> PanelParticipants { get; set; }
 
     public DbSet<Option> Options { get; set; }
+
     public bool CreateDatabase(bool dropDatabase = false)
     {
         if (dropDatabase)
@@ -36,107 +37,114 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     }
 
     protected override void OnModelCreating(ModelBuilder builder)
-{
-    base.OnModelCreating(builder);
-
-    // Configureer PanelClass
-    builder.Entity<PanelClass>(entity =>
     {
-        // Primary key
-        entity.HasKey(p => p.PanelId);
+        base.OnModelCreating(builder);
 
-        // Relatie tussen PanelClass en Phase (CurrentPhase)
-        entity.HasOne(p => p.CurrentPhase)
-              .WithMany() // Geen inverse navigatie
-              .HasForeignKey("CurrentPhaseId") // Foreign key property
-              .OnDelete(DeleteBehavior.Restrict) // Voorkom cascade delete
-              .IsRequired(false); // Maak de relatie optioneel
+        // Configureer PanelClass
+        builder.Entity<PanelClass>(entity =>
+        {
+            // Primary key
+            entity.HasKey(p => p.PanelId);
 
-        // Relatie tussen PanelClass en Phase (Phases)
-        entity.HasMany(p => p.Phases)
-              .WithOne() // Geen inverse navigatie
-              .HasForeignKey("PanelId") // Foreign key property
-              .OnDelete(DeleteBehavior.Cascade); // Cascade delete voor Phases
-    });
+            // Relatie tussen PanelClass en Phase (CurrentPhase)
+            entity.HasOne(p => p.CurrentPhase)
+                .WithMany() // Geen inverse navigatie
+                .HasForeignKey("CurrentPhaseId") // Foreign key property
+                .OnDelete(DeleteBehavior.Restrict) // Voorkom cascade delete
+                .IsRequired(false); // Maak de relatie optioneel
 
-    // Configureer Phase
-    builder.Entity<Phase>(entity =>
-    {
-        // Primary key
-        entity.HasKey(ph => ph.PhaseId);
+            // Relatie tussen PanelClass en Phase (Phases)
+            entity.HasMany(p => p.Phases)
+                .WithOne() // Geen inverse navigatie
+                .HasForeignKey("PanelId") // Foreign key property
+                .OnDelete(DeleteBehavior.Cascade); // Cascade delete voor Phases
+        });
 
-        // Relatie tussen Phase en PanelClass
-        entity.HasOne<PanelClass>() // Geen inverse navigatie
-              .WithMany(p => p.Phases)
-              .HasForeignKey("PanelId") // Foreign key property
-              .OnDelete(DeleteBehavior.Cascade); // Cascade delete voor Phases
-    });
+        // Configureer Phase
+        builder.Entity<Phase>(entity =>
+        {
+            // Primary key
+            entity.HasKey(ph => ph.PhaseId);
 
-    builder.Entity<OrganizationUser>().Property<Guid>("fkOrganizationId");
-    builder.Entity<OrganizationUser>().Property<string>("fkUserId");
+            // Relatie tussen Phase en PanelClass
+            entity.HasOne<PanelClass>() // Geen inverse navigatie
+                .WithMany(p => p.Phases)
+                .HasForeignKey("PanelId") // Foreign key property
+                .OnDelete(DeleteBehavior.Cascade); // Cascade delete voor Phases
+        });
 
-    builder.Entity<PanelParticipant>()
-        .HasKey("UserId", "PanelId");
+        builder.Entity<OrganizationUser>().Property<Guid>("fkOrganizationId");
+        builder.Entity<OrganizationUser>().Property<string>("fkUserId");
 
-    builder.Entity<PanelParticipant>()
-        .Property(pp => pp.IsAnonymous)
-        .IsRequired();
+        builder.Entity<PanelParticipant>()
+            .HasKey("UserId", "PanelId");
 
-    builder.Entity<OrganizationUser>().HasKey("fkOrganizationId", "fkUserId");
+        builder.Entity<PanelParticipant>()
+            .Property(pp => pp.IsAnonymous)
+            .IsRequired();
 
-    builder.Entity<OrganizationUser>()
-        .HasOne(ou => ou.Organization)
-        .WithMany(o => o.OrganizationUsers)
-        .HasForeignKey("fkOrganizationId");
+        builder.Entity<OrganizationUser>().HasKey("fkOrganizationId", "fkUserId");
 
-    builder.Entity<OrganizationUser>()
-        .HasOne(ou => ou.User)
-        .WithOne(u => u.Organization)
-        .HasForeignKey<OrganizationUser>("fkUserId");
+        builder.Entity<OrganizationUser>()
+            .HasOne(ou => ou.Organization)
+            .WithMany(o => o.OrganizationUsers)
+            .HasForeignKey("fkOrganizationId");
 
-    builder.Entity<Roles>()
-        .HasDiscriminator<string>("RoleType")
-        .HasValue<AdminRole>("Admin")
-        .HasValue<BurgerRole>("Burger")
-        .HasValue<PanelLidRole>("PanelLid")
-        .HasValue<OrganisatieRole>("Organisatie");
+        builder.Entity<OrganizationUser>()
+            .HasOne(ou => ou.User)
+            .WithOne(u => u.Organization)
+            .HasForeignKey<OrganizationUser>("fkUserId");
 
-    builder.Entity<UserClass>()
-        .HasOne(u => u.Roles)
-        .WithMany()
-        .HasForeignKey("RoleId");
-    
-    builder.Entity<PanelLidRole>().HasIndex(p => p.UniqueCode).IsUnique();
+        builder.Entity<Roles>()
+            .HasDiscriminator<string>("RoleType")
+            .HasValue<AdminRole>("Admin")
+            .HasValue<BurgerRole>("Burger")
+            .HasValue<PanelLidRole>("PanelLid")
+            .HasValue<OrganisatieRole>("Organisatie");
 
-    builder.Entity<QuestionGroup>()
-        .HasOne(qg => qg.Recruitment)
-        .WithMany(qg => qg.DefaultQuestions)
-        .HasForeignKey(r => r.RecruitmentId);
+        builder.Entity<UserClass>()
+            .HasOne(u => u.Roles)
+            .WithMany()
+            .HasForeignKey("RoleId");
 
-    builder.Entity<UsedQuestion>()
-        .HasOne(uq => uq.QuestionGroup)
-        .WithMany()
-        .HasForeignKey(uq => uq.QuestionGroupId);
-    
-    builder.Entity<UsedOption>()
-        .HasOne(uq => uq.Option)
-        .WithMany()
-        .HasForeignKey(uq => uq.OptionId);
-    
-    builder.Entity<Question>()
-        .HasOne(q => q.QuestionGroup)
-        .WithMany(qg => qg.Questions)
-        .HasForeignKey(q => q.QuestionGroupId);
-    
-    builder.Entity<Option>()
-        .HasOne(q => q.Question)
-        .WithMany(op => op.Options)
-        .HasForeignKey(q => q.QuestionId);
+        builder.Entity<PanelLidRole>().HasIndex(p => p.UniqueCode).IsUnique();
 
-    builder.Entity<QuestionGroup>()
-        .HasOne(qg => qg.Recruitment) // QuestionGroup heeft een optionele Recruitment
-        .WithMany(r => r.DefaultQuestions) // Recruitment heeft meerdere QuestionGroups
-        .HasForeignKey(qg => qg.RecruitmentId); // Foreign key is RecruitmentId
+        builder.Entity<QuestionGroup>()
+            .HasOne(qg => qg.Recruitment)
+            .WithMany(qg => qg.DefaultQuestions)
+            .HasForeignKey(r => r.RecruitmentId);
 
-}
+        builder.Entity<UsedQuestion>()
+            .HasOne(uq => uq.QuestionGroup)
+            .WithMany()
+            .HasForeignKey(uq => uq.QuestionGroupId);
+
+        builder.Entity<UsedOption>()
+            .HasOne(uq => uq.Option)
+            .WithMany()
+            .HasForeignKey(uq => uq.OptionId);
+
+        builder.Entity<Question>()
+            .HasOne(q => q.QuestionGroup)
+            .WithMany(qg => qg.Questions)
+            .HasForeignKey(q => q.QuestionGroupId);
+
+        builder.Entity<Option>()
+            .HasOne(q => q.Question)
+            .WithMany(op => op.Options)
+            .HasForeignKey(q => q.QuestionId);
+
+        builder.Entity<QuestionGroup>()
+            .HasOne(qg => qg.Recruitment)
+            .WithMany(r => r.DefaultQuestions)
+            .HasForeignKey(qg => qg.RecruitmentId);
+        
+        builder.Entity<Code>()
+            .HasKey(c => c.Value);
+        
+        builder.Entity<Code>()
+            .HasOne(c => c.Group)
+            .WithMany(g => g.Codes);
+
+    }
 }

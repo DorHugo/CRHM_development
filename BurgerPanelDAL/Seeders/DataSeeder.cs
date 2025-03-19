@@ -111,7 +111,8 @@ public class DataSeeder
         recruitmentQuestionGroup.Add(new QuestionGroup
         {
             Questions = defaultQuestions,
-            Codes = null
+            Codes = new (),
+            isLotingGroup = false
         });
         
         #endregion

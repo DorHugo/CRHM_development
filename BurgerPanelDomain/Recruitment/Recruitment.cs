@@ -33,7 +33,7 @@ public class Recruitment
     [Key] [Required] public Guid RecruitmentId { get; set; }
     [Required] public PanelClass Panel { get; set; }
     public string? Gemeente { get; set; }
-    public int? SizeOfRecruitment {get; set;}
+    public int SizeOfRecruitment {get; set;}
     public List<QuestionGroup> DefaultQuestions { get; set; }
     public QuestionGroup ExtraQuestions { get; set; }
     public List<Draw> Draws { get; set; }

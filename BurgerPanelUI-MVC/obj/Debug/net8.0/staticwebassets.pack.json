@@ -1,6 +1,14 @@
 {
   "Files": [
     {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js",
+      "PackagePath": "staticwebassets\\dist\\LoginWithCode.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\LoginWithCode.entry.js.map"
+    },
+    {
       "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js",
       "PackagePath": "staticwebassets\\dist\\RekruteringIndex.entry.js"
     },

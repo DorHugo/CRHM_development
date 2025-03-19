@@ -17,15 +17,19 @@ public class RekrutingsController : Controller
     private readonly IUsedQuestionManager _usedQuestionManager;
     private readonly IManager<Option> _optionManager;
     private readonly IQuestionManager _questionManager;
-   
+    private readonly ICodeManager _codeManager;
 
-    public RekrutingsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager, IUsedQuestionManager usedQuestionManager, IManager<Option> optionManager, IQuestionManager questionManager)
+
+    public RekrutingsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager,
+        IUsedQuestionManager usedQuestionManager, IManager<Option> optionManager, IQuestionManager questionManager,
+        ICodeManager codeManager)
     {
         _recruitmentManager = recruitmentManager;
         _questionGroupManager = questionGroupManager;
         _usedQuestionManager = usedQuestionManager;
         _optionManager = optionManager;
         _questionManager = questionManager;
+        _codeManager = codeManager;
     }
 
     
@@ -50,10 +54,16 @@ public class RekrutingsController : Controller
     [HttpPost("AddQuestionGroup/{RecruitmentId}")]
     public async Task<IActionResult> AddQuestionGroup([FromBody] QuestionGroupDto dto,string RecruitmentId)
     {
+        if (!Guid.TryParse(RecruitmentId, out Guid recruitmentGuid))
+        {
+            return BadRequest("Ongeldige RecruitmentId.");
+        }
         var newQuestionGroup = new QuestionGroup
         {
             Name = dto.Name,
             Percentage = dto.Percentage,
+            isLotingGroup = true,
+            RecruitmentId = recruitmentGuid
         };
         foreach (var newUsedQuestion in dto.Questions.Select(_ => new UsedQuestion
                  {
@@ -72,7 +82,7 @@ public class RekrutingsController : Controller
 
             _usedQuestionManager.AddQuestionGroupToUsedQuestion(newUsedQuestion, newQuestionGroup);
         }
-
+        
         return CreatedAtAction(nameof(AddQuestionGroup), new { id = newQuestionGroup.QuestionGroupId }, newQuestionGroup);
     }
     
@@ -84,7 +94,8 @@ public class RekrutingsController : Controller
         
         var ExtraQuestion = new QuestionGroup()
         {
-            Name = "ExtraQuestions"
+            Name = "ExtraQuestions",
+            isLotingGroup = false
         };
         foreach (var questionDto in dto)
         {
@@ -125,6 +136,22 @@ public class RekrutingsController : Controller
         var recruitment = _recruitmentManager.GetRecruitmentWithPanel(recruitmentGuid);
         recruitment.SizeOfRecruitment = dto.SizeOfRecruitment;
         recruitment.Gemeente = dto.Gemeente;
+
+        foreach (var VARIABLE in recruitment.DefaultQuestions)
+        {
+            if (VARIABLE.isLotingGroup)
+            {
+                var amount = recruitment.SizeOfRecruitment * (VARIABLE.Percentage / 100.0);
+                int? finalAmount = (int)Math.Round(amount);
+                var code = _recruitmentManager.GenerateCodes(finalAmount,VARIABLE);
+                foreach (var code1 in code)
+                {
+                    await _codeManager.AddAsync(code1);
+
+                }
+            }
+        }
+
         await _recruitmentManager.ChangeAsync(recruitment);
         
         return Ok();

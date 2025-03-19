@@ -5,4 +5,6 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 
 public interface IQuestionGroupRepository : IRepository<QuestionGroup>
 {
+    IEnumerable<QuestionGroup> ReadQuestionGroupsByRecruitmentId(Guid recruitmentId);
+    QuestionGroup ReadQuestionGroupsByCode(string code);
 }

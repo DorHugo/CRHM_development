@@ -10,4 +10,14 @@ public class QuestionGroupManager : BaseManager<QuestionGroup, IQuestionGroupRep
     public QuestionGroupManager(IQuestionGroupRepository repository) : base(repository)
     {
     }
+
+    public IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentId)
+    {
+        return Repository.ReadQuestionGroupsByRecruitmentId(recruitmentId);
+    }
+
+    public QuestionGroup GetQuestionGroupsByCode(string code)
+    {
+        return Repository.ReadQuestionGroupsByCode(code);
+    }
 }
