@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("newQuestionBtn")?.addEventListener("click", addQuestion);
 });
 
+//TODO : ZORGEN DAT JE OPTION KUNT VERWIJDEREN EN VRAGEN KUNT VERWIJDEREN
 
 async function addQuestion() {
     const newQuestion: question = {

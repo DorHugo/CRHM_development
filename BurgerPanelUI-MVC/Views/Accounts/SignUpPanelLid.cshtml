@@ -5,7 +5,7 @@
 }
 
 <h1 class="text-center">@Model.PanelTopic</h1>@* CRHM solutions(naam van burger panel) apart kunnen inladen*@
-<form asp-controller="Account" asp-action="SignUpWithPanelLid" method="post">
+<form id="formId">
     <div class="d-flex justify-content-center align-items-center">
 
         <div class="container" style="max-width: 1000px;">
@@ -17,8 +17,8 @@
                         We horen graag jouw mening!<br>
                         Kies hieronder of je wilt meedoen:
                     </span><br>
-                    <input type="radio"/> Ja<br>
-                    <input type="radio"/> Nee<br>
+                    <input type="radio" name="Ja/nee" id="ja"/> Ja<br>
+                    <input type="radio" name="Ja/nee"/> Nee<br>
                 </div>
 
             </section>
@@ -64,3 +64,7 @@
     </div>
 </form>
 
+@section Scripts
+{
+    <script src="~/dist/SignUpPanelLid.entry.js" type="module"></script>
+}

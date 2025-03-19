@@ -26,6 +26,8 @@ public class AccountsController : Controller
     [HttpPost("LoginWithCode/{code}")]
     public async Task<IActionResult> LoginWithCodeAsync(string code)
     {
+        //TODO : EERSTE CHECK VOOR ALS ZE NIET AL ZIJN AANGEMELD
+
         var recruitment = _recruitmentManager.GetRecruitmentFromCode(code);
 
         if (recruitment == null)
@@ -41,9 +43,12 @@ public class AccountsController : Controller
     [HttpGet("SignUpPanelLid")]
     public ViewResult SignUpPanelLid(string code)
     {
+        //TODO : ZORGEN DAT JE HET GESLACHT KAN MEEGEVEN VAN HUN QUESTION GROUP
+
         var g = _recruitmentManager.GetRecruitmentFromCode(code);
         var login = new LogInDto()
         {
+            recruitmentId = g.RecruitmentId.ToString(),
             Gemeente = g.Gemeente,
             PanelTopic = g.Panel.Topic,
         };
@@ -59,6 +64,8 @@ public class AccountsController : Controller
     [HttpGet("GetExtraQuestions/{recruitmentId}")]
     public async Task<IActionResult> GetExtraQuestions(string recruitmentId)
     {
+        //TODO : extra question pakken en inladen
+
         if (Guid.TryParse(recruitmentId, out Guid guid))
         {
             return BadRequest();
@@ -69,6 +76,20 @@ public class AccountsController : Controller
         return Ok();
         
     }
+    
+    [HttpPost("AanmakenUser")]
+    public async Task<IActionResult> AanmakenUser(GegevensDto dto)
+    {
+        if(!ModelState.IsValid)
+            return BadRequest("Model is not valid");
+        
+       //TODO : CODE UPDATE DAT ER IS INGELOGD EN AANDUIDEN OF ZE GAAN MEEDOEN AAN DE BURGERPANEL JA OF NEE
+       //TODO : ALS ZE MEEDOEN EEN ACCOUNT AANMAKEN EN ZE LINKEN AAN HUN EXTRA VRAGEN ANTWOORDEN EN HUN UNIEKE CODE
+       
+        return Ok();
+        
+    }
+    
     [Route("/extraVragen")]
     public IActionResult ExtraVragen()
     {
@@ -76,4 +97,6 @@ public class AccountsController : Controller
 
         return File(qrCode, "image/png");
     }
+
+    
 }

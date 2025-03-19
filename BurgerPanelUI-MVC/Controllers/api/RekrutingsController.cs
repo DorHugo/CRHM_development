@@ -151,6 +151,9 @@ public class RekrutingsController : Controller
                 }
             }
         }
+        
+        //TODO : EEN VIEW TOEVOEGEN ZODAT JE EEN TABEL KRIJGT MET AL DE CODES OM HET GEMAKKLIJKER TE MAKEN
+
 
         await _recruitmentManager.ChangeAsync(recruitment);
         

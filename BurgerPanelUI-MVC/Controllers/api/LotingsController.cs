@@ -17,6 +17,9 @@ public class LotingsController : Controller
         _recruitmentManager = recruitmentManager;
         _questionGroupManager = questionGroupManager;
     }
+    
+    //TODO : ALL DE IMPLEMTATIE VOOR HET INLADEN ENZO VAN VRAGEN
+
 
     [HttpGet("/GetQuestionGroups/{recruitmentId}")]
     public IActionResult GetQuestionGroups(string recruitmentId)

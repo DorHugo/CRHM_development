@@ -1,0 +1,2 @@
+const a=document.getElementById("ja"),n=document.getElementById("voornaam"),o=document.getElementById("achternaam"),m=document.getElementById("email"),c=document.getElementById("geboortedatum"),d=document.getElementById("formId");d.addEventListener("submit",async e=>{e.preventDefault();const t={Meedoen:a.checked,Voornaam:n.value,Achternaam:o.value,Email:m.value,Geboortedatum:c.value};await fetch("/api/Accounts/AanmakenUser",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(t)})});
+//# sourceMappingURL=SignUpPanelLid.entry.js.map

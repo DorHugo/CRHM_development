@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using BurgerPanelBL;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers;
@@ -7,17 +8,14 @@ namespace BurgerPanelUI_MVC.Controllers;
 [Authorize]
 public class AccountController : Controller
 {
-    public AccountController()
-    {
-    }
-    
-    public ViewResult LoginWithCode()
-    {
-        return View();
-    }
-    
- 
+    private UserManager _userManager;
 
+    public AccountController(UserManager userManager)
+    {
+        _userManager = userManager;
+
+    }
+    
 
     
 }

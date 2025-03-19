@@ -28,6 +28,9 @@ interface QuestionGroupDto {
     options: OptionDto[];
 }
 
+//TODO : CHECKEN OP PERCENTAGE ZODAT HET ALTIJD OP 100 UITKOMT EN NIET MEER DAN 100 KAN ZIJN
+
+
 document.addEventListener("DOMContentLoaded", async () => {
     try {
         const response = await fetch("/api/Rekrutings/DefaultQuestion");
@@ -47,7 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 for (const option of question.optionIds) {
                     questionContainer.insertAdjacentHTML("beforeend", `
                         <div class="form-check">
-                            <input type="checkbox" class="form-check-input" id="option-${QuestionNumber}" name="SelectedOptions" value="${option.optionIds}"/>
+                            <input type="radio" class="form-check-input" id="option-${QuestionNumber}" name="SelectedOptions-${QuestionNumber}" value="${option.optionIds}"/>
                             <label class="form-check-label" for="option-${QuestionNumber}">${option.text}</label>
                         </div>
                     `);
@@ -84,8 +87,8 @@ Form.addEventListener("submit", async (event) => {
         const questionContainer = questionElement.nextElementSibling;
 
         if (questionContainer && questionContainer.classList.contains("question-container")) {
-            questionContainer.querySelectorAll("input[type=checkbox]:checked").forEach((checkbox) => {
-                const inputElement = checkbox as HTMLInputElement;
+            questionContainer.querySelectorAll("input[type=radio]:checked").forEach((radio) => {
+                const inputElement = radio as HTMLInputElement;
                 const optionId = inputElement.value;
                 const optionText = inputElement.nextElementSibling?.textContent || "";
 
@@ -130,9 +133,9 @@ Form.addEventListener("submit", async (event) => {
         const errorText = await response.text();
         throw new Error(`Fout bij het toevoegen van QuestionGroup: ${response.status} - ${errorText}`);
     }
-        
+
     const data = await response.json();
-    
+
     QuestionGroups.insertAdjacentHTML("beforebegin", `
      <div class="d-flex align-items-center border rounded p-2 gap-3 mt-3">
         <label data-QuestionGroup-Id="1" class="fw-bold flex-grow-1">${newQuestionGroupdto.Name}</label>
@@ -141,13 +144,12 @@ Form.addEventListener("submit", async (event) => {
     </div>
     `)
 
-    const checkboxes = document.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
-    checkboxes.forEach(checkbox => checkbox.checked = false);
+    const radios = document.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+    radios.forEach(radio => radio.checked = false);
     nameInput.value = "";
     percentageInput.value = "";
 
     Form.reset();
-
 });
 
 

@@ -25,6 +25,14 @@
       "PackagePath": "staticwebassets\\dist\\RekruteringQuestionGroup.entry.js.map"
     },
     {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js",
+      "PackagePath": "staticwebassets\\dist\\SignUpPanelLid.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\SignUpPanelLid.entry.js.map"
+    },
+    {
       "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",
       "PackagePath": "staticwebassets\\dist\\bootstrap-icons.woff"
     },

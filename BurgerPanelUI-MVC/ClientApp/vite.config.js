@@ -18,7 +18,8 @@ export default defineConfig({
                 validation: resolve(__dirname, 'src/ts/validation.ts'),
                 RekruteringIndex: resolve(__dirname, 'src/ts/Rekrutering/Index.ts'),
                 RekruteringQuestionGroup:resolve(__dirname, 'src/ts/Rekrutering/QuestionGroup.ts'),
-                LoginWithCode:resolve(__dirname, 'src/ts/Loting/LoginWithCode.ts')
+                LoginWithCode:resolve(__dirname, 'src/ts/SignUp/LoginWithCode.ts'),
+                SignUpPanelLid:resolve(__dirname, 'src/ts/SignUp/SignUpPanelLid.ts')
             },
             output: {
                 entryFileNames: '[name].entry.js',

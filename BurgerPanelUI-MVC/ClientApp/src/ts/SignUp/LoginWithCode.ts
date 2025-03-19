@@ -4,9 +4,7 @@ const codeInput = document.getElementById("codeId") as HTMLInputElement;
 interface LogInDto {
     gemeente?: string;
     geslacht?: string;
-    email?: string;
-    firstName?: string;
-    lastName?: string;
+    recruitmentId?: string;
 }
 
 SignUpForm.addEventListener("submit", async (e)=> {

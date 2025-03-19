@@ -5,6 +5,9 @@ interface Groupies{
     AantalNodig:number,
 }
 
+//TODO : AL DE QUESTIONGROUPS INLADEN 
+//TODO : TERUG KUNNEN LOTEN OP EXTRA VRAGEN CRITERIA
+
 
 
 async function main() {
