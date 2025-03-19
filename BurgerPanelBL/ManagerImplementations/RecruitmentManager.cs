@@ -1,6 +1,7 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
+using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using Microsoft.AspNetCore.Identity.UI.Services;
 
@@ -38,7 +39,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         return codes;
     }
 
-    public Recruitment? GetRecruitmentWithPanel(string userId)
+    public Recruitment? GetRecruitmentWithPanel(Guid userId)
     {
         return Repository.ReadRecruitmentWithPanel(userId);
     }
@@ -55,5 +56,10 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
                 _emailSender.SendEmailAsync(participant.User.Email,
                     $"You have been selected too participate in the panel about {recruitment.Panel.Topic}!",
                     "Congratulations, you will get more details in 1 - 2 weeks. If you are not available, please contact the organisator of this panel.");
+    }
+
+    public Recruitment GetRecruitment()
+    {
+        return Repository.ReadRecruitment();
     }
 }

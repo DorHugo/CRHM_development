@@ -7,7 +7,7 @@ namespace BurgerPanelBL.ManagerImplementations;
 
 public class QuestionManager : BaseManager<Question, IQuestionRepository>, IQuestionManager
 {
-    protected QuestionManager(IQuestionRepository repository) : base(repository)
+    public QuestionManager(IQuestionRepository repository) : base(repository)
     {
     }
 }

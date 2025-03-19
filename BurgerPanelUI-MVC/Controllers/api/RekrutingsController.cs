@@ -1,8 +1,10 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.VisualBasic;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 [ApiController]
@@ -14,35 +16,30 @@ public class RekrutingsController : Controller
     private readonly IQuestionGroupManager _questionGroupManager;
     private readonly IUsedQuestionManager _usedQuestionManager;
     private readonly IManager<Option> _optionManager;
+    private readonly IQuestionManager _questionManager;
    
 
-    public RekrutingsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager, IUsedQuestionManager usedQuestionManager, IManager<Option> optionManager)
+    public RekrutingsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager, IUsedQuestionManager usedQuestionManager, IManager<Option> optionManager, IQuestionManager questionManager)
     {
         _recruitmentManager = recruitmentManager;
         _questionGroupManager = questionGroupManager;
         _usedQuestionManager = usedQuestionManager;
         _optionManager = optionManager;
+        _questionManager = questionManager;
     }
 
-    [HttpPost("newQuestion")]
-    public ActionResult<Question> newQuestion(List<QuestionDto>? questions)
-    {
-        if (questions == null)
-        {
-            return BadRequest();
-        }
-        return Ok();
-    }
+    
+
 
     [HttpGet("DefaultQuestion")]
     public async Task<ActionResult<Question>> GetDefaultQuestion()
     {
          var defaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();
-        return Ok(defaultQuestion.Questions.Select(dq => new QuestionDto
+        return Ok(defaultQuestion.Questions.Select(dq => new QuestionDto()
         {
             QuestionId = dq.QuestionId.ToString(),
             QuestionText = dq.QuestionText,
-            OptionIds = dq.Options.Select(o => new OptionsInfo
+            OptionIds = dq.Options.Select(o => new OptionsInfo()
             {
                 OptionIds = o.OptionId.ToString(),
                 text = o.OptionText
@@ -50,13 +47,13 @@ public class RekrutingsController : Controller
         }));
     }
     
-    [HttpPost("AddQuestionGroup")]
-    public async Task<IActionResult> AddQuestionGroup([FromBody] QuestionGroupDto dto)
+    [HttpPost("AddQuestionGroup/{RecruitmentId}")]
+    public async Task<IActionResult> AddQuestionGroup([FromBody] QuestionGroupDto dto,string RecruitmentId)
     {
         var newQuestionGroup = new QuestionGroup
         {
             Name = dto.Name,
-            Percentage = dto.Percentage
+            Percentage = dto.Percentage,
         };
         foreach (var newUsedQuestion in dto.Questions.Select(_ => new UsedQuestion
                  {
@@ -69,12 +66,67 @@ public class RekrutingsController : Controller
                 {
                     OptionId = option.OptionId
                 };
-                var optionObject =  await _optionManager.GetByIdAsync(option.OptionId);
-                _usedQuestionManager.AddChosenOptionToUsedQuestion(optionObject , newUsedOption);
+                var optionObject = await _optionManager.GetByIdAsync(option.OptionId);
+                _usedQuestionManager.AddChosenOptionToUsedQuestion(optionObject, newUsedOption);
             }
+
             _usedQuestionManager.AddQuestionGroupToUsedQuestion(newUsedQuestion, newQuestionGroup);
         }
+
         return CreatedAtAction(nameof(AddQuestionGroup), new { id = newQuestionGroup.QuestionGroupId }, newQuestionGroup);
     }
-
+    
+    [HttpPost("AddExtraQuestions/{RecruitmentId}")]
+    public async Task<ActionResult<Question>> AddExtraQuestions(List<ExtraQuestionDto> dto,string RecruitmentId)
+    {
+        if(!ModelState.IsValid)
+            return BadRequest();
+        
+        var ExtraQuestion = new QuestionGroup()
+        {
+            Name = "ExtraQuestions"
+        };
+        foreach (var questionDto in dto)
+        {
+            var question = new Question()
+            {
+                QuestionText = questionDto.Text,
+            };
+            foreach (var optionsDto in questionDto.Options)
+            {
+                var option = new Option()
+                {
+                    OptionText = optionsDto.Text
+                };
+                question.Options.Add(option);
+            }
+            await _questionManager.AddAsync(question);
+            ExtraQuestion.Questions.Add(question);
+        }
+        if (!Guid.TryParse(RecruitmentId, out Guid recruitmentGuid))
+        {
+            return BadRequest("Invalid GUID format.");
+        }
+        ExtraQuestion.RecruitmentId = recruitmentGuid;
+        await _questionGroupManager.AddAsync(ExtraQuestion);
+        
+        return Created();
+    }
+    
+    [HttpPost("finishRekruitment/{RecruitmentId}")]
+    public async Task<ActionResult<Question>> finishRekruitment(RekrutingDto dto,string RecruitmentId)
+    {
+        if(!ModelState.IsValid)
+            return BadRequest();
+        if (!Guid.TryParse(RecruitmentId, out Guid recruitmentGuid))
+        {
+            return BadRequest("Invalid GUID format.");
+        }
+        var recruitment = _recruitmentManager.GetRecruitmentWithPanel(recruitmentGuid);
+        recruitment.SizeOfRecruitment = dto.SizeOfRecruitment;
+        recruitment.Gemeente = dto.Gemeente;
+        await _recruitmentManager.ChangeAsync(recruitment);
+        
+        return Ok();
+    }
 }

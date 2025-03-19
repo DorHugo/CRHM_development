@@ -12,6 +12,7 @@
 
     <ItemGroup>
       <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.0" />
+      <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.13" />
       <PackageReference Include="QRCoder" Version="1.6.0" />
         <PackageReference Include="SkiaSharp" Version="3.116.1"/>
         <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="3.116.1"/>

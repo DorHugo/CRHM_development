@@ -7,6 +7,8 @@ public class Recruitment
 {
     public Recruitment()
     {
+        RecruitmentId = Guid.NewGuid();
+        DefaultQuestions = new ();
     }
 
     public Recruitment(Guid recruitmentId, PanelClass panel, List<QuestionGroup> defaultQuestions,

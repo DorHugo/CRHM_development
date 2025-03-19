@@ -33,7 +33,8 @@ public class UserSeeder
         var organisatieRole = new OrganisatieRole();
         result = await _roleManager.CreateAsync(organisatieRole);
         if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
-
+        
+        
         #endregion
 
 
@@ -60,6 +61,7 @@ public class UserSeeder
         {
             throw new Exception(result.Errors.First().Description);
         }
+        
 
         #endregion
     }

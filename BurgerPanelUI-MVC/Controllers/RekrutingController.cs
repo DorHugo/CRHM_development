@@ -1,28 +1,25 @@
 ﻿using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelUI_MVC.Controllers;
-using Microsoft.AspNetCore.Authorization;
+using BurgerPanelDomain.Recruitment;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Views.Rekruting;
 
 public class RekrutingController : Controller
 {
-    private readonly ILogger<HomeController> _logger;
     private readonly IRecruitmentManager _recruitmentManager;
+    
 
-    public RekrutingController(ILogger<HomeController> logger,
-        IRecruitmentManager recruitmentManager)
+    public RekrutingController(IRecruitmentManager recruitmentManager, IPanelManager panelManager)
     {
-        _logger = logger;
         _recruitmentManager = recruitmentManager;
     }
 
-    [HttpGet("/Rekruting")]
-    [AllowAnonymous]
-    public IActionResult Rekruting()
+    public async Task<IActionResult> Rekruting()
     {
-        var DefaultQuestions = _recruitmentManager.GetDefaultQuestionGroups();
-        return View(DefaultQuestions);
+        
+        var recruitment = _recruitmentManager.GetRecruitment();
+        
+        return View(recruitment);
     }
 
     

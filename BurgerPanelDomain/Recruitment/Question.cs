@@ -31,7 +31,7 @@ public class Question
 
     public Question()
     {
-        
+        QuestionId = Guid.NewGuid();
     }
 
 

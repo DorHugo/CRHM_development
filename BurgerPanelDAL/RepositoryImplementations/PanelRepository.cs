@@ -1,0 +1,19 @@
+﻿using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDAL.GenericRepository;
+using BurgerPanelDAL.RepositoryInterfaces;
+using BurgerPanelDomain.Panel;
+using BurgerPanelDomain.Recruitment;
+
+namespace BurgerPanelDAL.RepositoryImplementations;
+
+public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
+{
+    public PanelRepository(BurgerPanelDbContext context) : base(context)
+    {
+    }
+
+    public PanelClass ReadByName(string test)
+    {
+        return _context.Panels.Where(p => p.Topic == test).SingleOrDefault();
+    }
+}

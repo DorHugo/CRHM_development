@@ -53,13 +53,7 @@ public class AccountController : Controller
     [Route("/SignUpWithPanelLid/{userId}")]
     public ViewResult SignUpPanelLid(string userId)
     {
-        var recruitment = _recruitmentManager.GetRecruitmentWithPanel(userId);
-        if (recruitment == null)
-        {
-            return View(new SignupViewModel());
-        }
-
-        ViewBag.Recuitment = recruitment;
+        
         return View(new SignupViewModel());
     }
 

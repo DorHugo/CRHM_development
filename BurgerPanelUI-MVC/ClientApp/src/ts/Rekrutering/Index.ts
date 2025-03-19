@@ -1,112 +1,131 @@
-﻿
-const SubmitRecruitment = document.getElementById("SubmitRecruitment") as HTMLButtonElement;
+﻿const SubmitRecruitment = document.getElementById("SubmitRecruitment") as HTMLButtonElement;
+const recruitmentId = document.getElementById("recruitmentId") as HTMLInputElement;
 
 interface option {
-    id: number;
-    text: string;
+    Id: string;
+    Text: string;
 }
 
 interface question {
-    id: number;
-    text: string;
-    options: option[];
+    Id: string;
+    Text: string;
+    Options: option[];
 }
 
-let questions: question[] = [];
+let questionsList: question[] = [];
 let questionIdCounter = 0;
 let optionIdCounter = 0;
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("newQuestionBtn")?.addEventListener("click", addQuestion);
 });
 
-function addQuestion() {
-    const questionId = questionIdCounter++;
-    const questionContainer = document.createElement("div");
-    questionContainer.classList.add("card", "p-3", "mb-3", "shadow-sm");
-    questionContainer.dataset.id = questionId.toString();
 
-    questionContainer.innerHTML = `
+async function addQuestion() {
+    const newQuestion: question = {
+        Id: questionIdCounter.toString(),
+        Text: "",
+        Options: []
+    }
+
+    questionsList.push(newQuestion);
+
+    const questionsContainer = document.getElementById("questionsContainer") as HTMLElement;
+
+    questionsContainer.insertAdjacentHTML("beforeend", `
+     <div class="card p-3 mb-3 shadow-sm">
         <div class="row g-2">
             <div class="col-md-8">
-                <input type="text" class="form-control question-input mb-2" placeholder="Voer een vraag in">
+                <input type="text" class="form-control mb-2" id="vraag-${questionIdCounter}" data-Id="${questionIdCounter}" placeholder="Voer een vraag in">
                 <div class="input-group">
-                    <input type="text" class="form-control option-input" placeholder="Nieuwe optie">
-                    <button class="btn btn-secondary add-option-btn">Toevoegen</button>
+                    <input type="text" class="form-control" id="optionText-${questionIdCounter}"  placeholder="Nieuwe optie">
+                    <button class="btn btn-secondary" id="optionToevoegen-${questionIdCounter}" name="${questionIdCounter}">Toevoegen</button>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="options-container border rounded p-2"></div>
-         </div>
+                <div class="border rounded p-2" id="optionContainer-${questionIdCounter}"></div>
+            </div>
+            <div class="col-md-12">
+                <button class="btn btn-danger btn-sm remove-question-btn">Verwijder vraag</button>
+            </div>
         </div>
-       
-    `;
+    </div>
+    `);
 
-    const optionsContainer = questionContainer.querySelector(".options-container")! as HTMLElement;
-    const addOptionBtn = questionContainer.querySelector(".add-option-btn")! as HTMLButtonElement;
-    const optionInput = questionContainer.querySelector(".option-input")! as HTMLInputElement;
+    const questions = document.getElementById(`vraag-${questionIdCounter}`) as HTMLInputElement;
+    questions.addEventListener("change", async (e) => {
+        e.preventDefault();
+        questionsList.forEach((question: question) => {
+            const id = questions.dataset.id as string;
+            if (question.Id == id) {
+                question.Text = questions.value;
+            }
+        })
+    })
 
-    addOptionBtn.addEventListener("click", () => {
-        if (optionInput.value.trim() !== "") {
-            addOption(optionsContainer, optionInput.value, questionId);
-            optionInput.value = "";
-        }
-    });
+    const option = document.getElementById(`optionToevoegen-${questionIdCounter}`) as HTMLButtonElement;
+    option.addEventListener("click", async (e) => {
+        e.preventDefault();
 
-    document.getElementById("questionsContainer")?.appendChild(questionContainer);
-    questions.push({ id: questionId, text: "", options: [] });
+        const Id = option.name
+        const optionText = document.getElementById(`optionText-${Id}`) as HTMLInputElement;
+
+        questionsList.forEach((question: question) => {
+            if (question.Id == Id) {
+                question.Options?.push({
+                    Id: optionIdCounter.toString(),
+                    Text: optionText.value
+                })
+                const injecterenOption = document.getElementById(`optionContainer-${Id}`) as HTMLElement;
+
+                injecterenOption.insertAdjacentHTML("beforeend", `
+            <div class="d-flex align-items-center mb-2 border p-2 rounded" data-id="1">
+               <span class="flex-grow-1">${optionText.value}</span>
+            </div>
+            `)
+                optionIdCounter++;
+            }
+        })
+    })
+    questionIdCounter++;
 }
 
-function addOption(container: HTMLElement, text: string, questionId: number) {
-    const optionId = optionIdCounter++;
 
-    const optionElement = document.createElement("div");
-    optionElement.classList.add("d-flex", "align-items-center", "mb-2", "border", "p-2", "rounded");
-    optionElement.dataset.id = optionId.toString();
-    optionElement.innerHTML = `
-        <span class="flex-grow-1">${text}</span>
-        <button class="btn btn-danger btn-sm ms-2 remove-option-btn">X</button>
-    `;
-
-    container.appendChild(optionElement);
-
-    const question = questions.find(q => q.id === questionId);
-    question?.options.push({ id: optionId, text });
-
-    optionElement.querySelector(".remove-option-btn")?.addEventListener("click", () => {
-        removeOption(optionElement, questionId, optionId);
-    });
-}
-
-function removeOption(optionElement: HTMLElement, questionId: number, optionId: number) {
-    optionElement.remove();
-    const question = questions.find(q => q.id === questionId);
-    if (question) {
-        question.options = question.options.filter(opt => opt.id !== optionId);
-    }
-}
-interface Recruitment {
-    Gemeente: string;
-    SizeOfRecruitment: number;
-}
 
 SubmitRecruitment.addEventListener("click", async () => {
-    let gemeente = document.getElementById("Gemeente") as HTMLInputElement
-    let Size = document.getElementById("AantalDeelnemers") as HTMLInputElement
-    
-    const body:Recruitment = {
-        Gemeente:gemeente.value,
-        SizeOfRecruitment:parseInt(Size.value),
+
+    const responseExtraQuestion = await fetch(`/api/Rekrutings/AddExtraQuestions/${recruitmentId.value}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(questionsList)
+    });
+
+    if (!responseExtraQuestion.ok) {
+        console.error("Failed to save extra question:", responseExtraQuestion.statusText);
+        throw new Error("Failed to save extra question");
     }
-    
-    let response = await fetch('/api/Rekrutings/finishRekruitment', {
+
+    let gemeente = document.getElementById("Gemeente") as HTMLInputElement;
+    let Size = document.getElementById("AantalDeelnemers") as HTMLInputElement;
+
+    const body = {
+        Gemeente: gemeente.value,
+        SizeOfRecruitment: parseInt(Size.value),
+    };
+
+    const response = await fetch(`/api/Rekrutings/finishRekruitment/${recruitmentId.value}`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(body)
     });
+
     if (!response.ok) {
-        console.log("oepsie we have little problem")
+        console.error("Failed to save recruitment:", response.statusText);
+    } else {
+        console.log("Recruitment saved successfully!");
     }
-})
+});
