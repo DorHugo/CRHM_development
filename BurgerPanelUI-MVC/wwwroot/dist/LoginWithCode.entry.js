@@ -1,0 +1,2 @@
+const r=document.getElementById("SignUpForm"),i=document.getElementById("codeId");r.addEventListener("submit",async o=>{o.preventDefault();const e=await fetch(`/api/Accounts/LoginWithCode/${encodeURIComponent(i.value)}`,{method:"POST"});if(!e.ok){const n=await e.text();throw new Error(`Fout bij het toevoegen van QuestionGroup: ${e.status} - ${n}`)}const t=await e.json();t.redirectUrl?window.location.href=t.redirectUrl:console.error("No redirect URL provided")});
+//# sourceMappingURL=LoginWithCode.entry.js.map
