@@ -1,0 +1,78 @@
+@model BurgerPanelUI_MVC.Models.Dto.LogInDto
+@{
+    ViewBag.Title = "Sign Up";
+    Layout = "_Layout";
+}
+
+<h1 class="text-center">@Model.PanelTopic</h1>@* CRHM solutions(naam van burger panel) apart kunnen inladen*@
+<form id="formId">
+    <div class="d-flex justify-content-center align-items-center">
+
+        <div class="container" style="max-width: 1000px;">
+            <!-- Eerste sectie -->
+            <section class="mb-4">
+                <h2>Wil je deelnemen aan het burgerpanel?</h2>
+                <div class="ms-3">
+                    <span>
+                        We horen graag jouw mening!<br>
+                        Kies hieronder of je wilt meedoen:
+                    </span><br>
+                    <input type="radio" name="Ja/nee" id="ja"/> Ja<br>
+                    <input type="radio" name="Ja/nee"/> Nee<br>
+                </div>
+
+            </section>
+
+            <!-- Tweede sectie -->
+            <section>
+                <h3>Contact Gegevens</h3>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm">
+                            <label for="voornaam">Voornaam</label>
+                            <input type="text" id="voornaam" class="form-control" required>
+                        </div>
+                        <div class="col-sm">
+                            <label for="achternaam">Achternaam</label>
+                            <input type="text" id="achternaam" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm">
+                            <label for="email">E-mail:</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="col-sm">
+                            <label for="geboortedatum">Geboortedatum</label>
+                            <input type="date" id="geboortedatum" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm">
+                            <label for="geslacht">Geslacht</label>
+                            <input type="text" id="geslacht" class="form-control" readonly>
+                        </div>
+                        <div class="col-sm">
+                            <label for="gemeente">Gemeente</label>
+                            <input type="text" id="gemeente" value="@Model.Gemeente" class="form-control" readonly>
+                        </div>
+                    </div>
+                </div>
+                <input type="submit" name="submit" value="Submit" class="btn btn-info btn-md mt-3">
+            </section>
+        </div>
+    </div>
+</form>
+<section>
+    <h2>Extra Questions</h2>
+    <div class="container" id="ExtraQuestions">
+
+    </div>
+</section>
+<input type="hidden" value="@Model.recruitmentId" id="recruitmentId"/>
+<input type="hidden" value="@Model.Code" id="codeId"/>
+
+@section Scripts
+{
+    <script src="~/dist/SignUpPanelLid.entry.js" type="module"></script>
+}

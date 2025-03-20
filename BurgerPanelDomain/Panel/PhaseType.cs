@@ -1,6 +1,13 @@
 ﻿namespace BurgerPanelDomain.Panel;
 
-public class PhaseType
+public enum PhaseType
 {
-    
+    Planningsgroep,
+    Rekrutering,
+    BetrekkingPubliek,
+    Voorbereiding,
+    Bijeenkomsten,
+    Communicatie,
+    Reflectie,
+    Opvolging
 }

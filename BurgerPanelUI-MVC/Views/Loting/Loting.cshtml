@@ -1,0 +1,28 @@
+﻿@model BurgerPanelDomain.Recruitment.Recruitment
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>title</h2>
+
+<section>
+    <div class="container" id="deelgroep">
+        
+    </div>
+    
+    <input type="hidden" value="@Model.RecruitmentId" id="recruitmentId"/>
+</section>
+<div class="container" id="plaatsVragen">
+        
+</div>
+<div class="container" id="plaatsExtraVragen">
+        
+</div>
+<form asp-controller="Loting" asp-action="finalSubmit" method="post">
+    <button type="submit">DEZE BUTTON ROBBEEEEEEEEEEEEE</button>
+</form>
+@section Scripts
+{
+    <script src="~/dist/Loting.entry.js" type="module"></script>
+}

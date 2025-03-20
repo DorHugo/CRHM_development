@@ -42,3 +42,11 @@ bld/
 msbuild.log
 msbuild.err
 msbuild.wrn
+
+# database files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-*
+*.db-*

@@ -1,6 +1,8 @@
 ﻿namespace BurgerPanelDomain.User;
 
-public class AdminRole
+public sealed class AdminRole : Roles
 {
-    
+    public AdminRole() : base("Admin")
+    {
+    }
 }

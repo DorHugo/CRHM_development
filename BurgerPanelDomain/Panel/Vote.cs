@@ -2,5 +2,5 @@
 
 public class Vote
 {
-    
+    //TODO fill in this class
 }

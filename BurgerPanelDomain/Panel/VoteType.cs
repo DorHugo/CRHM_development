@@ -2,5 +2,5 @@
 
 public enum VoteType
 {
-    
+    //TODO fill in this class   
 }

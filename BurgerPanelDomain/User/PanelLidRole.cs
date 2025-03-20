@@ -1,6 +1,14 @@
-﻿namespace BurgerPanelDomain.User;
+﻿using System.ComponentModel.DataAnnotations;
 
-public class PanelLidRole
+namespace BurgerPanelDomain.User;
+
+public sealed class PanelLidRole : Roles
 {
-    
+    public PanelLidRole(string uniqueCode) : base("PanelLid")
+    {
+        UniqueCode = uniqueCode;
+    }
+
+    [Required(AllowEmptyStrings = false, ErrorMessage = "Please Enter an unique code")]
+    public string UniqueCode { get; set; }
 }

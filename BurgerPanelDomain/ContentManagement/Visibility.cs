@@ -2,5 +2,7 @@
 
 public enum Visibility
 {
-    
+    Prive,
+    PanelLeden,
+    Publiek
 }
