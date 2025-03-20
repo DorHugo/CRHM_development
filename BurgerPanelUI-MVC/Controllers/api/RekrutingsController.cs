@@ -1,10 +1,8 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.VisualBasic;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 
@@ -12,12 +10,12 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 [Route("api/Rekrutings")]
 public class RekrutingsController : Controller
 {
-    private readonly IRecruitmentManager _recruitmentManager;
-    private readonly IQuestionGroupManager _questionGroupManager;
-    private readonly IUsedQuestionManager _usedQuestionManager;
-    private readonly IManager<Option> _optionManager;
-    private readonly IQuestionManager _questionManager;
     private readonly ICodeManager _codeManager;
+    private readonly IManager<Option> _optionManager;
+    private readonly IQuestionGroupManager _questionGroupManager;
+    private readonly IQuestionManager _questionManager;
+    private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IUsedQuestionManager _usedQuestionManager;
 
 
     public RekrutingsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager,
@@ -143,17 +141,18 @@ public class RekrutingsController : Controller
         recruitment.SizeOfRecruitment = dto.SizeOfRecruitment;
         recruitment.Gemeente = dto.Gemeente;
 
-        foreach (var VARIABLE in recruitment.DefaultQuestions)
+        await _recruitmentManager.ChangeAsync(recruitment);
+
+        foreach (var questionGroup in recruitment.DefaultQuestions)
         {
-            if (VARIABLE.isLotingGroup)
+            if (questionGroup.isLotingGroup)
             {
-                var amount = recruitment.SizeOfRecruitment * (VARIABLE.Percentage / 100.0);
-                int? finalAmount = (int)Math.Round(amount);
-                var code = _recruitmentManager.GenerateCodes(finalAmount, VARIABLE);
-                foreach (var code1 in code)
-                {
-                    await _codeManager.AddAsync(code1);
-                }
+                var amount = recruitment.SizeOfRecruitment * (questionGroup.Percentage / 100.0);
+                var finalAmount = (int)Math.Round(amount, MidpointRounding.AwayFromZero);
+
+                var codes = _recruitmentManager.GenerateCodes(finalAmount, questionGroup).ToList();
+
+                await _codeManager.AddBatchAsync(codes);
             }
         }
 
@@ -162,9 +161,9 @@ public class RekrutingsController : Controller
 
         await _recruitmentManager.ChangeAsync(recruitment);
 
-        var redirectUrl = Url.Action("Codes", "Rekruting", new { code = recruitment.RecruitmentId }, Request.Scheme);
-        return Ok(new { redirectUrl = redirectUrl });
+        return Ok();
     }
+
 
     [HttpGet("GetCodes/{RecruitmentId}")]
     public async Task<ActionResult> finishRekruitment(string RecruitmentId)
