@@ -123,10 +123,12 @@ SubmitRecruitment.addEventListener("click", async () => {
         },
         body: JSON.stringify(body)
     });
-
-    if (!response.ok) {
-        console.error("Failed to save recruitment:", response.statusText);
+    const result = await response.json();
+    
+    if (result.redirectUrl) {
+        window.location.href = result.redirectUrl;
     } else {
-        console.log("Recruitment saved successfully!");
+        console.error('No redirect URL provided');
     }
+
 });

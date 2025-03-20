@@ -22,7 +22,11 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
     public QuestionGroup? ReadDefaultQuestionGroups()
     {
         return _context.Recruitments.Include(r => r.DefaultQuestions).ThenInclude(qg => qg.Questions)
-            .ThenInclude(q => q.Options).First().DefaultQuestions.SingleOrDefault();
+            .ThenInclude(q => q.Options)
+            .First()
+            .DefaultQuestions
+            .Where(a => !(a.isLotingGroup) && !(a.isExtraQuestions))
+            .FirstOrDefault();
     }
 
     public Recruitment? ReadRecruitment()

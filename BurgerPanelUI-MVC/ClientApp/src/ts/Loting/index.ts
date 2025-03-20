@@ -1,8 +1,9 @@
-﻿const deelgroepen = document.getElementById('deelgroe') as HTMLElement;
+﻿const deelgroepen = document.getElementById('deelgroep') as HTMLElement;
 const plaatsVragen = document.getElementById('plaatsVragen') as HTMLElement;
 const plaatsExtraVragen = document.getElementById('plaatsExtraVragen') as HTMLElement;
+const recrtuitmenntid= document.getElementById('recruitmentId') as HTMLInputElement;
 interface Groupies {
-    deelgroepNaam: string,
+    name: string,
     lotingId: string
 }
 
@@ -14,7 +15,7 @@ addEventListener("DOMContentLoaded", async (e) => {
     e.preventDefault();
     main();
     LoadQuestions()
-    loadExtraQuestion()
+    loadExtraQuestion() 
 })
 
 
@@ -29,7 +30,7 @@ async function main() {
 
     for (const question of questions) {
         deelgroepen.insertAdjacentHTML("beforeend", `
-            <label>${question.deelgroepNaam}</label>
+            <label>${question.name}</label>
     `)
     }
 }
@@ -77,7 +78,7 @@ async function LoadQuestions() {
 }
 
 async function loadExtraQuestion() {
-    const response = await fetch(`/api/Accounts/GetExtraQuestions/${rekruitmentId.value}`, {
+    const response = await fetch(`/api/Accounts/GetExtraQuestions/${recrtuitmenntid.value}`, {
         method: "GET",
     })
     if (!response.ok) {

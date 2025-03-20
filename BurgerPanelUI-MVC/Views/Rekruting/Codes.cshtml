@@ -1,0 +1,15 @@
+﻿@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+<img id="qrCodeImage" style="display: none;" alt="QR Code">
+<h2>title</h2>
+<div id="codes">
+    
+</div>
+<input type="hidden" value="@ViewBag.code" id="recruitmentsi"/>
+
+@section Scripts
+{
+    <script src="~/dist/Codes.entry.js" type="module"></script>
+}

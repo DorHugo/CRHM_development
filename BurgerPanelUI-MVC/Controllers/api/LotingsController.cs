@@ -43,4 +43,14 @@ public class LotingsController : Controller
         }));
     }
     
+    [HttpGet("GetAllUsedQuestions/{recruitmentId}")]
+    public async Task<IActionResult> GetAllUsedQuestions(string recruitmentId)
+    {
+        if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
+        {
+            return BadRequest("Ongeldige RecruitmentId.");
+        }
+        return Ok();
+    }
+    
 }

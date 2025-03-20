@@ -8,4 +8,4 @@ public interface ICodeRepository :  IRepository<Code>
     int ReadTotalAmountRecruited(string to);
     int ReadTotalAmountLogedIn(string questiongroupid);
     int ReadTotalAmountParticapating(string questiongroupid);
-}
+ }

@@ -12,7 +12,7 @@ public class QuestionGroup
     public bool isLotingGroup  { get; set; }
     public bool isExtraQuestions  { get; set; }
     public string? Name { get; set; }
-    public List<Code> Codes { get; set; } = [];
+    public List<Code> Codes { get; set; } = new List<Code>();
 
     public int Percentage { get; set; }
 
