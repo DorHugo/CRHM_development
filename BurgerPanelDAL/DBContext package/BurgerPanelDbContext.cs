@@ -145,6 +145,32 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
         builder.Entity<Code>()
             .HasOne(c => c.Group)
             .WithMany(g => g.Codes);
+        
+        // Ignore the Choices property in the Question entity
+        builder.Entity<Question>()
+            .Ignore(q => q.Choices);
 
+        builder.SharedTypeEntity<Dictionary<Guid, Option>>("QuestionChoice", entity =>
+        {
+            // Define the table name
+            entity.ToTable("QuestionChoices");
+
+            // Define the composite primary key
+            entity.Property<Guid>("QuestionId");
+            entity.Property<Guid>("OptionId");
+            entity.HasKey("QuestionId", "OptionId");
+
+            // Configure the relationship with Question
+            entity.HasOne<Question>()
+                .WithMany()
+                .HasForeignKey("QuestionId")
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Configure the relationship with Option
+            entity.HasOne<Option>()
+                .WithMany()
+                .HasForeignKey("OptionId")
+                .OnDelete(DeleteBehavior.Cascade);
+        });
     }
 }

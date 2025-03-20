@@ -45,6 +45,8 @@ public class Question
     
     public virtual QuestionGroup? QuestionGroup { get; set; }
     
+    public Dictionary<Guid, Option> Choices { get; set; }
+    
     [Required]
     [JsonPropertyName("options")]
     public ICollection<Option> Options { get; set; } = new List<Option>();
