@@ -1,4 +1,5 @@
-﻿using BurgerPanelBL.GenericManager;
+﻿using System.Linq.Expressions;
+using BurgerPanelBL.GenericManager;
 using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelBL.ManagerInterfaces;
@@ -6,5 +7,7 @@ namespace BurgerPanelBL.ManagerInterfaces;
 public interface IQuestionManager : IManager<Question>
 {
     void AddQuestionGroupToUsedQuestion(UsedQuestion question, QuestionGroup questionGroup);
-    void AddChosenOptionToUsedQuestion(Option option, UsedOption question);
+    void AddChosenOptionToUsedOption(Option option, UsedOption question);
+    Task<QuestionGroup>? AddAsync(QuestionGroup entity);
+    string? GetOptionTextById(Guid optionId);
 }

@@ -131,7 +131,7 @@ Form.addEventListener("submit", async (event) => {
         throw new Error(`Fout bij het toevoegen van QuestionGroup: ${response.status} - ${errorText}`);
     }
         
-    const data = await response.json();
+    await response.json();
     
     QuestionGroups.insertAdjacentHTML("beforebegin", `
      <div class="d-flex align-items-center border rounded p-2 gap-3 mt-3">

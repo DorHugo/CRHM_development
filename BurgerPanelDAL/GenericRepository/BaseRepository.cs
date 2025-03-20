@@ -1,5 +1,6 @@
 ﻿using System.Linq.Expressions;
 using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDomain.Recruitment;
 using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.GenericRepository;
@@ -44,7 +45,7 @@ public abstract class BaseRepository<TEntity> : IRepository<TEntity> where TEnti
         await foreach (var tEntity in _context.Set<TEntity>().AsAsyncEnumerable()) yield return tEntity;
     }
 
-    public async Task<IEnumerable<TEntity>> ReadAsync(Expression<Func<TEntity, bool>> predicate)
+    public async Task<List<TEntity>> ReadAsync(Expression<Func<TEntity, bool>> predicate)
     {
         return await _dbSet.Where(predicate).ToListAsync();
     }
