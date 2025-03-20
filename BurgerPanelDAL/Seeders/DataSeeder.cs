@@ -112,7 +112,8 @@ public class DataSeeder
         {
             Questions = defaultQuestions,
             Codes = new (),
-            isLotingGroup = false
+            isLotingGroup = false,
+            isExtraQuestions = false
         });
         
         #endregion
@@ -150,7 +151,7 @@ public class DataSeeder
         #endregion
 
         #region Recruitments
-        Recruitment recruitment1 = new Recruitment(panel, recruitmentQuestionGroup , new QuestionGroup());
+        Recruitment recruitment1 = new Recruitment(panel, recruitmentQuestionGroup);
         recruitment1.Draws.Add(draw);
         _context.Recruitments.Add(recruitment1);
         _context.SaveChanges();

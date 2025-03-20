@@ -21,6 +21,7 @@ export default defineConfig({
                 LoginWithCode:resolve(__dirname, 'src/ts/SignUp/LoginWithCode.ts'),
                 SignUpPanelLid:resolve(__dirname, 'src/ts/SignUp/SignUpPanelLid.ts'),
                 Loting:resolve(__dirname, 'src/ts/Loting/index.ts'),
+                Codes:resolve(__dirname, 'src/ts/Rekrutering/Codes.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',

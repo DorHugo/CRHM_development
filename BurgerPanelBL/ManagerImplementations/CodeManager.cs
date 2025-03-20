@@ -25,4 +25,6 @@ public class CodeManager : BaseManager<Code, ICodeRepository>, ICodeManager
     {
         return Repository.ReadTotalAmountParticapating(questiongroupid);
     }
+
+  
 }

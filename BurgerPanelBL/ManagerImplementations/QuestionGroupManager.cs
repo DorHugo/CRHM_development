@@ -50,4 +50,14 @@ public class QuestionGroupManager : BaseManager<QuestionGroup, IQuestionGroupRep
             // ignored
         }
     }
+
+    public IEnumerable<Code> GetAllQuestionGroupsWithCodes(string codes)
+    {
+        return Repository.ReadAllQuestionGroupsWithCodes(codes);
+    }
+
+    public IEnumerable<QuestionGroup> GetAllQuestionGroupsWithQuestionAndOptions(string recruitmentGuid)
+    {
+        return Repository.ReadAllQuestionGroupsWithQuestionAndOptions(recruitmentGuid);
+    }
 }

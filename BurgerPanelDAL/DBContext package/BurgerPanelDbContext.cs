@@ -16,6 +16,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public DbSet<OrganizationClass> Organizations { get; set; }
     public DbSet<UserClass> Users { get; set; }
     public DbSet<Roles> Roles { get; set; }
+    public DbSet<Code> Codes { get; set; }
     public DbSet<Recruitment> Recruitments { get; set; }
     public DbSet<Question> Questions { get; set; }
     public DbSet<UsedQuestion> UsedQuestions { get; set; }

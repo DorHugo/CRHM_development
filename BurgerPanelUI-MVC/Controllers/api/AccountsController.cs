@@ -71,6 +71,7 @@ public class AccountsController : Controller
         {
             return BadRequest();
         }
+        var questiongroups = _questionGroupManager.GetAllQuestionGroupsWithQuestionAndOptions(recruitmentId);
 
         var extraQuestion = _questionGroupManager.GetExtraQuestionFromRecruitmentId(guid);
         
@@ -103,15 +104,13 @@ public class AccountsController : Controller
 
        return Ok();
     }
-    
-    
-    [Route("/QrCode")]
-    public IActionResult QrCode()
-    {
-        var qrCode = _userManager.GenerateQrCode("Test56");
 
+    [HttpGet("qrcode/{QrCode}")]
+    public async Task<IActionResult> GetQrcode(string QrCode)
+    {
+        var qrCode = _userManager.GenerateQrCode(QrCode);
+        
         return File(qrCode, "image/png");
     }
-
     
 }

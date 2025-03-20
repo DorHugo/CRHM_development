@@ -1,24 +1,24 @@
-const r=document.getElementById("deelgroe"),c=document.getElementById("plaatsVragen"),d=document.getElementById("plaatsExtraVragen");addEventListener("DOMContentLoaded",async e=>{e.preventDefault(),l(),u(),f()});async function l(){let e=document.getElementById("recruitmentId");const o=await fetch(`/api/Lotings/GetQuestionGroups/${e.value}`);if(!o.ok)throw new Error(`HTTP error! status: ${o.status}`);const t=await o.json();for(const n of t)r.insertAdjacentHTML("beforeend",`
-            <label>${n.deelgroepNaam}</label>
-    `)}let a=0,s=0;async function u(){const e=await fetch("/api/Rekrutings/DefaultQuestion");if(!e.ok)throw new Error(`Fout bij het ophalen van QuestionGroup ${e.status}`);const o=await e.json();for(const t of o){c.insertAdjacentHTML("beforebegin",`
+const r=document.getElementById("deelgroep"),c=document.getElementById("plaatsVragen"),d=document.getElementById("plaatsExtraVragen"),l=document.getElementById("recruitmentId");addEventListener("DOMContentLoaded",async e=>{e.preventDefault(),u(),f(),m()});async function u(){let e=document.getElementById("recruitmentId");const n=await fetch(`/api/Lotings/GetQuestionGroups/${e.value}`);if(!n.ok)throw new Error(`HTTP error! status: ${n.status}`);const t=await n.json();for(const o of t)r.insertAdjacentHTML("beforeend",`
+            <label>${o.name}</label>
+    `)}let a=0,i=0;async function f(){const e=await fetch("/api/Rekrutings/DefaultQuestion");if(!e.ok)throw new Error(`Fout bij het ophalen van QuestionGroup ${e.status}`);const n=await e.json();for(const t of n){c.insertAdjacentHTML("beforebegin",`
                 <label id="Question-${a}" data-question-id="${t.questionId}">${t.questionText}</label>
                 <div id="question-container-${a}" class="question-container"></div>
-            `);const n=document.getElementById(`question-container-${a}`);if(n)for(const i of t.optionIds)n.insertAdjacentHTML("beforeend",`
+            `);const o=document.getElementById(`question-container-${a}`);if(o)for(const s of t.optionIds)o.insertAdjacentHTML("beforeend",`
                         <div class="form-check">
-                            <input type="radio" class="form-check-input" id="option-${a}" name="SelectedOptions-${a}" value="${i.optionIds}"/>
-                            <label class="form-check-label" for="option-${a}">${i.text}</label>
+                            <input type="radio" class="form-check-input" id="option-${a}" name="SelectedOptions-${a}" value="${s.optionIds}"/>
+                            <label class="form-check-label" for="option-${a}">${s.text}</label>
                         </div>
-                    `);a++}}async function f(){const e=await fetch(`/api/Accounts/GetExtraQuestions/${rekruitmentId.value}`,{method:"GET"});if(!e.ok)throw new Error(`HTTP error! status: ${e.status}`);const o=await e.json();for(const t of o){d.insertAdjacentHTML("beforeend",`
+                    `);a++}}async function m(){const e=await fetch(`/api/Accounts/GetExtraQuestions/${l.value}`,{method:"GET"});if(!e.ok)throw new Error(`HTTP error! status: ${e.status}`);const n=await e.json();for(const t of n){d.insertAdjacentHTML("beforeend",`
     <div class="card mb-3">
         <div class="card-body">
-            <label class="form-label fw-bold" data-id="${t.id}" id="${s}">${t.text}</label>
-            <div id="option-container-${s}" class="question-container mt-2"></div>
+            <label class="form-label fw-bold" data-id="${t.id}" id="${i}">${t.text}</label>
+            <div id="option-container-${i}" class="question-container mt-2"></div>
         </div>
     </div>
-`);const n=document.getElementById(`option-container-${s}`);if(n)for(const i of t.options)n.insertAdjacentHTML("beforeend",`
+`);const o=document.getElementById(`option-container-${i}`);if(o)for(const s of t.options)o.insertAdjacentHTML("beforeend",`
             <div class="form-check mb-2">
-                <input type="radio" class="form-check-input" id="option-${s}" name="SelectedOptions-${s}" value="${i.id}"/>
-                <label class="form-check-label" for="option-${s}">${i.text}</label>
+                <input type="radio" class="form-check-input" id="option-${i}" name="SelectedOptions-${i}" value="${s.id}"/>
+                <label class="form-check-label" for="option-${i}">${s.text}</label>
             </div>
-        `);s++}}
+        `);i++}}
 //# sourceMappingURL=Loting.entry.js.map
