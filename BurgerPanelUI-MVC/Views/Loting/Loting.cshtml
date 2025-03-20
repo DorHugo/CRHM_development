@@ -13,5 +13,9 @@
     <form asp-controller="Loting" asp-action="finalSubmit" method="post">
         <button type="submit">DEZE BUTTON ROBBEEEEEEEEEEEEE</button>
     </form>
-    
+    <input type="hidden" value="@Model.RecruitmentId" id="recruitmentId"/>
 </section>
+@section Scripts
+{
+    <script src="~/dist/Loting.entry.js" type="module"></script>
+}

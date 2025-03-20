@@ -19,29 +19,38 @@ interface gegevens {
     Achternaam: string;
     Email: string;
     Geboortedatum: string;
+    ExtraQuestionsAntwoorden:postExtraQuestions[]
 }
 
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
-
+    
+    if(ja.checked){
+        //TODO : POST INTERGEREN VOOR EXTRA QUESTIONS
+        for (let i = 0; i < amountExtraQuestions; i++) {
+            const radioButtons = document.querySelectorAll(`input[type="radio"][name="SelectedOptions-${i}"]`) as NodeListOf<HTMLInputElement>;
+            const QuesiotnId = document.getElementById(`${i}`) as HTMLInputElement;
+            const id :string | undefined = QuesiotnId.dataset.id;
+            radioButtons.forEach(radio => {
+                if (radio.checked) {
+                    extraQuestionAnswer.push({
+                        OptionId:radio.value,
+                        QuestionId:id
+                    })
+                    console.log(radio.value)
+                    console.log(id)
+                }
+            });       
+        }
+    }
     const gegevens: gegevens = {
         Meedoen: ja.checked,
         Voornaam: voorNaam.value,
         Achternaam: achterNaam.value,
         Email: email.value,
-        Geboortedatum: geboorteDatum.value
+        Geboortedatum: geboorteDatum.value,
+        ExtraQuestionsAntwoorden:extraQuestionAnswer
     }
-    if(ja.checked){
-        //TODO : POST INTERGEREN VOOR EXTRA QUESTIONS
-        const response = await fetch(`/api/Accounts/addChosenQuestions`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(gegevens)
-        });
-    }
-
     const response = await fetch(`/api/Accounts/AanmakenUser`, {
         method: "POST",
         headers: {
@@ -67,7 +76,7 @@ addEventListener("DOMContentLoaded", async (e) => {
         extraQuestionsId.insertAdjacentHTML("beforeend", `
     <div class="card mb-3">
         <div class="card-body">
-            <label class="form-label fw-bold" data-label-id="${question.id}" id="${amountExtraQuestions}">${question.text}</label>
+            <label class="form-label fw-bold" data-id="${question.id}" id="${amountExtraQuestions}">${question.text}</label>
             <div id="option-container-${amountExtraQuestions}" class="question-container mt-2"></div>
         </div>
     </div>
@@ -100,7 +109,7 @@ interface questionS {
 }
 
 interface postExtraQuestions {
-    QuestionId: string;
+    QuestionId?: string;
     OptionId?: string;
 }
 

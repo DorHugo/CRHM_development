@@ -2,6 +2,7 @@
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelUI_MVC.Models.Dto;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.VisualBasic;
 

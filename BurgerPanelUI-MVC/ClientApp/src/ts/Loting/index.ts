@@ -8,11 +8,17 @@ interface Groupies{
 //TODO : AL DE QUESTIONGROUPS INLADEN 
 //TODO : TERUG KUNNEN LOTEN OP EXTRA VRAGEN CRITERIA
 
+addEventListener("DOMContentLoaded", async (e) => {
+    e.preventDefault();
+    main();
+})
 
 
 async function main() {
-    let recruitmentId = 1;
-    const response = await fetch(`api/Lotings/GetQuestionGroups/${recruitmentId}`)
+    let recruitmentId = document.getElementById("recruitmentId") as HTMLInputElement;
+    const response = await fetch(`/api/Lo`, {
+        method: 'POST'
+    });
     if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
     }
