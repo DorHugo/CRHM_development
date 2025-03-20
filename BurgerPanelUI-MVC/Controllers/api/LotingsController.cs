@@ -1,4 +1,5 @@
 ﻿using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 
@@ -6,7 +7,7 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 
 
 [ApiController]
-[Route("/api/[controller]")]
+[Route("api/[controller]")]
 public class LotingsController : Controller
 {
     private readonly IRecruitmentManager _recruitmentManager;
@@ -24,19 +25,22 @@ public class LotingsController : Controller
     //TODO : ALL DE IMPLEMTATIE VOOR HET INLADEN ENZO VAN VRAGEN
 
 
-    [HttpPost("/GetQuestionGroups/{recruitmentId}")]
-    public IActionResult GetQuestionGroups(string recruitmentId)
+    
+    [HttpGet("GetQuestionGroups/{recruitmentId}")]
+    public async Task<IActionResult> GetQuestionGroups(string recruitmentId)
     {
         if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
         {
             return BadRequest("Ongeldige RecruitmentId.");
         }
-      var questiongroups = _questionGroupManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid).First();
-      var AmountRecruited = _codeManager.GetTotalAmountRecruited(questiongroups.RecruitmentId.ToString());
-      var AmountLogedIn = _codeManager.GetTotalAmountLogedIn(questiongroups.RecruitmentId.ToString());
-      var AmountParticapating = _codeManager.GetTotalAmountParticapating(questiongroups.RecruitmentId.ToString());;
 
-      return Ok(questiongroups);
+        var questiongroups = _questionGroupManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
+        
+        return Ok(questiongroups.Select(q => new LotingDto()
+        {
+            LotingId = q.QuestionGroupId.ToString(),
+            Name = q.Name
+        }));
     }
     
 }

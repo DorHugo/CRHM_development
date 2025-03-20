@@ -5,6 +5,7 @@ interface LogInDto {
     gemeente?: string;
     geslacht?: string;
     recruitmentId?: string;
+    code:string;
 }
 
 SignUpForm.addEventListener("submit", async (e)=> {

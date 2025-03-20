@@ -6,4 +6,5 @@ public class LogInDto
     public string? Gemeente { get; set; }
     public string recruitmentId { get; set; }
     public string? geslacht { get; set; }
+    public string? Code { get; set; }
 }

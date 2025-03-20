@@ -28,7 +28,7 @@ public class AccountsController : Controller
     public async Task<IActionResult> LoginWithCodeAsync(string code)
     {
         //TODO : EERSTE CHECK VOOR ALS ZE NIET AL ZIJN AANGEMELD
-
+        
         var recruitment = _recruitmentManager.GetRecruitmentFromCode(code);
 
         if (recruitment == null)
@@ -49,6 +49,7 @@ public class AccountsController : Controller
         var g = _recruitmentManager.GetRecruitmentFromCode(code);
         var login = new LogInDto()
         {
+            Code = code,
             recruitmentId = g.RecruitmentId.ToString(),
             Gemeente = g.Gemeente,
             PanelTopic = g.Panel.Topic,
@@ -83,27 +84,23 @@ public class AccountsController : Controller
             }).ToList()
         }));
     }
-    [HttpPost("addChosenQuestions/")]
-    public async Task<IActionResult> addChosenQuestions(QuestionDto questions)
-    {
-        //TODO : EXTRA VRAGEN TOEVOEGEN AAN DE DATA BANK
-        return Ok();
-        
-    }
+
     
     [HttpPost("AanmakenUser")]
     public async Task<IActionResult> AanmakenUser(GegevensDto dto)
     {
         if(!ModelState.IsValid)
             return BadRequest("Model is not valid");
+
+        if (!dto.Meedoen) return Ok();
         
-       //TODO : CODE UPDATE DAT ER IS INGELOGD EN AANDUIDEN OF ZE GAAN MEEDOEN AAN DE BURGERPANEL JA OF NEE
-       //TODO : ALS ZE MEEDOEN EEN ACCOUNT AANMAKEN EN ZE LINKEN AAN HUN EXTRA VRAGEN ANTWOORDEN EN HUN UNIEKE CODE
-       
-       
-       
-        return Ok();
-        
+        DateOnly.TryParse(dto.Geboortedatum, out DateOnly date);
+       await _userManager.CreateAsync(new UserClass() { Email = dto.Email, UserName = $"{dto.Voornaam} {dto.Achternaam}", BirthDate = date}, dto.Code);
+       Dictionary<string, string> answers = new Dictionary<string, string>();
+       dto.ExtraQuestionsAntwoorden.ForEach(answer => answers.Add(answer.QuestionId, answer.OptionId));
+       _questionGroupManager.AddAnswersTooExtraQuestion(await _userManager.FindByNameAsync($"{dto.Voornaam} {dto.Achternaam}") ?? throw new Exception("Something went wrong with saving the answers"), answers);
+
+       return Ok();
     }
     
     

@@ -2,9 +2,6 @@
 
 public class LotingDto
 {
-    public string? Name { get; set; }
-    public int Percentage { get; set; }
-    public int AmountRecruited { get; set; }
-    public int AmountLogedIn { get; set; }
-    public int AmountParticapating { get; set; }
+    public string Name { get; set; }
+    public string LotingId { get; set; }
 }

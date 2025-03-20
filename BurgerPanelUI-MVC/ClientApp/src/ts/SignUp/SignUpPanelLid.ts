@@ -7,6 +7,7 @@ const email = document.getElementById("email") as HTMLInputElement;
 const geboorteDatum = document.getElementById("geboortedatum") as HTMLInputElement;
 
 const form = document.getElementById("formId") as HTMLFormElement;
+const code = document.getElementById("codeId") as HTMLInputElement;
 
 const rekruitmentId = document.getElementById("recruitmentId") as HTMLInputElement;
 const extraQuestionsId = document.getElementById("ExtraQuestions") as HTMLElement;
@@ -19,6 +20,7 @@ interface gegevens {
     Achternaam: string;
     Email: string;
     Geboortedatum: string;
+    Code:string;
     ExtraQuestionsAntwoorden:postExtraQuestions[]
 }
 
@@ -49,6 +51,7 @@ form.addEventListener("submit", async (e) => {
         Achternaam: achterNaam.value,
         Email: email.value,
         Geboortedatum: geboorteDatum.value,
+        Code:code.value,
         ExtraQuestionsAntwoorden:extraQuestionAnswer
     }
     const response = await fetch(`/api/Accounts/AanmakenUser`, {

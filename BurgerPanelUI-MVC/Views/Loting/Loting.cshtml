@@ -7,7 +7,7 @@
 <h2>title</h2>
 
 <section>
-    <div class="container">
+    <div class="container" id="deelgroep">
         
     </div>
     <form asp-controller="Loting" asp-action="finalSubmit" method="post">
@@ -15,6 +15,13 @@
     </form>
     <input type="hidden" value="@Model.RecruitmentId" id="recruitmentId"/>
 </section>
+<div class="container" id="plaatsVragen">
+        
+</div>
+<div class="container" id="plaatsExtraVragen">
+        
+</div>
+
 @section Scripts
 {
     <script src="~/dist/Loting.entry.js" type="module"></script>
