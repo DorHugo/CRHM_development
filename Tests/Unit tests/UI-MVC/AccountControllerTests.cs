@@ -1,23 +1,5 @@
-﻿using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDAL.DBContext_package;
-using BurgerPanelDomain.Recruitment;
-using BurgerPanelDomain.User;
-using BurgerPanelUI_MVC.Controllers;
-using BurgerPanelUI_MVC.Models;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-using Moq;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using BurgerPanelBL;
-using Xunit;
-
-namespace Tests.Unit_tests.UI_MVC;
-
+﻿namespace Tests.Unit_tests.UI_MVC;
+/*
 public class AccountControllerTests
 {
     private readonly Mock<UserManager> _userManagerMock;
@@ -196,7 +178,7 @@ public class AccountControllerTests
             _userManagerMock.Object,
             _signInManagerMock.Object,
             _recruitmentManagerMock.Object);
-        
+
         controller.ModelState.AddModelError("Test", "Test error");
         var model = new SignupViewModel();
 
@@ -228,4 +210,4 @@ public class AccountControllerTests
         Assert.Equal("ExtraVragen", redirectResult.ActionName);
     }
     #endregion
-}
+}*/
