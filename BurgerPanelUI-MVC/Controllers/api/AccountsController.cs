@@ -64,15 +64,28 @@ public class AccountsController : Controller
     [HttpGet("GetExtraQuestions/{recruitmentId}")]
     public async Task<IActionResult> GetExtraQuestions(string recruitmentId)
     {
-        //TODO : extra question pakken en inladen
-
-        if (Guid.TryParse(recruitmentId, out Guid guid))
+        if (!Guid.TryParse(recruitmentId, out Guid guid))
         {
             return BadRequest();
         }
 
-        var extraQuestion = _recruitmentManager.GetExtraQuestionFromRecruitmentId(guid);
+        var extraQuestion = _questionGroupManager.GetExtraQuestionFromRecruitmentId(guid);
         
+        return Ok(extraQuestion.Questions.Select(dq => new ExtraQuestionDto()
+        {
+            Text = dq.QuestionText,
+            Id = dq.QuestionId.ToString(),
+            Options = dq.Options.Select(o => new ExtraOptionsDto()
+            {
+                Id = o.OptionId.ToString(),
+                Text = o.OptionText,
+            }).ToList()
+        }));
+    }
+    [HttpPost("addChosenQuestions/")]
+    public async Task<IActionResult> addChosenQuestions(QuestionDto questions)
+    {
+        //TODO : EXTRA VRAGEN TOEVOEGEN AAN DE DATA BANK
         return Ok();
         
     }
@@ -86,12 +99,15 @@ public class AccountsController : Controller
        //TODO : CODE UPDATE DAT ER IS INGELOGD EN AANDUIDEN OF ZE GAAN MEEDOEN AAN DE BURGERPANEL JA OF NEE
        //TODO : ALS ZE MEEDOEN EEN ACCOUNT AANMAKEN EN ZE LINKEN AAN HUN EXTRA VRAGEN ANTWOORDEN EN HUN UNIEKE CODE
        
+       
+       
         return Ok();
         
     }
     
-    [Route("/extraVragen")]
-    public IActionResult ExtraVragen()
+    
+    [Route("/QrCode")]
+    public IActionResult QrCode()
     {
         var qrCode = _userManager.GenerateQrCode("Test56");
 

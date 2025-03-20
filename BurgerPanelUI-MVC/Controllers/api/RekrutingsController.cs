@@ -63,7 +63,8 @@ public class RekrutingsController : Controller
             Name = dto.Name,
             Percentage = dto.Percentage,
             isLotingGroup = true,
-            RecruitmentId = recruitmentGuid
+            RecruitmentId = recruitmentGuid,
+            isExtraQuestions = false
         };
         foreach (var newUsedQuestion in dto.Questions.Select(_ => new UsedQuestion
                  {
@@ -95,7 +96,8 @@ public class RekrutingsController : Controller
         var ExtraQuestion = new QuestionGroup()
         {
             Name = "ExtraQuestions",
-            isLotingGroup = false
+            isLotingGroup = false,
+            isExtraQuestions = true
         };
         foreach (var questionDto in dto)
         {

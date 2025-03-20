@@ -20,4 +20,9 @@ public class QuestionGroupManager : BaseManager<QuestionGroup, IQuestionGroupRep
     {
         return Repository.ReadQuestionGroupsByCode(code);
     }
+
+    public QuestionGroup GetExtraQuestionFromRecruitmentId(Guid result)
+    {
+        return Repository.ReadExtraQuestionFromRecruitmentId(result);
+    }
 }

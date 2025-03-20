@@ -1,5 +1,4 @@
-﻿
-const ja =document.getElementById("ja") as HTMLInputElement;
+﻿const ja = document.getElementById("ja") as HTMLInputElement;
 
 const voorNaam = document.getElementById("voornaam") as HTMLInputElement;
 const achterNaam = document.getElementById("achternaam") as HTMLInputElement;
@@ -9,22 +8,38 @@ const geboorteDatum = document.getElementById("geboortedatum") as HTMLInputEleme
 
 const form = document.getElementById("formId") as HTMLFormElement;
 
-interface gegevens{
-    Meedoen:boolean;
+const rekruitmentId = document.getElementById("recruitmentId") as HTMLInputElement;
+const extraQuestionsId = document.getElementById("ExtraQuestions") as HTMLElement;
+const extraQuestionAnswer:postExtraQuestions[] = []
+let amountExtraQuestions :number = 0;
+
+interface gegevens {
+    Meedoen: boolean;
     Voornaam: string;
     Achternaam: string;
     Email: string;
     Geboortedatum: string;
 }
+
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    
-    const gegevens:gegevens={
-        Meedoen:ja.checked,
+
+    const gegevens: gegevens = {
+        Meedoen: ja.checked,
         Voornaam: voorNaam.value,
         Achternaam: achterNaam.value,
         Email: email.value,
         Geboortedatum: geboorteDatum.value
+    }
+    if(ja.checked){
+        //TODO : POST INTERGEREN VOOR EXTRA QUESTIONS
+        const response = await fetch(`/api/Accounts/addChosenQuestions`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(gegevens)
+        });
     }
 
     const response = await fetch(`/api/Accounts/AanmakenUser`, {
@@ -36,6 +51,59 @@ form.addEventListener("submit", async (e) => {
     });
 })
 
-//TODO : TOEVEGEN VOOR HET OPHALEN VAN EXTRAQUESTION EN ADDEN OP DE PAGINA
+addEventListener("DOMContentLoaded", async (e) => {
+    e.preventDefault();
+
+    const response = await fetch(`/api/Accounts/GetExtraQuestions/${rekruitmentId.value}`, {
+        method: "GET",
+    })
+    if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const body: questionS[] = await response.json();
+
+    for (const question of body) {
+        extraQuestionsId.insertAdjacentHTML("beforeend", `
+    <div class="card mb-3">
+        <div class="card-body">
+            <label class="form-label fw-bold" data-label-id="${question.id}" id="${amountExtraQuestions}">${question.text}</label>
+            <div id="option-container-${amountExtraQuestions}" class="question-container mt-2"></div>
+        </div>
+    </div>
+`);
+
+        const questionContainer = document.getElementById(`option-container-${amountExtraQuestions}`);
+        if (questionContainer) {
+            for (const option of question.options) {
+                questionContainer.insertAdjacentHTML("beforeend", `
+            <div class="form-check mb-2">
+                <input type="radio" class="form-check-input" id="option-${amountExtraQuestions}" name="SelectedOptions-${amountExtraQuestions}" value="${option.id}"/>
+                <label class="form-check-label" for="option-${amountExtraQuestions}">${option.text}</label>
+            </div>
+        `);
+            }
+        }
+        amountExtraQuestions++;
+    }
+})
+
+interface optionS {
+    id: string;
+    text: string;
+}
+
+interface questionS {
+    id: string;
+    text: string;
+    options: optionS[];
+}
+
+interface postExtraQuestions {
+    QuestionId: string;
+    OptionId?: string;
+}
+
+
 //TODO : HET POSTEN VAN GEKOZEN ANTWOORDEN IN EEN DTO OM OP TE SLAAN
 

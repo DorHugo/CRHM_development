@@ -21,4 +21,10 @@ public class QuestionGroupRepository : BaseRepository<QuestionGroup>, IQuestionG
     {
         return _context.QuestionGroups.Where(Qg => Qg.Codes.Any(c => c.Value == code)).FirstOrDefault();
     }
+    public QuestionGroup ReadExtraQuestionFromRecruitmentId(Guid result)
+    {
+        return _context.QuestionGroups.Include(q => q.Questions)
+            .ThenInclude(o  => o.Options).FirstOrDefault(q => q.RecruitmentId == result && q.isExtraQuestions);
+    }
+
 }
