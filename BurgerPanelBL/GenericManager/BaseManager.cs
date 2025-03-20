@@ -45,7 +45,12 @@ public class BaseManager<TEntity, TRepository> : IManager<TEntity>
     {
         return await Repository.ReadAsync(predicate);
     }
-    
+
+    public async Task AddBatchAsync(IEnumerable<TEntity> entities)
+    {
+        await Repository.CreateBatchAsync(entities);
+    }
+
     private static void ValidateModel(object model)
     {
         var validationResults = new List<ValidationResult>();

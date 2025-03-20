@@ -10,6 +10,7 @@ public class Code
         Group = group;
         SignenUp = false;
         Participating = false;
+        GroupId = group.QuestionGroupId;
     }
 
     public Code()
@@ -18,13 +19,11 @@ public class Code
         Participating = false;
     }
 
-    [Key]
-    public string Value { get; set; }
+    [Key] public string Value { get; set; }
 
-    [Required]
-    public QuestionGroup Group { get; set; }
+    [Required] public QuestionGroup Group { get; set; }
+
     public Guid GroupId { get; set; }
     public bool SignenUp { get; set; }
     public bool Participating { get; set; }
-
 }

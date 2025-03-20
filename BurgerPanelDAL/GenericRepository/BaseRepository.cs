@@ -1,5 +1,6 @@
 ﻿using System.Linq.Expressions;
 using BurgerPanelDAL.DBContext_package;
+using EFCore.BulkExtensions;
 using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.GenericRepository;
@@ -47,5 +48,12 @@ public abstract class BaseRepository<TEntity> : IRepository<TEntity> where TEnti
     public async Task<IEnumerable<TEntity>> ReadAsync(Expression<Func<TEntity, bool>> predicate)
     {
         return await _dbSet.Where(predicate).ToListAsync();
+    }
+
+    public async Task CreateBatchAsync(IEnumerable<TEntity> items)
+    {
+        await _context.BulkInsertAsync(items, options => { options.BatchSize = 5000; });
+        await _context.BulkSaveChangesAsync();
+        _context.ChangeTracker.Clear();
     }
 }

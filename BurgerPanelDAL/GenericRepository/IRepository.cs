@@ -10,4 +10,5 @@ public interface IRepository<TEntity> where TEntity : class
     Task<bool> DeleteAsync(TEntity entity);
     IAsyncEnumerable<TEntity> ReadAllAsync();
     Task<IEnumerable<TEntity>> ReadAsync(Expression<Func<TEntity, bool>> predicate);
+    Task CreateBatchAsync(IEnumerable<TEntity> items);
 }

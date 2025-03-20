@@ -19,18 +19,18 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
             .Where(a => a.RecruitmentId == userId).FirstOrDefault();
     }
 
-    public QuestionGroup ReadDefaultQuestionGroups()
+    public QuestionGroup? ReadDefaultQuestionGroups()
     {
         return _context.Recruitments.Include(r => r.DefaultQuestions).ThenInclude(qg => qg.Questions)
             .ThenInclude(q => q.Options).First().DefaultQuestions.SingleOrDefault();
     }
 
-    public Recruitment ReadRecruitment()
+    public Recruitment? ReadRecruitment()
     {
         return _context.Recruitments.FirstOrDefault();
     }
 
-    public Recruitment ReadExtraQuestionFromRecruitmentId(Guid result)
+    public Recruitment? ReadExtraQuestionFromRecruitmentId(Guid result)
     {
         return _context.Recruitments
             .Include(r => r.ExtraQuestions)
@@ -39,9 +39,17 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
             .FirstOrDefault(q => q.RecruitmentId == result);
     }
 
-    public Recruitment ReadRecruitmentFromCode(string code)
+    public Recruitment? ReadRecruitmentFromCode(string code)
     {
-        return _context.Recruitments.Include(p=>p.Panel).FirstOrDefault(r => r.DefaultQuestions.Any(qg => qg.Codes.Any(c => c.Value == code)));
+        return _context.Recruitments
+            .AsSplitQuery()
+            .Include(r => r.ExtraQuestions)
+            .ThenInclude(eq => eq.Questions)
+            .ThenInclude(q => q.Options)
+            .Include(r => r.Panel)
+            .Include(r => r.DefaultQuestions)
+            .ThenInclude(qg => qg.Codes)
+            .FirstOrDefault(r => r.DefaultQuestions
+                .Any(qg => qg.Codes.Any(c => c.Value == code)));
     }
-    
 }

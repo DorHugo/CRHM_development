@@ -6,20 +6,11 @@ using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
-public class UsedQuestionManager : BaseManager<UsedQuestion, IUsedQuestionRepository>, IUsedQuestionManager, IManager<Option>
+public class UsedQuestionManager : BaseManager<UsedQuestion, IUsedQuestionRepository>, IUsedQuestionManager,
+    IManager<Option>
 {
     public UsedQuestionManager(IUsedQuestionRepository repository) : base(repository)
     {
-    }
-
-    public void AddQuestionGroupToUsedQuestion(UsedQuestion question, QuestionGroup questionGroup)
-    {
-        Repository.AddQuestionGroupToUsedQuestion(question, questionGroup);
-    } 
-
-    public void AddChosenOptionToUsedQuestion(Option option, UsedOption question)
-    {
-        Repository.AddChosenOptionToUsedQuestion(option, question);
     }
 
     public Task<Option> GetByIdAsync(Guid id)
@@ -50,5 +41,20 @@ public class UsedQuestionManager : BaseManager<UsedQuestion, IUsedQuestionReposi
     public Task<IEnumerable<Option>> GetAsync(Expression<Func<Option, bool>> predicate)
     {
         throw new NotImplementedException();
+    }
+
+    public Task AddBatchAsync(IEnumerable<Option> entities)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void AddQuestionGroupToUsedQuestion(UsedQuestion question, QuestionGroup questionGroup)
+    {
+        Repository.AddQuestionGroupToUsedQuestion(question, questionGroup);
+    }
+
+    public void AddChosenOptionToUsedQuestion(Option option, UsedOption question)
+    {
+        Repository.AddChosenOptionToUsedQuestion(option, question);
     }
 }
