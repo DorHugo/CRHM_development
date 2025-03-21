@@ -3,6 +3,7 @@ using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity.UI.Services;
 
 namespace BurgerPanelBL.ManagerImplementations;
@@ -10,13 +11,15 @@ namespace BurgerPanelBL.ManagerImplementations;
 public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepository>, IRecruitmentManager
 {
     private readonly IEmailSender _emailSender;
-    private readonly UserManager _userManager;
+    private readonly IQuestionManager _questionManager;
+    private readonly IOptionRepository _optionRepository;
 
-    public RecruitmentManager(IRecruitmentRepository repository, UserManager userManager, IEmailSender emailSender) :
+    public RecruitmentManager(IRecruitmentRepository repository, IEmailSender emailSender, IQuestionManager questionManager, IOptionRepository optionRepository) :
         base(repository)
     {
-        _userManager = userManager;
         _emailSender = emailSender;
+        _questionManager = questionManager;
+        _optionRepository = optionRepository;
     }
 
     public List<Code> GenerateCodes(int? amount, QuestionGroup group)
@@ -62,10 +65,30 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
     {
         return Repository.ReadRecruitment();
     }
-
-    public Recruitment GetExtraQuestionFromRecruitmentId(Guid result)
+    
+    public IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentId)
     {
-        return Repository.ReadExtraQuestionFromRecruitmentId(result);
+        return Repository.ReadQuestionGroupsByRecruitmentId(recruitmentId);
+    }
+
+    public async void AddAnswersTooExtraQuestion(UserClass user, Dictionary<string, string> answers)
+    {
+        try
+        {
+            foreach (var questionAndAnswer in answers)
+            {
+                var questionIdString = questionAndAnswer.Key;
+                var answerIdString = questionAndAnswer.Value;
+                var question = await _questionManager.GetByIdAsync(Guid.TryParse(questionIdString, out Guid questionId) ? questionId : Guid.Empty)!;
+                question.Choices.Add(Guid.TryParse(user.Id, out Guid userId) ? userId : Guid.Empty, await _optionRepository.ReadByIdAsync(Guid.TryParse(answerIdString, out Guid answerId) ? answerId : Guid.Empty)!);
+                await _questionManager.ChangeAsync(question);
+            }
+        }
+        catch (Exception e)
+        {
+            //TODO implement logger
+            // ignored
+        }
     }
 
     public Recruitment GetRecruitmentFromCode(string code)

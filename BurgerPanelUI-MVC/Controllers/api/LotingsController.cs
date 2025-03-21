@@ -11,15 +11,11 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 public class LotingsController : Controller
 {
     private readonly IRecruitmentManager _recruitmentManager;
-    private readonly IQuestionGroupManager _questionGroupManager;
-    private readonly ICodeManager _codeManager;
+    
 
-    public LotingsController(IRecruitmentManager recruitmentManager,IQuestionGroupManager questionGroupManager,
-        ICodeManager codeManager)
+    public LotingsController(IRecruitmentManager recruitmentManager)
     {
         _recruitmentManager = recruitmentManager;
-        _questionGroupManager = questionGroupManager;
-        _codeManager = codeManager;
     }
     
     //TODO : ALL DE IMPLEMTATIE VOOR HET INLADEN ENZO VAN VRAGEN
@@ -34,7 +30,7 @@ public class LotingsController : Controller
             return BadRequest("Ongeldige RecruitmentId.");
         }
 
-        var questiongroups = _questionGroupManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
+        var questiongroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
         
         return Ok(questiongroups.Select(q => new LotingDto()
         {

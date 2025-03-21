@@ -7,13 +7,13 @@ namespace BurgerPanelUI_MVC.Views.Rekruting;
 public class RekrutingController : Controller
 {
     private readonly IRecruitmentManager _recruitmentManager;
-    private readonly IQuestionGroupManager _questionGroupManager;
+    private readonly IQuestionManager _questionManager;
 
 
-    public RekrutingController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager)
+    public RekrutingController(IRecruitmentManager recruitmentManager, IQuestionManager questionManager)
     {
         _recruitmentManager = recruitmentManager;
-        _questionGroupManager = questionGroupManager;
+        _questionManager = questionManager;
     }
 
     public async Task<IActionResult> Rekruting()

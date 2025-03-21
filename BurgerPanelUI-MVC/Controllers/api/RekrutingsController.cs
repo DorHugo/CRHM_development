@@ -13,23 +13,21 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 public class RekrutingsController : Controller
 {
     private readonly IRecruitmentManager _recruitmentManager;
-    private readonly IQuestionGroupManager _questionGroupManager;
-    private readonly IUsedQuestionManager _usedQuestionManager;
     private readonly IManager<Option> _optionManager;
+    private readonly IManager<QuestionGroup> _questionGroupManager;
     private readonly IQuestionManager _questionManager;
     private readonly ICodeManager _codeManager;
 
 
-    public RekrutingsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager,
-        IUsedQuestionManager usedQuestionManager, IManager<Option> optionManager, IQuestionManager questionManager,
-        ICodeManager codeManager)
+    public RekrutingsController(IRecruitmentManager recruitmentManager,
+        IManager<Option> optionManager, IQuestionManager questionManager,
+        ICodeManager codeManager, IManager<QuestionGroup> questionGroupManager)
     {
         _recruitmentManager = recruitmentManager;
-        _questionGroupManager = questionGroupManager;
-        _usedQuestionManager = usedQuestionManager;
         _optionManager = optionManager;
         _questionManager = questionManager;
         _codeManager = codeManager;
+        _questionGroupManager = questionGroupManager;
     }
 
 
@@ -39,7 +37,7 @@ public class RekrutingsController : Controller
         var defaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();
         return Ok(defaultQuestion.Questions.Select(dq => new QuestionDto()
         {
-            QuestionId = dq.QuestionId.ToString(),
+            QuestionId = dq.QuestionId,
             QuestionText = dq.QuestionText,
             OptionIds = dq.Options.Select(o => new OptionsInfo()
             {
@@ -77,10 +75,10 @@ public class RekrutingsController : Controller
                     OptionId = option.OptionId
                 };
                 var optionObject = await _optionManager.GetByIdAsync(option.OptionId);
-                _usedQuestionManager.AddChosenOptionToUsedQuestion(optionObject, newUsedOption);
+                _questionManager.AddChosenOptionToUsedOption(optionObject, newUsedOption);
             }
 
-            _usedQuestionManager.AddQuestionGroupToUsedQuestion(newUsedQuestion, newQuestionGroup);
+            _questionManager.AddQuestionGroupToUsedQuestion(newUsedQuestion, newQuestionGroup);
         }
 
         return CreatedAtAction(nameof(AddQuestionGroup), new { id = newQuestionGroup.QuestionGroupId },
@@ -124,7 +122,7 @@ public class RekrutingsController : Controller
         }
 
         ExtraQuestion.RecruitmentId = recruitmentGuid;
-        await _questionGroupManager.AddAsync(ExtraQuestion);
+        await _questionGroupManager.AddAsync(ExtraQuestion)!;
 
         return Created();
     }
@@ -169,7 +167,7 @@ public class RekrutingsController : Controller
     [HttpGet("GetCodes/{RecruitmentId}")]
     public async Task<ActionResult> finishRekruitment(string RecruitmentId)
     {
-        var code = _questionGroupManager.GetAllQuestionGroupsWithCodes(RecruitmentId);
+        var code = _questionManager.GetAllQuestionGroupsWithCodes(RecruitmentId);
         List<string> codes = new List<string>();
         foreach (var code1 in code)
         {

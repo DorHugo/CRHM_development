@@ -10,8 +10,8 @@ namespace BurgerPanelBL.ManagerImplementations;
 public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuestionManager
 {
     private readonly IUsedQuestionRepository? _usedQuestionRepository;
-    private readonly IRepository<QuestionGroup>? _questionGroupRepository;
     private readonly IOptionRepository? _optionRepository;
+    private readonly IQuestionGroupRepository? _questionGroupRepository;
     
     
     public QuestionManager(IQuestionRepository repository, IUsedQuestionRepository usedQuestionRepository, IQuestionGroupRepository? questionGroupRepository, IOptionRepository? optionRepository) : base(repository)
@@ -30,14 +30,26 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuest
     {
         _optionRepository?.AddChosenOptionToUsedOption(option, question);
     }
-
-    public Task<QuestionGroup>? AddAsync(QuestionGroup entity)
-    {
-       return _questionGroupRepository?.CreateAsync(entity);
-    }
-
+    
     public string? GetOptionTextById(Guid optionId)
     {
         return _optionRepository?.ReadOptionTextById(optionId);
     }
+    
+    public QuestionGroup GetExtraQuestionFromRecruitmentId(Guid result)
+    {
+        return _questionGroupRepository?.ReadExtraQuestionFromRecruitmentId(result)!;
+    }
+    
+    public IEnumerable<QuestionGroup> GetAllQuestionGroupsWithQuestionAndOptions(string recruitmentGuid)
+    {
+        return _questionGroupRepository?.ReadAllQuestionGroupsWithQuestionAndOptions(recruitmentGuid)!;
+    }
+    
+    public IEnumerable<Code> GetAllQuestionGroupsWithCodes(string codes)
+    {
+        return _questionGroupRepository?.ReadAllQuestionGroupsWithCodes(codes)!;
+    }
+
+
 }

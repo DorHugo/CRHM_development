@@ -8,6 +8,9 @@ public interface IQuestionManager : IManager<Question>
 {
     void AddQuestionGroupToUsedQuestion(UsedQuestion question, QuestionGroup questionGroup);
     void AddChosenOptionToUsedOption(Option option, UsedOption question);
-    Task<QuestionGroup>? AddAsync(QuestionGroup entity);
+    IEnumerable<QuestionGroup> GetAllQuestionGroupsWithQuestionAndOptions(string recruitmentGuid);
     string? GetOptionTextById(Guid optionId);
+    QuestionGroup GetExtraQuestionFromRecruitmentId(Guid result);
+
+    IEnumerable<Code> GetAllQuestionGroupsWithCodes(string codes);
 }

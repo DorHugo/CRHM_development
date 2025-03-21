@@ -3,6 +3,7 @@ using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
@@ -47,23 +48,25 @@ builder.Services.AddIdentity<UserClass, Roles>(options =>
 
 builder.Services.AddTransient<IEmailSender, MailSender>();
 builder.Services.AddScoped<UserManager>();
+builder.Services.AddScoped<OptionRepository>();
+builder.Services.AddScoped<QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
 builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
-builder.Services.AddScoped<IQuestionGroupManager, QuestionGroupManager>();
-builder.Services.AddScoped<IUsedQuestionManager, UsedQuestionManager>();
 builder.Services.AddScoped<IUsedQuestionRepository, UsedQuestionRepository>();
-builder.Services.AddScoped<IOptionManager, OptionManager>();
 builder.Services.AddScoped<IOptionRepository, OptionRepository>();
-builder.Services.AddScoped<IManager<Option>, UsedQuestionManager>();
-builder.Services.AddScoped<IManager<Option>, OptionManager>();
 builder.Services.AddScoped<IQuestionManager, QuestionManager>();
 builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
 builder.Services.AddScoped<IPanelManager, PanelManager>();
 builder.Services.AddScoped<IPanelRepository, PanelRepository>();
-
 builder.Services.AddScoped<ICodeManager, CodeManager>();
 builder.Services.AddScoped<ICodeRepository, CodeRepository>();
+builder.Services.AddScoped(typeof(IRepository<>), typeof(BaseRepository<>));
+builder.Services.AddScoped(typeof(IManager<Option>), typeof(BaseManager<Option, OptionRepository>));
+builder.Services.AddScoped(typeof(IManager<QuestionGroup>), typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
+
+
+
 
 var app = builder.Build();
 

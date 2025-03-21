@@ -14,15 +14,15 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 public class AccountsController : Controller
 {
     private readonly IRecruitmentManager _recruitmentManager;
-    private readonly IQuestionGroupManager _questionGroupManager;
+    private readonly IQuestionManager _questionManager;
     private readonly UserManager _userManager;
 
 
-    public AccountsController(IRecruitmentManager recruitmentManager,IQuestionGroupManager questionGroupManager, UserManager userManager)
+    public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager, IQuestionManager questionManager)
     {
         _recruitmentManager = recruitmentManager;
-        _questionGroupManager = questionGroupManager;
         _userManager = userManager;
+        _questionManager = questionManager;
     }
 
     [HttpPost("LoginWithCode/{code}")]
@@ -71,15 +71,13 @@ public class AccountsController : Controller
         {
             return BadRequest();
         }
-        var questiongroups = _questionGroupManager.GetAllQuestionGroupsWithQuestionAndOptions(recruitmentId);
-
-        var extraQuestion = _questionGroupManager.GetExtraQuestionFromRecruitmentId(guid);
+        var extraQuestions = _questionManager.GetExtraQuestionFromRecruitmentId(guid);
         
-        return Ok(extraQuestion.Questions.Select(dq => new ExtraQuestionDto()
+        return Ok(extraQuestions.Questions.Select(dq => new ExtraQuestionDto
         {
             Text = dq.QuestionText,
             Id = dq.QuestionId.ToString(),
-            Options = dq.Options.Select(o => new ExtraOptionsDto()
+            Options = dq.Options.Select(o => new ExtraOptionsDto
             {
                 Id = o.OptionId.ToString(),
                 Text = o.OptionText,
@@ -100,7 +98,7 @@ public class AccountsController : Controller
        await _userManager.CreateAsync(new UserClass() { Email = dto.Email, UserName = $"{dto.Voornaam} {dto.Achternaam}", BirthDate = date}, dto.Code);
        Dictionary<string, string> answers = new Dictionary<string, string>();
        dto.ExtraQuestionsAntwoorden.ForEach(answer => answers.Add(answer.QuestionId, answer.OptionId));
-       _questionGroupManager.AddAnswersTooExtraQuestion(await _userManager.FindByNameAsync($"{dto.Voornaam} {dto.Achternaam}") ?? throw new Exception("Something went wrong with saving the answers"), answers);
+       _recruitmentManager.AddAnswersTooExtraQuestion(await _userManager.FindByNameAsync($"{dto.Voornaam} {dto.Achternaam}") ?? throw new Exception("Something went wrong with saving the answers"), answers);
 
        return Ok();
     }
