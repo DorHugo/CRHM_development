@@ -19,7 +19,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         _emailSender = emailSender;
     }
 
-    public List<Code> GenerateCodes(int amount, QuestionGroup group)
+    public List<Code> GenerateCodes(int? amount, QuestionGroup group)
     {
         List<Code> codes = new();
         var uniqueCodes = new HashSet<string>();
@@ -30,7 +30,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
             do
             {
                 code =
-                    $"{group.Questions.First().QuestionText.Substring(0, 3).ToUpper()}-{Guid.NewGuid().ToString("N").Substring(0, 8).ToUpper()}";
+                    $"{Guid.NewGuid().ToString("N").Substring(0, 8).ToUpper()}";
             } while (!uniqueCodes.Add(code));
 
             codes.Add(new Code(group, code));
@@ -61,5 +61,15 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
     public Recruitment GetRecruitment()
     {
         return Repository.ReadRecruitment();
+    }
+
+    public Recruitment GetExtraQuestionFromRecruitmentId(Guid result)
+    {
+        return Repository.ReadExtraQuestionFromRecruitmentId(result);
+    }
+
+    public Recruitment GetRecruitmentFromCode(string code)
+    {
+        return Repository.ReadRecruitmentFromCode(code);
     }
 }

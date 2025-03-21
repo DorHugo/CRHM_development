@@ -1,9 +1,5 @@
 ﻿using BurgerPanelBL;
-using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.User;
-using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers;
@@ -12,71 +8,14 @@ namespace BurgerPanelUI_MVC.Controllers;
 [Authorize]
 public class AccountController : Controller
 {
-    private readonly ILogger<HomeController> _logger;
-    private readonly IRecruitmentManager _recruitmentManager;
-    private readonly SignInManager<UserClass> _signInManager;
-    private readonly UserManager _userManager;
+    private UserManager _userManager;
 
-    public AccountController(ILogger<HomeController> logger, UserManager userManager,
-        SignInManager<UserClass> signInManager, IRecruitmentManager recruitmentManager)
+    public AccountController(UserManager userManager)
     {
-        _logger = logger;
-        _signInManager = signInManager;
-        _recruitmentManager = recruitmentManager;
         _userManager = userManager;
+
     }
+    
 
-
-    [HttpGet("/LoginWithCode")]
-    [AllowAnonymous]
-    public IActionResult LoginWithCode()
-    {
-        return View();
-    }
-
-    [HttpGet("/LoginWithCode/{code}")]
-    [HttpPost("/LoginWithCode")]
-    [AllowAnonymous]
-    public async Task<IActionResult> LoginWithCodeAsync(string code)
-    {
-        var user = await _userManager.CheckCodeExists(code);
-        if (user == null)
-        {
-            ModelState.AddModelError("", "Invalid code");
-            return LoginWithCode();
-        }
-
-        await _signInManager.SignInAsync(user, false);
-        return RedirectToAction("SignUpPanelLid", new { userId = user.Id });
-    }
-
-    [Route("/SignUpWithPanelLid/{userId}")]
-    public ViewResult SignUpPanelLid(string userId)
-    {
-        
-        return View(new SignupViewModel());
-    }
-
-    [HttpPost("/SignUpWithPanelLid")]
-    [ValidateAntiForgeryToken]
-    [AllowAnonymous]
-    public async Task<IActionResult> SignUpWithPanelLid([FromBody] SignupViewModel signupViewModel)
-    {
-        if (!ModelState.IsValid)
-        {
-            // Als het model niet geldig is, herlaad de view met de model-fouten.
-            return View(signupViewModel);
-        }
-
-        return RedirectToAction("ExtraVragen");
-    }
-
-    [AllowAnonymous]
-    [Route("/extraVragen")]
-    public IActionResult ExtraVragen()
-    {
-        var qrCode = _userManager.GenerateQrCode("Test56");
-
-        return File(qrCode, "image/png");
-    }
+    
 }

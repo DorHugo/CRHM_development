@@ -35,6 +35,8 @@ public sealed class UserClass : IdentityUser
     public bool IsActive { get; set; }
 
     public Roles Roles { get; set; }
+    
+    public DateOnly BirthDate { get; set; }
 
     public OrganizationUser? Organization { get; set; }
 }

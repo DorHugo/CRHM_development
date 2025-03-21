@@ -50,12 +50,20 @@ builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
 builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
+builder.Services.AddScoped<IQuestionGroupManager, QuestionGroupManager>();
+builder.Services.AddScoped<IUsedQuestionManager, UsedQuestionManager>();
 builder.Services.AddScoped<IUsedQuestionRepository, UsedQuestionRepository>();
+builder.Services.AddScoped<IOptionManager, OptionManager>();
 builder.Services.AddScoped<IOptionRepository, OptionRepository>();
+builder.Services.AddScoped<IManager<Option>, UsedQuestionManager>();
+builder.Services.AddScoped<IManager<Option>, OptionManager>();
 builder.Services.AddScoped<IQuestionManager, QuestionManager>();
 builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
 builder.Services.AddScoped<IPanelManager, PanelManager>();
 builder.Services.AddScoped<IPanelRepository, PanelRepository>();
+
+builder.Services.AddScoped<ICodeManager, CodeManager>();
+builder.Services.AddScoped<ICodeRepository, CodeRepository>();
 
 var app = builder.Build();
 

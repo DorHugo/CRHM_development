@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
-[Authorize]
+[Route("[controller]")]
 public class LotingController : Controller
 {
     private readonly IRecruitmentManager _recruitmentManager;
@@ -16,6 +16,13 @@ public class LotingController : Controller
     {
         _recruitmentManager = recruitmentManager;
         _userManager = userManager;
+    }
+    
+    [Route("Loting")]
+    public ViewResult Loting()
+    {
+        var recruitment = _recruitmentManager.GetRecruitment();
+        return View(recruitment);
     }
     //TODO further implement this
     /*
@@ -28,7 +35,7 @@ public class LotingController : Controller
             return View(user);
         }
     }*/
-
+[Route("finalSubmit")]
     public ViewResult finalSubmit(Recruitment recruitment)
     {
         _recruitmentManager.SendMailsTooSelectedParticipants(recruitment);
