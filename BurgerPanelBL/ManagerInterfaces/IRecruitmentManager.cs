@@ -11,5 +11,5 @@ public interface IRecruitmentManager : IManager<Recruitment>
     public void SendMailsTooSelectedParticipants(Recruitment recruitment);
     Recruitment GetRecruitment();
     Recruitment GetExtraQuestionFromRecruitmentId(Guid result);
-    Recruitment GetRecruitmentFromCode(string code);
+    Task<Recruitment?> GetRecruitmentFromCode(string code);
 }

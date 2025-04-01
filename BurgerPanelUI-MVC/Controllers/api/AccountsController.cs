@@ -1,5 +1,4 @@
 ﻿using BurgerPanelBL;
-using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
@@ -11,11 +10,10 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 [Route("api/[controller]")]
 public class AccountsController : Controller
 {
+    private readonly ICodeManager _codeManager;
     private readonly IQuestionGroupManager _questionGroupManager;
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly UserManager _userManager;
-    private readonly ICodeManager _codeManager;
-
 
     public AccountsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager,
         UserManager userManager, ICodeManager codeManager)
@@ -27,12 +25,16 @@ public class AccountsController : Controller
     }
 
     [HttpPost("LoginWithCode/{code}")]
-    public IActionResult LoginWithCode(string code)
+    public async Task<IActionResult> LoginWithCode(string code)
     {
         try
         {
             var recruitment = _recruitmentManager.GetRecruitmentFromCode(code);
-            if (recruitment == null)
+            var codeResult = await _codeManager.GetCodeByCodeString(code);
+
+            if (codeResult is { SignedUp: true }) return Forbid();
+
+            if (recruitment.GetAwaiter().GetResult() == null)
                 return NotFound(new
                 {
                     Type = "InvalidCode",
@@ -54,11 +56,13 @@ public class AccountsController : Controller
     }
 
     [HttpGet("SignUpPanelLid")]
-    public ViewResult SignUpPanelLid(string code)
+    public async Task<ViewResult> SignUpPanelLid(string code)
     {
         //TODO : ZORGEN DAT JE HET GESLACHT KAN MEEGEVEN VAN HUN QUESTION GROUP
 
-        var g = _recruitmentManager.GetRecruitmentFromCode(code);
+        var g = await _recruitmentManager.GetRecruitmentFromCode(code);
+        if (g == null) return View();
+
         var login = new LogInDto()
         {
             Code = code,
@@ -76,16 +80,16 @@ public class AccountsController : Controller
     }
 
     [HttpGet("GetExtraQuestions/{recruitmentId}")]
-    public async Task<IActionResult> GetExtraQuestions(string recruitmentId)
+    public Task<IActionResult> GetExtraQuestions(string recruitmentId)
     {
         if (!Guid.TryParse(recruitmentId, out Guid guid))
         {
-            return BadRequest();
+            return Task.FromResult<IActionResult>(BadRequest());
         }
 
         var extraQuestion = _questionGroupManager.GetExtraQuestionFromRecruitmentId(guid);
 
-        return Ok(extraQuestion.Questions.Select(dq => new ExtraQuestionDto()
+        return Task.FromResult<IActionResult>(Ok(extraQuestion.Questions.Select(dq => new ExtraQuestionDto
         {
             Text = dq.QuestionText,
             Id = dq.QuestionId.ToString(),
@@ -94,7 +98,7 @@ public class AccountsController : Controller
                 Id = o.OptionId.ToString(),
                 Text = o.OptionText,
             }).ToList()
-        }));
+        })));
     }
 
 
@@ -105,11 +109,19 @@ public class AccountsController : Controller
             return BadRequest("Model is not valid");
 
         if (!dto.Meedoen) return Ok();
-        
+
+        var code = await _codeManager.GetCodeByCodeString(dto.Code);
+        if (code == null) return BadRequest();
+
+        code.SignedUp = true;
+        await _codeManager.ChangeAsync(code);
+
         DateOnly.TryParse(dto.Geboortedatum, out DateOnly date);
-        await _userManager.CreateAsync(
-            new UserClass { Email = dto.Email, UserName = $"{dto.Voornaam} {dto.Achternaam}", BirthDate = date },
-            dto.Code);
+        var result = await _userManager.CreateAsync(
+            new UserClass { Email = dto.Email, UserName = $"{dto.Voornaam}_{dto.Achternaam}", BirthDate = date },
+            $"{dto.Code}t&");
+        if (!result.Succeeded) return BadRequest(result.Errors);
+
         Dictionary<string, string> answers = new Dictionary<string, string>();
         dto.ExtraQuestionsAntwoorden.ForEach(answer => answers.Add(answer.QuestionId, answer.OptionId));
         _questionGroupManager.AddAnswersTooExtraQuestion(

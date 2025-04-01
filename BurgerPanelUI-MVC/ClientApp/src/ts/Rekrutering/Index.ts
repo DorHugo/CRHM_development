@@ -94,7 +94,7 @@ async function addQuestion() {
 
 
 SubmitRecruitment.addEventListener("click", async () => {
-
+    SubmitRecruitment.disabled = true;
     const responseExtraQuestion = await fetch(`/api/Rekrutings/AddExtraQuestions/${recruitmentId.value}`, {
         method: 'POST',
         headers: {
@@ -105,6 +105,7 @@ SubmitRecruitment.addEventListener("click", async () => {
 
     if (!responseExtraQuestion.ok) {
         console.error("Failed to save extra question:", responseExtraQuestion.statusText);
+        SubmitRecruitment.disabled = false;
         throw new Error("Failed to save extra question");
     }
 
@@ -123,7 +124,7 @@ SubmitRecruitment.addEventListener("click", async () => {
         },
         body: JSON.stringify(body)
     });
-    
+
     window.location.href = (`/Codes/${recruitmentId.value}`)
 
 });

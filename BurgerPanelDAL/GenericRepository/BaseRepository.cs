@@ -1,6 +1,5 @@
 ﻿using System.Linq.Expressions;
 using BurgerPanelDAL.DBContext_package;
-using EFCore.BulkExtensions;
 using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.GenericRepository;
@@ -52,7 +51,9 @@ public abstract class BaseRepository<TEntity> : IRepository<TEntity> where TEnti
 
     public async Task CreateBatchAsync(IEnumerable<TEntity> items)
     {
-        await _context.BulkInsertAsync(items, options => { options.BatchSize = 5000; });
+        var isPostgres = _context.Database.IsNpgsql();
+        var batchSize = isPostgres ? 2000 : 500;
+        await _context.BulkInsertAsync(items, options => { options.BatchSize = batchSize; });
         await _context.BulkSaveChangesAsync();
         _context.ChangeTracker.Clear();
     }

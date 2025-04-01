@@ -43,9 +43,9 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
             .FirstOrDefault(q => q.RecruitmentId == result);
     }
 
-    public Recruitment? ReadRecruitmentFromCode(string code)
+    public async Task<Recruitment?> ReadRecruitmentFromCode(string code)
     {
-        return _context.Recruitments
+        return await _context.Recruitments
             .AsSplitQuery()
             .Include(r => r.ExtraQuestions)
             .ThenInclude(eq => eq.Questions)
@@ -53,7 +53,12 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
             .Include(r => r.Panel)
             .Include(r => r.DefaultQuestions)
             .ThenInclude(qg => qg.Codes)
-            .FirstOrDefault(r => r.DefaultQuestions
-                .Any(qg => qg.Codes.Any(c => c.Value == code)));
+            .Where(r => r.DefaultQuestions
+                .SelectMany(qg => qg.Codes)
+                .Any(c => c.Value == code)
+            )
+            .AsNoTracking()
+            .OrderBy(r => r.RecruitmentId)
+            .FirstOrDefaultAsync();
     }
 }
