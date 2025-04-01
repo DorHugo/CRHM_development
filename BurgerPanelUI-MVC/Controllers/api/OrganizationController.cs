@@ -1,36 +1,61 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.VisualBasic;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 
+
 [ApiController]
-[Route("api/Rekrutings")]
-public class RekrutingsController : Controller
+[Route("api/[controller]")]
+public class OrganizationController : Controller
 {
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly IManager<Option> _optionManager;
     private readonly IManager<QuestionGroup> _questionGroupManager;
     private readonly IQuestionManager _questionManager;
     private readonly ICodeManager _codeManager;
+    
 
-
-    public RekrutingsController(IRecruitmentManager recruitmentManager,
-        IManager<Option> optionManager, IQuestionManager questionManager,
-        ICodeManager codeManager, IManager<QuestionGroup> questionGroupManager)
+    public OrganizationController(IRecruitmentManager recruitmentManager, IManager<Option> optionManager, IManager<QuestionGroup> questionGroupManager, IQuestionManager questionManager, ICodeManager codeManager)
     {
         _recruitmentManager = recruitmentManager;
         _optionManager = optionManager;
+        _questionGroupManager = questionGroupManager;
         _questionManager = questionManager;
         _codeManager = codeManager;
-        _questionGroupManager = questionGroupManager;
     }
+    
+    //TODO : ALL DE IMPLEMTATIE VOOR HET INLADEN ENZO VAN VRAGEN
+    
+    [HttpGet("GetQuestionGroups/{recruitmentId}")]
+    public async Task<IActionResult> GetQuestionGroups(string recruitmentId)
+    {
+        if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
+        {
+            return BadRequest("Ongeldige RecruitmentId.");
+        }
 
-
+        var questiongroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
+        
+        return Ok(questiongroups.Select(q => new LotingDto()
+        {
+            LotingId = q.QuestionGroupId.ToString(),
+            Name = q.Name
+        }));
+    }
+    
+    [HttpGet("GetAllUsedQuestions/{recruitmentId}")]
+    public async Task<IActionResult> GetAllUsedQuestions(string recruitmentId)
+    {
+        if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
+        {
+            return BadRequest("Ongeldige RecruitmentId.");
+        }
+        return Ok();
+    }
+    
     [HttpGet("DefaultQuestion")]
     public async Task<ActionResult<Question>> GetDefaultQuestion()
     {
@@ -176,4 +201,5 @@ public class RekrutingsController : Controller
 
         return Ok(codes);
     }
+    
 }

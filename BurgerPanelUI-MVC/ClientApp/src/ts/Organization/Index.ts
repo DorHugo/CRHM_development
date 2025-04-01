@@ -95,7 +95,7 @@ async function addQuestion() {
 
 SubmitRecruitment.addEventListener("click", async () => {
 
-    const responseExtraQuestion = await fetch(`/api/Rekrutings/AddExtraQuestions/${recruitmentId.value}`, {
+    const responseExtraQuestion = await fetch(`/api/Organization/AddExtraQuestions/${recruitmentId.value}`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -116,7 +116,7 @@ SubmitRecruitment.addEventListener("click", async () => {
         SizeOfRecruitment: parseInt(Size.value),
     };
 
-    const response = await fetch(`/api/Rekrutings/finishRekruitment/${recruitmentId.value}`, {
+    const response = await fetch(`/api/Organization/finishRekruitment/${recruitmentId.value}`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'

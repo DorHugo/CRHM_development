@@ -1,11 +1,8 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.VisualBasic;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 

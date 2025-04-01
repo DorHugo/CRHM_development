@@ -9,7 +9,7 @@ addEventListener("DOMContentLoaded", async (e) => {
 
 let i = 0;
 async function GetCodes() {
-    const response = await fetch(`/api/Rekrutings/GetCodes/${recruitmentsi.value}`);
+    const response = await fetch(`/api/Organization/GetCodes/${recruitmentsi.value}`);
     if (response.status === 200) {
         const data : string[] = await response.json();
         for (const dat of data) {
