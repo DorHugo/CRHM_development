@@ -3579,6 +3579,52 @@
         }
       },
       "xunit.runner.visualstudio/3.0.2": {},
+      "Z.EntityFramework.Extensions.EFCore/8.103.7.2": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Relational": "8.0.13",
+          "System.Configuration.ConfigurationManager": "8.0.1"
+        },
+        "runtime": {
+          "lib/net8.0/Z.EntityFramework.Extensions.EFCore.dll": {
+            "assemblyVersion": "8.103.7.2",
+            "fileVersion": "8.103.7.2"
+          }
+        },
+        "compile": {
+          "lib/net8.0/Z.EntityFramework.Extensions.EFCore.dll": {}
+        }
+      },
+      "Z.EntityFramework.Plus.EFCore/8.103.7.2": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Relational": "8.0.13",
+          "Z.EntityFramework.Extensions.EFCore": "8.103.7.2",
+          "Z.Expressions.Eval": "6.2.8"
+        },
+        "runtime": {
+          "lib/net8.0/Z.EntityFramework.Plus.EFCore.dll": {
+            "assemblyVersion": "8.103.7.2",
+            "fileVersion": "8.103.7.2"
+          }
+        },
+        "compile": {
+          "lib/net8.0/Z.EntityFramework.Plus.EFCore.dll": {}
+        }
+      },
+      "Z.Expressions.Eval/6.2.8": {
+        "dependencies": {
+          "Microsoft.Extensions.Caching.Memory": "8.0.1",
+          "System.Configuration.ConfigurationManager": "8.0.1"
+        },
+        "runtime": {
+          "lib/net8.0/Z.Expressions.Eval.dll": {
+            "assemblyVersion": "6.2.8.0",
+            "fileVersion": "6.2.8.0"
+          }
+        },
+        "compile": {
+          "lib/net8.0/Z.Expressions.Eval.dll": {}
+        }
+      },
       "BurgerPanelBL/1.0.0": {
         "dependencies": {
           "BurgerPanelDAL": "1.0.0",
@@ -3605,7 +3651,9 @@
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "8.0.13",
           "Microsoft.EntityFrameworkCore": "8.0.13",
           "Microsoft.EntityFrameworkCore.Sqlite": "8.0.13",
-          "Npgsql.EntityFrameworkCore.PostgreSQL": "8.0.11"
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "8.0.11",
+          "Z.EntityFramework.Extensions.EFCore": "8.103.7.2",
+          "Z.EntityFramework.Plus.EFCore": "8.103.7.2"
         },
         "runtime": {
           "BurgerPanelDAL.dll": {
@@ -7005,6 +7053,27 @@
       "sha512": "sha512-oXbusR6iPq0xlqoikjdLvzh+wQDkMv9If58myz9MEzldS4nIcp442Btgs2sWbYWV+caEluMe2pQCZ0hUZgPiow==",
       "path": "xunit.runner.visualstudio/3.0.2",
       "hashPath": "xunit.runner.visualstudio.3.0.2.nupkg.sha512"
+    },
+    "Z.EntityFramework.Extensions.EFCore/8.103.7.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZK1W+vKb0T8xNGLfEK33eIUrECLgRn1frfSMSZt4m3Aekr/XfM4I2NOKIYOEb3KFGVcmbrqGx2sn0K0D+qHyZg==",
+      "path": "z.entityframework.extensions.efcore/8.103.7.2",
+      "hashPath": "z.entityframework.extensions.efcore.8.103.7.2.nupkg.sha512"
+    },
+    "Z.EntityFramework.Plus.EFCore/8.103.7.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-S2ydWmWqVj9uEtqVV0Y7Bxi++OPD0UrdxN7xN/yPPFgE/iQ4zNC8TirKKlceQlJnJ5JnBIkGVAMKd2Rtqbw17g==",
+      "path": "z.entityframework.plus.efcore/8.103.7.2",
+      "hashPath": "z.entityframework.plus.efcore.8.103.7.2.nupkg.sha512"
+    },
+    "Z.Expressions.Eval/6.2.8": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-3aZCwnLLEez7aSNXoxeiWAPf5WqTsI5tyomjpFsczbAc5/MMb+UFPa1QkO/qjvUIvdjoEcHO+Q6YTP4zp9F6BA==",
+      "path": "z.expressions.eval/6.2.8",
+      "hashPath": "z.expressions.eval.6.2.8.nupkg.sha512"
     },
     "BurgerPanelBL/1.0.0": {
       "type": "project",

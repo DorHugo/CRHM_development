@@ -67,7 +67,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         return Repository.ReadExtraQuestionFromRecruitmentId(result);
     }
 
-    public Recruitment GetRecruitmentFromCode(string code)
+    public Task<Recruitment?> GetRecruitmentFromCode(string code)
     {
         return Repository.ReadRecruitmentFromCode(code);
     }

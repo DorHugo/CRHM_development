@@ -4103,6 +4103,58 @@
           "build/net6.0/xunit.runner.visualstudio.props": {}
         }
       },
+      "Z.EntityFramework.Extensions.EFCore/8.103.7.2": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Relational": "[8.0.0, 9.0.0)",
+          "System.Configuration.ConfigurationManager": "8.0.0"
+        },
+        "compile": {
+          "lib/net8.0/Z.EntityFramework.Extensions.EFCore.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Z.EntityFramework.Extensions.EFCore.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Z.EntityFramework.Plus.EFCore/8.103.7.2": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Relational": "[8.0.0, 9.0.0)",
+          "Z.EntityFramework.Extensions.EFCore": "[8.103.7.2]",
+          "Z.Expressions.Eval": "[6.2.8]"
+        },
+        "compile": {
+          "lib/net8.0/Z.EntityFramework.Plus.EFCore.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Z.EntityFramework.Plus.EFCore.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Z.Expressions.Eval/6.2.8": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.Caching.Memory": "8.0.1",
+          "System.Configuration.ConfigurationManager": "8.0.0"
+        },
+        "compile": {
+          "lib/net8.0/Z.Expressions.Eval.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Z.Expressions.Eval.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "BurgerPanelBL/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v8.0",
@@ -4130,7 +4182,9 @@
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "8.0.13",
           "Microsoft.EntityFrameworkCore": "8.0.13",
           "Microsoft.EntityFrameworkCore.Sqlite": "8.0.13",
-          "Npgsql.EntityFrameworkCore.PostgreSQL": "8.0.11"
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "8.0.11",
+          "Z.EntityFramework.Extensions.EFCore": "8.103.7.2",
+          "Z.EntityFramework.Plus.EFCore": "8.103.7.2"
         },
         "compile": {
           "bin/placeholder/BurgerPanelDAL.dll": {}
@@ -10445,6 +10499,57 @@
         "xunit.runner.visualstudio.nuspec"
       ]
     },
+    "Z.EntityFramework.Extensions.EFCore/8.103.7.2": {
+      "sha512": "ZK1W+vKb0T8xNGLfEK33eIUrECLgRn1frfSMSZt4m3Aekr/XfM4I2NOKIYOEb3KFGVcmbrqGx2sn0K0D+qHyZg==",
+      "type": "package",
+      "path": "z.entityframework.extensions.efcore/8.103.7.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/net8.0/Z.EntityFramework.Extensions.EFCore.dll",
+        "lib/net8.0/Z.EntityFramework.Extensions.EFCore.xml",
+        "readme.md",
+        "z.entityframework.extensions.efcore.8.103.7.2.nupkg.sha512",
+        "z.entityframework.extensions.efcore.nuspec"
+      ]
+    },
+    "Z.EntityFramework.Plus.EFCore/8.103.7.2": {
+      "sha512": "S2ydWmWqVj9uEtqVV0Y7Bxi++OPD0UrdxN7xN/yPPFgE/iQ4zNC8TirKKlceQlJnJ5JnBIkGVAMKd2Rtqbw17g==",
+      "type": "package",
+      "path": "z.entityframework.plus.efcore/8.103.7.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/net8.0/Z.EntityFramework.Plus.EFCore.dll",
+        "lib/net8.0/Z.EntityFramework.Plus.EFCore.xml",
+        "z.entityframework.plus.efcore.8.103.7.2.nupkg.sha512",
+        "z.entityframework.plus.efcore.nuspec"
+      ]
+    },
+    "Z.Expressions.Eval/6.2.8": {
+      "sha512": "3aZCwnLLEez7aSNXoxeiWAPf5WqTsI5tyomjpFsczbAc5/MMb+UFPa1QkO/qjvUIvdjoEcHO+Q6YTP4zp9F6BA==",
+      "type": "package",
+      "path": "z.expressions.eval/6.2.8",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/net40/Z.Expressions.Eval.dll",
+        "lib/net40/Z.Expressions.Eval.xml",
+        "lib/net45/Z.Expressions.Eval.dll",
+        "lib/net45/Z.Expressions.Eval.xml",
+        "lib/net6.0/Z.Expressions.Eval.dll",
+        "lib/net6.0/Z.Expressions.Eval.xml",
+        "lib/net8.0/Z.Expressions.Eval.dll",
+        "lib/net8.0/Z.Expressions.Eval.xml",
+        "lib/netstandard2.0/Z.Expressions.Eval.dll",
+        "lib/netstandard2.0/Z.Expressions.Eval.xml",
+        "lib/netstandard2.1/Z.Expressions.Eval.dll",
+        "lib/netstandard2.1/Z.Expressions.Eval.xml",
+        "readme.md",
+        "z.expressions.eval.6.2.8.nupkg.sha512",
+        "z.expressions.eval.nuspec"
+      ]
+    },
     "BurgerPanelBL/1.0.0": {
       "type": "project",
       "path": "../BurgerPanelBL/BurgerPanelBL.csproj",
@@ -10481,19 +10586,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\32472\\.nuget\\packages\\": {}
+    "C:\\Users\\ftlbv\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "A:\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
+      "projectUniqueName": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
       "projectName": "BurgerPanelUI-MVC",
-      "projectPath": "A:\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
-      "packagesPath": "C:\\Users\\32472\\.nuget\\packages\\",
-      "outputPath": "A:\\development\\BurgerPanelUI-MVC\\obj\\",
+      "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
+      "packagesPath": "C:\\Users\\ftlbv\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "C:\\Users\\32472\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\ftlbv\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -10501,20 +10611,21 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "A:\\development\\BurgerPanelBL\\BurgerPanelBL.csproj": {
-              "projectPath": "A:\\development\\BurgerPanelBL\\BurgerPanelBL.csproj"
+            "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelBL\\BurgerPanelBL.csproj": {
+              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelBL\\BurgerPanelBL.csproj"
             },
-            "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
-              "projectPath": "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
+            "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
+              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
             },
-            "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
-              "projectPath": "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
+            "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
+              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
             }
           }
         }
@@ -10528,7 +10639,8 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "9.0.100"
     },
     "frameworks": {
       "net8.0": {
@@ -10606,7 +10718,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.102/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

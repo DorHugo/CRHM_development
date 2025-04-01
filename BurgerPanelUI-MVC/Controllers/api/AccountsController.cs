@@ -51,11 +51,13 @@ public class AccountsController : Controller
     }
 
     [HttpGet("SignUpPanelLid")]
-    public ViewResult SignUpPanelLid(string code)
+    public async Task<ViewResult> SignUpPanelLid(string code)
     {
         //TODO : ZORGEN DAT JE HET GESLACHT KAN MEEGEVEN VAN HUN QUESTION GROUP
 
-        var g = _recruitmentManager.GetRecruitmentFromCode(code);
+        var g = await _recruitmentManager.GetRecruitmentFromCode(code);
+        if (g == null) return View();
+
         var login = new LogInDto()
         {
             Code = code,
