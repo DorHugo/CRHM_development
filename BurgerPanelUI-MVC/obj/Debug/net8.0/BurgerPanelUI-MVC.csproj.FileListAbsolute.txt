@@ -5075,3 +5075,5 @@ C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\runt
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Z.EntityFramework.Extensions.EFCore.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Z.EntityFramework.Plus.EFCore.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Z.Expressions.Eval.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\xunit.runner.reporters.netcoreapp10.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\xunit.runner.utility.netcoreapp10.dll
