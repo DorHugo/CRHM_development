@@ -8,4 +8,4 @@ public interface ICodeManager : IManager<Code>
     int GetTotalAmountRecruited(string to);
     int GetTotalAmountLogedIn(string questiongroupid);
     int GetTotalAmountParticapating(string questiongroupid);
- }
+}

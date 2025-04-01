@@ -64,7 +64,7 @@ builder.Services.AddScoped<IPanelRepository, PanelRepository>();
 builder.Services.AddScoped<ICodeManager, CodeManager>();
 builder.Services.AddScoped<ICodeRepository, CodeRepository>();
 
-builder.WebHost.ConfigureKestrel(options => { options.ListenAnyIP(5000); });
+//builder.WebHost.ConfigureKestrel(options => { options.ListenAnyIP(5000); });
 
 var app = builder.Build();
 

@@ -1,24 +1,8 @@
-const r=document.getElementById("deelgroep"),c=document.getElementById("plaatsVragen"),d=document.getElementById("plaatsExtraVragen"),l=document.getElementById("recruitmentId");addEventListener("DOMContentLoaded",async e=>{e.preventDefault(),u(),f(),m()});async function u(){let e=document.getElementById("recruitmentId");const n=await fetch(`/api/Lotings/GetQuestionGroups/${e.value}`);if(!n.ok)throw new Error(`HTTP error! status: ${n.status}`);const t=await n.json();for(const o of t)r.insertAdjacentHTML("beforeend",`
-            <label>${o.name}</label>
-    `)}let a=0,i=0;async function f(){const e=await fetch("/api/Rekrutings/DefaultQuestion");if(!e.ok)throw new Error(`Fout bij het ophalen van QuestionGroup ${e.status}`);const n=await e.json();for(const t of n){c.insertAdjacentHTML("beforebegin",`
-                <label id="Question-${a}" data-question-id="${t.questionId}">${t.questionText}</label>
-                <div id="question-container-${a}" class="question-container"></div>
-            `);const o=document.getElementById(`question-container-${a}`);if(o)for(const s of t.optionIds)o.insertAdjacentHTML("beforeend",`
-                        <div class="form-check">
-                            <input type="radio" class="form-check-input" id="option-${a}" name="SelectedOptions-${a}" value="${s.optionIds}"/>
-                            <label class="form-check-label" for="option-${a}">${s.text}</label>
-                        </div>
-                    `);a++}}async function m(){const e=await fetch(`/api/Accounts/GetExtraQuestions/${l.value}`,{method:"GET"});if(!e.ok)throw new Error(`HTTP error! status: ${e.status}`);const n=await e.json();for(const t of n){d.insertAdjacentHTML("beforeend",`
-    <div class="card mb-3">
-        <div class="card-body">
-            <label class="form-label fw-bold" data-id="${t.id}" id="${i}">${t.text}</label>
-            <div id="option-container-${i}" class="question-container mt-2"></div>
-        </div>
-    </div>
-`);const o=document.getElementById(`option-container-${i}`);if(o)for(const s of t.options)o.insertAdjacentHTML("beforeend",`
-            <div class="form-check mb-2">
-                <input type="radio" class="form-check-input" id="option-${i}" name="SelectedOptions-${i}" value="${s.id}"/>
-                <label class="form-check-label" for="option-${i}">${s.text}</label>
+document.getElementById("deelgroep");addEventListener("DOMContentLoaded",async e=>{e.preventDefault(),s()});async function s(){let e=document.getElementById("recruitmentId");const t=await fetch(`/api/Lotings/GetQuestionGroups/${e.value}`);if(!t.ok)throw new Error(`HTTP error! status: ${t.status}`);const n=await t.json(),a=document.getElementById("PieChartsRow");for(const[o,r]of n.entries()){if(o%3===0){const i=document.createElement("div");i.className="row mb-4",a.appendChild(i)}a.lastElementChild.insertAdjacentHTML("beforeend",`
+            <div class="col-md-4 mb-3">
+                    <div style="position: relative; height:250px; margin: 0 auto;">
+                    <canvas id="myPieChart-${o}" height="250"></canvas>
+                </div>
             </div>
-        `);i++}}
+        `),await d(r,`myPieChart-${o}`)}}async function d(e,t){const n=document.getElementById(`${t}`);if(!n){console.error("Canvas element niet gevonden!");return}const a=n.getContext("2d");new Chart(a,{type:"pie",data:{labels:["Niet Aangemeld","Deelenemers","Afgewezen"],datasets:[{data:[e.aantalNietAangemeld,e.aantalDeelnemers,e.aantalAfgewezen],backgroundColor:["#FF6384","#36A2EB","#FFCE56"],borderWidth:1}]},options:{responsive:!0,plugins:{legend:{position:"bottom",align:"start",labels:{boxWidth:12,padding:10,font:{size:12},usePointStyle:!0,pointStyle:"circle"},rt1:!1}},title:{display:!0,text:`${e.name}`},layout:{padding:{left:10,bottom:20}}}})}
 //# sourceMappingURL=Loting.entry.js.map

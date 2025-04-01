@@ -1,4 +1,5 @@
 ﻿using BurgerPanelBL;
+using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
@@ -13,14 +14,16 @@ public class AccountsController : Controller
     private readonly IQuestionGroupManager _questionGroupManager;
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly UserManager _userManager;
+    private readonly ICodeManager _codeManager;
 
 
     public AccountsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager,
-        UserManager userManager)
+        UserManager userManager, ICodeManager codeManager)
     {
         _recruitmentManager = recruitmentManager;
         _questionGroupManager = questionGroupManager;
         _userManager = userManager;
+        _codeManager = codeManager;
     }
 
     [HttpPost("LoginWithCode/{code}")]
@@ -102,7 +105,7 @@ public class AccountsController : Controller
             return BadRequest("Model is not valid");
 
         if (!dto.Meedoen) return Ok();
-
+        
         DateOnly.TryParse(dto.Geboortedatum, out DateOnly date);
         await _userManager.CreateAsync(
             new UserClass { Email = dto.Email, UserName = $"{dto.Voornaam} {dto.Achternaam}", BirthDate = date },

@@ -33,13 +33,16 @@ public class LotingsController : Controller
         {
             return BadRequest("Ongeldige RecruitmentId.");
         }
-
+        
         var questiongroups = _questionGroupManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
         
         return Ok(questiongroups.Select(q => new LotingDto()
         {
             LotingId = q.QuestionGroupId.ToString(),
-            Name = q.Name
+            Name = q.Name,
+            AantalDeelnemers = q.Codes.Where(c => c.Participating).Count(),
+            AantalNietAangemeld = q.Codes.Where(c => !(c.SignenUp)).Count(),
+            AantalAfgewezen = q.Codes.Where(c => c.SignenUp && (!c.Participating)).Count(),
         }));
     }
     

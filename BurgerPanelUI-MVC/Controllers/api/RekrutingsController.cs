@@ -166,7 +166,7 @@ public class RekrutingsController : Controller
 
 
     [HttpGet("GetCodes/{RecruitmentId}")]
-    public async Task<ActionResult> finishRekruitment(string RecruitmentId)
+    public async Task<ActionResult> GetCodes(string RecruitmentId)
     {
         var code = _questionGroupManager.GetAllQuestionGroupsWithCodes(RecruitmentId);
         List<string> codes = new List<string>();

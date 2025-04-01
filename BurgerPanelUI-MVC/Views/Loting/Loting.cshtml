@@ -13,16 +13,19 @@
     
     <input type="hidden" value="@Model.RecruitmentId" id="recruitmentId"/>
 </section>
-<div class="container" id="plaatsVragen">
-        
+
+<div class="container mt-4">
+    <div class="row" id="PieChartsRow">
+
+        </div>
 </div>
-<div class="container" id="plaatsExtraVragen">
-        
-</div>
+
+
 <form asp-controller="Loting" asp-action="finalSubmit" method="post">
     <button type="submit">DEZE BUTTON ROBBEEEEEEEEEEEEE</button>
 </form>
 @section Scripts
 {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="~/dist/Loting.entry.js" type="module"></script>
 }

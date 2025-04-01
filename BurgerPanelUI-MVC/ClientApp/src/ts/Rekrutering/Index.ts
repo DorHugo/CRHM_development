@@ -123,12 +123,7 @@ SubmitRecruitment.addEventListener("click", async () => {
         },
         body: JSON.stringify(body)
     });
-    const result = await response.json();
     
-    if (result.redirectUrl) {
-        window.location.href = result.redirectUrl;
-    } else {
-        console.error('No redirect URL provided');
-    }
+    window.location.href = (`/Codes/${recruitmentId.value}`)
 
 });
