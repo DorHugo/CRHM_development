@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "tBf45YgGoUoMUfxiUaIj3Jwev3g6SkyVwUZn7/pXliE=",
+  "Hash": "/rX790Erdpokf3DcEypsxbttdO/cI3HVs9e8J/GElfA=",
   "Source": "BurgerPanelUI-MVC",
   "BasePath": "_content/BurgerPanelUI-MVC",
   "Mode": "Default",
@@ -1543,8 +1543,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "nsouizdirv",
-      "Integrity": "+RjtnQrwfKL1kc98IXja+JmLjyliRG/17185mPQvyww=",
+      "Fingerprint": "ffkz0aiu81",
+      "Integrity": "K1o6Z0xsiV5cvl8RO4sPuOuy0CxPiLNzhv6xyKwJ+NM=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\RekruteringQuestionGroup.entry.js"
@@ -1564,8 +1564,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "tg1acay9le",
-      "Integrity": "E4Z9utWvkKXyQOqABH5uKFN4zWoNoV1vAz1kT4U5Kzk=",
+      "Fingerprint": "yzx9o31uza",
+      "Integrity": "olc8Y/hymJjnpZB2WhX64Puz3DIpUL0CyQxP+GavJH8=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map"
@@ -1763,7 +1763,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1808,7 +1808,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1845,7 +1845,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1882,7 +1882,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1927,7 +1927,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1964,7 +1964,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2009,7 +2009,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2046,7 +2046,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2091,7 +2091,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2136,7 +2136,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2173,7 +2173,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2218,7 +2218,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2255,7 +2255,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2292,7 +2292,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2337,7 +2337,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2374,7 +2374,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2419,7 +2419,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2464,7 +2464,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2501,7 +2501,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2538,7 +2538,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2583,7 +2583,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2628,7 +2628,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2665,7 +2665,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2710,7 +2710,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2725,6 +2725,51 @@
       ]
     },
     {
+      "Route": "dist/RekruteringQuestionGroup.entry.ffkz0aiu81.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "3098"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"K1o6Z0xsiV5cvl8RO4sPuOuy0CxPiLNzhv6xyKwJ+NM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "ffkz0aiu81"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/RekruteringQuestionGroup.entry.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-K1o6Z0xsiV5cvl8RO4sPuOuy0CxPiLNzhv6xyKwJ+NM="
+        }
+      ]
+    },
+    {
       "Route": "dist/RekruteringQuestionGroup.entry.js",
       "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
       "Selectors": [],
@@ -2735,7 +2780,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "2857"
+          "Value": "3098"
         },
         {
           "Name": "Content-Type",
@@ -2743,11 +2788,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"+RjtnQrwfKL1kc98IXja+JmLjyliRG/17185mPQvyww=\""
+          "Value": "\"K1o6Z0xsiV5cvl8RO4sPuOuy0CxPiLNzhv6xyKwJ+NM=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2757,7 +2802,7 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-+RjtnQrwfKL1kc98IXja+JmLjyliRG/17185mPQvyww="
+          "Value": "sha256-K1o6Z0xsiV5cvl8RO4sPuOuy0CxPiLNzhv6xyKwJ+NM="
         }
       ]
     },
@@ -2772,7 +2817,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "8562"
+          "Value": "9356"
         },
         {
           "Name": "Content-Type",
@@ -2780,11 +2825,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"E4Z9utWvkKXyQOqABH5uKFN4zWoNoV1vAz1kT4U5Kzk=\""
+          "Value": "\"olc8Y/hymJjnpZB2WhX64Puz3DIpUL0CyQxP+GavJH8=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2794,12 +2839,12 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-E4Z9utWvkKXyQOqABH5uKFN4zWoNoV1vAz1kT4U5Kzk="
+          "Value": "sha256-olc8Y/hymJjnpZB2WhX64Puz3DIpUL0CyQxP+GavJH8="
         }
       ]
     },
     {
-      "Route": "dist/RekruteringQuestionGroup.entry.js.tg1acay9le.map",
+      "Route": "dist/RekruteringQuestionGroup.entry.js.yzx9o31uza.map",
       "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
@@ -2809,7 +2854,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "8562"
+          "Value": "9356"
         },
         {
           "Name": "Content-Type",
@@ -2817,11 +2862,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"E4Z9utWvkKXyQOqABH5uKFN4zWoNoV1vAz1kT4U5Kzk=\""
+          "Value": "\"olc8Y/hymJjnpZB2WhX64Puz3DIpUL0CyQxP+GavJH8=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2831,7 +2876,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "tg1acay9le"
+          "Value": "yzx9o31uza"
         },
         {
           "Name": "label",
@@ -2839,52 +2884,7 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-E4Z9utWvkKXyQOqABH5uKFN4zWoNoV1vAz1kT4U5Kzk="
-        }
-      ]
-    },
-    {
-      "Route": "dist/RekruteringQuestionGroup.entry.nsouizdirv.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "2857"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/javascript"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"+RjtnQrwfKL1kc98IXja+JmLjyliRG/17185mPQvyww=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "nsouizdirv"
-        },
-        {
-          "Name": "label",
-          "Value": "dist/RekruteringQuestionGroup.entry.js"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-+RjtnQrwfKL1kc98IXja+JmLjyliRG/17185mPQvyww="
+          "Value": "sha256-olc8Y/hymJjnpZB2WhX64Puz3DIpUL0CyQxP+GavJH8="
         }
       ]
     },
@@ -2911,7 +2911,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2956,7 +2956,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2993,7 +2993,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3038,7 +3038,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3075,7 +3075,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3112,7 +3112,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3157,7 +3157,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3194,7 +3194,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3239,7 +3239,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3276,7 +3276,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3321,7 +3321,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3366,7 +3366,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3403,7 +3403,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3448,7 +3448,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 07:29:05 GMT"
+          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
         },
         {
           "Name": "Cache-Control",

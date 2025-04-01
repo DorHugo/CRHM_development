@@ -228,8 +228,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>nsouizdirv</Fingerprint>
-      <Integrity>+RjtnQrwfKL1kc98IXja+JmLjyliRG/17185mPQvyww=</Integrity>
+      <Fingerprint>ffkz0aiu81</Fingerprint>
+      <Integrity>K1o6Z0xsiV5cvl8RO4sPuOuy0CxPiLNzhv6xyKwJ+NM=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\RekruteringQuestionGroup.entry.js'))</OriginalItemSpec>
@@ -246,8 +246,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>tg1acay9le</Fingerprint>
-      <Integrity>E4Z9utWvkKXyQOqABH5uKFN4zWoNoV1vAz1kT4U5Kzk=</Integrity>
+      <Fingerprint>yzx9o31uza</Fingerprint>
+      <Integrity>olc8Y/hymJjnpZB2WhX64Puz3DIpUL0CyQxP+GavJH8=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\RekruteringQuestionGroup.entry.js.map'))</OriginalItemSpec>
