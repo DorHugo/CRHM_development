@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "/rX790Erdpokf3DcEypsxbttdO/cI3HVs9e8J/GElfA=",
+  "Hash": "mZzeaJ+G6fpwYcULqqGnAWx/LKf+NS2oX1+a4V+ghNk=",
   "Source": "BurgerPanelUI-MVC",
   "BasePath": "_content/BurgerPanelUI-MVC",
   "Mode": "Default",
@@ -1417,8 +1417,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "sb7qsvvor4",
-      "Integrity": "aPARY6oT51HRlj59DIZ35wucpX+OcQRpDlthVDVF57Q=",
+      "Fingerprint": "qagmm9aj0h",
+      "Integrity": "AvbcSpytUyJA3d+S8HH7I3ztSP+WrzARG5X87pRmFTQ=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\LoginWithCode.entry.js"
@@ -1438,8 +1438,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "hup3r8gyro",
-      "Integrity": "mUCcXwczwPYoH5aF60AbcUDEtY7VPVO1EH0Za8E/dBs=",
+      "Fingerprint": "08sgsjbqcj",
+      "Integrity": "IBXM6qxkrhvPDEA7xfG1eAdxF6uQ2Fhe5epObT5Rqfg=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\LoginWithCode.entry.js.map"
@@ -1501,8 +1501,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "3cckv20cxv",
-      "Integrity": "c0KGi1KzZfIoD0BZYRAfe3MMJGbRKWlSR9Bb7BtEIQY=",
+      "Fingerprint": "brkjvah1eo",
+      "Integrity": "KdlAse+bhBfrwgttVSBf9GNJI82hUl4QavadM9UkTDg=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\RekruteringIndex.entry.js"
@@ -1522,8 +1522,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "jo30scdkf0",
-      "Integrity": "XdFiBn/PFcCsLQnQkanFk7PCExtRLJBxAV37EUhAOPk=",
+      "Fingerprint": "70xysxiztq",
+      "Integrity": "aYRzYSbULqC+KXScgnRa/Jn3dyY+P1ZwqChPuXPPGPE=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\RekruteringIndex.entry.js.map"
@@ -1763,7 +1763,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1808,7 +1808,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1845,7 +1845,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1882,7 +1882,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1927,7 +1927,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1964,7 +1964,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2009,7 +2009,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2046,7 +2046,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2091,7 +2091,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2136,7 +2136,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2173,7 +2173,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2218,7 +2218,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2243,7 +2243,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "515"
+          "Value": "625"
         },
         {
           "Name": "Content-Type",
@@ -2251,11 +2251,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"aPARY6oT51HRlj59DIZ35wucpX+OcQRpDlthVDVF57Q=\""
+          "Value": "\"AvbcSpytUyJA3d+S8HH7I3ztSP+WrzARG5X87pRmFTQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2265,12 +2265,12 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-aPARY6oT51HRlj59DIZ35wucpX+OcQRpDlthVDVF57Q="
+          "Value": "sha256-AvbcSpytUyJA3d+S8HH7I3ztSP+WrzARG5X87pRmFTQ="
         }
       ]
     },
     {
-      "Route": "dist/LoginWithCode.entry.js.hup3r8gyro.map",
+      "Route": "dist/LoginWithCode.entry.js.08sgsjbqcj.map",
       "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
@@ -2280,7 +2280,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1591"
+          "Value": "1810"
         },
         {
           "Name": "Content-Type",
@@ -2288,11 +2288,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"mUCcXwczwPYoH5aF60AbcUDEtY7VPVO1EH0Za8E/dBs=\""
+          "Value": "\"IBXM6qxkrhvPDEA7xfG1eAdxF6uQ2Fhe5epObT5Rqfg=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2302,7 +2302,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "hup3r8gyro"
+          "Value": "08sgsjbqcj"
         },
         {
           "Name": "label",
@@ -2310,7 +2310,7 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-mUCcXwczwPYoH5aF60AbcUDEtY7VPVO1EH0Za8E/dBs="
+          "Value": "sha256-IBXM6qxkrhvPDEA7xfG1eAdxF6uQ2Fhe5epObT5Rqfg="
         }
       ]
     },
@@ -2325,7 +2325,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1591"
+          "Value": "1810"
         },
         {
           "Name": "Content-Type",
@@ -2333,11 +2333,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"mUCcXwczwPYoH5aF60AbcUDEtY7VPVO1EH0Za8E/dBs=\""
+          "Value": "\"IBXM6qxkrhvPDEA7xfG1eAdxF6uQ2Fhe5epObT5Rqfg=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2347,12 +2347,12 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-mUCcXwczwPYoH5aF60AbcUDEtY7VPVO1EH0Za8E/dBs="
+          "Value": "sha256-IBXM6qxkrhvPDEA7xfG1eAdxF6uQ2Fhe5epObT5Rqfg="
         }
       ]
     },
     {
-      "Route": "dist/LoginWithCode.entry.sb7qsvvor4.js",
+      "Route": "dist/LoginWithCode.entry.qagmm9aj0h.js",
       "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
@@ -2362,7 +2362,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "515"
+          "Value": "625"
         },
         {
           "Name": "Content-Type",
@@ -2370,11 +2370,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"aPARY6oT51HRlj59DIZ35wucpX+OcQRpDlthVDVF57Q=\""
+          "Value": "\"AvbcSpytUyJA3d+S8HH7I3ztSP+WrzARG5X87pRmFTQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2384,7 +2384,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "sb7qsvvor4"
+          "Value": "qagmm9aj0h"
         },
         {
           "Name": "label",
@@ -2392,7 +2392,7 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-aPARY6oT51HRlj59DIZ35wucpX+OcQRpDlthVDVF57Q="
+          "Value": "sha256-AvbcSpytUyJA3d+S8HH7I3ztSP+WrzARG5X87pRmFTQ="
         }
       ]
     },
@@ -2419,7 +2419,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2464,7 +2464,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2501,7 +2501,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2538,7 +2538,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2561,7 +2561,7 @@
       ]
     },
     {
-      "Route": "dist/RekruteringIndex.entry.3cckv20cxv.js",
+      "Route": "dist/RekruteringIndex.entry.brkjvah1eo.js",
       "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
@@ -2571,7 +2571,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "2739"
+          "Value": "2701"
         },
         {
           "Name": "Content-Type",
@@ -2579,11 +2579,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"c0KGi1KzZfIoD0BZYRAfe3MMJGbRKWlSR9Bb7BtEIQY=\""
+          "Value": "\"KdlAse+bhBfrwgttVSBf9GNJI82hUl4QavadM9UkTDg=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2593,7 +2593,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "3cckv20cxv"
+          "Value": "brkjvah1eo"
         },
         {
           "Name": "label",
@@ -2601,7 +2601,7 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-c0KGi1KzZfIoD0BZYRAfe3MMJGbRKWlSR9Bb7BtEIQY="
+          "Value": "sha256-KdlAse+bhBfrwgttVSBf9GNJI82hUl4QavadM9UkTDg="
         }
       ]
     },
@@ -2616,7 +2616,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "2739"
+          "Value": "2701"
         },
         {
           "Name": "Content-Type",
@@ -2624,11 +2624,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"c0KGi1KzZfIoD0BZYRAfe3MMJGbRKWlSR9Bb7BtEIQY=\""
+          "Value": "\"KdlAse+bhBfrwgttVSBf9GNJI82hUl4QavadM9UkTDg=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2638,12 +2638,12 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-c0KGi1KzZfIoD0BZYRAfe3MMJGbRKWlSR9Bb7BtEIQY="
+          "Value": "sha256-KdlAse+bhBfrwgttVSBf9GNJI82hUl4QavadM9UkTDg="
         }
       ]
     },
     {
-      "Route": "dist/RekruteringIndex.entry.js.jo30scdkf0.map",
+      "Route": "dist/RekruteringIndex.entry.js.70xysxiztq.map",
       "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
@@ -2653,7 +2653,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "7215"
+          "Value": "7136"
         },
         {
           "Name": "Content-Type",
@@ -2661,11 +2661,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"XdFiBn/PFcCsLQnQkanFk7PCExtRLJBxAV37EUhAOPk=\""
+          "Value": "\"aYRzYSbULqC+KXScgnRa/Jn3dyY+P1ZwqChPuXPPGPE=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2675,7 +2675,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "jo30scdkf0"
+          "Value": "70xysxiztq"
         },
         {
           "Name": "label",
@@ -2683,7 +2683,7 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-XdFiBn/PFcCsLQnQkanFk7PCExtRLJBxAV37EUhAOPk="
+          "Value": "sha256-aYRzYSbULqC+KXScgnRa/Jn3dyY+P1ZwqChPuXPPGPE="
         }
       ]
     },
@@ -2698,7 +2698,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "7215"
+          "Value": "7136"
         },
         {
           "Name": "Content-Type",
@@ -2706,11 +2706,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"XdFiBn/PFcCsLQnQkanFk7PCExtRLJBxAV37EUhAOPk=\""
+          "Value": "\"aYRzYSbULqC+KXScgnRa/Jn3dyY+P1ZwqChPuXPPGPE=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2720,7 +2720,7 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-XdFiBn/PFcCsLQnQkanFk7PCExtRLJBxAV37EUhAOPk="
+          "Value": "sha256-aYRzYSbULqC+KXScgnRa/Jn3dyY+P1ZwqChPuXPPGPE="
         }
       ]
     },
@@ -2747,7 +2747,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2792,7 +2792,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2829,7 +2829,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2866,7 +2866,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2911,7 +2911,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2956,7 +2956,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2993,7 +2993,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3038,7 +3038,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3075,7 +3075,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3112,7 +3112,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3157,7 +3157,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3194,7 +3194,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3239,7 +3239,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3276,7 +3276,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3321,7 +3321,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3366,7 +3366,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3403,7 +3403,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3448,7 +3448,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 01 Apr 2025 08:39:56 GMT"
+          "Value": "Tue, 01 Apr 2025 12:00:59 GMT"
         },
         {
           "Name": "Cache-Control",

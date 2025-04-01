@@ -26,5 +26,8 @@ public class CodeManager : BaseManager<Code, ICodeRepository>, ICodeManager
         return Repository.ReadTotalAmountParticapating(questiongroupid);
     }
 
-  
+    public Task<Code?> GetCodeByCodeString(string code)
+    {
+        return Repository.ReadCodeByStringCode(code);
+    }
 }
