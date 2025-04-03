@@ -34,7 +34,7 @@ public class RekrutingsController : Controller
     [HttpGet("DefaultQuestion")]
     public async Task<ActionResult<Question>> GetDefaultQuestion()
     {
-        var defaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();
+        var defaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();//TODO : dit met recruitmentid verandere van de ingelogde user
         return Ok(defaultQuestion.Questions.Select(dq => new QuestionDto()
         {
             QuestionId = dq.QuestionId.ToString(),
@@ -138,11 +138,11 @@ public class RekrutingsController : Controller
         }
 
         var recruitment = _recruitmentManager.GetRecruitmentWithPanel(recruitmentGuid);
-        recruitment.SizeOfRecruitment = dto.SizeOfRecruitment;
+        recruitment.SizeOfRecruitment = dto.SizeOfRecruitment*10;
         recruitment.Gemeente = dto.Gemeente;
 
         await _recruitmentManager.ChangeAsync(recruitment);
-
+        
         foreach (var questionGroup in recruitment.DefaultQuestions)
         {
             if (questionGroup.isLotingGroup)
@@ -155,10 +155,7 @@ public class RekrutingsController : Controller
                 await _codeManager.AddBatchAsync(codes);
             }
         }
-
-        //TODO : EEN VIEW TOEVOEGEN ZODAT JE EEN TABEL KRIJGT MET AL DE CODES OM HET GEMAKKLIJKER TE MAKEN
-
-
+        
         await _recruitmentManager.ChangeAsync(recruitment);
 
         return Ok();

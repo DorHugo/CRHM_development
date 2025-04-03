@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "xLVRHGxppCI=",
+  "dgSpecHash": "CGRBqundnHA=",
   "success": true,
   "projectFilePath": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
   "expectedPackageFiles": [
@@ -231,7 +231,10 @@
     "C:\\Users\\dorhu\\.nuget\\packages\\xunit.core\\2.9.3\\xunit.core.2.9.3.nupkg.sha512",
     "C:\\Users\\dorhu\\.nuget\\packages\\xunit.extensibility.core\\2.9.3\\xunit.extensibility.core.2.9.3.nupkg.sha512",
     "C:\\Users\\dorhu\\.nuget\\packages\\xunit.extensibility.execution\\2.9.3\\xunit.extensibility.execution.2.9.3.nupkg.sha512",
-    "C:\\Users\\dorhu\\.nuget\\packages\\xunit.runner.visualstudio\\3.0.2\\xunit.runner.visualstudio.3.0.2.nupkg.sha512"
+    "C:\\Users\\dorhu\\.nuget\\packages\\xunit.runner.visualstudio\\3.0.2\\xunit.runner.visualstudio.3.0.2.nupkg.sha512",
+    "C:\\Users\\dorhu\\.nuget\\packages\\z.entityframework.extensions.efcore\\8.103.7.2\\z.entityframework.extensions.efcore.8.103.7.2.nupkg.sha512",
+    "C:\\Users\\dorhu\\.nuget\\packages\\z.entityframework.plus.efcore\\8.103.7.2\\z.entityframework.plus.efcore.8.103.7.2.nupkg.sha512",
+    "C:\\Users\\dorhu\\.nuget\\packages\\z.expressions.eval\\6.2.8\\z.expressions.eval.6.2.8.nupkg.sha512"
   ],
   "logs": []
 }

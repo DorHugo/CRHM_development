@@ -95,20 +95,21 @@ async function addQuestion() {
 
 SubmitRecruitment.addEventListener("click", async () => {
     SubmitRecruitment.disabled = true;
-    const responseExtraQuestion = await fetch(`/api/Rekrutings/AddExtraQuestions/${recruitmentId.value}`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(questionsList)
-    });
+    if(!(questionIdCounter==0)) {
+        const responseExtraQuestion = await fetch(`/api/Rekrutings/AddExtraQuestions/${recruitmentId.value}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(questionsList)
+        });
 
-    if (!responseExtraQuestion.ok) {
-        console.error("Failed to save extra question:", responseExtraQuestion.statusText);
-        SubmitRecruitment.disabled = false;
-        throw new Error("Failed to save extra question");
+        if (!responseExtraQuestion.ok) {
+            console.error("Failed to save extra question:", responseExtraQuestion.statusText);
+            SubmitRecruitment.disabled = false;
+            throw new Error("Failed to save extra question");
+        }
     }
-
     let gemeente = document.getElementById("Gemeente") as HTMLInputElement;
     let Size = document.getElementById("AantalDeelnemers") as HTMLInputElement;
 

@@ -87,8 +87,11 @@ public class AccountsController : Controller
             return Task.FromResult<IActionResult>(BadRequest());
         }
 
-        var extraQuestion = _questionGroupManager.GetExtraQuestionFromRecruitmentId(guid);
-
+        var extraQuestion =  _questionGroupManager.GetExtraQuestionFromRecruitmentId(guid);
+        if (extraQuestion == null)
+        {
+            return Task.FromResult<IActionResult>(NoContent());
+        }
         return Task.FromResult<IActionResult>(Ok(extraQuestion.Questions.Select(dq => new ExtraQuestionDto
         {
             Text = dq.QuestionText,
@@ -107,14 +110,15 @@ public class AccountsController : Controller
     {
         if (!ModelState.IsValid)
             return BadRequest("Model is not valid");
-
-        if (!dto.Meedoen) return Ok();
-
+        
         var code = await _codeManager.GetCodeByCodeString(dto.Code);
         if (code == null) return BadRequest();
 
         code.SignedUp = true;
+        code.Participating = dto.Meedoen;
         await _codeManager.ChangeAsync(code);
+        
+        if (!dto.Meedoen) return Ok();
 
         DateOnly.TryParse(dto.Geboortedatum, out DateOnly date);
         var result = await _userManager.CreateAsync(

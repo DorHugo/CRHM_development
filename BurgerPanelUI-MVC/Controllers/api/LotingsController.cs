@@ -22,8 +22,6 @@ public class LotingsController : Controller
         _codeManager = codeManager;
     }
     
-    //TODO : ALL DE IMPLEMTATIE VOOR HET INLADEN ENZO VAN VRAGEN
-
 
     
     [HttpGet("GetQuestionGroups/{recruitmentId}")]
@@ -41,8 +39,8 @@ public class LotingsController : Controller
             LotingId = q.QuestionGroupId.ToString(),
             Name = q.Name,
             AantalDeelnemers = q.Codes.Where(c => c.Participating).Count(),
-            AantalNietAangemeld = q.Codes.Where(c => !(c.SignenUp)).Count(),
-            AantalAfgewezen = q.Codes.Where(c => c.SignenUp && (!c.Participating)).Count(),
+            AantalNietAangemeld = q.Codes.Where(c => !(c.SignedUp)).Count(),
+            AantalAfgewezen = q.Codes.Where(c => c.SignedUp && (!c.Participating)).Count(),
         }));
     }
     

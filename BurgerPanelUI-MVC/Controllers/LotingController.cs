@@ -21,7 +21,7 @@ public class LotingController : Controller
     [Route("Loting")]
     public ViewResult Loting()
     {
-        var recruitment = _recruitmentManager.GetRecruitment();
+        var recruitment = _recruitmentManager.GetRecruitment();//TODO : dit met recruitmentid verandere van de ingelogde user
         return View(recruitment);
     }
     //TODO further implement this

@@ -69,12 +69,19 @@ addEventListener("DOMContentLoaded", async (e) => {
     const response = await fetch(`/api/Accounts/GetExtraQuestions/${rekruitmentId.value}`, {
         method: "GET",
     })
+    
     if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
     }
-
-    const body: questionS[] = await response.json();
-
+    if(!(response.status === 204)) {
+        const body: questionS[] = await response.json();
+        let element = document.getElementById("ExtraQuestionsHeader") as HTMLElement;
+        element.innerHTML = 'Extra Questions';
+        await addExtraQuestions(body);
+    }
+   
+})
+async function addExtraQuestions(body: questionS[]) {
     for (const question of body) {
         extraQuestionsId.insertAdjacentHTML("beforeend", `
     <div class="card mb-3">
@@ -98,8 +105,7 @@ addEventListener("DOMContentLoaded", async (e) => {
         }
         amountExtraQuestions++;
     }
-})
-
+}
 interface optionS {
     id: string;
     text: string;
@@ -116,6 +122,4 @@ interface postExtraQuestions {
     OptionId?: string;
 }
 
-
-//TODO : HET POSTEN VAN GEKOZEN ANTWOORDEN IN EEN DTO OM OP TE SLAAN
 
