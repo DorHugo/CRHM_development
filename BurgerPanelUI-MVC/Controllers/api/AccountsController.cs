@@ -122,14 +122,14 @@ public class AccountsController : Controller
 
         DateOnly.TryParse(dto.Geboortedatum, out DateOnly date);
         var result = await _userManager.CreateAsync(
-            new UserClass { Email = dto.Email, UserName = $"{dto.Voornaam}_{dto.Achternaam}", BirthDate = date },
+            new UserClass { Email = dto.Email, UserName = $"{dto.Voornaam}_{dto.Achternaam}", BirthDate = date,PersonalCode = dto.Code},
             $"{dto.Code}t&");
         if (!result.Succeeded) return BadRequest(result.Errors);
 
         Dictionary<string, string> answers = new Dictionary<string, string>();
         dto.ExtraQuestionsAntwoorden.ForEach(answer => answers.Add(answer.QuestionId, answer.OptionId));
         _questionGroupManager.AddAnswersTooExtraQuestion(
-            await _userManager.FindByNameAsync($"{dto.Voornaam} {dto.Achternaam}") ??
+            await _userManager.FindByNameAsync($"{dto.Voornaam}_{dto.Achternaam}") ??
             throw new Exception("Something went wrong with saving the answers"), answers);
 
         return Ok();

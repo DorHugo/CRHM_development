@@ -1,4 +1,5 @@
 ﻿using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,5 +17,10 @@ public class UserRepository(BurgerPanelDbContext context)
     {
         return context.Users.Include(u => u.Roles).Where(u => u.UserName!.Equals(name) && u.Role == Role.Organisatie)
             .FirstAsync()!;
+    }
+
+    public Task<UserClass> GetUserByCode(Code code)
+    {
+        return context.Users.Where(c => c.PersonalCode==code.Value).SingleOrDefaultAsync();
     }
 }

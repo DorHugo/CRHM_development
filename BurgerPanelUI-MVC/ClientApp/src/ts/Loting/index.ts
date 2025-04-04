@@ -1,4 +1,4 @@
-﻿const deelgroepen = document.getElementById('deelgroep') as HTMLElement;
+﻿const finalLotingButton = document.getElementById("FinalLoting") as HTMLButtonElement;
 
 interface Groupies {
     name: string,
@@ -38,7 +38,7 @@ async function main() {
 
         currentRow.insertAdjacentHTML('beforeend', `
             <div class="col-md-4 mb-3">
-                    <div style="position: relative; height:250px; margin: 0 auto;">
+                    <div id="${question.lotingId}" style="position: relative; height:250px; margin: 0 auto;">
                     <canvas id="myPieChart-${index}" height="250"></canvas>
                 </div>
             </div>
@@ -103,7 +103,20 @@ async function voegPieChartToe(question:Groupies, id:string) {
     });
 }
 
-
+finalLotingButton.addEventListener("click", async () => {
+    const response = await fetch(`/api/Lotings/startFinalLoting/${recruitmentId.value}`, {
+        method: "POST",
+    });
+    if(!response.ok) {
+        const data:string[] = await response.json();
+    
+            data.forEach((item) => {
+                let lotingPie = document.getElementById(item) as HTMLDivElement;
+                lotingPie.insertAdjacentHTML('beforeend', `<p style="color: red;">Niet genoeg deelnemers in deze deelgroep voor de loting.</p>`)
+            })
+    }
+    
+})
 
 
 

@@ -7,4 +7,5 @@ namespace BurgerPanelBL.ManagerInterfaces;
 public interface IPanelManager : IManager<PanelClass>
 {
     PanelClass GetByName(string test);
+    PanelClass AddUserToPanel(PanelParticipant panelParticipant, PanelClass panelPanel);
 }

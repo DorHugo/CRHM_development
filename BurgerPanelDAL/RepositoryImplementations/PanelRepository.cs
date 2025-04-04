@@ -16,4 +16,11 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     {
         return _context.Panels.Where(p => p.Topic == test).SingleOrDefault();
     }
+
+    public void AddNewPanelParticipant(PanelParticipant panelParticipant)
+    {
+          _context.PanelParticipants.Add(panelParticipant);
+          _context.SaveChanges();
+          
+    }
 }

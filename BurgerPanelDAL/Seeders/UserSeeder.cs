@@ -47,6 +47,7 @@ public class UserSeeder
             UserName = "Jef",
             Email = "jefTestMail123@gmail.com",
             EmailConfirmed = true,
+            PersonalCode = "aaaaaa",
             Roles = panelLidRole
         };
 

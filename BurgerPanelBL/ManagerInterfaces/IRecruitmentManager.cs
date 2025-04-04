@@ -1,4 +1,5 @@
 ﻿using BurgerPanelBL.GenericManager;
+using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelBL.ManagerInterfaces;
@@ -12,4 +13,5 @@ public interface IRecruitmentManager : IManager<Recruitment>
     Recruitment GetRecruitment();
     Recruitment GetExtraQuestionFromRecruitmentId(Guid result);
     Task<Recruitment?> GetRecruitmentFromCode(string code);
+    Recruitment GetPanelFromRecruitmentId(Guid recruitmentGuid);
 }

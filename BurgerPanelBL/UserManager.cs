@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
@@ -107,5 +108,11 @@ public class UserManager : UserManager<UserClass>
                 return data.ToArray();
             }
         }
+    }
+
+    public Task<UserClass> GetUserByCode(Code code)
+    {
+        return _userRepository.GetUserByCode(code);
+       
     }
 }

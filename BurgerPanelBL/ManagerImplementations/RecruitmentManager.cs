@@ -1,6 +1,7 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
+using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using Microsoft.AspNetCore.Identity.UI.Services;
 
@@ -70,5 +71,10 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
     public Task<Recruitment?> GetRecruitmentFromCode(string code)
     {
         return Repository.ReadRecruitmentFromCode(code);
+    }
+
+    public Recruitment GetPanelFromRecruitmentId(Guid recruitmentGuid)
+    {
+         return Repository.ReadPanelFromRecruitmentId(recruitmentGuid);
     }
 }

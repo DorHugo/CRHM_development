@@ -1,6 +1,7 @@
 ﻿using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
+using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity;
@@ -60,5 +61,10 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
             .AsNoTracking()
             .OrderBy(r => r.RecruitmentId)
             .FirstOrDefaultAsync();
+    }
+
+    public Recruitment ReadPanelFromRecruitmentId(Guid recruitmentGuid)
+    {
+        return context.Recruitments.Include (p => p.Panel).ThenInclude(pp => pp.Participants).SingleOrDefault(p => p.RecruitmentId == recruitmentGuid);
     }
 }
