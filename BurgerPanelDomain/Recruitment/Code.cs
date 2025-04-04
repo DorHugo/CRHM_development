@@ -8,22 +8,22 @@ public class Code
     {
         Value = value;
         Group = group;
-        SignenUp = false;
+        SignedUp = false;
         Participating = false;
         GroupId = group.QuestionGroupId;
     }
 
     public Code()
     {
-        SignenUp = false;
+        SignedUp = false;
         Participating = false;
     }
 
     [Key] public string Value { get; set; }
 
-    [Required] public QuestionGroup Group { get; set; }
+    public QuestionGroup Group { get; set; }
 
     public Guid GroupId { get; set; }
-    public bool SignenUp { get; set; }
+    public bool SignedUp { get; set; }
     public bool Participating { get; set; }
 }

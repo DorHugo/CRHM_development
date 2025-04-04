@@ -5,19 +5,23 @@ interface LogInDto {
     gemeente?: string;
     geslacht?: string;
     recruitmentId?: string;
-    code:string;
+    code: string;
 }
 
-SignUpForm.addEventListener("submit", async (e)=> {
+SignUpForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const response = await fetch(`/api/Accounts/LoginWithCode/${encodeURIComponent(codeInput.value)}`, {
         method: "POST",
     });
 
-    if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(`Fout bij het toevoegen van QuestionGroup: ${response.status} - ${errorText}`);
+    if (response.status == 403 || response.redirected) {
+        window.alert('This code was already used, please enter a code that has not been used.')
+    } else {
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`Fout bij het toevoegen van QuestionGroup: ${response.status} - ${errorText}`);
+        }
     }
     const result = await response.json();
 

@@ -120,8 +120,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>sb7qsvvor4</Fingerprint>
-      <Integrity>aPARY6oT51HRlj59DIZ35wucpX+OcQRpDlthVDVF57Q=</Integrity>
+      <Fingerprint>qagmm9aj0h</Fingerprint>
+      <Integrity>AvbcSpytUyJA3d+S8HH7I3ztSP+WrzARG5X87pRmFTQ=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\LoginWithCode.entry.js'))</OriginalItemSpec>
@@ -138,8 +138,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>hup3r8gyro</Fingerprint>
-      <Integrity>mUCcXwczwPYoH5aF60AbcUDEtY7VPVO1EH0Za8E/dBs=</Integrity>
+      <Fingerprint>08sgsjbqcj</Fingerprint>
+      <Integrity>IBXM6qxkrhvPDEA7xfG1eAdxF6uQ2Fhe5epObT5Rqfg=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\LoginWithCode.entry.js.map'))</OriginalItemSpec>
@@ -192,8 +192,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>3cckv20cxv</Fingerprint>
-      <Integrity>c0KGi1KzZfIoD0BZYRAfe3MMJGbRKWlSR9Bb7BtEIQY=</Integrity>
+      <Fingerprint>brkjvah1eo</Fingerprint>
+      <Integrity>KdlAse+bhBfrwgttVSBf9GNJI82hUl4QavadM9UkTDg=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\RekruteringIndex.entry.js'))</OriginalItemSpec>
@@ -210,8 +210,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>jo30scdkf0</Fingerprint>
-      <Integrity>XdFiBn/PFcCsLQnQkanFk7PCExtRLJBxAV37EUhAOPk=</Integrity>
+      <Fingerprint>70xysxiztq</Fingerprint>
+      <Integrity>aYRzYSbULqC+KXScgnRa/Jn3dyY+P1ZwqChPuXPPGPE=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\RekruteringIndex.entry.js.map'))</OriginalItemSpec>
