@@ -6,9 +6,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 
+
 [ApiController]
-[Route("api/Rekrutings")]
-public class RekrutingsController : Controller
+[Route("api/[controller]")]
+public class OrganizationController : Controller
 {
     private readonly ICodeManager _codeManager;
     private readonly IManager<Option> _optionManager;
@@ -17,20 +18,50 @@ public class RekrutingsController : Controller
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly IUsedQuestionManager _usedQuestionManager;
 
+    private readonly IManager<Option> _optionManager;
+    private readonly IManager<QuestionGroup> _questionGroupManager;
+    private readonly IQuestionManager _questionManager;
+    private readonly ICodeManager _codeManager;
+    
 
-    public RekrutingsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager,
-        IUsedQuestionManager usedQuestionManager, IManager<Option> optionManager, IQuestionManager questionManager,
-        ICodeManager codeManager)
+    public OrganizationController(IRecruitmentManager recruitmentManager, IManager<Option> optionManager, IManager<QuestionGroup> questionGroupManager, IQuestionManager questionManager, ICodeManager codeManager)
     {
         _recruitmentManager = recruitmentManager;
-        _questionGroupManager = questionGroupManager;
-        _usedQuestionManager = usedQuestionManager;
         _optionManager = optionManager;
+        _questionGroupManager = questionGroupManager;
         _questionManager = questionManager;
         _codeManager = codeManager;
     }
+    
+    //TODO : ALL DE IMPLEMTATIE VOOR HET INLADEN ENZO VAN VRAGEN
+    
+    [HttpGet("GetQuestionGroups/{recruitmentId}")]
+    public async Task<IActionResult> GetQuestionGroups(string recruitmentId)
+    {
+        if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
+        {
+            return BadRequest("Ongeldige RecruitmentId.");
+        }
 
-
+        var questiongroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
+        
+        return Ok(questiongroups.Select(q => new LotingDto()
+        {
+            LotingId = q.QuestionGroupId.ToString(),
+            Name = q.Name
+        }));
+    }
+    
+    [HttpGet("GetAllUsedQuestions/{recruitmentId}")]
+    public async Task<IActionResult> GetAllUsedQuestions(string recruitmentId)
+    {
+        if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
+        {
+            return BadRequest("Ongeldige RecruitmentId.");
+        }
+        return Ok();
+    }
+    
     [HttpGet("DefaultQuestion")]
     public async Task<ActionResult<Question>> GetDefaultQuestion()
     {
@@ -138,8 +169,25 @@ public class RekrutingsController : Controller
         }
 
         var recruitment = _recruitmentManager.GetRecruitmentWithPanel(recruitmentGuid);
-        recruitment.SizeOfRecruitment = dto.SizeOfRecruitment*10;
+        recruitment.SizeOfRecruitment = dto.SizeOfRecruitment;
         recruitment.Gemeente = dto.Gemeente;
+
+        foreach (var VARIABLE in recruitment.DefaultQuestions)
+        {
+            if (VARIABLE.isLotingGroup)
+            {
+                var amount = recruitment.SizeOfRecruitment * (VARIABLE.Percentage / 100.0);
+                int? finalAmount = (int)Math.Round(amount);
+                var code = _recruitmentManager.GenerateCodes(finalAmount, VARIABLE);
+                foreach (var code1 in code)
+                {
+                    await _codeManager.AddAsync(code1);
+                }
+            }
+        }
+
+        //TODO : EEN VIEW TOEVOEGEN ZODAT JE EEN TABEL KRIJGT MET AL DE CODES OM HET GEMAKKLIJKER TE MAKEN
+
 
         await _recruitmentManager.ChangeAsync(recruitment);
         
@@ -165,7 +213,7 @@ public class RekrutingsController : Controller
     [HttpGet("GetCodes/{RecruitmentId}")]
     public async Task<ActionResult> GetCodes(string RecruitmentId)
     {
-        var code = _questionGroupManager.GetAllQuestionGroupsWithCodes(RecruitmentId);
+        var code = _questionManager.GetAllQuestionGroupsWithCodes(RecruitmentId);
         List<string> codes = new List<string>();
         foreach (var code1 in code)
         {
@@ -174,4 +222,5 @@ public class RekrutingsController : Controller
 
         return Ok(codes);
     }
+    
 }

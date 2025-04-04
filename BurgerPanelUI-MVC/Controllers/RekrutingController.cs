@@ -19,7 +19,7 @@ public class RekrutingController : Controller
     public async Task<IActionResult> Rekruting()
     {
         
-        var recruitment = _recruitmentManager.GetRecruitment();//TODO : dit met recruitmentid verandere van de ingelogde user
+        var recruitment = _recruitmentManager.GetRecruitment();
         
         return View(recruitment);
     }

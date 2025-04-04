@@ -1,0 +1,10 @@
+using BurgerPanelDAL.GenericRepository;
+using BurgerPanelDomain.Panel;
+using BurgerPanelDomain.Recruitment;
+
+namespace BurgerPanelDAL.RepositoryInterfaces;
+
+public interface IFaciliationRepository :  IRepository<Facilitation>
+{
+    
+}

@@ -8,13 +8,46 @@
     <link rel="stylesheet" href="~/dist/site.css">
 </head>
 <body>
+<div id="sidebar" class="sidebar">
+    <ul class="nav flex-column">
+        <li class="nav-item"><strong>Fase 1 - planningsgroep samenstellen</strong></li>
+        <li class="nav-item"><a class="nav-link" href="#">Stuurgroep</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Rollen en Belangheden</a></li>
+    </ul>
+    <ul class="nav flex-column">
+        <li class="nav-item"><strong>Fase 2 - Rekrutering van Deelnemers</strong></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="Loting">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="Rekruting">Rekrutering</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Codes en URL's</a></li>
+    </ul>
+    <ul class="nav flex-column">
+        <li class="nav-item"><strong>Fase 3 - Informatie Project</strong></li>
+        <li class="nav-item"><a class="nav-link" href="#">Project pagina</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Posts</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Verslagen</a></li>
+    </ul>
+    <ul class="nav flex-column">
+        <li class="nav-item"><strong>Fase 4 - Faciliteren van bijeenkomst</strong></li>
+        <li class="nav-item"><a class="nav-link" href="#">Tijdlijn</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Voting</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Resultaten</a></li>
+    </ul>
+    <ul class="nav flex-column">
+        <li class="nav-item"><strong>Fase 5 - Reflecteren en Evalueren</strong></li>
+        <li class="nav-item"><a class="nav-link" href="#">Enquete</a></li>
+    </ul>
+</div>
+
+<button id="toggleSidebarBtn" class="btn btn-outline-secondary toggle-sidebar-btn">☰</button>
+
+
 <header>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-0 fixed-top">
         <div class="container-fluid">
             <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">BurgerPanel</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
                     aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
+                    aria-expanded="false" aria-label="Toggle navigation" id="toggleNavbarBtn">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
@@ -27,16 +60,7 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Accounts"
-                           asp-action="LoginWithCode">Login
-                            with a code</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Rekruting"
-                           asp-action="Rekruting">Rekruting</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Loting"
-                           asp-action="Loting">Loting</a>
+                           asp-action="LoginWithCode">Login with a code</a>
                     </li>
                 </ul>
                 <partial name="_LoginPartial"/>
@@ -44,17 +68,19 @@
         </div>
     </nav>
 </header>
-<div class="container">
-    <main role="main" class="pb-3">
+<div class="layout-container">
+    <main id="mainContent" class="main-content">
         @RenderBody()
     </main>
 </div>
 
-<footer class="border-top footer text-muted">
+<footer id="footer" class="footer mt-auto py-3 border-top text-muted">
     <div class="container">
         &copy; 2025 - BurgerPanelUI_MVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
     </div>
 </footer>
+
+
 @await RenderSectionAsync("Scripts", false)
 </body>
 </html>

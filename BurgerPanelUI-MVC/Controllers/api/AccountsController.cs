@@ -1,8 +1,11 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.VisualBasic;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 
@@ -13,15 +16,20 @@ public class AccountsController : Controller
     private readonly ICodeManager _codeManager;
     private readonly IQuestionGroupManager _questionGroupManager;
     private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IQuestionManager _questionManager;
     private readonly UserManager _userManager;
 
     public AccountsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager,
         UserManager userManager, ICodeManager codeManager)
+
+    public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager, IQuestionManager questionManager)
     {
         _recruitmentManager = recruitmentManager;
         _questionGroupManager = questionGroupManager;
         _userManager = userManager;
         _codeManager = codeManager;
+        _questionManager = questionManager;
     }
 
     [HttpPost("LoginWithCode/{code}")]
@@ -139,7 +147,8 @@ public class AccountsController : Controller
     public async Task<IActionResult> GetQrcode(string QrCode)
     {
         var qrCode = _userManager.GenerateQrCode(QrCode);
-
+        
         return File(qrCode, "image/png");
     }
+    
 }

@@ -1,9 +1,16 @@
-﻿using BurgerPanelBL.GenericManager;
+﻿using System.Linq.Expressions;
+using BurgerPanelBL.GenericManager;
 using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelBL.ManagerInterfaces;
 
 public interface IQuestionManager : IManager<Question>
 {
-    
+    void AddQuestionGroupToUsedQuestion(UsedQuestion question, QuestionGroup questionGroup);
+    void AddChosenOptionToUsedOption(Option option, UsedOption question);
+    IEnumerable<QuestionGroup> GetAllQuestionGroupsWithQuestionAndOptions(string recruitmentGuid);
+    string? GetOptionTextById(Guid optionId);
+    QuestionGroup GetExtraQuestionFromRecruitmentId(Guid result);
+
+    IEnumerable<Code> GetAllQuestionGroupsWithCodes(string codes);
 }

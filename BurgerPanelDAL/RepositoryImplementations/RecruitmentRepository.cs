@@ -1,7 +1,6 @@
 ﻿using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
-using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity;
@@ -20,7 +19,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
             .Where(a => a.RecruitmentId == userId).FirstOrDefault();
     }
 
-    public QuestionGroup? ReadDefaultQuestionGroups()
+    public QuestionGroup ReadDefaultQuestionGroups()
     {
         return _context.Recruitments.Include(r => r.DefaultQuestions).ThenInclude(qg => qg.Questions)
             .ThenInclude(q => q.Options)
@@ -30,8 +29,9 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
             .FirstOrDefault();
     }
 
-    public Recruitment? ReadRecruitment()
+    public Recruitment ReadRecruitment()
     {
+        return _context.Recruitments.FirstOrDefault()!;
         return _context.Recruitments.FirstOrDefault();
     }
 
@@ -44,8 +44,12 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
             .FirstOrDefault(q => q.RecruitmentId == result);
     }
 
-    public async Task<Recruitment?> ReadRecruitmentFromCode(string code)
+    public Recruitment ReadRecruitmentFromCode(string code)
     {
+        return _context.Recruitments.Include(p=>p.Panel)
+            .FirstOrDefault(r => r.DefaultQuestions
+                .Any(qg => qg.Codes
+                    .Any(c => c.Value == code)))!;
         return await _context.Recruitments
             .AsSplitQuery()
             .Include(r => r.ExtraQuestions)
@@ -61,6 +65,14 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
             .AsNoTracking()
             .OrderBy(r => r.RecruitmentId)
             .FirstOrDefaultAsync();
+    }
+    
+    public IEnumerable<QuestionGroup> ReadQuestionGroupsByRecruitmentId(Guid recruitmentId)
+    {
+        return _context.QuestionGroups
+            .Where(qg => qg.RecruitmentId == recruitmentId)
+            .Where(q => q.isLotingGroup)
+            .ToList();
     }
 
     public Recruitment ReadPanelFromRecruitmentId(Guid recruitmentGuid)

@@ -33,7 +33,7 @@ interface QuestionGroupDto {
 
 document.addEventListener("DOMContentLoaded", async () => {
     try {
-        const response = await fetch("/api/Rekrutings/DefaultQuestion");
+        const response = await fetch("/api/Organization/DefaultQuestion");
         if (!response.ok) {
             throw new Error(`Fout bij het ophalen van QuestionGroup ${response.status}`);
         }
@@ -130,7 +130,7 @@ Form.addEventListener("submit", async (event) => {
         options: usedOptions
     }
 
-    const response = await fetch(`/api/Rekrutings/AddQuestionGroup/${recruitmentId.value}`, {
+    const response = await fetch(`/api/Organization/AddQuestionGroup/${recruitmentId.value}`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
