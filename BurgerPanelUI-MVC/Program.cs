@@ -61,6 +61,10 @@ builder.Services.AddScoped<IPanelManager, PanelManager>();
 builder.Services.AddScoped<IPanelRepository, PanelRepository>();
 builder.Services.AddScoped<ICodeManager, CodeManager>();
 builder.Services.AddScoped<ICodeRepository, CodeRepository>();
+builder.Services.AddScoped<IFacilitationManager, FacilitationManager>();
+builder.Services.AddScoped<IFaciliationRepository, FacilitationRepository>();
+builder.Services.AddScoped<IOrganizationManager, OrganizationManager>();
+builder.Services.AddScoped<IOrganizationRepository, OrganizationRepository>();
 builder.Services.AddScoped(typeof(IManager<Option>), typeof(BaseManager<Option, OptionRepository>));
 builder.Services.AddScoped(typeof(IManager<QuestionGroup>), typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
 
@@ -69,7 +73,6 @@ builder.Services.AddScoped(typeof(IManager<QuestionGroup>), typeof(BaseManager<Q
 
 var app = builder.Build();
 
-// Code om database aan te maken, rollen en gebruikers in te vullen (seeding)
 using (var scope = app.Services.CreateScope())
 {
     var appDbContext = scope.ServiceProvider.GetService<BurgerPanelDbContext>();

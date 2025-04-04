@@ -72,10 +72,10 @@ public class OrganizationController : Controller
         }));
     }
 
-    [HttpPost("AddQuestionGroup/{RecruitmentId}")]
-    public async Task<IActionResult> AddQuestionGroup([FromBody] QuestionGroupDto dto, string RecruitmentId)
+    [HttpPost("AddQuestionGroup/{recruitmentId}")]
+    public async Task<IActionResult> AddQuestionGroup([FromBody] QuestionGroupDto dto, string recruitmentId)
     {
-        if (!Guid.TryParse(RecruitmentId, out Guid recruitmentGuid))
+        if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
         {
             return BadRequest("Ongeldige RecruitmentId.");
         }
@@ -110,13 +110,13 @@ public class OrganizationController : Controller
             newQuestionGroup);
     }
 
-    [HttpPost("AddExtraQuestions/{RecruitmentId}")]
-    public async Task<ActionResult<Question>> AddExtraQuestions(List<ExtraQuestionDto> dto, string RecruitmentId)
+    [HttpPost("AddExtraQuestions/{recruitmentId}")]
+    public async Task<ActionResult<Question>> AddExtraQuestions(List<ExtraQuestionDto> dto, string recruitmentId)
     {
         if (!ModelState.IsValid)
             return BadRequest();
 
-        var ExtraQuestion = new QuestionGroup()
+        var extraQuestion = new QuestionGroup()
         {
             Name = "ExtraQuestions",
             isLotingGroup = false,
@@ -138,16 +138,16 @@ public class OrganizationController : Controller
             }
 
             await _questionManager.AddAsync(question);
-            ExtraQuestion.Questions.Add(question);
+            extraQuestion.Questions.Add(question);
         }
 
-        if (!Guid.TryParse(RecruitmentId, out Guid recruitmentGuid))
+        if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
         {
             return BadRequest("Invalid GUID format.");
         }
 
-        ExtraQuestion.RecruitmentId = recruitmentGuid;
-        await _questionGroupManager.AddAsync(ExtraQuestion)!;
+        extraQuestion.RecruitmentId = recruitmentGuid;
+        await _questionGroupManager.AddAsync(extraQuestion)!;
 
         return Created();
     }

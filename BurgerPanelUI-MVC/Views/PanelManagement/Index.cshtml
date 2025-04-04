@@ -1,0 +1,90 @@
+@model IAsyncEnumerable<BurgerPanelDomain.Panel.Facilitation>
+
+@{
+ViewData["Title"] = "Facilitations Beheer";
+var organizationId = ViewBag.OrganizationId as string; 
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Facilitations Overzicht</h2>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addFacilitationModal">
+            Nieuwe Facilitation
+        </button>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-light">
+        <tr>
+            <th>ID</th>
+            <th>Organisatie</th>
+            <th>Panel</th>
+            <th>Datum</th>
+            <th>Duur (min)</th>
+            <th>Acties</th>
+        </tr>
+        </thead>
+        <tbody>
+        @await foreach (var item in Model)
+        {
+        <tr>
+            <td>@item.FacilitationId</td>
+            <td>@item.Organization.Name</td>
+            <td>@item.Panel.Topic</td>
+            <td>@item.Date.ToShortDateString()</td>
+            <td>@item.Duration</td>
+            <td>
+                <button class="btn btn-sm btn-outline-secondary me-2" disabled>Bewerk</button>
+                <button class="btn btn-sm btn-outline-danger" disabled>Verwijder</button>
+            </td>
+        </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="addFacilitationModal" tabindex="-1" aria-labelledby="addFacilitationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="addFacilitationForm">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addFacilitationModalLabel">Nieuwe Facilitation Toevoegen</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
+                </div>
+                <div class="modal-body">
+                    
+                    <input type="hidden" id="OrganizationId" name="OrganizationId" value="@organizationId" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Panelnaam</label>
+                        <input type="text" class="form-control" name="Panel" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Meeting Type</label>
+                        <select class="form-select" name="MeetingType" required>
+                            <option value="Hybride">Hybride</option>
+                            <option value="Fysiek">Fysiek</option>
+                            <option value="Online">Online</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Datum</label>
+                        <input type="date" class="form-control" name="Date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Duur (in minuten)</label>
+                        <input type="number" class="form-control" name="Duration" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Toevoegen</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/dist/Facilitation.entry.js" type="module"></script>
+}

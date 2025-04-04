@@ -22,6 +22,7 @@ export default defineConfig({
                 SignUpPanelLid:resolve(__dirname, 'src/ts/SignUp/SignUpPanelLid.ts'),
                 Loting:resolve(__dirname, 'src/ts/Organization/index.ts'),
                 Codes:resolve(__dirname, 'src/ts/Organization/Codes.ts'),
+                Facilitation:resolve(__dirname, 'src/ts/PanelManagement/AddFacilitation.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',

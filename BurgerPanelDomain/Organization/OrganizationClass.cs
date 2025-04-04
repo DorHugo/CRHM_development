@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.User;
 
 namespace BurgerPanelDomain.Organization;
@@ -29,5 +30,7 @@ public class OrganizationClass
     public string Name { get; set; }
 
     public List<OrganizationUser> OrganizationUsers { get; set; }
+    public IEnumerable<Facilitation>? Facilitations { get; set; }
+
     public UserClass ContactPersoon { get; set; }
 }

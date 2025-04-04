@@ -28,6 +28,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public DbSet<PanelParticipant> PanelParticipants { get; set; }
 
     public DbSet<Option> Options { get; set; }
+    public DbSet<Facilitation> Facilitations { get; set; }
 
     public bool CreateDatabase(bool dropDatabase = false)
     {
@@ -147,31 +148,41 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .HasOne(c => c.Group)
             .WithMany(g => g.Codes);
         
-        // Ignore the Choices property in the Question entity
         builder.Entity<Question>()
             .Ignore(q => q.Choices);
 
+        builder.Entity<Facilitation>()
+            .HasOne(f => f.Organization)
+            .WithMany(o => o.Facilitations)
+            .HasForeignKey(f => f.OrganizationId);
+        
+        builder.Entity<Facilitation>()
+            .HasOne(f => f.Panel)
+            .WithMany(o => o.Facilitations)
+            .HasForeignKey(f => f.PanelId);
+        
+        builder.Entity<Facilitation>()
+            .Property(f => f.Meeting)
+            .HasConversion<string>();
+        
         builder.SharedTypeEntity<Dictionary<Guid, Option>>("QuestionChoice", entity =>
         {
-            // Define the table name
             entity.ToTable("QuestionChoices");
-
-            // Define the composite primary key
+            
             entity.Property<Guid>("QuestionId");
             entity.Property<Guid>("OptionId");
             entity.HasKey("QuestionId", "OptionId");
-
-            // Configure the relationship with Question
+            
             entity.HasOne<Question>()
                 .WithMany()
                 .HasForeignKey("QuestionId")
                 .OnDelete(DeleteBehavior.Cascade);
-
-            // Configure the relationship with Option
+            
             entity.HasOne<Option>()
                 .WithMany()
                 .HasForeignKey("OptionId")
                 .OnDelete(DeleteBehavior.Cascade);
+            
         });
     }
 }

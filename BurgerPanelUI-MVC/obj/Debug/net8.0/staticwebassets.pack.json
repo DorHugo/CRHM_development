@@ -9,6 +9,14 @@
       "PackagePath": "staticwebassets\\dist\\Codes.entry.js.map"
     },
     {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Facilitation.entry.js"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Facilitation.entry.js.map"
+    },
+    {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js",
       "PackagePath": "staticwebassets\\dist\\LoginWithCode.entry.js"
     },
