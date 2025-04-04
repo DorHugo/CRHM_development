@@ -49,6 +49,7 @@ builder.Services.AddIdentity<UserClass, Roles>(options =>
 
 builder.Services.AddTransient<IEmailSender, MailSender>();
 builder.Services.AddSingleton<CloudStorageService>();
+builder.Services.AddScoped<DocumentProcessor>();
 builder.Services.AddScoped<IAiManager, AiManager>();
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();

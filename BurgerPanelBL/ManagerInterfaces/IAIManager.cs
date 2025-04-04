@@ -2,5 +2,5 @@
 
 public interface IAiManager
 {
-    Task<string> ProcessDocument(byte[] fileContent, string fileExtension);
+    Task<string> SummarizeDocument(string documentText);
 }
