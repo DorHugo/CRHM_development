@@ -1,5 +1,6 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
@@ -9,6 +10,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Routing;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Moq;
@@ -84,19 +86,52 @@ namespace Tests
 
         private Mock<UserManager> GetMockUserManager()
         {
+            // Create mocks for dependencies
+            var storeMock = new Mock<IUserStore<UserClass>>();
+            var httpContextAccessorMock = new Mock<IHttpContextAccessor>();
+
+            // Use an in-memory database for testing the DbContext
+            var dbOptions = new DbContextOptionsBuilder<BurgerPanelDbContext>()
+                .UseSqlite("TestDatabase")
+                .Options;
+            var dbContext = new BurgerPanelDbContext(dbOptions);
+
+            var optionsMock = new Mock<IOptions<IdentityOptions>>();
+            optionsMock.Setup(o => o.Value).Returns(new IdentityOptions());
+
+            var passwordHasherMock = new Mock<IPasswordHasher<UserClass>>();
+
+            // Use arrays so that the types match IEnumerable<T>
+            var userValidators = new IUserValidator<UserClass>[0];
+            var passwordValidators = new IPasswordValidator<UserClass>[0];
+
+            var keyNormalizerMock = new Mock<ILookupNormalizer>();
+            var errorDescriber = new IdentityErrorDescriber();
+            var serviceProviderMock = new Mock<IServiceProvider>();
+            var loggerMock = new Mock<ILogger<UserManager<UserClass>>>();
+
+            // Create the mock for your custom UserManager.
+            // Note that we pass exactly the types expected by the constructor.
             var userManagerMock = new Mock<UserManager>(
-                new Mock<IUserStore<UserClass>>().Object,
-                new Mock<IOptions<IdentityOptions>>().Object,
-                new Mock<IPasswordHasher<UserClass>>().Object,
-                new IUserValidator<UserClass>[0],
-                new IPasswordValidator<UserClass>[0],
-                new Mock<ILookupNormalizer>().Object,
-                new Mock<IdentityErrorDescriber>().Object,
-                new Mock<IServiceProvider>().Object,
-                new Mock<ILogger<UserManager>>().Object);
+                storeMock.Object,
+                httpContextAccessorMock.Object,
+                dbContext,
+                optionsMock.Object,
+                passwordHasherMock.Object,
+                userValidators, // IEnumerable<IUserValidator<UserClass>>
+                passwordValidators, // IEnumerable<IPasswordValidator<UserClass>>
+                keyNormalizerMock.Object,
+                errorDescriber,
+                serviceProviderMock.Object,
+                loggerMock.Object)
+            {
+                // Optionally, enable CallBase if you want the real implementation to be used.
+                CallBase = true
+            };
 
             return userManagerMock;
         }
+
 
         #region LoginWithCode Tests
 
