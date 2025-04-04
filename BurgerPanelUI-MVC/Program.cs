@@ -8,11 +8,14 @@ using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
+using BurgerPanelUI_MVC.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Configuration.AddUserSecrets<Program>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -45,6 +48,8 @@ builder.Services.AddIdentity<UserClass, Roles>(options =>
     .AddDefaultTokenProviders();
 
 builder.Services.AddTransient<IEmailSender, MailSender>();
+builder.Services.AddSingleton<CloudStorageService>();
+builder.Services.AddScoped<IAiManager, AiManager>();
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
 builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();

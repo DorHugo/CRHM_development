@@ -93,7 +93,7 @@ namespace Tests
                 new Mock<ILookupNormalizer>().Object,
                 new Mock<IdentityErrorDescriber>().Object,
                 new Mock<IServiceProvider>().Object,
-                new Mock<ILogger<UserManager<UserClass>>>().Object);
+                new Mock<ILogger<UserManager>>().Object);
 
             return userManagerMock;
         }
