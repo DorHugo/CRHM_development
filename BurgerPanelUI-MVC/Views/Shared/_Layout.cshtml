@@ -16,8 +16,8 @@
     </ul>
     <ul class="nav flex-column">
         <li class="nav-item"><strong>Fase 2 - Rekrutering van Deelnemers</strong></li>
-        <li class="nav-item"><a class="nav-link" href="#">Dashboard</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">Rekrutering</a></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="Loting">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="Rekruting">Rekrutering</a></li>
         <li class="nav-item"><a class="nav-link" href="#">Codes en URL's</a></li>
     </ul>
     <ul class="nav flex-column">
@@ -61,12 +61,6 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Accounts"
                            asp-action="LoginWithCode">Login with a code</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Organization" asp-action="Rekruting">Rekruting</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Organization" asp-action="Loting">Loting</a>
                     </li>
                 </ul>
                 <partial name="_LoginPartial"/>
