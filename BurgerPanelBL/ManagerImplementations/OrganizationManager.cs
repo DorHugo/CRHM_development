@@ -7,7 +7,17 @@ namespace BurgerPanelBL.ManagerImplementations;
 
 public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationRepository>, IOrganizationManager
 {
-    public OrganizationManager(IOrganizationRepository repository) : base(repository)
+    
+    private readonly IOrganizationRepository _organizationRepository;
+    public OrganizationManager(IOrganizationRepository repository, IOrganizationRepository organizationRepository) : base(repository)
     {
+        _organizationRepository = organizationRepository;
     }
+    
+    public OrganizationClass GetFirstOrganization()
+    {
+        var result = _organizationRepository.ReadFirstOrganization();
+        return result ?? throw new Exception("Organization not found");
+    }
+    
 }

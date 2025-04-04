@@ -5,5 +5,5 @@ namespace BurgerPanelBL.ManagerInterfaces;
 
 public interface IOrganizationManager : IManager<OrganizationClass>
 {
-    
+    OrganizationClass GetFirstOrganization();
 }

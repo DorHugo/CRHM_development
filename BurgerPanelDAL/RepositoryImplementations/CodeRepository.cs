@@ -15,19 +15,17 @@ public class CodeRepository : BaseRepository<Code>, ICodeRepository
     public int ReadTotalAmountRecruited(string to)
     {
         var questionGroup = _context.QuestionGroups
-            .Include(q => q.Codes)
-            .Where(Qp => Qp.QuestionGroupId.ToString() == to).FirstOrDefault();
-        return questionGroup.Codes.Count;
+            .Include(q => q.Codes).FirstOrDefault(Qp => Qp.QuestionGroupId.ToString() == to);
+        return questionGroup!.Codes.Count;
     }
 
     public int ReadTotalAmountLogedIn(string questiongroupid)
     {
         var questionGroup = _context.QuestionGroups
             .Include(q => q.Codes)
-            .Where(Qp => Qp.QuestionGroupId.ToString() == questiongroupid && Qp.Codes.Any(c => c.SignenUp))
-            .FirstOrDefault();
+            .FirstOrDefault(qp => qp.QuestionGroupId.ToString() == questiongroupid && qp.Codes.Any(c => c.SignenUp));
         
-        return questionGroup.Codes.Count;
+        return questionGroup!.Codes.Count;
         
     }
 
@@ -35,10 +33,9 @@ public class CodeRepository : BaseRepository<Code>, ICodeRepository
     {
         var questionGroup = _context.QuestionGroups
             .Include(q => q.Codes)
-            .Where(Qp => Qp.QuestionGroupId.ToString() == questiongroupid && Qp.Codes.Any(c => c.Participating))
-            .FirstOrDefault();
+            .FirstOrDefault(qp => qp.QuestionGroupId.ToString() == questiongroupid && qp.Codes.Any(c => c.Participating));
         
-        return questionGroup.Codes.Count;
+        return questionGroup!.Codes.Count;
         
     }
  

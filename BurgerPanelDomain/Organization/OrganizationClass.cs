@@ -31,6 +31,7 @@ public class OrganizationClass
 
     public List<OrganizationUser> OrganizationUsers { get; set; }
     public IEnumerable<Facilitation>? Facilitations { get; set; }
+    public string ContactPersoonId { get; set; }
+    public virtual UserClass ContactPersoon { get; set; } = null!;
 
-    public UserClass ContactPersoon { get; set; }
 }

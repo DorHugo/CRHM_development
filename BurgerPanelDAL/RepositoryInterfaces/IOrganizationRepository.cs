@@ -5,5 +5,5 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 
 public interface IOrganizationRepository : IRepository<OrganizationClass>
 {
-    
+    OrganizationClass? ReadFirstOrganization();
 }

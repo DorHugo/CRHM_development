@@ -10,4 +10,10 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
     public OrganizationRepository(BurgerPanelDbContext context) : base(context)
     {
     }
+
+    public OrganizationClass? ReadFirstOrganization()
+    {
+        return _context.Organizations
+            .FirstOrDefault();
+    }
 }

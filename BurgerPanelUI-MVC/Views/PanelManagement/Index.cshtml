@@ -1,8 +1,7 @@
-@model IAsyncEnumerable<BurgerPanelDomain.Panel.Facilitation>
+@model List<BurgerPanelDomain.Panel.Facilitation>
 
 @{
 ViewData["Title"] = "Facilitations Beheer";
-var organizationId = ViewBag.OrganizationId as string; 
 }
 
 <div class="container py-5">
@@ -16,23 +15,23 @@ var organizationId = ViewBag.OrganizationId as string;
     <table class="table table-bordered table-hover">
         <thead class="table-light">
         <tr>
-            <th>ID</th>
             <th>Organisatie</th>
             <th>Panel</th>
             <th>Datum</th>
             <th>Duur (min)</th>
+            <th>Meeting Type</th>
             <th>Acties</th>
         </tr>
         </thead>
         <tbody>
-        @await foreach (var item in Model)
+        @foreach (var item in Model)
         {
         <tr>
-            <td>@item.FacilitationId</td>
-            <td>@item.Organization.Name</td>
-            <td>@item.Panel.Topic</td>
+            <td>@item.Organization?.Name</td>
+            <td>@item.Panel?.Topic</td>
             <td>@item.Date.ToShortDateString()</td>
             <td>@item.Duration</td>
+            <td>@item.Meeting</td>
             <td>
                 <button class="btn btn-sm btn-outline-secondary me-2" disabled>Bewerk</button>
                 <button class="btn btn-sm btn-outline-danger" disabled>Verwijder</button>
@@ -53,11 +52,17 @@ var organizationId = ViewBag.OrganizationId as string;
                 </div>
                 <div class="modal-body">
                     
-                    <input type="hidden" id="OrganizationId" name="OrganizationId" value="@organizationId" />
+                    <input type="hidden" id="OrganizationId" name="OrganizationId" value="@ViewBag.OrganizationId" />
 
                     <div class="mb-3">
                         <label class="form-label">Panelnaam</label>
-                        <input type="text" class="form-control" name="Panel" required>
+                        <select class="form-select" name="Panel" required>
+                            <option value="">-- Kies een panel --</option>
+                            @foreach (var panel in ViewBag.Panels)
+                            {
+                            <option value="@panel.Topic">@panel.Topic</option>
+                            }
+                        </select>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Meeting Type</label>

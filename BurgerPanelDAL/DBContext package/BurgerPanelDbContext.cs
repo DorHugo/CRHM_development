@@ -164,6 +164,13 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
         builder.Entity<Facilitation>()
             .Property(f => f.Meeting)
             .HasConversion<string>();
+
+        builder.Entity<OrganizationClass>()
+            .HasOne(o => o.ContactPersoon)
+            .WithMany()
+            .HasForeignKey(o => o.ContactPersoonId);
+
+        
         
         builder.SharedTypeEntity<Dictionary<Guid, Option>>("QuestionChoice", entity =>
         {

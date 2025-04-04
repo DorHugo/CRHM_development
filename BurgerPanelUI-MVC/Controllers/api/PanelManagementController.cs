@@ -21,18 +21,18 @@ public class PanelManagementController : Controller
         _panelManager = panelManager;
     }
 
-    [HttpPost("AddFacilitation/{OrganizationId}")]
+    [HttpPost("AddFacilitation/{organizationId}")]
     public async Task<IActionResult> AddFacilitation(String organizationId, FacilitationDto dto)
     {
         if (!Guid.TryParse(organizationId, out Guid organizationGuid))
         {
             return BadRequest("Ongeldige OrganizationId.");
         }
-        //TODO
+        
         var facilitation = new Facilitation
         {
             Organization =  await _organizationManager.GetByIdAsync(organizationGuid),
-            Panel = _panelManager.GetByName(dto.Panel),
+            Panel = _panelManager.GetByName(dto.PanelName),
             Date = dto.Date,
             Duration = dto.Duration,
             Meeting = dto.MeetingType

@@ -8,7 +8,7 @@ public class FacilitationDto
 {
     public string OrganizationId { get; set; }
     
-    public string Panel { get; set; }
+    public string PanelName { get; set; }
     
     public DateTime Date { get; set; }
     

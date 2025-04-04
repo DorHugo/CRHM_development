@@ -49,6 +49,7 @@
           "Microsoft.EntityFrameworkCore.Tools": "8.0.13",
           "Microsoft.VisualStudio.Web.CodeGeneration.Design": "8.0.7",
           "Moq": "4.20.72",
+          "System.Linq.Async": "6.0.1",
           "xunit": "2.9.3",
           "xunit.runner.visualstudio": "3.0.2",
           "Microsoft.AspNetCore.Antiforgery": "8.0.0.0",
@@ -3126,6 +3127,20 @@
         }
       },
       "System.IO.Pipelines/8.0.0": {},
+      "System.Linq.Async/6.0.1": {
+        "dependencies": {
+          "Microsoft.Bcl.AsyncInterfaces": "7.0.0"
+        },
+        "runtime": {
+          "lib/net6.0/System.Linq.Async.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "6.0.1.35981"
+          }
+        },
+        "compile": {
+          "ref/net6.0/System.Linq.Async.dll": {}
+        }
+      },
       "System.Memory/4.5.4": {},
       "System.Memory.Data/1.0.2": {
         "dependencies": {
@@ -3351,7 +3366,8 @@
           "Microsoft.AspNetCore.Identity.UI": "8.0.13",
           "QRCoder": "1.6.0",
           "SkiaSharp": "3.116.1",
-          "SkiaSharp.NativeAssets.Linux": "3.116.1"
+          "SkiaSharp.NativeAssets.Linux": "3.116.1",
+          "System.Linq.Async": "6.0.1"
         },
         "runtime": {
           "BurgerPanelBL.dll": {
@@ -3369,7 +3385,8 @@
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "8.0.13",
           "Microsoft.EntityFrameworkCore": "8.0.13",
           "Microsoft.EntityFrameworkCore.Sqlite": "8.0.13",
-          "Npgsql.EntityFrameworkCore.PostgreSQL": "8.0.11"
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "8.0.11",
+          "System.Linq.Async": "6.0.1"
         },
         "runtime": {
           "BurgerPanelDAL.dll": {
@@ -3384,7 +3401,8 @@
       "BurgerPanelDomain/1.0.0": {
         "dependencies": {
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "8.0.13",
-          "Microsoft.EntityFrameworkCore": "8.0.13"
+          "Microsoft.EntityFrameworkCore": "8.0.13",
+          "System.Linq.Async": "6.0.1"
         },
         "runtime": {
           "BurgerPanelDomain.dll": {
@@ -6395,6 +6413,13 @@
       "sha512": "sha512-FHNOatmUq0sqJOkTx+UF/9YK1f180cnW5FVqnQMvYUN0elp6wFzbtPSiqbo1/ru8ICp43JM1i7kKkk6GsNGHlA==",
       "path": "system.io.pipelines/8.0.0",
       "hashPath": "system.io.pipelines.8.0.0.nupkg.sha512"
+    },
+    "System.Linq.Async/6.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-0YhHcaroWpQ9UCot3Pizah7ryAzQhNvobLMSxeDIGmnXfkQn8u5owvpOH0K6EVB+z9L7u6Cc4W17Br/+jyttEQ==",
+      "path": "system.linq.async/6.0.1",
+      "hashPath": "system.linq.async.6.0.1.nupkg.sha512"
     },
     "System.Memory/4.5.4": {
       "type": "package",
