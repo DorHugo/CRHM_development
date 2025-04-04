@@ -1,4 +1,5 @@
-﻿using System.Linq.Expressions;
+﻿using System.Collections;
+using System.Linq.Expressions;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelDomain.Recruitment;
 
@@ -13,4 +14,5 @@ public interface IQuestionManager : IManager<Question>
     QuestionGroup GetExtraQuestionFromRecruitmentId(Guid result);
 
     IEnumerable<Code> GetAllQuestionGroupsWithCodes(string codes);
+    IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentGuid);
 }

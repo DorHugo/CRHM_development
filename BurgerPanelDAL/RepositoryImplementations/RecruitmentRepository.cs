@@ -44,13 +44,9 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
             .FirstOrDefault(q => q.RecruitmentId == result);
     }
 
-    public Recruitment ReadRecruitmentFromCode(string code)
+    public Task<Recruitment> ReadRecruitmentFromCode(string code)
     {
-        return _context.Recruitments.Include(p=>p.Panel)
-            .FirstOrDefault(r => r.DefaultQuestions
-                .Any(qg => qg.Codes
-                    .Any(c => c.Value == code)))!;
-        return await _context.Recruitments
+        return _context.Recruitments
             .AsSplitQuery()
             .Include(r => r.ExtraQuestions)
             .ThenInclude(eq => eq.Questions)

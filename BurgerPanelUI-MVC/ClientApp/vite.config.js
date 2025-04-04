@@ -20,7 +20,7 @@ export default defineConfig({
                 RekruteringQuestionGroup:resolve(__dirname, 'src/ts/Organization/QuestionGroup.ts'),
                 LoginWithCode:resolve(__dirname, 'src/ts/SignUp/LoginWithCode.ts'),
                 SignUpPanelLid:resolve(__dirname, 'src/ts/SignUp/SignUpPanelLid.ts'),
-                Loting:resolve(__dirname, 'src/ts/Organization/index.ts'),
+                Loting:resolve(__dirname, 'src/ts/Loting/index.ts'),
                 Codes:resolve(__dirname, 'src/ts/Organization/Codes.ts'),
             },
             output: {

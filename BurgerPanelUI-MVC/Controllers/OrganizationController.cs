@@ -38,6 +38,7 @@ public class OrganizationController : Controller
         return View();
     }
     
+    [Route("Recruitment")]
     public async Task<IActionResult> Rekruting()
     {
         
@@ -46,8 +47,15 @@ public class OrganizationController : Controller
         return View(recruitment);
     }
 
-    [Route("Codes/{code}")]
-    public IActionResult Codes(string code)
+    [Route("Codes")]
+    public ViewResult Codes()
+    {
+        ViewBag.code = _recruitmentManager.GetRecruitment().RecruitmentId;
+        return View();
+    }
+    
+    [Route("ForceLoting")]
+    public ViewResult ForceLoting(string code)
     {
         ViewBag.code = code;
         return View();

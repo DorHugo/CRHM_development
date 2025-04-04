@@ -51,5 +51,8 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuest
         return _questionGroupRepository?.ReadAllQuestionGroupsWithCodes(codes)!;
     }
 
-
+    public IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentGuid)
+    {
+        return _questionGroupRepository.ReadQuestionGroupsByRecruitmentId(recruitmentGuid) ;
+    }
 }

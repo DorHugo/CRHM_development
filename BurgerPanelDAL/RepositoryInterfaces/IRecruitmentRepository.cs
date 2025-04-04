@@ -9,10 +9,7 @@ public interface IRecruitmentRepository : IRepository<Recruitment>
     public QuestionGroup? ReadDefaultQuestionGroups();
     Recruitment? ReadRecruitment();
     Recruitment? ReadExtraQuestionFromRecruitmentId(Guid result);
-    Task<Recruitment?> ReadRecruitmentFromCode(string code);
     Recruitment ReadPanelFromRecruitmentId(Guid recruitmentGuid);
-    public QuestionGroup ReadDefaultQuestionGroups();
-    Recruitment ReadRecruitment();
-    Recruitment ReadRecruitmentFromCode(string code);
+    Task<Recruitment> ReadRecruitmentFromCode(string code);
     IEnumerable<QuestionGroup> ReadQuestionGroupsByRecruitmentId(Guid recruitmentId);
 }

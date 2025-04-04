@@ -1,5 +1,6 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
 
 namespace BurgerPanelBL.ManagerInterfaces;
 
@@ -11,9 +12,8 @@ public interface IRecruitmentManager : IManager<Recruitment>
     public void SendMailsTooSelectedParticipants(Recruitment recruitment);
     Recruitment GetRecruitment();
     Recruitment GetExtraQuestionFromRecruitmentId(Guid result);
-    Task<Recruitment?> GetRecruitmentFromCode(string code);
     Recruitment GetPanelFromRecruitmentId(Guid recruitmentGuid);
     IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentId);
     void AddAnswersTooExtraQuestion(UserClass user, Dictionary<string, string> answers);
-    Recruitment GetRecruitmentFromCode(string code);
+    Task<Recruitment> GetRecruitmentFromCode(string code);
 }

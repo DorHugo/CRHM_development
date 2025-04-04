@@ -18,7 +18,7 @@ declare var Chart: any;
 
 async function main() {
     let recruitmentId = document.getElementById("recruitmentId") as HTMLInputElement;
-    const Groep = await fetch(`/api/Lotings/GetQuestionGroups/${recruitmentId.value}`);
+    const Groep = await fetch(`/api/Organizations/GetQuestionGroups/${recruitmentId.value}`);
     if (!Groep.ok) {
         throw new Error(`HTTP error! status: ${Groep.status}`);
     }
@@ -104,7 +104,7 @@ async function voegPieChartToe(question:Groupies, id:string) {
 }
 
 finalLotingButton.addEventListener("click", async () => {
-    const response = await fetch(`/api/Lotings/startFinalLoting/${recruitmentId.value}`, {
+    const response = await fetch(`/api/Organizations/startFinalLoting/${recruitmentId.value}`, {
         method: "POST",
     });
     if(!response.ok) {
@@ -114,6 +114,8 @@ finalLotingButton.addEventListener("click", async () => {
                 let lotingPie = document.getElementById(item) as HTMLDivElement;
                 lotingPie.insertAdjacentHTML('beforeend', `<p style="color: red;">Niet genoeg deelnemers in deze deelgroep voor de loting.</p>`)
             })
+        const ForceLoting = document.getElementById("ForceLoting") as HTMLElement
+        ForceLoting.hidden = false
     }
     
 })

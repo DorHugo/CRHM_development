@@ -94,8 +94,8 @@ async function addQuestion() {
 
 
 SubmitRecruitment.addEventListener("click", async () => {
-
-    const responseExtraQuestion = await fetch(`/api/Rekrutings/AddExtraQuestions/${recruitmentId.value}`, {
+    if(questionIdCounter!=0){
+    const responseExtraQuestion = await fetch(`/api/Organizations/AddExtraQuestions/${recruitmentId.value}`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -107,7 +107,7 @@ SubmitRecruitment.addEventListener("click", async () => {
         console.error("Failed to save extra question:", responseExtraQuestion.statusText);
         throw new Error("Failed to save extra question");
     }
-
+    }
     let gemeente = document.getElementById("Gemeente") as HTMLInputElement;
     let Size = document.getElementById("AantalDeelnemers") as HTMLInputElement;
 
@@ -116,19 +116,12 @@ SubmitRecruitment.addEventListener("click", async () => {
         SizeOfRecruitment: parseInt(Size.value),
     };
 
-    const response = await fetch(`/api/Rekrutings/finishRekruitment/${recruitmentId.value}`, {
+    const response = await fetch(`/api/Organizations/finishRekruitment/${recruitmentId.value}`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(body)
     });
-    const result = await response.json();
-    
-    if (result.redirectUrl) {
-        window.location.href = result.redirectUrl;
-    } else {
-        console.error('No redirect URL provided');
-    }
-
+    window.location.href = (`../Organization/Codes`)
 });

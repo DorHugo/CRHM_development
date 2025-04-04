@@ -14,22 +14,16 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 public class AccountsController : Controller
 {
     private readonly ICodeManager _codeManager;
-    private readonly IQuestionGroupManager _questionGroupManager;
-    private readonly IRecruitmentManager _recruitmentManager;
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly IQuestionManager _questionManager;
     private readonly UserManager _userManager;
-
-    public AccountsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager,
-        UserManager userManager, ICodeManager codeManager)
-
-    public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager, IQuestionManager questionManager)
+    
+    public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager, IQuestionManager questionManager, ICodeManager codeManager)
     {
         _recruitmentManager = recruitmentManager;
-        _questionGroupManager = questionGroupManager;
         _userManager = userManager;
-        _codeManager = codeManager;
         _questionManager = questionManager;
+        _codeManager = codeManager;
     }
 
     [HttpPost("LoginWithCode/{code}")]
@@ -42,7 +36,7 @@ public class AccountsController : Controller
 
             if (codeResult is { SignedUp: true }) return Forbid();
 
-            if (recruitment.GetAwaiter().GetResult() == null)
+            if (recruitment == null)
                 return NotFound(new
                 {
                     Type = "InvalidCode",
@@ -68,7 +62,7 @@ public class AccountsController : Controller
     {
         //TODO : ZORGEN DAT JE HET GESLACHT KAN MEEGEVEN VAN HUN QUESTION GROUP
 
-        var g = await _recruitmentManager.GetRecruitmentFromCode(code);
+        var g =  await _recruitmentManager.GetRecruitmentFromCode(code);
         if (g == null) return View();
 
         var login = new LogInDto()
@@ -95,7 +89,7 @@ public class AccountsController : Controller
             return Task.FromResult<IActionResult>(BadRequest());
         }
 
-        var extraQuestion =  _questionGroupManager.GetExtraQuestionFromRecruitmentId(guid);
+        var extraQuestion =  _questionManager.GetExtraQuestionFromRecruitmentId(guid);
         if (extraQuestion == null)
         {
             return Task.FromResult<IActionResult>(NoContent());
@@ -136,7 +130,7 @@ public class AccountsController : Controller
 
         Dictionary<string, string> answers = new Dictionary<string, string>();
         dto.ExtraQuestionsAntwoorden.ForEach(answer => answers.Add(answer.QuestionId, answer.OptionId));
-        _questionGroupManager.AddAnswersTooExtraQuestion(
+        _recruitmentManager.AddAnswersTooExtraQuestion(
             await _userManager.FindByNameAsync($"{dto.Voornaam}_{dto.Achternaam}") ??
             throw new Exception("Something went wrong with saving the answers"), answers);
 

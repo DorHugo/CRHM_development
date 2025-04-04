@@ -1,24 +1,8 @@
-const r=document.getElementById("deelgroep"),c=document.getElementById("plaatsVragen"),d=document.getElementById("plaatsExtraVragen"),l=document.getElementById("recruitmentId");addEventListener("DOMContentLoaded",async e=>{e.preventDefault(),u(),f(),m()});async function u(){let e=document.getElementById("recruitmentId");const n=await fetch(`/api/Lotings/GetQuestionGroups/${e.value}`);if(!n.ok)throw new Error(`HTTP error! status: ${n.status}`);const t=await n.json();for(const o of t)r.insertAdjacentHTML("beforeend",`
-            <label>${o.name}</label>
-    `)}let a=0,i=0;async function f(){const e=await fetch("/api/Rekrutings/DefaultQuestion");if(!e.ok)throw new Error(`Fout bij het ophalen van QuestionGroup ${e.status}`);const n=await e.json();for(const t of n){c.insertAdjacentHTML("beforebegin",`
-                <label id="Question-${a}" data-question-id="${t.questionId}">${t.questionText}</label>
-                <div id="question-container-${a}" class="question-container"></div>
-            `);const o=document.getElementById(`question-container-${a}`);if(o)for(const s of t.optionIds)o.insertAdjacentHTML("beforeend",`
-                        <div class="form-check">
-                            <input type="radio" class="form-check-input" id="option-${a}" name="SelectedOptions-${a}" value="${s.optionIds}"/>
-                            <label class="form-check-label" for="option-${a}">${s.text}</label>
-                        </div>
-                    `);a++}}async function m(){const e=await fetch(`/api/Accounts/GetExtraQuestions/${l.value}`,{method:"GET"});if(!e.ok)throw new Error(`HTTP error! status: ${e.status}`);const n=await e.json();for(const t of n){d.insertAdjacentHTML("beforeend",`
-    <div class="card mb-3">
-        <div class="card-body">
-            <label class="form-label fw-bold" data-id="${t.id}" id="${i}">${t.text}</label>
-            <div id="option-container-${i}" class="question-container mt-2"></div>
-        </div>
-    </div>
-`);const o=document.getElementById(`option-container-${i}`);if(o)for(const s of t.options)o.insertAdjacentHTML("beforeend",`
-            <div class="form-check mb-2">
-                <input type="radio" class="form-check-input" id="option-${i}" name="SelectedOptions-${i}" value="${s.id}"/>
-                <label class="form-check-label" for="option-${i}">${s.text}</label>
+const r=document.getElementById("FinalLoting");addEventListener("DOMContentLoaded",async e=>{e.preventDefault(),s()});async function s(){let e=document.getElementById("recruitmentId");const t=await fetch(`/api/Organizations/GetQuestionGroups/${e.value}`);if(!t.ok)throw new Error(`HTTP error! status: ${t.status}`);const n=await t.json(),o=document.getElementById("PieChartsRow");for(const[a,i]of n.entries()){if(a%3===0){const d=document.createElement("div");d.className="row mb-4",o.appendChild(d)}o.lastElementChild.insertAdjacentHTML("beforeend",`
+            <div class="col-md-4 mb-3">
+                    <div id="${i.lotingId}" style="position: relative; height:250px; margin: 0 auto;">
+                    <canvas id="myPieChart-${a}" height="250"></canvas>
+                </div>
             </div>
-        `);i++}}
+        `),await l(i,`myPieChart-${a}`)}}async function l(e,t){const n=document.getElementById(`${t}`);if(!n){console.error("Canvas element niet gevonden!");return}const o=n.getContext("2d");new Chart(o,{type:"pie",data:{labels:["niet aangemeld","Deelenemers","Afgewezen"],datasets:[{data:[e.aantalNietAangemeld,e.aantalDeelnemers,e.aantalAfgewezen],backgroundColor:["#36A2EB","#2ECC71","#FF3333"],borderWidth:1}]},options:{responsive:!0,plugins:{legend:{position:"bottom",align:"center",labels:{boxWidth:12,padding:20,font:{size:12}}},layout:{padding:{top:20,bottom:20}},title:{display:!0,text:`${e.name}`}}}})}r.addEventListener("click",async()=>{const e=await fetch(`/api/Organizations/startFinalLoting/${recruitmentId.value}`,{method:"POST"});if(!e.ok){(await e.json()).forEach(o=>{document.getElementById(o).insertAdjacentHTML("beforeend",'<p style="color: red;">Niet genoeg deelnemers in deze deelgroep voor de loting.</p>')});const n=document.getElementById("ForceLoting");n.hidden=!1}});
 //# sourceMappingURL=Loting.entry.js.map

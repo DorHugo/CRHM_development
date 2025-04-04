@@ -65,7 +65,12 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
     {
         return Repository.ReadRecruitment();
     }
-    
+
+    public Recruitment GetExtraQuestionFromRecruitmentId(Guid result)
+    {
+        throw new NotImplementedException();
+    }
+
     public IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentId)
     {
         return Repository.ReadQuestionGroupsByRecruitmentId(recruitmentId);
@@ -91,7 +96,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         }
     }
 
-    public Task<Recruitment?> GetRecruitmentFromCode(string code)
+    public Task<Recruitment> GetRecruitmentFromCode(string code)
     {
         return Repository.ReadRecruitmentFromCode(code);
     }
