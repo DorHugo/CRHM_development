@@ -42,4 +42,36 @@ document.addEventListener("DOMContentLoaded", () => {
             alert("Netwerkfout of server niet bereikbaar.");
         }
     });
+
+    document.querySelectorAll("#btnRemove").forEach(button => {
+        button.addEventListener("click", async () => {
+            const facilitationId = (button as HTMLElement).getAttribute("data-id");
+
+            if (!facilitationId) {
+                alert("Facilitation ID ontbreekt!");
+                return;
+            }
+
+            const confirmDelete = confirm("Weet je zeker dat je deze facilitation wil verwijderen?");
+            if (!confirmDelete) return;
+
+            try {
+                const response = await fetch(`/api/PanelManagement/DeleteFacilitation/${facilitationId}`, {
+                    method: "DELETE"
+                });
+
+                if (response.ok) {
+                    alert("Facilitation succesvol verwijderd.");
+                    location.reload();
+                } else {
+                    const errorText = await response.text();
+                    alert("Verwijderen mislukt: " + errorText);
+                }
+            } catch (error) {
+                console.error("Netwerkfout of server niet bereikbaar:", error);
+                alert("Netwerkfout of server niet bereikbaar.");
+            }
+        });
+    });
+
 })

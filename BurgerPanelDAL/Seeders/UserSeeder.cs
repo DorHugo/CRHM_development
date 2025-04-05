@@ -44,7 +44,7 @@ public class UserSeeder
 
         var panelLid = new UserClass
         {
-            UserName = "Test",
+            UserName = "Test@gmail.com",
             Email = "Test@gmail.com",
             EmailConfirmed = true,
             Roles = panelLidRole,

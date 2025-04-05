@@ -33,8 +33,7 @@ ViewData["Title"] = "Facilitations Beheer";
             <td>@item.Duration</td>
             <td>@item.Meeting</td>
             <td>
-                <button class="btn btn-sm btn-outline-secondary me-2" disabled>Bewerk</button>
-                <button class="btn btn-sm btn-outline-danger" disabled>Verwijder</button>
+                <button class="btn btn-sm btn-outline-danger" data-id="@item.FacilitationId" id="btnRemove">Verwijder</button>
             </td>
         </tr>
         }
