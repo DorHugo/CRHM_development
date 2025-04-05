@@ -1,4 +1,5 @@
-﻿using BurgerPanelDomain.Organization;
+﻿using BurgerPanelDomain.ContentManagement;
+using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
@@ -24,6 +25,8 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public DbSet<QuestionGroup> QuestionGroups { get; set; }
     public DbSet<Phase> Phases { get; set; }
     public DbSet<Draw> Draws { get; set; }
+    
+    public DbSet<Document> Documents { get; set; }
     public DbSet<PanelClass> Panels { get; set; }
     public DbSet<PanelParticipant> PanelParticipants { get; set; }
 

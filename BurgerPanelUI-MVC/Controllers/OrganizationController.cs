@@ -40,11 +40,10 @@ public class OrganizationController : Controller
         return View();
     }
     
+    [Route("Rekruting")]
     public async Task<IActionResult> Rekruting()
     {
-        
         var recruitment = _recruitmentManager.GetRecruitment();
-        
         return View(recruitment);
     }
 
@@ -55,9 +54,15 @@ public class OrganizationController : Controller
         return View();
     }
     
+    [Route("Dashboard")]
     public ViewResult Dashboard()
     {
-        
+        return View();
+    }
+    
+    [Route("Verslagen")]
+    public ViewResult Verslagen()
+    {
         return View();
     }
 }

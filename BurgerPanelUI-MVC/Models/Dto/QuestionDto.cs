@@ -7,9 +7,7 @@ public class QuestionDto
 { 
     public Guid QuestionId { get; set; }
     public string QuestionText { get; set; }
-    public IEnumerable<OptionsInfo> OptionIds { get; set; } 
-    
-    public Guid OptionId { get; set; }
+    public IEnumerable<OptionsInfo> OptionIds { get; set; }
 }
 
 public class OptionsInfo

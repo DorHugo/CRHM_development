@@ -1,5 +1,6 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
@@ -15,18 +16,24 @@ public class OrganizationController : Controller
     private readonly IManager<Option> _optionManager;
     private readonly IManager<QuestionGroup> _questionGroupManager;
     private readonly IQuestionManager _questionManager;
+    private readonly IOrganizationManager _organizationManager;
     private readonly ICodeManager _codeManager;
+    private readonly IPanelManager _panelManager;
     
 
-    public OrganizationController(IRecruitmentManager recruitmentManager, IManager<Option> optionManager, IManager<QuestionGroup> questionGroupManager, IQuestionManager questionManager, ICodeManager codeManager)
+    public OrganizationController(IRecruitmentManager recruitmentManager, IManager<Option> optionManager, IManager<QuestionGroup> questionGroupManager, IQuestionManager questionManager, ICodeManager codeManager, IOrganizationManager organizationManager, IPanelManager panelManager)
     {
         _recruitmentManager = recruitmentManager;
         _optionManager = optionManager;
         _questionGroupManager = questionGroupManager;
         _questionManager = questionManager;
         _codeManager = codeManager;
+        _organizationManager = organizationManager;
+        _panelManager = panelManager;
     }
-    
+
+    #region QuestionGroupLogic
+
     //TODO : ALL DE IMPLEMTATIE VOOR HET INLADEN ENZO VAN VRAGEN
     
     [HttpGet("GetQuestionGroups/{recruitmentId}")]
@@ -56,21 +63,26 @@ public class OrganizationController : Controller
         return Ok();
     }
     
+    
     [HttpGet("DefaultQuestion")]
-    public async Task<ActionResult<Question>> GetDefaultQuestion()
+public async Task<ActionResult<IEnumerable<QuestionDto>>> GetDefaultQuestion()
+{
+    var defaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();
+
+    var result = defaultQuestion.Questions.Select(dq => new QuestionDto
     {
-        var defaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();
-        return Ok(defaultQuestion.Questions.Select(dq => new QuestionDto()
+        QuestionId = dq.QuestionId,
+        QuestionText = dq.QuestionText,
+        OptionIds = dq.Options.Select(o => new OptionsInfo
         {
-            QuestionId = dq.QuestionId,
-            QuestionText = dq.QuestionText,
-            OptionIds = dq.Options.Select(o => new OptionsInfo()
-            {
-                OptionIds = o.OptionId.ToString(),
-                text = o.OptionText
-            }).ToList()
-        }));
-    }
+            OptionIds = o.OptionId.ToString(),
+            text = o.OptionText
+        }).ToList()
+    });
+
+    return Ok(result);
+}
+
 
     [HttpPost("AddQuestionGroup/{recruitmentId}")]
     public async Task<IActionResult> AddQuestionGroup([FromBody] QuestionGroupDto dto, string recruitmentId)
@@ -152,6 +164,10 @@ public class OrganizationController : Controller
         return Created();
     }
 
+    #endregion
+
+    #region RecruitmentLogic
+    
     [HttpPost("finishRekruitment/{RecruitmentId}")]
     public async Task<ActionResult<Question>> finishRekruitment(RekrutingDto dto, string RecruitmentId)
     {
@@ -200,6 +216,30 @@ public class OrganizationController : Controller
         }
 
         return Ok(codes);
+    }
+
+    #endregion
+
+    [HttpPost("AddDocument/{documentId}")]
+    public async Task<IActionResult> AddDocument([FromBody] DocumentDto dto, string documentId)
+    {
+        if (!Guid.TryParse(documentId, out Guid documentGuid))
+        {
+            return BadRequest("Invalid GUID format.");
+        }
+        var newDoc = new Document
+        {
+            DocumentId = documentGuid,
+            Title = dto.Title,
+            Content = dto.Content!,
+            PanelId = dto.PanelId,
+            FileType = dto.FileType,
+            FilePath = dto.FilePath!,
+            Visibility = dto.Visibility
+        };
+        _organizationManager.AddDocumentToPanel(newDoc,_panelManager.GetByIdAsync(newDoc.PanelId).GetAwaiter().GetResult());
+        return CreatedAtAction(nameof(AddDocument), new { id = newDoc.PanelId },
+            newDoc);
     }
     
 }

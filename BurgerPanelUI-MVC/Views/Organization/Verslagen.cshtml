@@ -1,0 +1,58 @@
+﻿@using BurgerPanelDomain.ContentManagement
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model IEnumerable<BurgerPanelDomain.ContentManagement.Document>
+@{
+    ViewData["Title"] = "Verslagenbeheer";
+}
+
+<h2 class="mt-4">Verslagenbeheer</h2>
+
+<div class="d-flex justify-content-end gap-2 mb-3">
+    <a class="btn btn-primary" asp-controller="Organization" asp-action="Create">➕ Nieuw verslag toevoegen</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Er zijn nog geen verslagen toegevoegd.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Titel</th>
+                <th>Bestandstype</th>
+                <th>Zichtbaarheid</th>
+                <th>Acties</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var doc in Model)
+            {
+                <tr>
+                    <td>@doc.Title</td>
+                    <td>@doc.FileType</td>
+                    <td>
+                        @switch (doc.Visibility)
+                        {
+                            case Visibility.Prive:
+                                <span class="badge bg-secondary">Intern</span>
+                                break;
+                            case Visibility.PanelLeden:
+                                <span class="badge bg-info text-dark">Panelleden</span>
+                                break;
+                            case Visibility.Publiek:
+                                <span class="badge bg-success">Publiek</span>
+                                break;
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@doc.DocumentId" class="btn btn-sm btn-outline-primary">📄 Bekijken</a>
+                        <a asp-action="Edit" asp-route-id="@doc.DocumentId" class="btn btn-sm btn-outline-secondary">✏️ Bewerken</a>
+                        <a asp-action="Samenvatten" asp-route-id="@doc.DocumentId" class="btn btn-sm btn-outline-info">🤖 Samenvatten</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

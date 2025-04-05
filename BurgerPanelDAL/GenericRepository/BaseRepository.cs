@@ -1,6 +1,7 @@
 ﻿using System.Linq.Expressions;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.Recruitment;
+using EFCore.BulkExtensions;
 using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.GenericRepository;

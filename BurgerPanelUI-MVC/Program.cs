@@ -1,3 +1,4 @@
+using System.Text.Json;
 using BurgerPanelBL;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerImplementations;
@@ -9,6 +10,7 @@ using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
+using BurgerPanelUI_MVC.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -48,6 +50,9 @@ builder.Services.AddIdentity<UserClass, Roles>(options =>
     .AddDefaultTokenProviders();
 
 builder.Services.AddTransient<IEmailSender, MailSender>();
+builder.Services.AddSingleton<CloudStorageService>();
+builder.Services.AddScoped<DocumentProcessor>();
+builder.Services.AddScoped<IAiManager, AiManager>();
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<OptionRepository>();
 builder.Services.AddScoped<QuestionGroupRepository>();
@@ -68,10 +73,13 @@ builder.Services.AddScoped<IOrganizationManager, OrganizationManager>();
 builder.Services.AddScoped<IOrganizationRepository, OrganizationRepository>();
 builder.Services.AddScoped(typeof(IManager<Option>), typeof(BaseManager<Option, OptionRepository>));
 builder.Services.AddScoped(typeof(IManager<QuestionGroup>), typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
-builder.Services.AddControllers().AddJsonOptions(options =>
-{
-    options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.Preserve;
-});
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+        options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+    });
+
 
 builder.Services.ConfigureApplicationCookie(options =>
 {

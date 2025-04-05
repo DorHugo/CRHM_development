@@ -23,7 +23,7 @@ public class CodeRepository : BaseRepository<Code>, ICodeRepository
     {
         var questionGroup = _context.QuestionGroups
             .Include(q => q.Codes)
-            .FirstOrDefault(qp => qp.QuestionGroupId.ToString() == questiongroupid && qp.Codes.Any(c => c.SignenUp));
+            .FirstOrDefault(qp => qp.QuestionGroupId.ToString() == questiongroupid && qp.Codes.Any(c => c.SignedUp));
         
         return questionGroup!.Codes.Count;
         
@@ -38,5 +38,9 @@ public class CodeRepository : BaseRepository<Code>, ICodeRepository
         return questionGroup!.Codes.Count;
         
     }
- 
+    
+    public async Task<Code?> ReadCodeByStringCode(string code)
+    {
+        return await _context.Codes.Where(codeFromDatabase => codeFromDatabase.Value == code).FirstOrDefaultAsync();
+    }
 }

@@ -39,6 +39,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
         const data: Question[] = await response.json();
 
+        console.log("Geresponseerde data van backend:", data);
+
         for (const question of data) {
             Form.insertAdjacentHTML("beforebegin", `
                 <label id="Question-${QuestionNumber}" data-question-id="${question.questionId}">${question.questionText}</label>
