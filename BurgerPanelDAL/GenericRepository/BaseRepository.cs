@@ -49,4 +49,13 @@ public abstract class BaseRepository<TEntity> : IRepository<TEntity> where TEnti
     {
         return await _dbSet.Where(predicate).ToListAsync();
     }
+
+    public async Task CreateBatchAsync(IEnumerable<TEntity> items)
+    {
+        var isPostgres = _context.Database.IsNpgsql();
+        var batchSize = isPostgres ? 2000 : 500;
+        await _context.BulkInsertAsync(items, options => { options.BatchSize = batchSize; });
+        await _context.BulkSaveChangesAsync();
+        _context.ChangeTracker.Clear();
+    }
 }

@@ -10,4 +10,5 @@ public interface IManager<TEntity> where TEntity : class
     Task<bool> RemoveAsync(TEntity entity);
     IAsyncEnumerable<TEntity> GetAllAsync();
     Task<IEnumerable<TEntity>> GetAsync(Expression<Func<TEntity, bool>> predicate);
+    Task AddBatchAsync(IEnumerable<TEntity> entities);
 }

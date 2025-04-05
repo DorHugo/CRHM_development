@@ -80,7 +80,16 @@ Form.addEventListener("submit", async (event) => {
     const optionSet = new Set<string>();
 
     document.querySelectorAll("[data-question-id]").forEach((questionElement) => {
-        const usedQuestionId = crypto.randomUUID();
+        function generateUUID(): string {
+            const array = new Uint8Array(16);
+            crypto.getRandomValues(array);
+            
+            return [...array].map((b, i) =>
+                [4, 6, 8, 10].includes(i) ? (b & 0x3f | 0x80).toString(16).padStart(2, "0") :
+                    b.toString(16).padStart(2, "0")
+            ).join("").replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+        }
+        const usedQuestionId = generateUUID();
         const questionText = questionElement.textContent?.trim() || "";
 
         const selectedOptionInfos: OptionInfo[] = [];

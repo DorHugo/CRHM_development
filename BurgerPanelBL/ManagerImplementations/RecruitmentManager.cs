@@ -1,7 +1,6 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
-using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -24,7 +23,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
 
     public List<Code> GenerateCodes(int? amount, QuestionGroup group)
     {
-        List<Code> codes = new();
+        List<Code> codes = [];
         var uniqueCodes = new HashSet<string>();
 
         for (var i = 0; i < amount; i++)
@@ -91,7 +90,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         }
     }
 
-    public Recruitment GetRecruitmentFromCode(string code)
+    public Task<Recruitment?> GetRecruitmentFromCode(string code)
     {
         return Repository.ReadRecruitmentFromCode(code);
     }

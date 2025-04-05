@@ -1,0 +1,59 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<h2 class="mb-3">Upload a file please ...</h2>
+
+<form id="upload-form" enctype="multipart/form-data" method="post">
+    <dl>
+        <dt>
+            <label for="upload-input" class="form-label">File</label>
+        </dt>
+        <dd>
+            <input id="upload-input" type="file" name="file" class="form-control"/>
+        </dd>
+    </dl>
+
+    <button id="upload-button" class="btn btn-primary" type="button">Upload</button>
+
+    <div class="mt-4">
+        <output name="result"></output>
+    </div>
+</form>
+
+<img id="uploaded-image" class="mt-4" src="" alt="The uploaded image will be shown here">
+
+<script>const formElement = document.getElementById("upload-form")
+    const uploadButton = document.getElementById("upload-button")
+    const imageElement = document.getElementById("uploaded-image")
+
+    async function uploadFile() {
+        const resultElement = formElement.elements.namedItem("result")
+        const formData = new FormData(formElement)
+
+        try {
+            const response = await fetch("/files/UploadFile", {
+                method: "POST",
+                body: formData
+            })
+
+            if (response.ok) {
+                alert("Upload succeeded!")
+            }
+
+            resultElement.value = `Result: ${response.status} ${response.statusText}.`
+
+            if (response.status === 200) {
+                const responseObject = await response.json()
+                imageElement.src = responseObject.url
+                console.log(`Here is the image in the cloud: ${responseObject.url}`)
+            }
+        } catch (error) {
+            console.error("Error:", error)
+        }
+    }
+
+    uploadButton.addEventListener("click", uploadFile)
+</script>
