@@ -11,7 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const mainContent = document.getElementById("mainContent");
     const footer = document.getElementById("footer");
     const navbarToggleBtn = document.getElementById("toggleNavbarBtn");
-    
+
+
+
     toggleSideBtn?.addEventListener("click", () => {
         sidebar?.classList.toggle("hidden");
         mainContent?.classList.toggle("expanded");

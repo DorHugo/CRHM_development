@@ -10,4 +10,12 @@ public class FacilitationRepository : BaseRepository<Facilitation>, IFaciliation
     public FacilitationRepository(BurgerPanelDbContext context) : base(context)
     {
     }
+    
+    public void RemoveFacilitationById(Guid facilitationId)
+    {
+        _context.Facilitations
+            .Remove(_context.Facilitations.Find(facilitationId)!);
+        _context.SaveChanges();
+    }
+    
 }

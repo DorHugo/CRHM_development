@@ -45,10 +45,7 @@ public class PanelManagementController : Controller
     [HttpDelete("DeleteFacilitation/{id}")]
     public async Task<IActionResult> DeleteFacilitation(Guid id)
     {
-        /*var success = await _facilitationManager.DeleteFacilitationByIdAsync(id);
-        if (!success)
-            return NotFound("Facilitation niet gevonden.");*/
-        //TODO
+        _facilitationManager.DeleteFacilitationById(id);
         return NoContent(); 
     }
 

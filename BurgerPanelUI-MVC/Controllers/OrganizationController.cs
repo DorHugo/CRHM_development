@@ -54,4 +54,10 @@ public class OrganizationController : Controller
         ViewBag.code = code;
         return View();
     }
+    
+    public ViewResult Dashboard()
+    {
+        
+        return View();
+    }
 }

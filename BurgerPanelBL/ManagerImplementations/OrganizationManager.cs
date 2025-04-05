@@ -13,11 +13,10 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
     {
         _organizationRepository = organizationRepository;
     }
-    
+
     public OrganizationClass GetFirstOrganization()
     {
         var result = _organizationRepository.ReadFirstOrganization();
         return result ?? throw new Exception("Organization not found");
     }
-    
 }

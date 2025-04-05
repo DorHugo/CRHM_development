@@ -16,4 +16,5 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
         return _context.Organizations
             .FirstOrDefault();
     }
+    
 }

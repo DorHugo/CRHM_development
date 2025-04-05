@@ -15,4 +15,9 @@ public class FacilitationManager : BaseManager<Facilitation, IFaciliationReposit
     {
         _faciliationRepository = faciliationRepository;
     }
+    
+    public void DeleteFacilitationById(Guid facilitationId)
+    {
+        _faciliationRepository.RemoveFacilitationById(facilitationId);
+    }
 }
