@@ -1,3 +1,4 @@
+using System.Reflection.Emit;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
@@ -25,5 +26,15 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
     public void AddDocumentToPanel(Document document, PanelClass panel)
     {
         Repository.CreateDocumentToPanel(document, panel);
+    }
+
+    public IEnumerable<Document> GetAllDocuments()
+    {
+        return _organizationRepository.ReadAllDocuments();
+    }
+    
+    public Document GetDocumentById(Guid documentId)
+    {
+        return _organizationRepository.ReadDocumentById(documentId);
     }
 }

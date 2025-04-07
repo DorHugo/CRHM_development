@@ -25,5 +25,14 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
         _context.Documents.Add(document);
         _context.SaveChanges();
     }
+
+    public IEnumerable<Document> ReadAllDocuments()
+    {
+        return _context.Documents.ToList();
+    }
     
+    public Document ReadDocumentById(Guid documentId)
+    {
+        return _context.Documents.Find(documentId)!;
+    }
 }

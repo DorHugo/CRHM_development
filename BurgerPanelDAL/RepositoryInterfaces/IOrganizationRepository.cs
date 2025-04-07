@@ -9,4 +9,6 @@ public interface IOrganizationRepository : IRepository<OrganizationClass>
 {
     OrganizationClass? ReadFirstOrganization();
     void CreateDocumentToPanel(Document document, PanelClass panel);
+    IEnumerable<Document> ReadAllDocuments();
+    Document ReadDocumentById(Guid documentId);
 }

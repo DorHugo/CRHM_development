@@ -220,26 +220,14 @@ public async Task<ActionResult<IEnumerable<QuestionDto>>> GetDefaultQuestion()
 
     #endregion
 
-    [HttpPost("AddDocument/{documentId}")]
-    public async Task<IActionResult> AddDocument([FromBody] DocumentDto dto, string documentId)
+    [HttpPost("AddDocument")]
+    public async Task<IActionResult> AddDocument(VerslagenBeheerViewModel model)
     {
-        if (!Guid.TryParse(documentId, out Guid documentGuid))
-        {
-            return BadRequest("Invalid GUID format.");
-        }
-        var newDoc = new Document
-        {
-            DocumentId = documentGuid,
-            Title = dto.Title,
-            Content = dto.Content!,
-            PanelId = dto.PanelId,
-            FileType = dto.FileType,
-            FilePath = dto.FilePath!,
-            Visibility = dto.Visibility
-        };
-        _organizationManager.AddDocumentToPanel(newDoc,_panelManager.GetByIdAsync(newDoc.PanelId).GetAwaiter().GetResult());
-        return CreatedAtAction(nameof(AddDocument), new { id = newDoc.PanelId },
-            newDoc);
+        var doc = model.NieuwVerslag;
+        doc.DocumentId = Guid.NewGuid();
+        _organizationManager.AddDocumentToPanel(doc,_panelManager.GetByIdAsync(doc.PanelId).GetAwaiter().GetResult());
+        return CreatedAtAction(nameof(AddDocument), new { id = doc.PanelId },
+            doc);
     }
     
 }

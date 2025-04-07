@@ -9,4 +9,6 @@ public interface IOrganizationManager : IManager<OrganizationClass>
 {
     OrganizationClass GetFirstOrganization();
     void AddDocumentToPanel(Document document, PanelClass panel);
+    IEnumerable<Document> GetAllDocuments();
+    Document GetDocumentById(Guid documentId);
 }

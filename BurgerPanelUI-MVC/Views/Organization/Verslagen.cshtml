@@ -1,17 +1,52 @@
 ﻿@using BurgerPanelDomain.ContentManagement
 @using Microsoft.AspNetCore.Mvc.TagHelpers
-@model IEnumerable<BurgerPanelDomain.ContentManagement.Document>
 @{
     ViewData["Title"] = "Verslagenbeheer";
 }
+@model VerslagenBeheerViewModel
 
 <h2 class="mt-4">Verslagenbeheer</h2>
+<form asp-action="AddDocument" method="post" class="border rounded p-3 mb-4 shadow-sm">
+    <h5>Nieuw verslag toevoegen</h5>
 
-<div class="d-flex justify-content-end gap-2 mb-3">
-    <a class="btn btn-primary" asp-controller="Organization" asp-action="Create">➕ Nieuw verslag toevoegen</a>
-</div>
+    <div class="mb-2">
+        <label asp-for="NieuwVerslag.Title" class="form-label">Titel</label>
+        <input asp-for="NieuwVerslag.Title" class="form-control" />
+    </div>
 
-@if (!Model.Any())
+    <div class="mb-2">
+        <label asp-for="NieuwVerslag.FileType" class="form-label">Bestandstype</label>
+        <input asp-for="NieuwVerslag.FileType" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="NieuwVerslag.Content" class="form-label">Inhoud</label>
+        <textarea asp-for="NieuwVerslag.Content" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="NieuwVerslag.FilePath" class="form-label">Bestandspad</label>
+        <input asp-for="NieuwVerslag.FilePath" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="NieuwVerslag.PanelId" class="form-label">Panel ID</label>
+        <input asp-for="NieuwVerslag.PanelId" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NieuwVerslag.Visibility" class="form-label">Zichtbaarheid</label>
+        <select asp-for="NieuwVerslag.Visibility" class="form-select">
+            <option value="0">Intern</option>
+            <option value="1">Panelleden</option>
+            <option value="2">Publiek</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Toevoegen</button>
+</form>
+
+@if (!Model.Documenten.Any())
 {
     <div class="alert alert-info">Er zijn nog geen verslagen toegevoegd.</div>
 }
@@ -27,7 +62,7 @@ else
             </tr>
         </thead>
         <tbody>
-            @foreach (var doc in Model)
+            @foreach (var doc in Model.Documenten)
             {
                 <tr>
                     <td>@doc.Title</td>
@@ -47,9 +82,9 @@ else
                         }
                     </td>
                     <td>
-                        <a asp-action="Details" asp-route-id="@doc.DocumentId" class="btn btn-sm btn-outline-primary">📄 Bekijken</a>
+                        <a asp-action="VerslagDetails" asp-route-id="@doc.DocumentId" class="btn btn-sm btn-outline-primary">📄 Bekijken</a>
                         <a asp-action="Edit" asp-route-id="@doc.DocumentId" class="btn btn-sm btn-outline-secondary">✏️ Bewerken</a>
-                        <a asp-action="Samenvatten" asp-route-id="@doc.DocumentId" class="btn btn-sm btn-outline-info">🤖 Samenvatten</a>
+                        <a asp-controller="Files"  asp-action="UploadFile" class="btn btn-sm btn-outline-info">🤖 Samenvatten</a>
                     </td>
                 </tr>
             }

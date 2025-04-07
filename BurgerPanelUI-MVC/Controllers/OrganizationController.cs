@@ -1,4 +1,5 @@
 ﻿using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Recruitment;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -10,10 +11,12 @@ namespace BurgerPanelUI_MVC.Controllers;
 public class OrganizationController : Controller
 {
     private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IOrganizationManager _organizationManager;
 
-    public OrganizationController(IRecruitmentManager recruitmentManager)
+    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager)
     {
         _recruitmentManager = recruitmentManager;
+        _organizationManager = organizationManager;
     }
     
     [Route("Loting")]
@@ -63,6 +66,17 @@ public class OrganizationController : Controller
     [Route("Verslagen")]
     public ViewResult Verslagen()
     {
-        return View();
+        var documenten = _organizationManager.GetAllDocuments();
+        var viewModel = new VerslagenBeheerViewModel
+        {
+            Documenten = documenten
+        };
+        return View(viewModel);
+    }
+    [Route("Verslagen/{id}")]
+    public ViewResult VerslagDetails(Guid id)
+    {
+        var doc = _organizationManager.GetDocumentById(id);
+        return View(doc);
     }
 }
