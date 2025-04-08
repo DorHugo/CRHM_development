@@ -51,7 +51,13 @@ ViewData["Title"] = "Verslagenbeheer";
                             <i class="bi bi-journal-text"></i> Vat samen
                         </button>
 
+                        <a class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 px-2"
+                           href="@Url.Action("GetPdf", "Files", new { id = item.DocumentId })"
+                           target="_blank">
+                            <i class="bi bi-download"></i> Download
+                        </a>
                     </div>
+
                 </td>
             </tr>
             }

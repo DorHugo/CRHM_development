@@ -38,7 +38,7 @@ public class FilesController : Controller
     public async Task<IActionResult> GetPdf(Guid id)
     {
         var doc = _organizationManager.GetDocumentById(id); 
-        return File(doc.PdfData, "application/pdf", "document.pdf");
+        return File(doc.PdfData, "application/pdf", $"{doc.Title}.pdf");
     }
     
 }
