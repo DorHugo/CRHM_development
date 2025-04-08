@@ -1,28 +1,28 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.ContentManagement;
-using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 
-
 [ApiController]
 [Route("api/[controller]")]
 public class OrganizationController : Controller
 {
-    private readonly IRecruitmentManager _recruitmentManager;
+    private readonly ICodeManager _codeManager;
     private readonly IManager<Option> _optionManager;
+    private readonly IOrganizationManager _organizationManager;
+    private readonly IPanelManager _panelManager;
     private readonly IManager<QuestionGroup> _questionGroupManager;
     private readonly IQuestionManager _questionManager;
-    private readonly IOrganizationManager _organizationManager;
-    private readonly ICodeManager _codeManager;
-    private readonly IPanelManager _panelManager;
-    
+    private readonly IRecruitmentManager _recruitmentManager;
 
-    public OrganizationController(IRecruitmentManager recruitmentManager, IManager<Option> optionManager, IManager<QuestionGroup> questionGroupManager, IQuestionManager questionManager, ICodeManager codeManager, IOrganizationManager organizationManager, IPanelManager panelManager)
+
+    public OrganizationController(IRecruitmentManager recruitmentManager, IManager<Option> optionManager,
+        IManager<QuestionGroup> questionGroupManager, IQuestionManager questionManager, ICodeManager codeManager,
+        IOrganizationManager organizationManager, IPanelManager panelManager)
     {
         _recruitmentManager = recruitmentManager;
         _optionManager = optionManager;
@@ -33,10 +33,57 @@ public class OrganizationController : Controller
         _panelManager = panelManager;
     }
 
+    [HttpPost("AddDocument/{panelId}")]
+    public async Task<IActionResult> AddDocument(Guid panelId, DocumentDto dto)
+    {
+        if (dto.PdfFile.Length == 0)
+            return BadRequest("PDF-bestand ontbreekt of is leeg.");
+
+        using var memoryStream = new MemoryStream();
+        await dto.PdfFile.CopyToAsync(memoryStream);
+
+        var fileType = string.Empty;
+
+        switch (dto.PdfFile.ContentType)
+        {
+            case "application/pdf":
+                fileType = ".pdf";
+                break;
+            case "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+                fileType = ".docx";
+                break;
+            case "text/plain":
+                fileType = ".txt";
+                break;
+        }
+
+        var document = new Document
+        {
+            DocumentId = Guid.NewGuid(),
+            Title = dto.Title,
+            Data = memoryStream.ToArray(),
+            PanelId = panelId,
+            FileType = fileType,
+            CreatedAt = dto.CreatedAt,
+            Visibility = dto.Visibility,
+            Panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult()
+        };
+
+        _organizationManager.AddDocumentToPanel(document, document.Panel);
+        return CreatedAtAction(nameof(AddDocument), new { id = document.DocumentId }, document);
+    }
+
+    [HttpDelete("DeleteDocument/{id}")]
+    public async Task<IActionResult> DeleteDocument(Guid id)
+    {
+        _organizationManager.DeleteDocumentById(id);
+        return NoContent();
+    }
+
     #region QuestionGroupLogic
 
     //TODO : ALL DE IMPLEMTATIE VOOR HET INLADEN ENZO VAN VRAGEN
-    
+
     [HttpGet("GetQuestionGroups/{recruitmentId}")]
     public async Task<IActionResult> GetQuestionGroups(string recruitmentId)
     {
@@ -46,14 +93,14 @@ public class OrganizationController : Controller
         }
 
         var questiongroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
-        
+
         return Ok(questiongroups.Select(q => new LotingDto()
         {
             LotingId = q.QuestionGroupId.ToString(),
             Name = q.Name
         }));
     }
-    
+
     [HttpGet("GetAllUsedQuestions/{recruitmentId}")]
     public async Task<IActionResult> GetAllUsedQuestions(string recruitmentId)
     {
@@ -61,28 +108,29 @@ public class OrganizationController : Controller
         {
             return BadRequest("Ongeldige RecruitmentId.");
         }
+
         return Ok();
     }
-    
-    
+
+
     [HttpGet("DefaultQuestion")]
-public async Task<ActionResult<IEnumerable<QuestionDto>>> GetDefaultQuestion()
-{
-    var defaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();
-
-    var result = defaultQuestion.Questions.Select(dq => new QuestionDto
+    public async Task<ActionResult<IEnumerable<QuestionDto>>> GetDefaultQuestion()
     {
-        QuestionId = dq.QuestionId,
-        QuestionText = dq.QuestionText,
-        OptionIds = dq.Options.Select(o => new OptionsInfo
-        {
-            OptionIds = o.OptionId.ToString(),
-            text = o.OptionText
-        }).ToList()
-    });
+        var defaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();
 
-    return Ok(result);
-}
+        var result = defaultQuestion.Questions.Select(dq => new QuestionDto
+        {
+            QuestionId = dq.QuestionId,
+            QuestionText = dq.QuestionText,
+            OptionIds = dq.Options.Select(o => new OptionsInfo
+            {
+                OptionIds = o.OptionId.ToString(),
+                text = o.OptionText
+            }).ToList()
+        });
+
+        return Ok(result);
+    }
 
 
     [HttpPost("AddQuestionGroup/{recruitmentId}")]
@@ -168,7 +216,7 @@ public async Task<ActionResult<IEnumerable<QuestionDto>>> GetDefaultQuestion()
     #endregion
 
     #region RecruitmentLogic
-    
+
     [HttpPost("finishRekruitment/{RecruitmentId}")]
     public async Task<ActionResult<Question>> finishRekruitment(RekrutingDto dto, string RecruitmentId)
     {
@@ -220,36 +268,4 @@ public async Task<ActionResult<IEnumerable<QuestionDto>>> GetDefaultQuestion()
     }
 
     #endregion
-
-    [HttpPost("AddDocument/{panelId}")]
-    public async Task<IActionResult> AddDocument(Guid panelId, DocumentDto dto)
-    {
-        if (dto.PdfFile.Length == 0)
-            return BadRequest("PDF-bestand ontbreekt of is leeg.");
-
-        using var memoryStream = new MemoryStream();
-        await dto.PdfFile.CopyToAsync(memoryStream);
-
-        var document = new Document
-        {
-            DocumentId = Guid.NewGuid(),
-            Title = dto.Title,
-            PdfData = memoryStream.ToArray(),
-            PanelId = panelId,
-            CreatedAt = dto.CreatedAt,
-            Visibility = dto.Visibility,
-            Panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult()
-        };
-
-        _organizationManager.AddDocumentToPanel(document,document.Panel);
-        return CreatedAtAction(nameof(AddDocument), new { id = document.DocumentId }, document);
-    }
-    
-    [HttpDelete("DeleteDocument/{id}")]
-    public async Task<IActionResult> DeleteDocument(Guid id)
-    {
-        _organizationManager.DeleteDocumentById(id);
-        return NoContent(); 
-    }
-    
 }

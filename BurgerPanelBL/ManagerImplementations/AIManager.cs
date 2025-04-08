@@ -10,22 +10,6 @@ public class AiManager : IAiManager
     private readonly string _geminiApiKey;
     private readonly HttpClient _httpClient;
 
-    /*
-     * public async Task<IActionResult> UploadFile(IFormFile file)
-{
-    using (var memoryStream = new MemoryStream())
-    {
-        await file.CopyToAsync(memoryStream);
-        byte[] fileBytes = memoryStream.ToArray();
-        var summarizer = new DocumentSummarizer("YOUR_API_KEY");
-        string summary = await summarizer.ProcessDocument(fileBytes, Path.GetExtension(file.FileName));
-        return Ok(summary);
-    }
-}
-
-dotnet add package Microsoft.IO.RecyclableMemoryStream # Efficient memory management
-     */
-
     public AiManager(IConfiguration configuration)
     {
         _httpClient = new HttpClient();
@@ -41,24 +25,6 @@ dotnet add package Microsoft.IO.RecyclableMemoryStream # Efficient memory manage
 
         return await GetAiResponse(prompt);
     }
-    /*
-    public async Task<string> ProcessDocument(byte[] fileContent, string fileExtension)
-    {
-        string text;
-        switch (fileExtension.ToLower())
-        {
-            case ".pdf":
-                text = ReadPdfFile(fileContent);
-                break;
-            case ".docx":
-                text = ReadWordDocument(fileContent);
-                break;
-            default:
-                throw new NotSupportedException("Unsupported file format");
-        }
-
-        return await SummarizeContent(text);
-    }*/
 
     private async Task<string> GetAiResponse(string message)
     {
