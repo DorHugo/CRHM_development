@@ -1,13 +1,23 @@
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Panel;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
 public class FacilitationManager : BaseManager<Facilitation, IFaciliationRepository>, IFacilitationManager
 {
-    public FacilitationManager(IFaciliationRepository repository) : base(repository)
+  private readonly IFaciliationRepository _faciliationRepository;
+    
+    public FacilitationManager(IFaciliationRepository repository, IFaciliationRepository faciliationRepository) : base(repository)
     {
+        _faciliationRepository = faciliationRepository;
+    }
+    
+    public void DeleteFacilitationById(Guid facilitationId)
+    {
+        _faciliationRepository.RemoveFacilitationById(facilitationId);
     }
 }

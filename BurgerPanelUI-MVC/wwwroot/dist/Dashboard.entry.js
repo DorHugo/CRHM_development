@@ -1,0 +1,2 @@
+document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".count").forEach(t=>{const e=parseInt(t.dataset.count??"0");let n=0;const c=20,o=()=>{const d=Math.ceil(e/c);n+=d,n>=e?t.textContent=e.toString():(t.textContent=n.toString(),requestAnimationFrame(o))};o()});const a=document.getElementById("countdown");if(a){const t=a.dataset.deadline;if(t){const e=new Date(t).getTime();setInterval(()=>{const n=new Date().getTime(),c=e-n,o=Math.max(0,Math.floor(c/(1e3*60*60*24)));a.textContent=`${o} dagen`},1e3)}}});
+//# sourceMappingURL=Dashboard.entry.js.map

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.User;
 
 namespace BurgerPanelDomain.Organization;
@@ -28,6 +29,9 @@ public class OrganizationClass
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter the name of your organization")]
     public string Name { get; set; }
 
-    public List<OrganizationUser> OrganizationUsers { get; set; } = new();
-    public UserClass ContactPersoon { get; set; }
+    public List<OrganizationUser> OrganizationUsers { get; set; }
+    public IEnumerable<Facilitation>? Facilitations { get; set; }
+    public string ContactPersoonId { get; set; }
+    public virtual UserClass ContactPersoon { get; set; } = null!;
+
 }

@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<UserClass> userManager)
+public class RecruitmentRepository(BurgerPanelDbContext context)
     : BaseRepository<Recruitment>(context), IRecruitmentRepository
 {
     public Recruitment? ReadRecruitmentWithPanel(Guid userId)
@@ -32,7 +32,6 @@ public class RecruitmentRepository(BurgerPanelDbContext context, UserManager<Use
     public Recruitment ReadRecruitment()
     {
         return _context.Recruitments.FirstOrDefault()!;
-        return _context.Recruitments.FirstOrDefault();
     }
 
     public Recruitment? ReadExtraQuestionFromRecruitmentId(Guid result)

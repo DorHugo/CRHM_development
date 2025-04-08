@@ -43,21 +43,19 @@ public class UserSeeder
 
         #region UserSeeding
 
-        var adminOrganisation = new UserClass
+        var panelLid = new UserClass
         {
-            UserName = "adminOrganisation",
-            Email = "adminOrganisation@kdg.com",
+            UserName = "Test@gmail.com",
+            Email = "Test@gmail.com",
             EmailConfirmed = true,
-            PersonalCode = ".",
-            Roles = organisatieRole
+            Roles = panelLidRole,
         };
-        
-        
-        result = await _userManager.CreateAsync(adminOrganisation, "Test_123");
+
+        result = await _userManager.CreateAsync(panelLid, "Test_123!");
         if (result.Succeeded)
         {
-            result = await _userManager.AddToRoleAsync(adminOrganisation,
-                "Organisatie");
+            result = await _userManager.AddToRoleAsync(panelLid,
+                "PanelLid");
             if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
         }
         else

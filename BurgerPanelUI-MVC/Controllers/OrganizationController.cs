@@ -1,23 +1,29 @@
 ﻿using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Recruitment;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
+[Authorize]
 [Route("[controller]")]
 public class OrganizationController : Controller
 {
     private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IOrganizationManager _organizationManager;
+    private readonly IPanelManager _panelManager;
 
-    public OrganizationController(IRecruitmentManager recruitmentManager)
+    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager)
     {
         _recruitmentManager = recruitmentManager;
+        _organizationManager = organizationManager;
+        _panelManager = panelManager;
     }
     
     [Route("Loting")]
     public ViewResult Loting()
     {
-        var recruitment = _recruitmentManager.GetRecruitment();//TODO : dit met recruitmentid verandere van de ingelogde user
+        var recruitment = _recruitmentManager.GetRecruitment();
         return View(recruitment);
     }
     //TODO further implement this
@@ -38,7 +44,7 @@ public class OrganizationController : Controller
         return View();
     }
     
-    [Route("Recruitment")]
+    [Route("Rekruting")]
     public async Task<IActionResult> Rekruting()
     {
         
@@ -59,5 +65,20 @@ public class OrganizationController : Controller
     {
         ViewBag.code = code;
         return View();
+    }
+    
+    [Route("Dashboard")]
+    public ViewResult Dashboard()
+    {
+        return View();
+    }
+    
+    [Route("Verslagen")]
+    public async Task<ViewResult> Verslagen()
+    {
+        var documenten = _organizationManager.GetAllDocuments();
+        ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
+
+        return View(documenten);
     }
 }

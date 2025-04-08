@@ -1,0 +1,58 @@
+﻿@model BurgerPanelUI_MVC.Models.DashboardViewModel
+@{
+ViewBag.Title = "Burgerpanel Dashboard";
+Layout = "_Layout";
+}
+<div class="container py-5">
+    <div class="row g-4 mb-4 text-center">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-number count" data-count="@Model.AantalAdviezen">0</div>
+                <div class="stat-label">Verslagen ingediend</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-number count" data-count="@Model.ActievePanels">0</div>
+                <div class="stat-label">Actieve panels</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-number count" data-count="85">0</div>
+                <div class="stat-label">Voelt zich gehoord</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-number">@Model.LaatsteFacilitation.Date.ToShortDateString()</div>
+                <div class="stat-label">Volgende sessie: @Model.LaatsteFacilitation.Panel.Topic</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-success custom-alert mx-auto" role="alert">
+        <i class="bi bi-people-fill me-2"></i>
+        Jij bent 1 van de <strong>120 burgers</strong> die actief meebeslist in dit project!
+    </div>
+
+
+    <div class="stat-card text-center mb-4">
+        <div id="countdown" class="stat-number" data-deadline="@Model.LaatsteFacilitation.Date.ToString("yyyy-MM-dd")">-</div>
+        <div class="stat-label">Nog tot de volgende sessie</div>
+    </div>
+    
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body text-center">
+            <h5 class="card-title">Nieuw bij het burgerpanel?</h5>
+            <p class="card-text">Bekijk onze korte video over hoe jij mee het beleid beïnvloedt.</p>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn btn-outline-primary">
+                <i class="bi bi-play-circle"></i> Bekijk video
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/dist/Dashboard.entry.js" type="module"></script>
+}
