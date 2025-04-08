@@ -24,6 +24,7 @@ export default defineConfig({
                 Codes:resolve(__dirname, 'src/ts/Organization/Codes.ts'),
                 Facilitation:resolve(__dirname, 'src/ts/PanelManagement/Facilitation.ts'),
                 Verslag:resolve(__dirname, 'src/ts/PanelManagement/Verslag.ts'),
+                Dashboard:resolve(__dirname, 'src/ts/Organization/Dashboard.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',

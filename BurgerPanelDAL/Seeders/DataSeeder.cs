@@ -1,4 +1,5 @@
 ﻿using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
@@ -147,10 +148,14 @@ public class DataSeeder
         #endregion
 
         #region Panels
+        
+        var panel = new PanelClass("Mobiliteit", organization, phases);
+        var panel2 = new PanelClass("Energie & Klimaat", organization, phases);
+        var panel3 = new PanelClass("Woonbeleid", organization, phases);
 
-        PanelClass panel = new PanelClass("Test", organization, phases);
-        _context.Panels.Add(panel);
+        _context.Panels.AddRange(panel, panel2, panel3);
         _context.SaveChanges();
+
         
         #endregion
 
@@ -168,7 +173,29 @@ public class DataSeeder
         _context.SaveChanges();
         
         #endregion
+
+        #region Facilitations
+        Facilitation facilitation = new Facilitation(organization, panel, DateTime.Now.AddDays(12), 20, Facilitation.MeetingType.Fysiek);
+        _context.Facilitations.Add(facilitation);
+        _context.SaveChanges();
+        #endregion
         
+        #region Documents
+
+        var now = DateTime.Now;
+
+        var documents = new List<Document>
+        {
+            new (Guid.NewGuid(), "Advies Mobiliteit", panel, panel.PanelId, Visibility.Publiek, File.ReadAllBytes("wwwroot/dummy1.pdf"), now.AddDays(-30)),
+            new (Guid.NewGuid(), "Klimaatplan Burgerideeën", panel, panel.PanelId, Visibility.PanelLeden, File.ReadAllBytes("wwwroot/dummy2.pdf"), now.AddDays(-20)),
+            new (Guid.NewGuid(), "Advies Jeugdbeleid", panel, panel.PanelId, Visibility.Publiek, File.ReadAllBytes("wwwroot/dummy3.pdf"), now.AddDays(-15)),
+            new (Guid.NewGuid(), "Voorstel Groene Ruimte", panel, panel.PanelId, Visibility.Prive, File.ReadAllBytes("wwwroot/dummy4.pdf"), now.AddDays(-10)),
+            new (Guid.NewGuid(), "Burgerbevraging Mobiliteit", panel, panel.PanelId, Visibility.Publiek, File.ReadAllBytes("wwwroot/dummy5.pdf"), now.AddDays(-5)),
+        };
+
+        _context.Documents.AddRange(documents);
+        _context.SaveChanges();
+        #endregion
         
         
         _context.ChangeTracker.Clear();

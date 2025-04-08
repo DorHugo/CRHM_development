@@ -3,6 +3,7 @@ using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,9 +21,10 @@ public class OrganizationController : Controller
     private readonly IOrganizationManager _organizationManager;
     private readonly ICodeManager _codeManager;
     private readonly IPanelManager _panelManager;
+    private readonly IFacilitationManager _facilitationManager;
     
 
-    public OrganizationController(IRecruitmentManager recruitmentManager, IManager<Option> optionManager, IManager<QuestionGroup> questionGroupManager, IQuestionManager questionManager, ICodeManager codeManager, IOrganizationManager organizationManager, IPanelManager panelManager)
+    public OrganizationController(IRecruitmentManager recruitmentManager, IManager<Option> optionManager, IManager<QuestionGroup> questionGroupManager, IQuestionManager questionManager, ICodeManager codeManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager)
     {
         _recruitmentManager = recruitmentManager;
         _optionManager = optionManager;
@@ -31,6 +33,7 @@ public class OrganizationController : Controller
         _codeManager = codeManager;
         _organizationManager = organizationManager;
         _panelManager = panelManager;
+        _facilitationManager = facilitationManager;
     }
 
     #region QuestionGroupLogic
@@ -250,6 +253,22 @@ public async Task<ActionResult<IEnumerable<QuestionDto>>> GetDefaultQuestion()
     {
         _organizationManager.DeleteDocumentById(id);
         return NoContent(); 
+    }
+    
+    [HttpGet("Dashboard")]
+    public async Task<IActionResult> Dashboard()
+    {
+        var totalAdviezen = _organizationManager.GetAllDocuments().Count();
+        var actievePanels = await _panelManager.GetAllAsync().CountAsync();
+        var laatsteFacilitation = await _facilitationManager.GetAllAsync().LastAsync();
+
+        var model = new DashboardViewModel
+        {
+            AantalAdviezen = totalAdviezen,
+            ActievePanels = actievePanels,
+            LaatsteFacilitation = laatsteFacilitation,
+        };
+        return View(model);
     }
     
 }
