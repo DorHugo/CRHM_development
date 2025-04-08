@@ -1,6 +1,7 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.ContentManagement;
+using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
@@ -220,14 +221,35 @@ public async Task<ActionResult<IEnumerable<QuestionDto>>> GetDefaultQuestion()
 
     #endregion
 
-    [HttpPost("AddDocument")]
-    public async Task<IActionResult> AddDocument(VerslagenBeheerViewModel model)
+    [HttpPost("AddDocument/{panelId}")]
+    public async Task<IActionResult> AddDocument(Guid panelId, DocumentDto dto)
     {
-        var doc = model.NieuwVerslag;
-        doc.DocumentId = Guid.NewGuid();
-        _organizationManager.AddDocumentToPanel(doc,_panelManager.GetByIdAsync(doc.PanelId).GetAwaiter().GetResult());
-        return CreatedAtAction(nameof(AddDocument), new { id = doc.PanelId },
-            doc);
+        if (dto.PdfFile == null || dto.PdfFile.Length == 0)
+            return BadRequest("PDF-bestand ontbreekt.");
+
+        using var memoryStream = new MemoryStream();
+        await dto.PdfFile.CopyToAsync(memoryStream);
+
+        var document = new Document
+        {
+            DocumentId = Guid.NewGuid(),
+            Title = dto.Title,
+            PdfData = memoryStream.ToArray(),
+            PanelId = panelId,
+            CreatedAt = dto.CreatedAt,
+            Visibility = dto.Visibility
+        };
+
+        document.Panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
+        _organizationManager.AddDocumentToPanel(document,document.Panel);
+        return CreatedAtAction(nameof(AddDocument), new { id = document.DocumentId }, document);
+    }
+    
+    [HttpDelete("DeleteDocument/{id}")]
+    public async Task<IActionResult> DeleteDocument(Guid id)
+    {
+        _organizationManager.DeleteDocumentById(id);
+        return NoContent(); 
     }
     
 }

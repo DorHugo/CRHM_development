@@ -6,20 +6,14 @@ namespace BurgerPanelUI_MVC.Models.Dto;
 
 public class DocumentDto
 {
-    [Required]
-    public string Title { get; set; }
-    
-    public string? Content { get; set; }
-
-    [Required]
-    public string FileType { get; set; }
-    
-    public string? FilePath { get; set; }
-    [Required]
     public Guid PanelId { get; set; }
-    
-    public PanelClass Panel { get; set; }
 
-    [Required]
+    public string Title { get; set; }
+
+    public IFormFile PdfFile { get; set; }
+
+    public DateTime CreatedAt { get; set; }
+
     public Visibility Visibility { get; set; }
 }
+

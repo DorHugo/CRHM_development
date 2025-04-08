@@ -23,6 +23,7 @@ export default defineConfig({
                 Loting:resolve(__dirname, 'src/ts/Organization/index.ts'),
                 Codes:resolve(__dirname, 'src/ts/Organization/Codes.ts'),
                 Facilitation:resolve(__dirname, 'src/ts/PanelManagement/AddFacilitation.ts'),
+                Verslag:resolve(__dirname, 'src/ts/PanelManagement/AddVerslag.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',

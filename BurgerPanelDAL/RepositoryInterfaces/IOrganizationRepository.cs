@@ -11,4 +11,5 @@ public interface IOrganizationRepository : IRepository<OrganizationClass>
     void CreateDocumentToPanel(Document document, PanelClass panel);
     IEnumerable<Document> ReadAllDocuments();
     Document ReadDocumentById(Guid documentId);
+    void RemoveDocumentById(Guid documentId);
 }

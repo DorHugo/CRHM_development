@@ -1,93 +1,102 @@
-﻿@using BurgerPanelDomain.ContentManagement
-@using Microsoft.AspNetCore.Mvc.TagHelpers
-@{
-    ViewData["Title"] = "Verslagenbeheer";
+﻿@{
+ViewData["Title"] = "Verslagenbeheer";
 }
-@model VerslagenBeheerViewModel
+@model IEnumerable<BurgerPanelDomain.ContentManagement.Document>
 
-<h2 class="mt-4">Verslagenbeheer</h2>
-<form asp-action="AddDocument" method="post" class="border rounded p-3 mb-4 shadow-sm">
-    <h5>Nieuw verslag toevoegen</h5>
-
-    <div class="mb-2">
-        <label asp-for="NieuwVerslag.Title" class="form-label">Titel</label>
-        <input asp-for="NieuwVerslag.Title" class="form-control" />
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Verslagen Overzicht</h2>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addVerslagModal">
+            Nieuw Verslag
+        </button>
     </div>
 
-    <div class="mb-2">
-        <label asp-for="NieuwVerslag.FileType" class="form-label">Bestandstype</label>
-        <input asp-for="NieuwVerslag.FileType" class="form-control" />
-    </div>
-
-    <div class="mb-2">
-        <label asp-for="NieuwVerslag.Content" class="form-label">Inhoud</label>
-        <textarea asp-for="NieuwVerslag.Content" class="form-control"></textarea>
-    </div>
-
-    <div class="mb-2">
-        <label asp-for="NieuwVerslag.FilePath" class="form-label">Bestandspad</label>
-        <input asp-for="NieuwVerslag.FilePath" class="form-control" />
-    </div>
-
-    <div class="mb-2">
-        <label asp-for="NieuwVerslag.PanelId" class="form-label">Panel ID</label>
-        <input asp-for="NieuwVerslag.PanelId" class="form-control" />
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="NieuwVerslag.Visibility" class="form-label">Zichtbaarheid</label>
-        <select asp-for="NieuwVerslag.Visibility" class="form-select">
-            <option value="0">Intern</option>
-            <option value="1">Panelleden</option>
-            <option value="2">Publiek</option>
-        </select>
-    </div>
-
-    <button type="submit" class="btn btn-success">Toevoegen</button>
-</form>
-
-@if (!Model.Documenten.Any())
-{
-    <div class="alert alert-info">Er zijn nog geen verslagen toegevoegd.</div>
-}
-else
-{
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>Titel</th>
-                <th>Bestandstype</th>
-                <th>Zichtbaarheid</th>
-                <th>Acties</th>
-            </tr>
+    <table class="table table-bordered table-hover">
+        <thead class="table-light">
+        <tr>
+            <th>Titel</th>
+            <th>Panel</th>
+            <th>Datum</th>
+            <th>Visibility</th>
+            <th>Acties</th>
+        </tr>
         </thead>
         <tbody>
-            @foreach (var doc in Model.Documenten)
+        @if (!Model.Any())
+        {
+        <p>Er zijn nog geen verslagen beschikbaar.</p>
+        }
+        else
+        {
+            @foreach (var item in Model)
             {
                 <tr>
-                    <td>@doc.Title</td>
-                    <td>@doc.FileType</td>
+                    <td>@item.Title</td>
+                    <td>@item.Panel?.Topic</td>
+                    <td>@item.CreatedAt.ToShortDateString()</td>
+                    <td>@item.Visibility</td>
                     <td>
-                        @switch (doc.Visibility)
-                        {
-                            case Visibility.Prive:
-                                <span class="badge bg-secondary">Intern</span>
-                                break;
-                            case Visibility.PanelLeden:
-                                <span class="badge bg-info text-dark">Panelleden</span>
-                                break;
-                            case Visibility.Publiek:
-                                <span class="badge bg-success">Publiek</span>
-                                break;
-                        }
-                    </td>
-                    <td>
-                        <a asp-action="VerslagDetails" asp-route-id="@doc.DocumentId" class="btn btn-sm btn-outline-primary">📄 Bekijken</a>
-                        <a asp-action="Edit" asp-route-id="@doc.DocumentId" class="btn btn-sm btn-outline-secondary">✏️ Bewerken</a>
-                        <a asp-controller="Files"  asp-action="UploadFile" class="btn btn-sm btn-outline-info">🤖 Samenvatten</a>
+                        <button class="btn btn-sm btn-outline-danger" data-id="@item.DocumentId" id="btnRemove">Verwijder</button>
                     </td>
                 </tr>
             }
+        }
         </tbody>
     </table>
+</div>
+
+<div class="modal fade" id="addVerslagModal" tabindex="-1" aria-labelledby="addVerslagModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="addVerslagForm" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addVerslagModalLabel">Nieuw Verslag Toevoegen</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label class="form-label">Titel van het verslag</label>
+                        <input type="text" class="form-control" name="Title" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Kies Panel</label>
+                        <select class="form-select" name="PanelId" required>
+                            <option value="">-- Selecteer een panel --</option>
+                            @foreach (var panel in ViewBag.Panels)
+                            {
+                            <option value="@panel.PanelId">@panel.Topic</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Zichtbaarheid</label>
+                        <select class="form-select" name="Visibility" required>
+                            <option value="Publiek">Publiek</option>
+                            <option value="PanelLeden">PanelLeden</option>
+                            <option value="Prive">Prive</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Upload PDF (inhoud verslag)</label>
+                        <input type="file" class="form-control" name="PdfFile" accept=".pdf" required />
+                    </div>
+
+                    <input type="hidden" name="CreatedAt" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Toevoegen</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/dist/Verslag.entry.js" type="module"></script>
 }

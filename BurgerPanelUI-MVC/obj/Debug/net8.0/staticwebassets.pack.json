@@ -1,99 +1,107 @@
 {
   "Files": [
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js",
       "PackagePath": "staticwebassets\\dist\\Codes.entry.js"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js.map",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\Codes.entry.js.map"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js",
       "PackagePath": "staticwebassets\\dist\\Facilitation.entry.js"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js.map",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\Facilitation.entry.js.map"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js",
       "PackagePath": "staticwebassets\\dist\\LoginWithCode.entry.js"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js.map",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\LoginWithCode.entry.js.map"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js",
       "PackagePath": "staticwebassets\\dist\\Loting.entry.js"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js.map",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\Loting.entry.js.map"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js",
       "PackagePath": "staticwebassets\\dist\\RekruteringIndex.entry.js"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js.map",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\RekruteringIndex.entry.js.map"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
       "PackagePath": "staticwebassets\\dist\\RekruteringQuestionGroup.entry.js"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\RekruteringQuestionGroup.entry.js.map"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js",
       "PackagePath": "staticwebassets\\dist\\SignUpPanelLid.entry.js"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js.map",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\SignUpPanelLid.entry.js.map"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Verslag.entry.js"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Verslag.entry.js.map"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",
       "PackagePath": "staticwebassets\\dist\\bootstrap-icons.woff"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff2",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff2",
       "PackagePath": "staticwebassets\\dist\\bootstrap-icons.woff2"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js",
       "PackagePath": "staticwebassets\\dist\\index.entry.js"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js.map",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\index.entry.js.map"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.css",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.css",
       "PackagePath": "staticwebassets\\dist\\site.css"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js",
       "PackagePath": "staticwebassets\\dist\\site.entry.js"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js.map",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\site.entry.js.map"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js",
       "PackagePath": "staticwebassets\\dist\\validation.entry.js"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js.map",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\validation.entry.js.map"
     },
     {
-      "Id": "A:\\development\\BurgerPanelUI-MVC\\wwwroot\\favicon.ico",
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\favicon.ico",
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {

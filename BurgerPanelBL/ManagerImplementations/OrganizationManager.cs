@@ -11,15 +11,13 @@ namespace BurgerPanelBL.ManagerImplementations;
 public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationRepository>, IOrganizationManager
 {
     
-    private readonly IOrganizationRepository _organizationRepository;
-    public OrganizationManager(IOrganizationRepository repository, IOrganizationRepository organizationRepository) : base(repository)
+    public OrganizationManager(IOrganizationRepository repository) : base(repository)
     {
-        _organizationRepository = organizationRepository;
     }
 
     public OrganizationClass GetFirstOrganization()
     {
-        var result = _organizationRepository.ReadFirstOrganization();
+        var result = Repository.ReadFirstOrganization();
         return result ?? throw new Exception("Organization not found");
     }
 
@@ -28,13 +26,18 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
         Repository.CreateDocumentToPanel(document, panel);
     }
 
+    public void DeleteDocumentById(Guid documentId)
+    {
+        Repository.RemoveDocumentById(documentId);
+    }
+
     public IEnumerable<Document> GetAllDocuments()
     {
-        return _organizationRepository.ReadAllDocuments();
+        return Repository.ReadAllDocuments()?.ToList() ?? new List<Document>();
     }
     
     public Document GetDocumentById(Guid documentId)
     {
-        return _organizationRepository.ReadDocumentById(documentId);
+        return Repository.ReadDocumentById(documentId);
     }
 }

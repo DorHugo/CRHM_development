@@ -1,35 +1,33 @@
 {
   "format": 1,
   "restore": {
-    "A:\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj": {}
+    "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj": {}
   },
   "projects": {
-    "A:\\development\\BurgerPanelBL\\BurgerPanelBL.csproj": {
+    "C:\\localDataKdg\\development IP\\BurgerPanelBL\\BurgerPanelBL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "A:\\development\\BurgerPanelBL\\BurgerPanelBL.csproj",
+        "projectUniqueName": "C:\\localDataKdg\\development IP\\BurgerPanelBL\\BurgerPanelBL.csproj",
         "projectName": "BurgerPanelBL",
-        "projectPath": "A:\\development\\BurgerPanelBL\\BurgerPanelBL.csproj",
-        "packagesPath": "C:\\Users\\32472\\.nuget\\packages\\",
-        "outputPath": "A:\\development\\BurgerPanelBL\\obj\\",
+        "projectPath": "C:\\localDataKdg\\development IP\\BurgerPanelBL\\BurgerPanelBL.csproj",
+        "packagesPath": "C:\\Users\\blond\\.nuget\\packages\\",
+        "outputPath": "C:\\localDataKdg\\development IP\\BurgerPanelBL\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\32472\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\blond\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
-                "projectPath": "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
+              "C:\\localDataKdg\\development IP\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
+                "projectPath": "C:\\localDataKdg\\development IP\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
               }
             }
           }
@@ -102,36 +100,34 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Users\\blond\\.dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
+    "C:\\localDataKdg\\development IP\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj",
+        "projectUniqueName": "C:\\localDataKdg\\development IP\\BurgerPanelDAL\\BurgerPanelDAL.csproj",
         "projectName": "BurgerPanelDAL",
-        "projectPath": "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj",
-        "packagesPath": "C:\\Users\\32472\\.nuget\\packages\\",
-        "outputPath": "A:\\development\\BurgerPanelDAL\\obj\\",
+        "projectPath": "C:\\localDataKdg\\development IP\\BurgerPanelDAL\\BurgerPanelDAL.csproj",
+        "packagesPath": "C:\\Users\\blond\\.nuget\\packages\\",
+        "outputPath": "C:\\localDataKdg\\development IP\\BurgerPanelDAL\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\32472\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\blond\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
-                "projectPath": "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
+              "C:\\localDataKdg\\development IP\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
+                "projectPath": "C:\\localDataKdg\\development IP\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
               }
             }
           }
@@ -192,28 +188,26 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Users\\blond\\.dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
+    "C:\\localDataKdg\\development IP\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj",
+        "projectUniqueName": "C:\\localDataKdg\\development IP\\BurgerPanelDomain\\BurgerPanelDomain.csproj",
         "projectName": "BurgerPanelDomain",
-        "projectPath": "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj",
-        "packagesPath": "C:\\Users\\32472\\.nuget\\packages\\",
-        "outputPath": "A:\\development\\BurgerPanelDomain\\obj\\",
+        "projectPath": "C:\\localDataKdg\\development IP\\BurgerPanelDomain\\BurgerPanelDomain.csproj",
+        "packagesPath": "C:\\Users\\blond\\.nuget\\packages\\",
+        "outputPath": "C:\\localDataKdg\\development IP\\BurgerPanelDomain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\32472\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\blond\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -270,42 +264,40 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Users\\blond\\.dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "A:\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj": {
+    "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "A:\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
+        "projectUniqueName": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
         "projectName": "BurgerPanelUI-MVC",
-        "projectPath": "A:\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
-        "packagesPath": "C:\\Users\\32472\\.nuget\\packages\\",
-        "outputPath": "A:\\development\\BurgerPanelUI-MVC\\obj\\",
+        "projectPath": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
+        "packagesPath": "C:\\Users\\blond\\.nuget\\packages\\",
+        "outputPath": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\32472\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\blond\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "A:\\development\\BurgerPanelBL\\BurgerPanelBL.csproj": {
-                "projectPath": "A:\\development\\BurgerPanelBL\\BurgerPanelBL.csproj"
+              "C:\\localDataKdg\\development IP\\BurgerPanelBL\\BurgerPanelBL.csproj": {
+                "projectPath": "C:\\localDataKdg\\development IP\\BurgerPanelBL\\BurgerPanelBL.csproj"
               },
-              "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
-                "projectPath": "A:\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
+              "C:\\localDataKdg\\development IP\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
+                "projectPath": "C:\\localDataKdg\\development IP\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
               },
-              "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
-                "projectPath": "A:\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
+              "C:\\localDataKdg\\development IP\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
+                "projectPath": "C:\\localDataKdg\\development IP\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
               }
             }
           }
@@ -409,7 +401,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Users\\blond\\.dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

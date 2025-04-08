@@ -35,4 +35,11 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
     {
         return _context.Documents.Find(documentId)!;
     }
+    
+    public void RemoveDocumentById(Guid documentId)
+    {
+        _context.Documents
+            .Remove(_context.Documents.Find(documentId)!);
+        _context.SaveChanges();
+    }
 }

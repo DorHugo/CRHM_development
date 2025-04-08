@@ -11,4 +11,5 @@ public interface IOrganizationManager : IManager<OrganizationClass>
     void AddDocumentToPanel(Document document, PanelClass panel);
     IEnumerable<Document> GetAllDocuments();
     Document GetDocumentById(Guid documentId);
+    void DeleteDocumentById(Guid documentId);
 }
