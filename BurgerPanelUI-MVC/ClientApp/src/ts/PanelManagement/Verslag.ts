@@ -1,5 +1,36 @@
 document.addEventListener("DOMContentLoaded", () => {
     const verslagForm = document.getElementById("addVerslagForm") as HTMLFormElement;
+    const summarizeButtons = document.querySelectorAll<HTMLButtonElement>(".btn-summarize");
+
+    summarizeButtons.forEach(button => {
+        button.addEventListener("click", async () => {
+            const documentId = button.dataset.id;
+            if (!documentId) return;
+
+            try {
+                const getPdfResponse = await fetch(`/Files/GetPdf?id=${documentId}`);
+                if (!getPdfResponse.ok) throw new Error("Kon het document niet ophalen");
+
+                const pdfBlob = await getPdfResponse.blob();
+
+                const formData = new FormData();
+                formData.append("file", pdfBlob, "document.pdf");
+
+                const uploadResponse = await fetch("/Files/UploadFile", {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!uploadResponse.ok) throw new Error("Fout bij uploaden");
+
+                const json = await uploadResponse.json();
+                alert("Samenvatting succesvol:\n" + JSON.stringify(json.response, null, 2));
+            } catch (error) {
+                alert("Fout: " + error);
+                console.error(error);
+            }
+        });
+    });
 
     verslagForm?.addEventListener("submit", async function (e: SubmitEvent) {
         e.preventDefault();
@@ -47,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!confirmDelete) return;
 
             try {
-                const response = await fetch(`/api/ContentManagement/DeleteDocument/${documentId}`, {
+                const response = await fetch(`/api/Organization/DeleteDocument/${documentId}`, {
                     method: "DELETE"
                 });
 

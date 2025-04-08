@@ -158,5 +158,12 @@ footer.footer.expanded {
   font-size: 0.8rem;
 }
 
+.btn-outline-danger:hover,
+.btn-outline-primary:hover {
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+  transform: scale(1.03);
+  transition: all 0.2s ease-in-out;
+}
+
 
 

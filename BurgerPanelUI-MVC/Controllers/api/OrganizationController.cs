@@ -224,8 +224,8 @@ public async Task<ActionResult<IEnumerable<QuestionDto>>> GetDefaultQuestion()
     [HttpPost("AddDocument/{panelId}")]
     public async Task<IActionResult> AddDocument(Guid panelId, DocumentDto dto)
     {
-        if (dto.PdfFile == null || dto.PdfFile.Length == 0)
-            return BadRequest("PDF-bestand ontbreekt.");
+        if (dto.PdfFile.Length == 0)
+            return BadRequest("PDF-bestand ontbreekt of is leeg.");
 
         using var memoryStream = new MemoryStream();
         await dto.PdfFile.CopyToAsync(memoryStream);
@@ -237,10 +237,10 @@ public async Task<ActionResult<IEnumerable<QuestionDto>>> GetDefaultQuestion()
             PdfData = memoryStream.ToArray(),
             PanelId = panelId,
             CreatedAt = dto.CreatedAt,
-            Visibility = dto.Visibility
+            Visibility = dto.Visibility,
+            Panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult()
         };
 
-        document.Panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
         _organizationManager.AddDocumentToPanel(document,document.Panel);
         return CreatedAtAction(nameof(AddDocument), new { id = document.DocumentId }, document);
     }
