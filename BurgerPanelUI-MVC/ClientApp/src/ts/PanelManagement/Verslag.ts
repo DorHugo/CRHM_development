@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         try {
-            const response = await fetch(`/api/Organization/AddDocument/${panelId}`, {
+            const response = await fetch(`/api/Organizations/AddDocument/${panelId}`, {
                 method: "POST",
                 body: formData
             });
@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!confirmDelete) return;
 
             try {
-                const response = await fetch(`/api/Organization/DeleteDocument/${documentId}`, {
+                const response = await fetch(`/api/Organizations/DeleteDocument/${documentId}`, {
                     method: "DELETE"
                 });
 

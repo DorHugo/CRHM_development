@@ -127,6 +127,7 @@ public class DataSeeder
         {
             UserName = "BigBoss",
             Email = "BigBoss@gmail.com",
+            PersonalCode = "BigBoss",
             EmailConfirmed = true,
         };
 

@@ -1,5 +1,6 @@
 ﻿using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,12 +13,14 @@ public class OrganizationController : Controller
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly IOrganizationManager _organizationManager;
     private readonly IPanelManager _panelManager;
+    private readonly IFacilitationManager _facilitationManager;
 
-    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager)
+    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager)
     {
         _recruitmentManager = recruitmentManager;
         _organizationManager = organizationManager;
         _panelManager = panelManager;
+        _facilitationManager = facilitationManager;
     }
     
     [Route("Loting")]
@@ -66,12 +69,7 @@ public class OrganizationController : Controller
         ViewBag.code = code;
         return View();
     }
-    
-    [Route("Dashboard")]
-    public ViewResult Dashboard()
-    {
-        return View();
-    }
+
     
     [Route("Verslagen")]
     public async Task<ViewResult> Verslagen()
@@ -80,5 +78,20 @@ public class OrganizationController : Controller
         ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
 
         return View(documenten);
+    }
+    [Route("Dashboard")]
+    public async Task<IActionResult> Dashboard()
+    {
+        var totalAdviezen = _organizationManager.GetAllDocuments().Count();
+        var actievePanels = await _panelManager.GetAllAsync().CountAsync();
+        var laatsteFacilitation = await _facilitationManager.GetAllAsync().LastAsync();
+
+        var model = new DashboardViewModel
+        {
+            AantalAdviezen = totalAdviezen,
+            ActievePanels = actievePanels,
+            LaatsteFacilitation = laatsteFacilitation,
+        };
+        return View(model);
     }
 }

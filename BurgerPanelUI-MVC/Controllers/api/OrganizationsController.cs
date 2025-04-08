@@ -1,8 +1,10 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
@@ -21,10 +23,12 @@ public class OrganizationsController : Controller
     private readonly IManager<QuestionGroup> _questionGroupManager;
     private readonly IPanelManager _panelManager;
     private readonly UserManager _userManager;
+    private readonly IOrganizationManager _organizationManager;
 
-    
-
-    public OrganizationsController(IRecruitmentManager recruitmentManager, IManager<Option> optionManager, IManager<QuestionGroup> questionGroupManager, IQuestionManager questionManager, ICodeManager codeManager, IPanelManager panelManager, UserManager userManager)
+    public OrganizationsController(IRecruitmentManager recruitmentManager, 
+        IManager<Option> optionManager, IManager<QuestionGroup> questionGroupManager,
+        IQuestionManager questionManager, ICodeManager codeManager, IPanelManager panelManager,
+        UserManager userManager, IOrganizationManager organizationManager)
     {
         _recruitmentManager = recruitmentManager;
         _optionManager = optionManager;
@@ -33,6 +37,7 @@ public class OrganizationsController : Controller
         _codeManager = codeManager;
         _panelManager = panelManager;
         _userManager = userManager;
+        _organizationManager = organizationManager;
     }
 
     #region Rekruting
@@ -281,5 +286,35 @@ public class OrganizationsController : Controller
     }
     #endregion
 
+    [HttpPost("AddDocument/{panelId}")]
+    public async Task<IActionResult> AddDocument(Guid panelId, DocumentDto dto)
+    {
+        if (dto.PdfFile.Length == 0)
+            return BadRequest("PDF-bestand ontbreekt of is leeg.");
+
+        using var memoryStream = new MemoryStream();
+        await dto.PdfFile.CopyToAsync(memoryStream);
+
+        var document = new Document
+        {
+            DocumentId = Guid.NewGuid(),
+            Title = dto.Title,
+            PdfData = memoryStream.ToArray(),
+            PanelId = panelId,
+            CreatedAt = dto.CreatedAt,
+            Visibility = dto.Visibility,
+            Panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult()
+        };
+
+        _organizationManager.AddDocumentToPanel(document,document.Panel);
+        return CreatedAtAction(nameof(AddDocument), new { id = document.DocumentId }, document);
+    }
+    
+    [HttpDelete("DeleteDocument/{id}")]
+    public async Task<IActionResult> DeleteDocument(Guid id)
+    {
+        _organizationManager.DeleteDocumentById(id);
+        return NoContent(); 
+    }
     
 }
