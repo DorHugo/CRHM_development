@@ -101,6 +101,17 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         return Repository.ReadRecruitmentFromCode(code);
     }
 
+    public Task<int> GetCurrentSizeOfRecruitment(Guid recruitmentGuid)
+    {
+        var questiongroups = Repository.ReadQuestionGroupsByRecruitmentId(recruitmentGuid);
+        int totalCurrentSize = 0;
+        foreach (var questiongroup in questiongroups)
+        {
+            totalCurrentSize+= questiongroup.Codes.Where(c => c.Participating).Count();
+        }
+        return Task.FromResult(totalCurrentSize);
+    }
+
     public Recruitment GetPanelFromRecruitmentId(Guid recruitmentGuid)
     {
          return Repository.ReadPanelFromRecruitmentId(recruitmentGuid);

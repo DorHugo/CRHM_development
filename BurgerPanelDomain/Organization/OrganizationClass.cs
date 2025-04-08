@@ -28,6 +28,6 @@ public class OrganizationClass
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter the name of your organization")]
     public string Name { get; set; }
 
-    public List<OrganizationUser> OrganizationUsers { get; set; }
+    public List<OrganizationUser> OrganizationUsers { get; set; } = new();
     public UserClass ContactPersoon { get; set; }
 }

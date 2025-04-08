@@ -248,6 +248,37 @@ public class OrganizationsController : Controller
         
         return Ok();
     }
+    
+    [HttpPost("ForceFinalLoting/{recruitmentId}")]
+    public async Task<IActionResult> ForceFinalLoting(string recruitmentId)
+    {
+        if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
+        {
+            return BadRequest("Ongeldige RecruitmentId.");
+        } 
+
+        
+        var questiongroups = _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
+        var CurrentSizeOfrecruitmentSize = await _recruitmentManager.GetCurrentSizeOfRecruitment(recruitmentGuid);
+        
+        foreach (var codes in questiongroups)
+        {
+            var amountForThatgroup = (CurrentSizeOfrecruitmentSize * (codes.Percentage / 100.0));
+            var randomItems = codes.Codes.Where(c => c.Participating).OrderBy(x => Guid.NewGuid()).Take((int)amountForThatgroup).ToList();
+
+            foreach (var code in randomItems)
+            {
+                var user = await _userManager.GetUserByCode(code);
+                var result = await _userManager.AddToRoleAsync(user,
+                    "PanelLid");
+                if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
+                var panel = _recruitmentManager.GetPanelFromRecruitmentId(recruitmentGuid);
+                var PanelParticipant = new PanelParticipant(false,user,panel.Panel);
+                var panels = _panelManager.AddUserToPanel(PanelParticipant,panel.Panel);
+            }
+        }
+        return Ok();
+    }
     #endregion
 
     

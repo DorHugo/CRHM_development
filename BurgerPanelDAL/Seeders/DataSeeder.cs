@@ -120,7 +120,10 @@ public class DataSeeder
 
         #region Organizations
 
-        OrganizationClass organization = new OrganizationClass("TestOrganization");
+        OrganizationClass organization = new OrganizationClass("Test");
+        var user = _context.Users.Where(u => u.Email == "adminOrganisation@kdg.com").FirstOrDefault();
+        OrganizationUser organizationUser = new OrganizationUser(organization,user);
+        organization.OrganizationUsers.Add(organizationUser);
         _context.Organizations.Add(organization);
         _context.SaveChanges();
         

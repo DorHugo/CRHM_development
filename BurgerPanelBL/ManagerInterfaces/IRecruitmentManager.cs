@@ -16,4 +16,5 @@ public interface IRecruitmentManager : IManager<Recruitment>
     IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentId);
     void AddAnswersTooExtraQuestion(UserClass user, Dictionary<string, string> answers);
     Task<Recruitment> GetRecruitmentFromCode(string code);
+    Task<int> GetCurrentSizeOfRecruitment(Guid recruitmentGuid);
 }

@@ -116,6 +116,11 @@ finalLotingButton.addEventListener("click", async () => {
             })
         const ForceLoting = document.getElementById("ForceLoting") as HTMLElement
         ForceLoting.hidden = false
+        ForceLoting.addEventListener("click", async () => {
+            const responsee = await fetch(`/api/Organizations/ForceFinalLoting/${recruitmentId.value}`, {
+                method: "POST",
+            })
+        })
     }
     
 })

@@ -1,4 +1,6 @@
-﻿using BurgerPanelDomain.User;
+﻿using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDomain.Organization;
+using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity;
 
 namespace BurgerPanelDAL.Seeders;
@@ -12,7 +14,7 @@ public class UserSeeder
     {
         _userManager = userManager;
         _roleManager = roleManager;
-    }
+   }
 
     public async Task SeedAsync()
     {
@@ -26,7 +28,7 @@ public class UserSeeder
         result = await _roleManager.CreateAsync(burgerRole);
         if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
 
-        var panelLidRole = new PanelLidRole("Test56");
+        var panelLidRole = new PanelLidRole("1");
         result = await _roleManager.CreateAsync(panelLidRole);
         if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
 
@@ -36,26 +38,26 @@ public class UserSeeder
         
         
         #endregion
-
-
+        
         //User seeding
 
         #region UserSeeding
 
-        var panelLid = new UserClass
+        var adminOrganisation = new UserClass
         {
-            UserName = "Jef",
-            Email = "jefTestMail123@gmail.com",
+            UserName = "adminOrganisation",
+            Email = "adminOrganisation@kdg.com",
             EmailConfirmed = true,
-            PersonalCode = "aaaaaa",
-            Roles = panelLidRole
+            PersonalCode = ".",
+            Roles = organisatieRole
         };
-
-        result = await _userManager.CreateAsync(panelLid, "Test_123");
+        
+        
+        result = await _userManager.CreateAsync(adminOrganisation, "Test_123");
         if (result.Succeeded)
         {
-            result = await _userManager.AddToRoleAsync(panelLid,
-                "PanelLid");
+            result = await _userManager.AddToRoleAsync(adminOrganisation,
+                "Organisatie");
             if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
         }
         else
