@@ -9,6 +9,14 @@
       "PackagePath": "staticwebassets\\dist\\Codes.entry.js.map"
     },
     {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Dashboard.entry.js"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Dashboard.entry.js.map"
+    },
+    {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js",
       "PackagePath": "staticwebassets\\dist\\Facilitation.entry.js"
     },
@@ -99,6 +107,26 @@
     {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\validation.entry.js.map"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dummy1.pdf",
+      "PackagePath": "staticwebassets\\dummy1.pdf"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dummy2.pdf",
+      "PackagePath": "staticwebassets\\dummy2.pdf"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dummy3.pdf",
+      "PackagePath": "staticwebassets\\dummy3.pdf"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dummy4.pdf",
+      "PackagePath": "staticwebassets\\dummy4.pdf"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dummy5.pdf",
+      "PackagePath": "staticwebassets\\dummy5.pdf"
     },
     {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\favicon.ico",

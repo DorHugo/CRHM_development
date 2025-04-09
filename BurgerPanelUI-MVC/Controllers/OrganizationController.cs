@@ -74,11 +74,4 @@ public class OrganizationController : Controller
 
         return View(documenten);
     }
-
-    [Route("Verslagen/{id}")]
-    public ViewResult VerslagDetails(Guid id)
-    {
-        var doc = _organizationManager.GetDocumentById(id);
-        return View(doc);
-    }
 }

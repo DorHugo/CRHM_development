@@ -2,6 +2,7 @@
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,12 +18,13 @@ public class OrganizationController : Controller
     private readonly IPanelManager _panelManager;
     private readonly IManager<QuestionGroup> _questionGroupManager;
     private readonly IQuestionManager _questionManager;
-    private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IOrganizationManager _organizationManager;
+    private readonly ICodeManager _codeManager;
+    private readonly IPanelManager _panelManager;
+    private readonly IFacilitationManager _facilitationManager;
+    
 
-
-    public OrganizationController(IRecruitmentManager recruitmentManager, IManager<Option> optionManager,
-        IManager<QuestionGroup> questionGroupManager, IQuestionManager questionManager, ICodeManager codeManager,
-        IOrganizationManager organizationManager, IPanelManager panelManager)
+    public OrganizationController(IRecruitmentManager recruitmentManager, IManager<Option> optionManager, IManager<QuestionGroup> questionGroupManager, IQuestionManager questionManager, ICodeManager codeManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager)
     {
         _recruitmentManager = recruitmentManager;
         _optionManager = optionManager;
@@ -31,6 +33,7 @@ public class OrganizationController : Controller
         _codeManager = codeManager;
         _organizationManager = organizationManager;
         _panelManager = panelManager;
+        _facilitationManager = facilitationManager;
     }
 
     [HttpPost("AddDocument/{panelId}")]
@@ -268,4 +271,52 @@ public class OrganizationController : Controller
     }
 
     #endregion
+
+    [HttpPost("AddDocument/{panelId}")]
+    public async Task<IActionResult> AddDocument(Guid panelId, DocumentDto dto)
+    {
+        if (dto.PdfFile.Length == 0)
+            return BadRequest("PDF-bestand ontbreekt of is leeg.");
+
+        using var memoryStream = new MemoryStream();
+        await dto.PdfFile.CopyToAsync(memoryStream);
+
+        var document = new Document
+        {
+            DocumentId = Guid.NewGuid(),
+            Title = dto.Title,
+            PdfData = memoryStream.ToArray(),
+            PanelId = panelId,
+            CreatedAt = dto.CreatedAt,
+            Visibility = dto.Visibility,
+            Panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult()
+        };
+
+        _organizationManager.AddDocumentToPanel(document,document.Panel);
+        return CreatedAtAction(nameof(AddDocument), new { id = document.DocumentId }, document);
+    }
+    
+    [HttpDelete("DeleteDocument/{id}")]
+    public async Task<IActionResult> DeleteDocument(Guid id)
+    {
+        _organizationManager.DeleteDocumentById(id);
+        return NoContent(); 
+    }
+    
+    [HttpGet("Dashboard")]
+    public async Task<IActionResult> Dashboard()
+    {
+        var totalAdviezen = _organizationManager.GetAllDocuments().Count();
+        var actievePanels = await _panelManager.GetAllAsync().CountAsync();
+        var laatsteFacilitation = await _facilitationManager.GetAllAsync().LastAsync();
+
+        var model = new DashboardViewModel
+        {
+            AantalAdviezen = totalAdviezen,
+            ActievePanels = actievePanels,
+            LaatsteFacilitation = laatsteFacilitation,
+        };
+        return View(model);
+    }
+    
 }
