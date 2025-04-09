@@ -9,7 +9,7 @@ public class BaseManager<TEntity, TRepository> : IManager<TEntity>
 {
     protected readonly TRepository Repository;
 
-    protected BaseManager(TRepository repository)
+    public BaseManager(TRepository repository)
     {
         Repository = repository;
     }

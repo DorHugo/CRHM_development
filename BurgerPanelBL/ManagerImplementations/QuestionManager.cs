@@ -1,13 +1,55 @@
-﻿using BurgerPanelBL.GenericManager;
+﻿using System.Linq.Expressions;
+using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
-public class QuestionManager : BaseManager<Question, IQuestionRepository>, IQuestionManager
+public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuestionManager
 {
-    public QuestionManager(IQuestionRepository repository) : base(repository)
+    private readonly IUsedQuestionRepository? _usedQuestionRepository;
+    private readonly IOptionRepository? _optionRepository;
+    private readonly IQuestionGroupRepository? _questionGroupRepository;
+    
+    
+    public QuestionManager(IQuestionRepository repository, IUsedQuestionRepository usedQuestionRepository, IQuestionGroupRepository? questionGroupRepository, IOptionRepository? optionRepository) : base(repository)
     {
+        _usedQuestionRepository = usedQuestionRepository;
+        _questionGroupRepository = questionGroupRepository;
+        _optionRepository = optionRepository;
     }
+
+    public void AddQuestionGroupToUsedQuestion(UsedQuestion question, QuestionGroup questionGroup)
+    {
+        _usedQuestionRepository?.AddQuestionGroupToUsedQuestion(question, questionGroup);
+    } 
+
+    public void AddChosenOptionToUsedOption(Option option, UsedOption question)
+    {
+        _optionRepository?.AddChosenOptionToUsedOption(option, question);
+    }
+    
+    public string? GetOptionTextById(Guid optionId)
+    {
+        return _optionRepository?.ReadOptionTextById(optionId);
+    }
+    
+    public QuestionGroup GetExtraQuestionFromRecruitmentId(Guid result)
+    {
+        return _questionGroupRepository?.ReadExtraQuestionFromRecruitmentId(result)!;
+    }
+    
+    public IEnumerable<QuestionGroup> GetAllQuestionGroupsWithQuestionAndOptions(string recruitmentGuid)
+    {
+        return _questionGroupRepository?.ReadAllQuestionGroupsWithQuestionAndOptions(recruitmentGuid)!;
+    }
+    
+    public IEnumerable<Code> GetAllQuestionGroupsWithCodes(string codes)
+    {
+        return _questionGroupRepository?.ReadAllQuestionGroupsWithCodes(codes)!;
+    }
+
+
 }

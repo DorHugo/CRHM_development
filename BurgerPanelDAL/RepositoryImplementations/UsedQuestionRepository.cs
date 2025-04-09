@@ -19,10 +19,5 @@ public class UsedQuestionRepository : BaseRepository<UsedQuestion>, IUsedQuestio
         _context.SaveChanges();
     }
 
-    public void AddChosenOptionToUsedQuestion(Option option, UsedOption question)
-    {
-        question.Option = option;
-        _context.UsedOptions.Add(question);
-        _context.SaveChanges();
-    }
+    
 }

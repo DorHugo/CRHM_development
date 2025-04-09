@@ -10,4 +10,6 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
     public QuestionRepository(BurgerPanelDbContext context) : base(context)
     {
     }
+    
+    
 }

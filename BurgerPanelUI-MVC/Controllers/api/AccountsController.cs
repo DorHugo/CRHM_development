@@ -10,59 +10,41 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 [Route("api/[controller]")]
 public class AccountsController : Controller
 {
-    private readonly ICodeManager _codeManager;
-    private readonly IQuestionGroupManager _questionGroupManager;
     private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IQuestionManager _questionManager;
     private readonly UserManager _userManager;
 
-    public AccountsController(IRecruitmentManager recruitmentManager, IQuestionGroupManager questionGroupManager,
-        UserManager userManager, ICodeManager codeManager)
+
+    public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager, IQuestionManager questionManager)
     {
         _recruitmentManager = recruitmentManager;
-        _questionGroupManager = questionGroupManager;
         _userManager = userManager;
-        _codeManager = codeManager;
+        _questionManager = questionManager;
     }
 
     [HttpPost("LoginWithCode/{code}")]
-    public async Task<IActionResult> LoginWithCode(string code)
+    public async Task<IActionResult> LoginWithCodeAsync(string code)
     {
-        try
+        //TODO : EERSTE CHECK VOOR ALS ZE NIET AL ZIJN AANGEMELD
+        
+        var recruitment = _recruitmentManager.GetRecruitmentFromCode(code);
+
+        if (recruitment == null)
         {
-            var recruitment = _recruitmentManager.GetRecruitmentFromCode(code);
-            var codeResult = await _codeManager.GetCodeByCodeString(code);
-
-            if (codeResult is { SignedUp: true }) return Forbid();
-
-            if (recruitment.GetAwaiter().GetResult() == null)
-                return NotFound(new
-                {
-                    Type = "InvalidCode",
-                    Message = "Ongeldige toegangscode"
-                });
-
-            return Json(new
-            {
-                RedirectUrl = Url.Action("SignUpPanelLid", new { code })
-            });
+            return BadRequest("Invalid code");
         }
-        catch (Exception ex)
-        {
-            //IGNORE
-        }
+
 
         var redirectUrl = Url.Action("SignUpPanelLid", "Accounts", new { code = code }, Request.Scheme);
         return Ok(new { redirectUrl = redirectUrl });
     }
-
+    
     [HttpGet("SignUpPanelLid")]
-    public async Task<ViewResult> SignUpPanelLid(string code)
+    public ViewResult SignUpPanelLid(string code)
     {
         //TODO : ZORGEN DAT JE HET GESLACHT KAN MEEGEVEN VAN HUN QUESTION GROUP
 
-        var g = await _recruitmentManager.GetRecruitmentFromCode(code);
-        if (g == null) return View();
-
+        var g = _recruitmentManager.GetRecruitmentFromCode(code);
         var login = new LogInDto()
         {
             Code = code,
@@ -72,70 +54,58 @@ public class AccountsController : Controller
         };
         return View(login);
     }
-
+    
     [HttpGet("/LoginWithCode/")]
     public ViewResult LoginWithCode()
     {
         return View();
     }
-
+    
     [HttpGet("GetExtraQuestions/{recruitmentId}")]
-    public Task<IActionResult> GetExtraQuestions(string recruitmentId)
+    public async Task<IActionResult> GetExtraQuestions(string recruitmentId)
     {
         if (!Guid.TryParse(recruitmentId, out Guid guid))
         {
-            return Task.FromResult<IActionResult>(BadRequest());
+            return BadRequest();
         }
-
-        var extraQuestion = _questionGroupManager.GetExtraQuestionFromRecruitmentId(guid);
-
-        return Task.FromResult<IActionResult>(Ok(extraQuestion.Questions.Select(dq => new ExtraQuestionDto
+        var extraQuestions = _questionManager.GetExtraQuestionFromRecruitmentId(guid);
+        
+        return Ok(extraQuestions.Questions.Select(dq => new ExtraQuestionDto
         {
             Text = dq.QuestionText,
             Id = dq.QuestionId.ToString(),
-            Options = dq.Options.Select(o => new ExtraOptionsDto()
+            Options = dq.Options.Select(o => new ExtraOptionsDto
             {
                 Id = o.OptionId.ToString(),
                 Text = o.OptionText,
             }).ToList()
-        })));
+        }));
     }
 
-
+    
     [HttpPost("AanmakenUser")]
     public async Task<IActionResult> AanmakenUser(GegevensDto dto)
     {
-        if (!ModelState.IsValid)
+        if(!ModelState.IsValid)
             return BadRequest("Model is not valid");
 
         if (!dto.Meedoen) return Ok();
-
-        var code = await _codeManager.GetCodeByCodeString(dto.Code);
-        if (code == null) return BadRequest();
-
-        code.SignedUp = true;
-        await _codeManager.ChangeAsync(code);
-
+        
         DateOnly.TryParse(dto.Geboortedatum, out DateOnly date);
-        var result = await _userManager.CreateAsync(
-            new UserClass { Email = dto.Email, UserName = $"{dto.Voornaam}_{dto.Achternaam}", BirthDate = date },
-            $"{dto.Code}t&");
-        if (!result.Succeeded) return BadRequest(result.Errors);
+       await _userManager.CreateAsync(new UserClass() { Email = dto.Email, UserName = $"{dto.Voornaam} {dto.Achternaam}", BirthDate = date}, dto.Code);
+       Dictionary<string, string> answers = new Dictionary<string, string>();
+       dto.ExtraQuestionsAntwoorden.ForEach(answer => answers.Add(answer.QuestionId, answer.OptionId));
+       _recruitmentManager.AddAnswersTooExtraQuestion(await _userManager.FindByNameAsync($"{dto.Voornaam} {dto.Achternaam}") ?? throw new Exception("Something went wrong with saving the answers"), answers);
 
-        Dictionary<string, string> answers = new Dictionary<string, string>();
-        dto.ExtraQuestionsAntwoorden.ForEach(answer => answers.Add(answer.QuestionId, answer.OptionId));
-        _questionGroupManager.AddAnswersTooExtraQuestion(
-            await _userManager.FindByNameAsync($"{dto.Voornaam} {dto.Achternaam}") ??
-            throw new Exception("Something went wrong with saving the answers"), answers);
-
-        return Ok();
+       return Ok();
     }
 
     [HttpGet("qrcode/{QrCode}")]
     public async Task<IActionResult> GetQrcode(string QrCode)
     {
         var qrCode = _userManager.GenerateQrCode(QrCode);
-
+        
         return File(qrCode, "image/png");
     }
+    
 }

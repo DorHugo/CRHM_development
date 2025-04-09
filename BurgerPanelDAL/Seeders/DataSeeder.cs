@@ -2,6 +2,7 @@
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
 
 namespace BurgerPanelDAL.Seeders;
 
@@ -121,8 +122,18 @@ public class DataSeeder
         #region Organizations
 
         OrganizationClass organization = new OrganizationClass("TestOrganization");
+        var boss = new UserClass
+        {
+            UserName = "BigBoss",
+            Email = "BigBoss@gmail.com",
+            EmailConfirmed = true,
+        };
+
+        _context.Users.Add(boss);
+        organization.ContactPersoon = boss;
         _context.Organizations.Add(organization);
         _context.SaveChanges();
+
         
         #endregion
         

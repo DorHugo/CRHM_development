@@ -44,13 +44,13 @@ public class UserSeeder
 
         var panelLid = new UserClass
         {
-            UserName = "Jef",
-            Email = "jefTestMail123@gmail.com",
+            UserName = "Test@gmail.com",
+            Email = "Test@gmail.com",
             EmailConfirmed = true,
-            Roles = panelLidRole
+            Roles = panelLidRole,
         };
 
-        result = await _userManager.CreateAsync(panelLid, "Test_123");
+        result = await _userManager.CreateAsync(panelLid, "Test_123!");
         if (result.Succeeded)
         {
             result = await _userManager.AddToRoleAsync(panelLid,
