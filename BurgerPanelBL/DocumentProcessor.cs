@@ -28,11 +28,23 @@ public class DocumentProcessor
             case ".docx":
                 text = ReadWordDocument(fileContent);
                 break;
+            case ".txt":
+                text = ReadTextFile(fileContent);
+                break;
             default:
                 throw new NotSupportedException("Unsupported file format");
         }
 
         return await SummarizeContent(text);
+    }
+
+    private string ReadTextFile(byte[] fileContent)
+    {
+        using (var stream = new MemoryStream(fileContent))
+        using (var reader = new StreamReader(stream, true))
+        {
+            return reader.ReadToEnd();
+        }
     }
 
     private async Task<string> SummarizeContent(string text)
