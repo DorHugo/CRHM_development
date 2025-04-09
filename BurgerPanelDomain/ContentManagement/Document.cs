@@ -22,7 +22,7 @@ public class Document
     }
 
     [Key] [Required] public Guid DocumentId { get; set; }
-    public string FileType { get; set; }
+    public string? FileType { get; set; }
     public string Title { get; set; }
 
     [Required] public Guid PanelId { get; set; }

@@ -12,16 +12,15 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 [Route("api/[controller]")]
 public class OrganizationController : Controller
 {
-    private readonly ICodeManager _codeManager;
     private readonly IManager<Option> _optionManager;
     private readonly IOrganizationManager _organizationManager;
-    private readonly IPanelManager _panelManager;
     private readonly IManager<QuestionGroup> _questionGroupManager;
     private readonly IQuestionManager _questionManager;
-    private readonly IOrganizationManager _organizationManager;
     private readonly ICodeManager _codeManager;
     private readonly IPanelManager _panelManager;
     private readonly IFacilitationManager _facilitationManager;
+    private readonly IRecruitmentManager _recruitmentManager;
+    
     
 
     public OrganizationController(IRecruitmentManager recruitmentManager, IManager<Option> optionManager, IManager<QuestionGroup> questionGroupManager, IQuestionManager questionManager, ICodeManager codeManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager)
@@ -36,53 +35,8 @@ public class OrganizationController : Controller
         _facilitationManager = facilitationManager;
     }
 
-    [HttpPost("AddDocument/{panelId}")]
-    public async Task<IActionResult> AddDocument(Guid panelId, DocumentDto dto)
-    {
-        if (dto.PdfFile.Length == 0)
-            return BadRequest("PDF-bestand ontbreekt of is leeg.");
-
-        using var memoryStream = new MemoryStream();
-        await dto.PdfFile.CopyToAsync(memoryStream);
-
-        var fileType = string.Empty;
-
-        switch (dto.PdfFile.ContentType)
-        {
-            case "application/pdf":
-                fileType = ".pdf";
-                break;
-            case "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
-                fileType = ".docx";
-                break;
-            case "text/plain":
-                fileType = ".txt";
-                break;
-        }
-
-        var document = new Document
-        {
-            DocumentId = Guid.NewGuid(),
-            Title = dto.Title,
-            Data = memoryStream.ToArray(),
-            PanelId = panelId,
-            FileType = fileType,
-            CreatedAt = dto.CreatedAt,
-            Visibility = dto.Visibility,
-            Panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult()
-        };
-
-        _organizationManager.AddDocumentToPanel(document, document.Panel);
-        return CreatedAtAction(nameof(AddDocument), new { id = document.DocumentId }, document);
-    }
-
-    [HttpDelete("DeleteDocument/{id}")]
-    public async Task<IActionResult> DeleteDocument(Guid id)
-    {
-        _organizationManager.DeleteDocumentById(id);
-        return NoContent();
-    }
-
+    
+    
     #region QuestionGroupLogic
 
     //TODO : ALL DE IMPLEMTATIE VOOR HET INLADEN ENZO VAN VRAGEN
@@ -285,7 +239,7 @@ public class OrganizationController : Controller
         {
             DocumentId = Guid.NewGuid(),
             Title = dto.Title,
-            PdfData = memoryStream.ToArray(),
+            Data = memoryStream.ToArray(),
             PanelId = panelId,
             CreatedAt = dto.CreatedAt,
             Visibility = dto.Visibility,
