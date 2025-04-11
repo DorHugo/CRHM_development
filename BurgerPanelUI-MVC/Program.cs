@@ -3,6 +3,7 @@ using BurgerPanelBL;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelBL.ProvinciesInCijfersApi;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryImplementations;
@@ -73,6 +74,10 @@ builder.Services.AddScoped<IOrganizationManager, OrganizationManager>();
 builder.Services.AddScoped<IOrganizationRepository, OrganizationRepository>();
 builder.Services.AddScoped(typeof(IManager<Option>), typeof(BaseManager<Option, OptionRepository>));
 builder.Services.AddScoped(typeof(IManager<QuestionGroup>), typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
+builder.Services.AddScoped<HttpClient>();
+builder.Services.AddScoped<ProvincieInCijfersApiClient>();
+builder.Services.AddScoped<ProvincieInCijfersManager>();
+
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
