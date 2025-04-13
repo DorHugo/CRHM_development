@@ -43,9 +43,9 @@ public class OrganizationsController : Controller
     #region Rekruting
     
     [HttpGet("DefaultQuestion")]
-    public async Task<ActionResult<Question>> GetDefaultQuestion()
+    public ActionResult<QuestionDto> GetDefaultQuestion()
     {
-        var defaultQuestion = _recruitmentManager.GetDefaultQuestionGroups();
+        var defaultQuestion = _questionManager.GetDefaultQuestions();
         return Ok(defaultQuestion.Questions.Select(dq => new QuestionDto()
         {
             QuestionId = dq.QuestionId,
@@ -168,7 +168,11 @@ public class OrganizationsController : Controller
         }
         
         await _recruitmentManager.ChangeAsync(recruitment);
-
+        foreach (var questionGroup in _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid))
+        {
+            var question = _questionManager.GetUsedQuestionsOfQuestionGroup(questionGroup.QuestionGroupId);
+            var held = "ee";
+        }
         return Ok();
     }
     #endregion
@@ -210,7 +214,7 @@ public class OrganizationsController : Controller
     }
     
     [HttpPost("startFinalLoting/{recruitmentId}")]
-    public async Task<IActionResult> startFinalLoting(string recruitmentId)
+    public async Task<IActionResult> StartFinalLoting(string recruitmentId)
     {
         if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
         {
@@ -264,11 +268,11 @@ public class OrganizationsController : Controller
 
         
         var questiongroups = _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
-        var CurrentSizeOfrecruitmentSize = await _recruitmentManager.GetCurrentSizeOfRecruitment(recruitmentGuid);
+        var currentSizeOfrecruitmentSize = await _recruitmentManager.GetCurrentSizeOfRecruitment(recruitmentGuid);
         
         foreach (var codes in questiongroups)
         {
-            var amountForThatgroup = (CurrentSizeOfrecruitmentSize * (codes.Percentage / 100.0));
+            var amountForThatgroup = (currentSizeOfrecruitmentSize * (codes.Percentage / 100.0));
             var randomItems = codes.Codes.Where(c => c.Participating).OrderBy(x => Guid.NewGuid()).Take((int)amountForThatgroup).ToList();
 
             foreach (var code in randomItems)
@@ -278,8 +282,8 @@ public class OrganizationsController : Controller
                     "PanelLid");
                 if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
                 var panel = _recruitmentManager.GetPanelFromRecruitmentId(recruitmentGuid);
-                var PanelParticipant = new PanelParticipant(false,user,panel.Panel);
-                var panels = _panelManager.AddUserToPanel(PanelParticipant,panel.Panel);
+                var panelParticipant = new PanelParticipant(false,user,panel.Panel);
+                var panels = _panelManager.AddUserToPanel(panelParticipant,panel.Panel);
             }
         }
         return Ok();
@@ -316,5 +320,7 @@ public class OrganizationsController : Controller
         _organizationManager.DeleteDocumentById(id);
         return NoContent(); 
     }
+
+
     
 }

@@ -15,4 +15,6 @@ public interface IQuestionManager : IManager<Question>
 
     IEnumerable<Code> GetAllQuestionGroupsWithCodes(string codes);
     IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentGuid);
+    IEnumerable<UsedQuestion> GetUsedQuestionsOfQuestionGroup(Guid questionGroup);
+    QuestionGroup? GetDefaultQuestions();
 }

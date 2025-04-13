@@ -73,6 +73,14 @@
       "PackagePath": "staticwebassets\\dist\\Verslag.entry.js.map"
     },
     {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-DXdCWnwj.js",
+      "PackagePath": "staticwebassets\\dist\\assets\\bootstrap.esm-DXdCWnwj.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-DXdCWnwj.js.map",
+      "PackagePath": "staticwebassets\\dist\\assets\\bootstrap.esm-DXdCWnwj.js.map"
+    },
+    {
       "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",
       "PackagePath": "staticwebassets\\dist\\bootstrap-icons.woff"
     },

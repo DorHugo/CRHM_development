@@ -5,5 +5,6 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 
 public interface IQuestionRepository :  IRepository<Question>
 {
-    
+    IEnumerable<UsedQuestion> ReadUsedQuestionsOfQuestionGroup(Guid questionGroup);
+    QuestionGroup? ReadDefaultQuestions();
 }

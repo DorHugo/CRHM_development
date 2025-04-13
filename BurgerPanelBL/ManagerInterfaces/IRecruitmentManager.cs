@@ -8,8 +8,7 @@ public interface IRecruitmentManager : IManager<Recruitment>
 {
     public List<Code> GenerateCodes(int? amount, QuestionGroup questionGroup);
     public Recruitment? GetRecruitmentWithPanel(Guid userId);
-    public QuestionGroup GetDefaultQuestionGroups();
-    public void SendMailsTooSelectedParticipants(Recruitment recruitment);
+    public void SendMailsTooSelectedParticipants(Recruitment recruitment, string subject, string body);
     Recruitment GetRecruitment();
     Recruitment GetExtraQuestionFromRecruitmentId(Guid result);
     Recruitment GetPanelFromRecruitmentId(Guid recruitmentGuid);
@@ -17,4 +16,7 @@ public interface IRecruitmentManager : IManager<Recruitment>
     void AddAnswersTooExtraQuestion(UserClass user, Dictionary<string, string> answers);
     Task<Recruitment> GetRecruitmentFromCode(string code);
     Task<int> GetCurrentSizeOfRecruitment(Guid recruitmentGuid);
+    Recruitment? GetRecruitmentFromPanelId(Guid panelId);
+    Recruitment GetRecruitmentWithPanelAndParticipants(Guid recruitmentId);
 }
+

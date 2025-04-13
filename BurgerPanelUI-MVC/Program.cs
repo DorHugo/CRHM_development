@@ -113,7 +113,7 @@ using (var scope = app.Services.CreateScope())
         var userSeeder = new UserSeeder(userManager, roleManager);
         await userSeeder.SeedAsync();
         var dataSeeder = new DataSeeder(appDbContext);
-        dataSeeder.Seed();
+        await dataSeeder.Seed();
     }
 }
 

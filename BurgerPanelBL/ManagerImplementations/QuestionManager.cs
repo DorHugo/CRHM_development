@@ -55,4 +55,14 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuest
     {
         return _questionGroupRepository.ReadQuestionGroupsByRecruitmentId(recruitmentGuid) ;
     }
+
+    public IEnumerable<UsedQuestion> GetUsedQuestionsOfQuestionGroup(Guid questionGroup)
+    {
+        return Repository.ReadUsedQuestionsOfQuestionGroup(questionGroup);
+    }
+
+    public QuestionGroup? GetDefaultQuestions()
+    {
+        return Repository.ReadDefaultQuestions();
+    }
 }

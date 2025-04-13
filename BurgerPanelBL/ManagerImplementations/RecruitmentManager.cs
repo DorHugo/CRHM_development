@@ -45,19 +45,13 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
     {
         return Repository.ReadRecruitmentWithPanel(userId);
     }
-
-    public QuestionGroup GetDefaultQuestionGroups()
-    {
-        return Repository.ReadDefaultQuestionGroups();
-    }
-
-    public void SendMailsTooSelectedParticipants(Recruitment recruitment)
+    
+    public void SendMailsTooSelectedParticipants(Recruitment recruitment, string subject,string body)
     {
         foreach (var participant in recruitment.Panel.Participants)
             if (participant.User.Email != null)
                 _emailSender.SendEmailAsync(participant.User.Email,
-                    $"You have been selected too participate in the panel about {recruitment.Panel.Topic}!",
-                    "Congratulations, you will get more details in 1 - 2 weeks. If you are not available, please contact the organisator of this panel.");
+                    subject,body);
     }
 
     public Recruitment GetRecruitment()
@@ -109,6 +103,16 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
             totalCurrentSize+= questiongroup.Codes.Where(c => c.Participating).Count();
         }
         return Task.FromResult(totalCurrentSize);
+    }
+
+    public Recruitment? GetRecruitmentFromPanelId(Guid panelId)
+    {
+        return Repository.ReadRecruitmentFromPanelId(panelId);
+    }
+
+    public Recruitment GetRecruitmentWithPanelAndParticipants(Guid recruitmentId)
+    {
+        return Repository.ReadRecruitmentWithPanelAndParticipants(recruitmentId);
     }
 
     public Recruitment GetPanelFromRecruitmentId(Guid recruitmentGuid)

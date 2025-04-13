@@ -23,4 +23,9 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
           _context.SaveChanges();
           
     }
+
+    public IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId)
+    {
+        return _context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToList();
+    }
 }

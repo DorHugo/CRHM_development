@@ -1,4 +1,5 @@
 ﻿const finalLotingButton = document.getElementById("FinalLoting") as HTMLButtonElement;
+let recruitmentId = document.getElementById("recruitmentId") as HTMLInputElement;
 
 interface Groupies {
     name: string,
@@ -17,7 +18,6 @@ declare var Chart: any;
 
 
 async function main() {
-    let recruitmentId = document.getElementById("recruitmentId") as HTMLInputElement;
     const Groep = await fetch(`/api/Organizations/GetQuestionGroups/${recruitmentId.value}`);
     if (!Groep.ok) {
         throw new Error(`HTTP error! status: ${Groep.status}`);
@@ -122,7 +122,7 @@ finalLotingButton.addEventListener("click", async () => {
             })
         })
     }
-    
+    window.location.href = (`../Mails/${recruitmentId.value}`)
 })
 
 

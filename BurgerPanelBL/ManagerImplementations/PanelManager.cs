@@ -24,5 +24,10 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
          Repository.UpdateAsync(panelPanel);
          return panelPanel;
     }
+
+    public IEnumerable<PanelClass> GetPanelsFromOrganizationId(Guid organizationId)
+    {
+        return Repository.ReadPanelsFromOrganizationId(organizationId);
+    }
 }
 

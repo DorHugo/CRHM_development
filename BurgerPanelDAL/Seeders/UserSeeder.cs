@@ -64,7 +64,6 @@ public class UserSeeder
             throw new Exception(result.Errors.First().Description);
         }
         
-
         #endregion
     }
 }

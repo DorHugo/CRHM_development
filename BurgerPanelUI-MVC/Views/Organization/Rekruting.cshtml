@@ -1,5 +1,4 @@
-﻿@using Microsoft.EntityFrameworkCore
-@model BurgerPanelDomain.Recruitment.Recruitment;
+﻿@model BurgerPanelDomain.Recruitment.Recruitment;
 @{
     ViewBag.Title = "title";
     Layout = "_Layout";
@@ -52,6 +51,20 @@
 <button id="newQuestionBtn" class="btn btn-info btn-md mt-3">nieuwe vraag toevoegen</button>
 </section>
 <button id="SubmitRecruitment" class="btn btn-info btn-md mt-3">Submit Recruitment</button>
+
+<div class="modal fade" id="loadingModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-4">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5>Codes are being created...</h5>
+                <p>Please wait while we generate all access codes.</p>
+            </div>
+        </div>
+    </div>
+</div>
 
 <input type="hidden" id="recruitmentId" value="@Model.RecruitmentId" />
 

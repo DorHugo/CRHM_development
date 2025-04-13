@@ -18,16 +18,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
             .Include(q => q.DefaultQuestions)
             .Where(a => a.RecruitmentId == userId).FirstOrDefault();
     }
-
-    public QuestionGroup ReadDefaultQuestionGroups()
-    {
-        return _context.Recruitments.Include(r => r.DefaultQuestions).ThenInclude(qg => qg.Questions)
-            .ThenInclude(q => q.Options)
-            .First()
-            .DefaultQuestions
-            .Where(a => !(a.isLotingGroup) && !(a.isExtraQuestions))
-            .FirstOrDefault();
-    }
+    
 
     public Recruitment ReadRecruitment()
     {
@@ -68,6 +59,22 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
             .Where(qg => qg.RecruitmentId == recruitmentId)
             .Where(q => q.isLotingGroup)
             .ToList();
+    }
+
+    public Recruitment? ReadRecruitmentFromPanelId(Guid panelId)
+    {
+        return _context.Recruitments.Include(r => r.DefaultQuestions)
+            .ThenInclude(c => c.Codes)
+            .SingleOrDefault(p => p.Panel.PanelId == panelId);
+    }
+
+    public Recruitment? ReadRecruitmentWithPanelAndParticipants(Guid recruitmentId)
+    {
+        return _context.Recruitments
+            .Include(p => p.Panel)
+            .ThenInclude(q => q.Participants)
+            .ThenInclude(u => u.User)
+            .SingleOrDefault(a => a.RecruitmentId == recruitmentId);
     }
 
     public Recruitment ReadPanelFromRecruitmentId(Guid recruitmentGuid)

@@ -1,4 +1,6 @@
-﻿const SubmitRecruitment = document.getElementById("SubmitRecruitment") as HTMLButtonElement;
+﻿import {Modal} from "bootstrap";
+
+const SubmitRecruitment = document.getElementById("SubmitRecruitment") as HTMLButtonElement;
 const recruitmentId = document.getElementById("recruitmentId") as HTMLInputElement;
 
 interface option {
@@ -94,6 +96,10 @@ async function addQuestion() {
 
 
 SubmitRecruitment.addEventListener("click", async () => {
+    let loadingScreen = document.getElementById("loadingModal") as HTMLElement;
+    const loadingModal = new Modal(loadingScreen);
+    loadingModal.show(); 
+    
     if(questionIdCounter!=0){
     const responseExtraQuestion = await fetch(`/api/Organizations/AddExtraQuestions/${recruitmentId.value}`, {
         method: 'POST',
@@ -123,5 +129,6 @@ SubmitRecruitment.addEventListener("click", async () => {
         },
         body: JSON.stringify(body)
     });
-    window.location.href = (`../Organization/Codes`)
+    
+    window.location.href = (`../Codes`)
 });
