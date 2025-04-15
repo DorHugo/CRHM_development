@@ -1,162 +1,300 @@
-﻿using System.Text.Json;
+﻿using System.Text;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.Extensions.Caching.Distributed;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using Newtonsoft.Json.Linq;
 
 namespace BurgerPanelBL.ProvinciesInCijfersApi;
 
-public class ProvincieInCijfersApiClient
+public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
 {
-    private readonly string _baseUrl = "https://provincies.incijfers.be/jiveservices/odata/";
+    private const string BaseUrlPath = "https://provincies.incijfers.be/jiveservices/odata/";
     private readonly HttpClient _client;
     private readonly ILogger<ProvincieInCijfersApiClient> _logger;
-    private ODataResponse<GemeentesValueItem>? _gemeentesCached;
+    private readonly IDistributedCache _cache;
+    private readonly TimeSpan _cacheExpirationTimeAbsolute = TimeSpan.FromMinutes(45);
 
-    public ProvincieInCijfersApiClient(HttpClient client, IConfiguration configuration,
-        ILogger<ProvincieInCijfersApiClient> logger)
+    private static readonly JsonSerializerOptions JsonOptions = new()
     {
-        _client = client;
-        _logger = logger;
-        var apiKey = configuration["ApiKeyProvinciesInCijfers"] ?? string.Empty;
+        PropertyNameCaseInsensitive = true
+    };
+
+    private const string GemeentesCacheKey = "Gemeentes";
+    private const string MostRecentPeriod = "mrp";
+
+    public ProvincieInCijfersApiClient(
+        HttpClient client,
+        IConfiguration configuration,
+        ILogger<ProvincieInCijfersApiClient> logger,
+        IDistributedCache cache)
+    {
+        _client = client ?? throw new ArgumentNullException(nameof(client));
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _cache = cache ?? throw new ArgumentNullException(nameof(cache));
+
+        var apiKey = configuration["ApiKeyProvinciesInCijfers"]
+                     ?? throw new InvalidOperationException(
+                         "API key voor Provincies In Cijfers is niet geconfigureerd");
+
         client.DefaultRequestHeaders.Add("apikey", apiKey);
     }
 
-    internal async Task<int> GetAmountOfResidentsInGemeente(string gemeenteCode)
-    {
-        string url =  $"{_baseUrl}Variables('v1111a_tot_bevolking')/GeoLevels('gemeente')/PeriodLevels('year')/Periods('mrp')/Values?$filter=ExternalCode eq '{gemeenteCode}'";
+    #region Distributed Cache Helpers
 
+    private async Task<T?> GetFromCacheAsync<T>(string key, CancellationToken cancellationToken)
+    {
         try
         {
-            HttpResponseMessage response = await _client.GetAsync(url);
-            response.EnsureSuccessStatusCode();
-            var content = await response.Content.ReadAsStringAsync();
-            
-            JObject result = JObject.Parse(content);
-            int pop = 0;
-            
-            if (result["value"] is JArray popJson && popJson.Count > 0)
-            {
-                string valueString = popJson[0]["ValueString"]?.ToString();
-                int.TryParse(valueString, out pop);
-            }
-            else
-            {
-                Console.WriteLine("No male data found for this municipality.");
-            }
-            return pop;
+            var cachedData = await _cache.GetAsync(key, cancellationToken);
+            if (cachedData == null) return default;
+
+            return JsonSerializer.Deserialize<T>(Encoding.UTF8.GetString(cachedData));
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, ex.Message);
+            _logger.LogError(ex, "Fout bij ophalen van cache item met key {Key}", key);
+            return default;
         }
-        return 0;
     }
-    
-    internal async Task<int[]> GetAmountOfMenAndWomenInGemeente(string gemeenteCode)
+
+    private async Task SetCacheAsync<T>(string key, T value, CancellationToken cancellationToken)
     {
-        string period = "mrp";
-        string urlMales =
-            $"{_baseUrl}CubeVariables('kubus1112_bevolking')/DimItems('nationaliteit_3_landengroepen_1,geslacht_m')/GeoLevels('gemeente')/PeriodLevels('year')/Periods('{period}')/Values?$filter=ExternalCode eq '{gemeenteCode}'";
-        string urlFemales =
-            $"{_baseUrl}CubeVariables('kubus1112_bevolking')/DimItems('nationaliteit_3_landengroepen_1,geslacht_v')/GeoLevels('gemeente')/PeriodLevels('year')/Periods('{period}')/Values?$filter=ExternalCode eq '{gemeenteCode}'";
         try
         {
-            HttpResponseMessage responseMales = await _client.GetAsync(urlMales);
-            string jsonMales = await responseMales.Content.ReadAsStringAsync();
-
-            HttpResponseMessage responseFemales = await _client.GetAsync(urlFemales);
-            string jsonFemales = await responseFemales.Content.ReadAsStringAsync();
-
-            JObject resultMales = JObject.Parse(jsonMales);
-            JObject resultFemales = JObject.Parse(jsonFemales);
-
-            int countMales = 0, countFemales = 0;
-
-            if (resultMales["value"] is JArray maleItems && maleItems.Count > 0)
+            var serializedData = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(value));
+            var options = new DistributedCacheEntryOptions
             {
-                string valueString = maleItems[0]["ValueString"]?.ToString();
-                int.TryParse(valueString, out countMales);
-            }
-            else
-            {
-                Console.WriteLine("No male data found for this municipality.");
-            }
+                SlidingExpiration = TimeSpan.FromMinutes(15),
+                AbsoluteExpirationRelativeToNow = _cacheExpirationTimeAbsolute
+            };
 
-            if (resultFemales["value"] is JArray femaleItems && femaleItems.Count > 0)
-            {
-                string valueString = femaleItems[0]["ValueString"]?.ToString();
-                int.TryParse(valueString, out countFemales);
-            }
-            else
-            {
-                Console.WriteLine("No female data found for this municipality.");
-            }
-
-            return [countMales, countFemales];
+            await _cache.SetAsync(key, serializedData, options, cancellationToken);
         }
         catch (Exception ex)
         {
-            Console.WriteLine("An error occurred during the API call:");
-            Console.WriteLine(ex.Message);
+            _logger.LogError(ex, "Fout bij opslaan van cache item met key {Key}", key);
         }
-
-        return [];
     }
 
-    internal async Task<List<GemeentesValueItem>> GetGemeentes(CancellationToken cancellationToken = default, bool useCache = true)
+    #endregion
+
+    /// <summary>
+    /// Haalt het aantal inwoners met niet-Europese nationaliteit op
+    /// </summary>
+    public Task<int> GetNietEuropeseNationaliteitAsync(string gemeenteCode,
+        CancellationToken cancellationToken = default)
     {
-        if (useCache && _gemeentesCached != null && _gemeentesCached.Value.Any())
+        return GetSingleValueAsync("v1118a_neu_nat", "gemeente", "year", MostRecentPeriod, gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Haalt het aantal inwoners met Europese nationaliteit op
+    /// </summary>
+    public Task<int> GetEuropeseNationaliteitAsync(string gemeenteCode, CancellationToken cancellationToken = default)
+    {
+        return GetSingleValueAsync("v1118a_eu_nat", "gemeente", "year", MostRecentPeriod, gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Haalt het aantal inwoners met niet-Belgische nationaliteit op
+    /// </summary>
+    public Task<int> GetNietBelgischeNationaliteitAsync(string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        return GetSingleValueAsync("v1118a_niet_belg_nat", "gemeente", "year", MostRecentPeriod, gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Haalt het aantal inwoners met Belgische nationaliteit op
+    /// </summary>
+    public Task<int> GetBelgischeNationaliteitAsync(string gemeenteCode, CancellationToken cancellationToken = default)
+    {
+        return GetSingleValueAsync("v1118a_bel_nat", "gemeente", "year", MostRecentPeriod, gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Haalt het totaal aantal inwoners in een gemeente op
+    /// </summary>
+    public Task<int> GetAmountOfResidentsInGemeente(string gemeenteCode, CancellationToken cancellationToken = default)
+    {
+        return GetSingleValueAsync("v1111a_tot_bevolking", "gemeente", "year", MostRecentPeriod, gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Haalt het aantal mannen en vrouwen in een gemeente op
+    /// </summary>
+    public async Task<int[]> GetAmountOfMenAndWomenInGemeente(string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        string cacheKey = $"MenAndWomen_{gemeenteCode}";
+
+        var cachedResult = await GetFromCacheAsync<int[]>(cacheKey, cancellationToken);
+        if (cachedResult != null)
         {
-            return _gemeentesCached.Value;
+            return cachedResult;
         }
-        
-        string url = $"{_baseUrl}/GeoLevels('gemeente')/GeoItems";
+
+        try
+        {
+            string urlMales =
+                $"{BaseUrlPath}CubeVariables('kubus1112_bevolking')/DimItems('nationaliteit_3_landengroepen_1,geslacht_m')/GeoLevels('gemeente')/PeriodLevels('year')/Periods('{MostRecentPeriod}')/Values?$filter=ExternalCode eq '{gemeenteCode}'";
+            string urlFemales =
+                $"{BaseUrlPath}CubeVariables('kubus1112_bevolking')/DimItems('nationaliteit_3_landengroepen_1,geslacht_v')/GeoLevels('gemeente')/PeriodLevels('year')/Periods('{MostRecentPeriod}')/Values?$filter=ExternalCode eq '{gemeenteCode}'";
+
+            var malesTask = GetValueFromApiAsync(urlMales, cancellationToken);
+            var femalesTask = GetValueFromApiAsync(urlFemales, cancellationToken);
+
+            await Task.WhenAll(malesTask, femalesTask);
+
+            int countMales = malesTask.Result;
+            int countFemales = femalesTask.Result;
+
+            var result = new[] { countMales, countFemales };
+
+            await SetCacheAsync(cacheKey, result, cancellationToken);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Fout bij ophalen van aantal mannen en vrouwen voor gemeente {GemeenteCode}",
+                gemeenteCode);
+            return new[] { 0, 0 };
+        }
+    }
+
+    /// <summary>
+    /// Haalt de lijst van gemeentes op
+    /// </summary>
+    public async Task<List<GemeentesValueItem>> GetGemeentes(CancellationToken cancellationToken = default,
+        bool useCache = true)
+    {
+        if (useCache)
+        {
+            var cachedGemeentes =
+                await GetFromCacheAsync<List<GemeentesValueItem>>(GemeentesCacheKey, cancellationToken);
+            if (cachedGemeentes != null)
+            {
+                return cachedGemeentes;
+            }
+        }
+
+        string url = $"{BaseUrlPath}GeoLevels('gemeente')/GeoItems";
 
         try
         {
             using var response = await _client.GetAsync(url, cancellationToken).ConfigureAwait(false);
+            response.EnsureSuccessStatusCode();
 
-            if (!response.IsSuccessStatusCode)
-            {
-                _logger.LogWarning("Failed to retrieve gemeentes. Status code: {StatusCode}", response.StatusCode);
-                return new List<GemeentesValueItem>();
-            }
-
-            var options = s_jsonOptions;
-
-            await using var contentStream = await response.Content
-                .ReadAsStreamAsync(cancellationToken)
-                .ConfigureAwait(false);
+            await using var contentStream =
+                await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
 
             var gemeentesResponse = await JsonSerializer
-                .DeserializeAsync<ODataResponse<GemeentesValueItem>>(contentStream, options, cancellationToken)
+                .DeserializeAsync<ODataResponse<GemeentesValueItem>>(contentStream, JsonOptions, cancellationToken)
                 .ConfigureAwait(false);
-            
-            _gemeentesCached = gemeentesResponse;
 
-            return gemeentesResponse?.Value ?? throw new Exception("Failed to deserialize gemeentes data");
+            var result = gemeentesResponse?.Value ?? new List<GemeentesValueItem>();
+
+            if (result.Count > 0)
+            {
+                await SetCacheAsync(GemeentesCacheKey, result, cancellationToken);
+            }
+
+            return result;
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (OperationCanceledException)
         {
-            _logger.LogError(ex, "Error retrieving gemeentes data from {Url}", url);
+            throw;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Fout bij ophalen van gemeentes data van {Url}", url);
             return new List<GemeentesValueItem>();
         }
     }
 
-    private static readonly JsonSerializerOptions s_jsonOptions = new()
+    /// <summary>
+    /// Generieke methode voor het ophalen van een enkele waarde uit de API
+    /// </summary>
+    private async Task<int> GetSingleValueAsync(
+        string variable,
+        string geoLevel,
+        string periodLevel,
+        string period,
+        string externalCode,
+        CancellationToken cancellationToken)
     {
-        PropertyNameCaseInsensitive = false
-    };
+        string cacheKey = $"{variable}_{externalCode}_{period}";
+
+        var cachedValue = await GetFromCacheAsync<int>(cacheKey, cancellationToken);
+        if (cachedValue != default)
+        {
+            return cachedValue;
+        }
+
+        string url =
+            $"{BaseUrlPath}Variables('{variable}')/GeoLevels('{geoLevel}')/PeriodLevels('{periodLevel}')/Periods('{period}')/Values?$filter=ExternalCode eq '{externalCode}'";
+
+        try
+        {
+            int value = await GetValueFromApiAsync(url, cancellationToken);
+            await SetCacheAsync(cacheKey, value, cancellationToken);
+            return value;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Fout bij ophalen van {Variable} voor {GeoLevel} {ExternalCode}",
+                variable, geoLevel, externalCode);
+            return -1;
+        }
+    }
+
+    /// <summary>
+    /// Haalt een waarde op uit de API
+    /// </summary>
+    private async Task<int> GetValueFromApiAsync(string url, CancellationToken cancellationToken)
+    {
+        var response = await _client.GetAsync(url, cancellationToken);
+        response.EnsureSuccessStatusCode();
+
+        var jsonContent = await response.Content.ReadAsStringAsync(cancellationToken);
+
+        using var doc = JsonDocument.Parse(jsonContent);
+        var valueArray = doc.RootElement.GetProperty("value");
+
+        if (valueArray.GetArrayLength() > 0)
+        {
+            var valueString = valueArray[0].GetProperty("ValueString").GetString();
+            if (int.TryParse(valueString, out int result))
+            {
+                return result;
+            }
+        }
+
+        throw new InvalidOperationException($"Geen geldige data gevonden voor URL: {url}");
+    }
 }
 
+/// <summary>
+/// Generieke klasse voor OData-responses
+/// </summary>
 internal class ODataResponse<TEntity>
 {
     [JsonPropertyName("@odata.context")] public string ODataContext { get; set; }
 
-    [JsonPropertyName("value")] public List<TEntity> Value { get; set; }
+    [JsonPropertyName("value")] public List<TEntity> Value { get; set; } = new();
 }
 
+/// <summary>
+/// Model voor demografische data-items
+/// </summary>
 internal class DemografischeDataValueItem
 {
     [JsonPropertyName("@odata.type")] public string ODataType { get; set; }
@@ -176,7 +314,10 @@ internal class DemografischeDataValueItem
     [JsonPropertyName("CubeMemberValue")] public string CubeMemberValue { get; set; }
 }
 
-internal class GemeentesValueItem
+/// <summary>
+/// Model voor gemeente-items
+/// </summary>
+public class GemeentesValueItem
 {
     [JsonPropertyName("@odata.type")] public string ODataType { get; set; }
 

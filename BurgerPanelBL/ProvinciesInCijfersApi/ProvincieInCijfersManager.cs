@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Caching.Distributed;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
 namespace BurgerPanelBL.ProvinciesInCijfersApi;
@@ -7,9 +9,9 @@ public class ProvincieInCijfersManager
 {
     private readonly ProvincieInCijfersApiClient _apiClient;
 
-    public ProvincieInCijfersManager(HttpClient client, IConfiguration configuration, ILogger<ProvincieInCijfersApiClient> logger)
+    public ProvincieInCijfersManager(HttpClient client, IConfiguration configuration, ILogger<ProvincieInCijfersApiClient> logger, IDistributedCache memoryCache)
     {
-        _apiClient = new ProvincieInCijfersApiClient(client, configuration, logger);
+        _apiClient = new ProvincieInCijfersApiClient(client, configuration, logger, memoryCache);
     }
 
     public async Task<string> GetGemeenteCode(string gemeenteNaam)
@@ -23,6 +25,11 @@ public class ProvincieInCijfersManager
         }
 
         return gemeente != null ? gemeente.ExternalCode : String.Empty;
+    }
+
+    public Task<int> GetAmountOfPeopleWithBelgianNationalityInGemeente(string gemeentcode)
+    {
+        return _apiClient.GetBelgischeNationaliteitAsync(gemeentcode);
     }
 
     public Task<int> GetAmountOfResidentsOfGemeente(string gemeenteCode)
