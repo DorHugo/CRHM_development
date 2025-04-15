@@ -26,6 +26,7 @@ public class HomeController : Controller
     {
         string code = _provincieInCijfersManager.GetGemeenteCode("Antwerpen").GetAwaiter().GetResult();
         int percentage = _provincieInCijfersManager.GetPercentageMalePopFromGemeente(code).GetAwaiter().GetResult();
+        int pop = _provincieInCijfersManager.GetAmountOfResidentsOfGemeente(code).GetAwaiter().GetResult();
         return View();
     }
 

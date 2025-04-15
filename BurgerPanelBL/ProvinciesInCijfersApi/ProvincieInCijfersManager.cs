@@ -25,6 +25,11 @@ public class ProvincieInCijfersManager
         return gemeente != null ? gemeente.ExternalCode : String.Empty;
     }
 
+    public Task<int> GetAmountOfResidentsOfGemeente(string gemeenteCode)
+    {
+        return _apiClient.GetAmountOfResidentsInGemeente(gemeenteCode);
+    }
+
     public async Task<int> GetPercentageMalePopFromGemeente(string gemeenteCode)
     {
         var resultsInNumbers = await _apiClient.GetAmountOfMenAndWomenInGemeente(gemeenteCode);

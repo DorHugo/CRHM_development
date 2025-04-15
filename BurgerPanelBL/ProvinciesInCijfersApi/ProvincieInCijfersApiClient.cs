@@ -22,6 +22,37 @@ public class ProvincieInCijfersApiClient
         client.DefaultRequestHeaders.Add("apikey", apiKey);
     }
 
+    internal async Task<int> GetAmountOfResidentsInGemeente(string gemeenteCode)
+    {
+        string url =  $"{_baseUrl}Variables('v1111a_tot_bevolking')/GeoLevels('gemeente')/PeriodLevels('year')/Periods('mrp')/Values?$filter=ExternalCode eq '{gemeenteCode}'";
+
+        try
+        {
+            HttpResponseMessage response = await _client.GetAsync(url);
+            response.EnsureSuccessStatusCode();
+            var content = await response.Content.ReadAsStringAsync();
+            
+            JObject result = JObject.Parse(content);
+            int pop = 0;
+            
+            if (result["value"] is JArray popJson && popJson.Count > 0)
+            {
+                string valueString = popJson[0]["ValueString"]?.ToString();
+                int.TryParse(valueString, out pop);
+            }
+            else
+            {
+                Console.WriteLine("No male data found for this municipality.");
+            }
+            return pop;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, ex.Message);
+        }
+        return 0;
+    }
+    
     internal async Task<int[]> GetAmountOfMenAndWomenInGemeente(string gemeenteCode)
     {
         string period = "mrp";
