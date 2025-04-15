@@ -16,7 +16,18 @@ public class ProvincieInCijfersManager
     {
         List<GemeentesValueItem> gemeentes = await _apiClient.GetGemeentes();
         var gemeente = gemeentes.Find(item => item.Name == gemeenteNaam);
+        if (gemeente == null)
+        {
+            gemeentes = await _apiClient.GetGemeentes(cancellationToken: CancellationToken.None,false);
+            gemeente = gemeentes.Find(item => item.Name == gemeenteNaam);
+        }
 
         return gemeente != null ? gemeente.ExternalCode : String.Empty;
+    }
+
+    public async Task<int> GetPercentageMalePopFromGemeente(string gemeenteCode)
+    {
+        var resultsInNumbers = await _apiClient.GetAmountOfMenAndWomenInGemeente(gemeenteCode);
+        return (int)(resultsInNumbers[0] / ((double)resultsInNumbers[1] + resultsInNumbers[0]) * 100);
     }
 }

@@ -25,6 +25,7 @@ public class HomeController : Controller
     public IActionResult Privacy()
     {
         string code = _provincieInCijfersManager.GetGemeenteCode("Antwerpen").GetAwaiter().GetResult();
+        int percentage = _provincieInCijfersManager.GetPercentageMalePopFromGemeente(code).GetAwaiter().GetResult();
         return View();
     }
 

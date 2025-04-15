@@ -11,6 +11,7 @@ public class ProvincieInCijfersApiClient
     private readonly string _baseUrl = "https://provincies.incijfers.be/jiveservices/odata/";
     private readonly HttpClient _client;
     private readonly ILogger<ProvincieInCijfersApiClient> _logger;
+    private ODataResponse<GemeentesValueItem>? _gemeentesCached;
 
     public ProvincieInCijfersApiClient(HttpClient client, IConfiguration configuration,
         ILogger<ProvincieInCijfersApiClient> logger)
@@ -72,8 +73,13 @@ public class ProvincieInCijfersApiClient
         return [];
     }
 
-    internal async Task<List<GemeentesValueItem>> GetGemeentes(CancellationToken cancellationToken = default)
+    internal async Task<List<GemeentesValueItem>> GetGemeentes(CancellationToken cancellationToken = default, bool useCache = true)
     {
+        if (useCache && _gemeentesCached != null && _gemeentesCached.Value.Any())
+        {
+            return _gemeentesCached.Value;
+        }
+        
         string url = $"{_baseUrl}/GeoLevels('gemeente')/GeoItems";
 
         try
@@ -95,6 +101,8 @@ public class ProvincieInCijfersApiClient
             var gemeentesResponse = await JsonSerializer
                 .DeserializeAsync<ODataResponse<GemeentesValueItem>>(contentStream, options, cancellationToken)
                 .ConfigureAwait(false);
+            
+            _gemeentesCached = gemeentesResponse;
 
             return gemeentesResponse?.Value ?? throw new Exception("Failed to deserialize gemeentes data");
         }
