@@ -15,7 +15,7 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
 
     public IEnumerable<UsedQuestion> ReadUsedQuestionsOfQuestionGroup(Guid questionGroup)
     {
-        return _context.UsedQuestions.Where(q => q.QuestionGroupId == questionGroup).ToList();
+        return _context.UsedQuestions.Where(q => q.QuestionGroup.QuestionGroupId == questionGroup).ToList();
     }
 
     public QuestionGroup? ReadDefaultQuestions()
@@ -39,5 +39,13 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
     public IEnumerable<Option> ReadOptionsByQuestionId(Guid questionQuestionId)
     {
         return _context.Options.Where(o => o.QuestionId == questionQuestionId);
+    }
+
+    public Task CreateNewUsedQuestion(UsedQuestion newUsedQuestion)
+    {
+        _context.UsedQuestions.Add(newUsedQuestion);
+        _context.SaveChanges();
+        _context.ChangeTracker.Clear();
+        return Task.CompletedTask;
     }
 }

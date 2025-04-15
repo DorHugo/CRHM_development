@@ -9,4 +9,5 @@ public interface IQuestionRepository :  IRepository<Question>
     QuestionGroup? ReadDefaultQuestions();
     Recruitment ReadRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId);
     IEnumerable<Option> ReadOptionsByQuestionId(Guid questionQuestionId);
+    Task CreateNewUsedQuestion(UsedQuestion newUsedQuestion);
 }

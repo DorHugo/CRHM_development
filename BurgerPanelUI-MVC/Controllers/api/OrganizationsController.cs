@@ -55,8 +55,24 @@ public class OrganizationsController : Controller
             RecruitmentId = dto.RecruitmentId,
             isExtraQuestions = false
         };
-
+        
         await _questionGroupManager.AddAsync(newQuestionGroup);
+
+        foreach (var questionOption in dto.DefaultQuestions)
+        {
+            var option = await _optionManager.GetByIdAsync((Guid)questionOption.OptionIds.First().OptionIds);
+            var question = await _questionManager.GetByIdAsync((Guid)questionOption.QuestionId);
+            var questionGroup = await _questionGroupManager.GetByIdAsync(newQuestionGroup.QuestionGroupId);
+            
+            var newUsedQuestion = new UsedQuestion()
+            {
+                Option = option,
+                Question = question,
+                QuestionGroup = questionGroup,
+            };
+            await _questionManager.AddNewUsedQuestion(newUsedQuestion);
+        }
+
         return Ok();
     }
 

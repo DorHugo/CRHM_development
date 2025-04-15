@@ -73,6 +73,7 @@ builder.Services.AddScoped<IOrganizationManager, OrganizationManager>();
 builder.Services.AddScoped<IOrganizationRepository, OrganizationRepository>();
 builder.Services.AddScoped(typeof(IManager<Option>), typeof(BaseManager<Option, OptionRepository>));
 builder.Services.AddScoped(typeof(IManager<QuestionGroup>), typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
+    
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {

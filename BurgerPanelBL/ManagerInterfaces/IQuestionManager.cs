@@ -8,7 +8,6 @@ namespace BurgerPanelBL.ManagerInterfaces;
 public interface IQuestionManager : IManager<Question>
 {
     void AddQuestionGroupToUsedQuestion(UsedQuestion question, QuestionGroup questionGroup);
-    void AddChosenOptionToUsedOption(Option option, UsedOption question);
     IEnumerable<QuestionGroup> GetAllQuestionGroupsWithQuestionAndOptions(string recruitmentGuid);
     string? GetOptionTextById(Guid optionId);
     QuestionGroup GetExtraQuestionFromRecruitmentId(Guid result);
@@ -19,4 +18,5 @@ public interface IQuestionManager : IManager<Question>
     QuestionGroup? GetDefaultQuestions();
     Recruitment GetRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId);
     IEnumerable<Option> GetOptionsByQuestionId(Guid questionQuestionId);
+    Task AddNewUsedQuestion(UsedQuestion newUsedQuestion);
 }

@@ -25,11 +25,7 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuest
     {
         _usedQuestionRepository?.AddQuestionGroupToUsedQuestion(question, questionGroup);
     } 
-
-    public void AddChosenOptionToUsedOption(Option option, UsedOption question)
-    {
-        _optionRepository?.AddChosenOptionToUsedOption(option, question);
-    }
+    
     
     public string? GetOptionTextById(Guid optionId)
     {
@@ -74,5 +70,10 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuest
     public IEnumerable<Option> GetOptionsByQuestionId(Guid questionQuestionId)
     {
         return Repository.ReadOptionsByQuestionId(questionQuestionId);
+    }
+
+    public Task AddNewUsedQuestion(UsedQuestion newUsedQuestion)
+    {
+        return Repository.CreateNewUsedQuestion(newUsedQuestion);
     }
 }
