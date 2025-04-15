@@ -132,7 +132,8 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
         builder.Entity<Question>()
             .HasOne(q => q.QuestionGroup)
             .WithMany(qg => qg.Questions)
-            .HasForeignKey(q => q.QuestionGroupId);
+            .HasForeignKey(q => q.QuestionGroupId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         builder.Entity<Option>()
             .HasOne(q => q.Question)

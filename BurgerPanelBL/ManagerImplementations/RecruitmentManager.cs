@@ -114,6 +114,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
     {
         return Repository.ReadRecruitmentWithPanelAndParticipants(recruitmentId);
     }
+    
 
     public Recruitment GetPanelFromRecruitmentId(Guid recruitmentGuid)
     {

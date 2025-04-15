@@ -29,4 +29,15 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
             )
             .FirstOrDefault(q => !(q.isLotingGroup) && !(q.isExtraQuestions));
     }
+
+    public Recruitment ReadRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId)
+    {
+        return _context.Recruitments.Include(q => q.ExtraQuestions)
+            .SingleOrDefault(r => r.RecruitmentId == dtoRecruitmentId);
+    }
+
+    public IEnumerable<Option> ReadOptionsByQuestionId(Guid questionQuestionId)
+    {
+        return _context.Options.Where(o => o.QuestionId == questionQuestionId);
+    }
 }

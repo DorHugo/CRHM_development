@@ -7,4 +7,6 @@ public interface IQuestionRepository :  IRepository<Question>
 {
     IEnumerable<UsedQuestion> ReadUsedQuestionsOfQuestionGroup(Guid questionGroup);
     QuestionGroup? ReadDefaultQuestions();
+    Recruitment ReadRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId);
+    IEnumerable<Option> ReadOptionsByQuestionId(Guid questionQuestionId);
 }

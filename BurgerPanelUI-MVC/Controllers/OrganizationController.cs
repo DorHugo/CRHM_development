@@ -18,14 +18,16 @@ public class OrganizationController : Controller
     private readonly IPanelManager _panelManager;
     private readonly IFacilitationManager _facilitationManager;
     private readonly UserManager _userManger;
+    private readonly IQuestionManager _questionManager;
 
-    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger)
+    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager)
     {
         _recruitmentManager = recruitmentManager;
         _organizationManager = organizationManager;
         _panelManager = panelManager;
         _facilitationManager = facilitationManager;
         _userManger = userManger;
+        _questionManager = questionManager;
     }
 
 
@@ -56,6 +58,8 @@ public class OrganizationController : Controller
     public ViewResult Rekruting(Guid panelId)
     {
         var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panelId);
+        var defaultQuestions = _questionManager.GetDefaultQuestions();
+        
         if (recruitment == null)
         {
             var newRecruitment = new Recruitment()
@@ -63,10 +67,53 @@ public class OrganizationController : Controller
                 Panel = _panelManager.GetByIdAsync(panelId).Result
             };
             _recruitmentManager.AddAsync(newRecruitment);
-            return View(newRecruitment);
+            return View(new RecruitmentViewModel()
+            {
+                DefaultQuestions = defaultQuestions.Questions.Select(dq => new QuestionInfo()
+                {
+                    QuestionId = dq.QuestionId,
+                    QuestionText = dq.QuestionText,
+                    OptionIds = dq.Options.Select(o => new OptionsInfo()
+                    {
+                        OptionIds = o.OptionId,
+                        Text = o.OptionText
+                    }).ToList()
+                })
+            });
         }
         
-        return View(recruitment);
+        var QuestionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
+        return View(new RecruitmentViewModel()
+        {
+            RecruitmentId = recruitment.RecruitmentId,
+            Gemeente = recruitment.Gemeente,
+            SizeOfRecruitment = recruitment.SizeOfRecruitment,
+            DefaultQuestionGroups = QuestionGroups.Select(dq => new QuestionGroupInfo()
+            {
+                 QuestionGroupId = dq.QuestionGroupId,
+                 QuestionGroupName = dq.Name,
+                 QuestionGroupPercentage = dq.Percentage
+            }),
+            DefaultQuestions = defaultQuestions.Questions.Select(dq => new QuestionInfo()
+            {
+                QuestionId = dq.QuestionId,
+                QuestionText = dq.QuestionText,
+                OptionIds = dq.Options.Select(o => new OptionsInfo()
+                {
+                    OptionIds = o.OptionId,
+                    Text = o.OptionText
+                }).ToList()
+            }),
+            ExtraQuestions = recruitment.ExtraQuestions?.Questions.Select(dq => new QuestionInfo()
+            {QuestionId = dq.QuestionId,
+                QuestionText = dq.QuestionText,
+                OptionIds = dq.Options.Select(o => new OptionsInfo()
+                {
+                    OptionIds = o.OptionId,
+                    Text = o.OptionText
+                }).ToList()
+            }),
+        });
     }
         
     [Route("Loting/{recruitmentId}")]
@@ -74,6 +121,25 @@ public class OrganizationController : Controller
     {
         var recruitment = _recruitmentManager.GetByIdAsync(recruitmentId).Result;
         return View(recruitment);
+    }
+
+    [Route("RecruitmentOverZicht")]
+    public ViewResult RecruitmentOverZicht()
+    {
+        var user = _userManger.GetUserAsync(User).Result;
+        var organization = _organizationManager.GetOrganizationFromUser(user);
+        var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
+        
+        List<Recruitment> recruitments = new List<Recruitment>();
+        
+        foreach (var panel in panels)
+        {
+            var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panel.PanelId);
+            
+            if(recruitment != null)
+             recruitments.Add(recruitment);
+        }
+            return View(recruitments);
     }
 
     [Route("Codes")]
