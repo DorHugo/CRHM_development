@@ -1,9 +1,10 @@
 using System.ComponentModel.DataAnnotations;
 using BurgerPanelDomain.Organization;
+using BurgerPanelDomain.User;
 
 namespace BurgerPanelDomain.Panel;
 
-public class Facilitation
+public class Facilitation : ITenanted
 {
     [Key] [Required]
     public Guid FacilitationId { get; set; }
@@ -44,4 +45,6 @@ public class Facilitation
         Fysiek,
         Online
     }
+
+    public string TenantId { get; set; }
 }

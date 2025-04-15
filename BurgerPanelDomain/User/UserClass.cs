@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace BurgerPanelDomain.User;
 
-public sealed class UserClass : IdentityUser
+public sealed class UserClass : IdentityUser, ITenanted
 {
     public UserClass(string userName, string id, Role role, bool isActive, string email, Roles roles) : base(userName)
     {
@@ -39,4 +39,5 @@ public sealed class UserClass : IdentityUser
     public DateOnly BirthDate { get; set; }
 
     public OrganizationUser? Organization { get; set; }
+    public string TenantId { get; set; }
 }

@@ -115,19 +115,21 @@ public class DataSeeder
             Questions = defaultQuestions,
             Codes = new (),
             isLotingGroup = false,
-            isExtraQuestions = false
+            isExtraQuestions = false,
+            TenantId = "tenant1"
         });
         
         #endregion
 
         #region Organizations
 
-        OrganizationClass organization = new OrganizationClass("TestOrganization");
+        OrganizationClass organization = new OrganizationClass("TestOrganization"){TenantId = "tenant1"};
         var boss = new UserClass
         {
             UserName = "BigBoss",
             Email = "BigBoss@gmail.com",
             EmailConfirmed = true,
+            TenantId = "tenant1"
         };
 
         _context.Users.Add(boss);
@@ -149,9 +151,9 @@ public class DataSeeder
 
         #region Panels
         
-        var panel = new PanelClass("Mobiliteit", organization, phases);
-        var panel2 = new PanelClass("Energie & Klimaat", organization, phases);
-        var panel3 = new PanelClass("Woonbeleid", organization, phases);
+        var panel = new PanelClass("Mobiliteit", organization, phases){TenantId = "tenant1"};
+        var panel2 = new PanelClass("Energie & Klimaat", organization, phases){TenantId = "tenant1"};
+        var panel3 = new PanelClass("Woonbeleid", organization, phases){TenantId = "tenant1"};
 
         _context.Panels.AddRange(panel, panel2, panel3);
         _context.SaveChanges();
@@ -167,16 +169,33 @@ public class DataSeeder
         #endregion
 
         #region Recruitments
-        Recruitment recruitment1 = new Recruitment(panel, recruitmentQuestionGroup);
-        recruitment1.Draws.Add(draw);
-        _context.Recruitments.Add(recruitment1);
+        var recruitmentQuestionGroup1 = new List<QuestionGroup>
+        {
+            new QuestionGroup
+            {
+                Questions = defaultQuestions,
+                Codes = new List<Code>(),
+                isLotingGroup = false,
+                isExtraQuestions = false,
+                TenantId = "tenant1"
+            }
+        };
+        _context.QuestionGroups.AddRange(recruitmentQuestionGroup1);
         _context.SaveChanges();
         
-        #endregion
+        var user = _context.Users.FirstOrDefault();
+        if (user != null) draw.Users.Add(user);
+        _context.Draws.Add(draw);
+        _context.SaveChanges();
 
-        #region Facilitations
-        Facilitation facilitation = new Facilitation(organization, panel, DateTime.Now.AddDays(12), 20, Facilitation.MeetingType.Fysiek);
-        _context.Facilitations.Add(facilitation);
+        Recruitment recruitment1 = new Recruitment(panel, recruitmentQuestionGroup1) 
+        { 
+            ExtraQuestions = new QuestionGroup() { TenantId = "tenant1" },
+            //TenantId = "tenant1" // 👈 Verplicht voor ITenanted
+        };
+        recruitment1.Draws.Add(draw);
+
+        _context.Recruitments.Add(recruitment1);
         _context.SaveChanges();
         #endregion
         

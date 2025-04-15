@@ -11,6 +11,7 @@ using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
+using BurgerPanelUI_MVC.Middleware;
 using BurgerPanelUI_MVC.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
@@ -63,6 +64,8 @@ builder.Services.AddHttpClient<IProvincieInCijfersApiClient, ProvincieInCijfersA
     client.BaseAddress = new Uri("https://provincies.incijfers.be/");
     client.DefaultRequestHeaders.Add("apikey", config["ApiKeyProvinciesInCijfers"]);
 });
+
+builder.Services.AddScoped<ITenantContext ,TenantContext>();
 
 builder.Services.AddTransient<IEmailSender, MailSender>();
 builder.Services.AddSingleton<CloudStorageService>();
@@ -151,6 +154,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 app.MapRazorPages();
+app.UseMiddleware<TenantMiddleware>();
 app.Run();
 
 public partial class Program
