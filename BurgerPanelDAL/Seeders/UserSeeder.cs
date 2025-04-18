@@ -48,6 +48,7 @@ public class UserSeeder
             Email = "Test@gmail.com",
             EmailConfirmed = true,
             Roles = panelLidRole,
+            TenantId = "tenant1"
         };
 
         result = await _userManager.CreateAsync(panelLid, "Test_123!");
