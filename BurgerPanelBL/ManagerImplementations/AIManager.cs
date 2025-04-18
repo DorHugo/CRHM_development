@@ -1,85 +1,150 @@
-﻿using System.Text;
+﻿using System.Net.Http.Json;
+using System.Text;
 using System.Text.Json;
 using BurgerPanelBL.ManagerInterfaces;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
+public interface IAiService
+{
+    Task<string> GetResponseAsync(string prompt);
+    string ServiceName { get; }
+}
+
 public class AiManager : IAiManager
 {
-    private readonly string _geminiApiKey;
-    private readonly HttpClient _httpClient;
+    private readonly List<IAiService> _aiServices;
+    private readonly ILogger<AiManager> _logger;
 
-    public AiManager(IConfiguration configuration)
+    public AiManager(
+        IConfiguration configuration,
+        IHttpClientFactory httpClientFactory,
+        ILogger<AiManager> logger)
     {
-        _httpClient = new HttpClient();
-        _geminiApiKey = configuration["GEMINI_API_KEY"] ??
-                        throw new InvalidOperationException("GEMINI_API_KEY is required");
+        _logger = logger;
+        
+        _aiServices = new List<IAiService>
+        {
+            new OllamaService(httpClientFactory, configuration),
+            new GeminiService(httpClientFactory, configuration)
+        };
     }
 
     public async Task<string> SummarizeDocument(string documentText)
     {
-        var prompt = $@"Please summarize this document. 
-                          Focus on key points and main ideas. Document:
-                          {documentText}";
+        var prompt = $@"Please summarize this text. 
+                      Focus on key points and main ideas. This is the text: 
+                      {documentText}";
 
-        return await GetAiResponse(prompt);
+        return await GetAiResponseWithFallback(prompt);
     }
 
-    private async Task<string> GetAiResponse(string message)
+    private async Task<string> GetAiResponseWithFallback(string prompt)
+    {
+        foreach (var service in _aiServices)
+        {
+            try
+            {
+                var response = await service.GetResponseAsync(prompt);
+                if (!string.IsNullOrWhiteSpace(response))
+                    return response;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Failed to get response from {Service}", service.ServiceName);
+            }
+        }
+        
+        _logger.LogError("All AI services failed");
+        return "Unable to generate summary";
+    }
+}
+
+public class OllamaService : IAiService
+{
+    private readonly HttpClient _httpClient;
+    public string ServiceName => "Ollama";
+
+    public OllamaService(IHttpClientFactory httpClientFactory, IConfiguration config)
+    {
+        _httpClient = httpClientFactory.CreateClient("Ollama");
+        _httpClient.BaseAddress = new Uri(config["Ollama:BaseUrl"] ?? "http://localhost:11434");
+        _httpClient.Timeout = TimeSpan.FromSeconds(config.GetValue<double>("Ollama:Timeout", 30));
+    }
+
+    public async Task<string> GetResponseAsync(string prompt)
     {
         try
         {
-            var url =
-                $"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={_geminiApiKey}";
-            var requestBody = new
+            var request = new
             {
-                contents = new[]
-                {
-                    new
-                    {
-                        parts = new[]
-                        {
-                            new { text = message }
-                        }
-                    }
-                }
+                model = "gemma:2b",
+                prompt,
+                stream = false
             };
-            var json = JsonSerializer.Serialize(requestBody);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            var response = await _httpClient.PostAsync(url, content);
+            var response = await _httpClient.PostAsJsonAsync("/api/generate", request);
             response.EnsureSuccessStatusCode();
 
-            var jsonResponse = await response.Content.ReadAsStringAsync();
-            var result = JsonSerializer.Deserialize<GeminiResponse>(jsonResponse);
-
-            return result?.candidates?[0]?.content?.parts?[0]?.text ?? "No response";
+            var jsonResponse = await response.Content.ReadFromJsonAsync<OllamaResponse>();
+            return jsonResponse?.Response ?? string.Empty;
         }
-        catch (Exception e)
+        catch
         {
-            return e.Message;
+            return string.Empty;
         }
     }
 
+    private record OllamaResponse(string Response, bool Done);
+}
 
-    private class GeminiResponse
+public class GeminiService : IAiService
+{
+    private readonly HttpClient _httpClient;
+    public string ServiceName => "Gemini";
+    private readonly string _apiKey;
+
+    public GeminiService(IHttpClientFactory httpClientFactory, IConfiguration config)
     {
-        public Candidate[] candidates { get; set; }
+        _httpClient = httpClientFactory.CreateClient("Gemini");
+        _httpClient.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
+        _httpClient.Timeout = TimeSpan.FromSeconds(config.GetValue<double>("Gemini:Timeout", 60));
+        _apiKey = config["GEMINI_API_KEY"] ?? 
+                 throw new InvalidOperationException("Missing Gemini API key");
     }
 
-    private class Candidate
+    public async Task<string> GetResponseAsync(string prompt)
     {
-        public Content content { get; set; }
+        try
+        {
+            var response = await _httpClient.PostAsJsonAsync(
+                $"v1beta/models/gemini-2.0-flash:generateContent?key={_apiKey}",
+                new
+                {
+                    contents = new[]
+                    {
+                        new
+                        {
+                            parts = new[] { new { text = prompt } }
+                        }
+                    }
+                });
+
+            response.EnsureSuccessStatusCode();
+            
+            var result = await response.Content.ReadFromJsonAsync<GeminiResponse>();
+            return result?.candidates?[0]?.content?.parts?[0]?.text ?? string.Empty;
+        }
+        catch
+        {
+            return string.Empty;
+        }
     }
 
-    private class Content
-    {
-        public Part[] parts { get; set; }
-    }
-
-    private class Part
-    {
-        public string text { get; set; }
-    }
+    private record GeminiResponse(Candidate[] candidates);
+    private record Candidate(Content content);
+    private record Content(Part[] parts);
+    private record Part(string text);
 }

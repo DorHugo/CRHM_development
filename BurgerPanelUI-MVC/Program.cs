@@ -52,8 +52,15 @@ builder.Services.AddIdentity<UserClass, Roles>(options =>
 builder.Services.AddTransient<IEmailSender, MailSender>();
 builder.Services.AddSingleton<CloudStorageService>();
 builder.Services.AddScoped<DocumentProcessor>();
-builder.Services.AddScoped<IAiManager, AiManager>();
-builder.Services.AddScoped<UserManager>();
+builder.Services.AddHttpClient("Ollama", client => {
+    client.BaseAddress = new Uri(builder.Configuration["Ollama:BaseUrl"]);
+    client.Timeout = TimeSpan.FromSeconds(builder.Configuration.GetValue<double>("Ollama:Timeout"));
+});
+
+builder.Services.AddHttpClient("Gemini", client => {
+    client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
+    client.Timeout = TimeSpan.FromSeconds(builder.Configuration.GetValue<double>("Gemini:Timeout"));
+});builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<OptionRepository>();
 builder.Services.AddScoped<QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
