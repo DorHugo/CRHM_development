@@ -11274,11 +11274,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
+      "projectUniqueName": "C:\\Users\\ftlbv\\RiderProjects\\developmentMultiTenancy\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
       "projectName": "BurgerPanelUI-MVC",
-      "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
+      "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\developmentMultiTenancy\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
       "packagesPath": "C:\\Users\\ftlbv\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\obj\\",
+      "outputPath": "C:\\Users\\ftlbv\\RiderProjects\\developmentMultiTenancy\\BurgerPanelUI-MVC\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -11300,14 +11300,14 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelBL\\BurgerPanelBL.csproj": {
-              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelBL\\BurgerPanelBL.csproj"
+            "C:\\Users\\ftlbv\\RiderProjects\\developmentMultiTenancy\\BurgerPanelBL\\BurgerPanelBL.csproj": {
+              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\developmentMultiTenancy\\BurgerPanelBL\\BurgerPanelBL.csproj"
             },
-            "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
-              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
+            "C:\\Users\\ftlbv\\RiderProjects\\developmentMultiTenancy\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
+              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\developmentMultiTenancy\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
             },
-            "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
-              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
+            "C:\\Users\\ftlbv\\RiderProjects\\developmentMultiTenancy\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
+              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\developmentMultiTenancy\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
             }
           }
         }

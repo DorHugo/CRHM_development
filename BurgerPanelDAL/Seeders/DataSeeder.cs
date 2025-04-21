@@ -4,6 +4,8 @@ using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.Seeders;
 
@@ -131,10 +133,13 @@ public class DataSeeder
             EmailConfirmed = true,
             TenantId = "tenant1"
         };
+        
+        OrganizationClass defaultOrganiation = new OrganizationClass("DefaultOrganization"){TenantId = "tenant1"};
 
         _context.Users.Add(boss);
         organization.ContactPersoon = boss;
         _context.Organizations.Add(organization);
+        _context.Organizations.Add(defaultOrganiation);
         _context.SaveChanges();
 
         
@@ -162,16 +167,19 @@ public class DataSeeder
         #endregion
 
         #region Draw
+        var alleUsers = _context.Users
+            .IgnoreQueryFilters()
+            .ToList();
         
         Draw draw = new Draw(true, 1);
-        draw.Users.Add(_context.Users.FirstOrDefault());
+        draw.Users.Add(alleUsers.First());
 
         #endregion
 
         #region Recruitments
         var recruitmentQuestionGroup1 = new List<QuestionGroup>
         {
-            new QuestionGroup
+            new()
             {
                 Questions = defaultQuestions,
                 Codes = new List<Code>(),

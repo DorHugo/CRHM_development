@@ -14,7 +14,7 @@ public class MultiTenantSignInManager(
         string userName, string password, bool isPersistent, bool lockoutOnFailure)
     {
         var user = await UserManager.FindByNameAsync(userName);
-        if (user?.TenantId != tenantContext.TenantId)
+        if (user?.TenantId != tenantContext.OrganizationClass.TenantId)
             return SignInResult.Failed;
         
         return await base.PasswordSignInAsync(userName, password, isPersistent, lockoutOnFailure);

@@ -12,7 +12,7 @@ public class ApplicationUserStore(
 {
     public override Task<IdentityResult> CreateAsync(UserClass user, CancellationToken cancellationToken = default)
     {
-        user.TenantId = tenantContext.TenantId; 
+        user.TenantId = tenantContext.OrganizationClass.TenantId; 
         return base.CreateAsync(user, cancellationToken);
     }
 }

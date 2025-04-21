@@ -31,8 +31,8 @@ public class OrganizationClass : ITenanted
 
     public List<OrganizationUser> OrganizationUsers { get; set; }
     public IEnumerable<Facilitation>? Facilitations { get; set; }
-    public string ContactPersoonId { get; set; }
-    public virtual UserClass ContactPersoon { get; set; } = null!;
+    public string? ContactPersoonId { get; set; }
+    public UserClass? ContactPersoon { get; set; }
 
     public string TenantId { get; set; }
 }

@@ -1,4 +1,6 @@
-﻿namespace BurgerPanelDomain.User;
+﻿using BurgerPanelDomain.Organization;
+
+namespace BurgerPanelDomain.User;
 
 public interface ITenanted
 {
@@ -7,10 +9,17 @@ public interface ITenanted
 
 public class TenantContext : ITenantContext
 {
-    public string? TenantId { get; set; }
+    public OrganizationClass OrganizationClass { get; set; } = new();
+    
+    public void Initialize(OrganizationClass organization)
+    {
+        OrganizationClass = organization ?? throw new ArgumentNullException(nameof(organization));
+    }
 }
 
 public interface ITenantContext
 {
-    string? TenantId { get; set; }
+    OrganizationClass OrganizationClass { get; set; }
+    
+    void Initialize(OrganizationClass organization);
 }

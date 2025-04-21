@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.ValueGeneration;
 
 namespace BurgerPanelDAL.DBContext_package;
 
-public class BurgerPanelDbContext : IdentityDbContext<UserClass>
+public class BurgerPanelDbContext : IdentityDbContext<UserClass, Roles,  string>
 {
     public BurgerPanelDbContext(DbContextOptions options, ITenantContext tenantContext) : base(options)
     {
@@ -19,8 +19,6 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     }
 
     public DbSet<OrganizationClass> Organizations { get; set; }
-    public DbSet<UserClass> Users { get; set; }
-    public DbSet<Roles> Roles { get; set; }
     public DbSet<Code> Codes { get; set; }
     public DbSet<Recruitment> Recruitments { get; set; }
     public DbSet<Question> Questions { get; set; }
@@ -53,7 +51,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
         
         builder.Entity<QuestionGroup>(entity =>
         {
-            entity.HasQueryFilter(qg => qg.TenantId == TenantContext.TenantId);
+            entity.HasQueryFilter(qg => qg.TenantId == TenantContext.OrganizationClass.TenantId);
             entity.Property(qg => qg.TenantId)
                 .HasValueGenerator<TenantIdValueGenerator>()
                 .IsRequired();
@@ -66,7 +64,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
         {
             var parameter = Expression.Parameter(entity.ClrType, "e");
             var tenantIdProperty = Expression.Property(parameter, nameof(ITenanted.TenantId));
-            var tenantIdValue = Expression.Constant(TenantContext.TenantId);
+            var tenantIdValue = Expression.Constant(TenantContext.OrganizationClass.TenantId);
             var body = Expression.Equal(tenantIdProperty, tenantIdValue);
             var lambda = Expression.Lambda(body, parameter);
 
@@ -75,8 +73,6 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
                 .Property(nameof(ITenanted.TenantId))
                 .HasValueGenerator<TenantIdValueGenerator>();
         }
-
-        base.OnModelCreating(builder);
         
         builder.Entity<PanelClass>(entity =>
         {
@@ -228,10 +224,9 @@ public class TenantIdValueGenerator : ValueGenerator<string>
     public override string Next(EntityEntry entry)
     {
         if (entry.Entity is ITenanted tenantedEntity 
-            && entry.Context is BurgerPanelDbContext dbContext 
-            && dbContext.TenantContext.TenantId != null)
+            && entry.Context is BurgerPanelDbContext dbContext)
         {
-            return dbContext.TenantContext.TenantId;
+            return dbContext.TenantContext.OrganizationClass?.TenantId ?? "default";
         }
         throw new InvalidOperationException("TenantId kon niet worden toegewezen.");
     }

@@ -28,7 +28,7 @@ public class TenantMiddleware(ITenantContext tenantContext, BurgerPanelDbContext
             return;
         }
         
-        tenantContext.TenantId = tenantId;
+        tenantContext.OrganizationClass.TenantId = tenantId;
         await next(context);
     }
 }
