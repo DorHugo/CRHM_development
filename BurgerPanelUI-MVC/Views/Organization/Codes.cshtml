@@ -4,14 +4,14 @@
     ViewBag.Title = "title";
     Layout = "_Layout";
 }
-<div class="container mt-5 position-relative" >
+<div class="container mt-5 position-relative">
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card shadow">
                 <div class="card-header bg-primary text-white">
                     <h2 class="h4 mb-0">Codes</h2>
                 </div>
-                
+
                 <div class="card-body">
                     <div class="mb-4">
                         <label for="ChosenPanel" class="form-label fw-bold">Selecteer een Panel</label>
@@ -19,7 +19,7 @@
                             <option value="" selected disabled>Kies een panel...</option>
                             @foreach (var panel in Model)
                             {
-                                if(panel.DefaultQuestions.Any(q => q.Codes.Any()))
+                                if (panel.DefaultQuestions.Any(q => q.Codes.Any()))
                                 {
                                     <option id="@panel.RecruitmentId">@panel.Panel?.Topic</option>
                                 }
@@ -36,12 +36,13 @@
                     <div class="d-grid">
                         <button id="SubmitButton" class="btn btn-primary btn-lg" disabled>
                             <span id="buttonText">Codes Laden</span>
-                            <span id="loadingSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                            <span id="loadingSpinner" class="spinner-border spinner-border-sm d-none"
+                                  role="status"></span>
                         </button>
                     </div>
                 </div>
 
-                <div class="card-footer bg-light position-relative"> 
+                <div class="card-footer bg-light position-relative">
                     <div id="CodesLists" class="carousel slide" data-bs-ride="false">
                         <div class="carousel-inner" id="CodesList">
                             <div class="text-center py-4">
@@ -61,10 +62,13 @@
                             Volgende <i class="bi bi-chevron-right"></i>
                         </button>
                     </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
-@section Scripts
-{
-    <script src="~/dist/Codes.entry.js" type="module"></script>
+
+        @section Scripts
+        {
+            <script src="~/dist/Codes.entry.js" type="module"></script>
 }
