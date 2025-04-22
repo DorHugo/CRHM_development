@@ -11,5 +11,5 @@ public interface IQuestionRepository :  IRepository<Question>
     Recruitment ReadRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId);
     IEnumerable<Option> ReadOptionsByQuestionId(Guid questionQuestionId);
     Task CreateNewUsedQuestion(UsedQuestion newUsedQuestion);
-    IEnumerable<Code> ReadCodesFromQuestionGroupId(Guid questionGroupId);
+    IEnumerable<Code> ReadNextTenCodesFromQuestionGroupId(Guid questionGroupId, int currentPosition);
 }

@@ -78,8 +78,8 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuest
         return Repository.CreateNewUsedQuestion(newUsedQuestion);
     }
 
-    public IEnumerable<Code> GetCodesFromQuestionGroupId(Guid questionGroupId)
+    public IEnumerable<Code> GetNextTenCodesFromQuestionGroupId(Guid questionGroupId, int currentPosition)
     {
-        return Repository.ReadCodesFromQuestionGroupId(questionGroupId);
+        return Repository.ReadNextTenCodesFromQuestionGroupId(questionGroupId, currentPosition);
     }
 }

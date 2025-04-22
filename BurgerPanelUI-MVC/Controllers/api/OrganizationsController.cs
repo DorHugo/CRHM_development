@@ -193,16 +193,12 @@ public class OrganizationsController : Controller
 
     #region Codes
 
-    [HttpGet("GetCodes/{questionGroupId}")]
-    public async Task<ActionResult> GetCodes(Guid questionGroupId)
+    [HttpGet("GetNextTenCodes/{questionGroupId}")]
+    public async Task<ActionResult> GetNextTenCodes(Guid questionGroupId,[FromBody]int currentPosition)
     {
-        var codes = _questionManager.GetCodesFromQuestionGroupId(questionGroupId);
+        var codes = _questionManager.GetNextTenCodesFromQuestionGroupId(questionGroupId,currentPosition);
         
-        return Ok(codes.Select(c => new CodesViewModel
-        {
-            Code = c.Value,
-            QrCode = _userManager.GenerateQrCode(c.Value),
-        }));
+        return Ok(codes.Select(c => c.Value));
     }
 
     #endregion
@@ -318,7 +314,7 @@ public class OrganizationsController : Controller
         {
             DocumentId = Guid.NewGuid(),
             Title = dto.Title,
-            PdfData = memoryStream.ToArray(),
+            FileType = ".pdf",
             PanelId = panelId,
             CreatedAt = dto.CreatedAt,
             Visibility = dto.Visibility,

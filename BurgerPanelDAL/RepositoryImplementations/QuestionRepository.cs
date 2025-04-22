@@ -54,8 +54,12 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
         return Task.CompletedTask;
     }
 
-    public IEnumerable<Code> ReadCodesFromQuestionGroupId(Guid questionGroupId)
+    public IEnumerable<Code> ReadNextTenCodesFromQuestionGroupId(Guid questionGroupId,int currentPosition)
     {
-        return _context.Codes.Where(q => q.GroupId == questionGroupId);
+        return _context.Codes
+            .Where(q => q.GroupId == questionGroupId)
+            .OrderBy(c => c.Value)
+            .Skip(currentPosition)
+            .Take(10);
     }
 }
