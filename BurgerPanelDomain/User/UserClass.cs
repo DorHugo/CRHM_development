@@ -39,5 +39,6 @@ public sealed class UserClass : IdentityUser, ITenanted
     public DateOnly BirthDate { get; set; }
 
     public OrganizationUser? Organization { get; set; }
+    public Tenant Tenant { get; set; }
     public string TenantId { get; set; }
 }
