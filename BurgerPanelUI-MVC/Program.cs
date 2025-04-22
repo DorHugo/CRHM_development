@@ -3,6 +3,7 @@ using BurgerPanelBL;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelBL.ProvinciesInCijfersApi;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryImplementations;
@@ -16,6 +17,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -49,6 +51,19 @@ builder.Services.AddIdentity<UserClass, Roles>(options =>
     .AddEntityFrameworkStores<BurgerPanelDbContext>()
     .AddDefaultTokenProviders();
 
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = builder.Configuration.GetConnectionString("Redis");
+    options.InstanceName = "BurgerPanel:";
+});
+
+builder.Services.AddHttpClient<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>((provider, client) => 
+{
+    var config = provider.GetRequiredService<IConfiguration>();
+    client.BaseAddress = new Uri("https://provincies.incijfers.be/");
+    client.DefaultRequestHeaders.Add("apikey", config["ApiKeyProvinciesInCijfers"]);
+});
+
 builder.Services.AddTransient<IEmailSender, MailSender>();
 builder.Services.AddSingleton<CloudStorageService>();
 builder.Services.AddScoped<DocumentProcessor>();
@@ -80,6 +95,9 @@ builder.Services.AddScoped<IOrganizationManager, OrganizationManager>();
 builder.Services.AddScoped<IOrganizationRepository, OrganizationRepository>();
 builder.Services.AddScoped(typeof(IManager<Option>), typeof(BaseManager<Option, OptionRepository>));
 builder.Services.AddScoped(typeof(IManager<QuestionGroup>), typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
+builder.Services.AddScoped<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>();
+builder.Services.AddScoped<ProvincieInCijfersManager>();
+
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {

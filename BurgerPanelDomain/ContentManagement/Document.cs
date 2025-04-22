@@ -6,7 +6,7 @@ namespace BurgerPanelDomain.ContentManagement;
 public class Document
 {
     public Document(Guid documentId, string title, PanelClass panel, Guid panelId,
-        Visibility visibility, byte[] data, DateTime dateCreated)
+        Visibility visibility, byte[] data, DateTime dateCreated, string fileType)
     {
         DocumentId = documentId;
         Title = title;
@@ -15,6 +15,7 @@ public class Document
         PanelId = panelId;
         Data = data;
         CreatedAt = dateCreated;
+        FileType = fileType;
     }
 
     public Document()
