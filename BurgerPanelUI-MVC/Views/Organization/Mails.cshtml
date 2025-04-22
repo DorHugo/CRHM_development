@@ -1,0 +1,35 @@
+﻿@model BurgerPanelUI_MVC.Models.EmailViewModel
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">Compose Email</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-controller="Organization" asp-action="SendMail" asp-route-recruitmentId="">
+                        <div class="mb-3">
+                            <div class="mb-3">
+                                <label asp-for="Subject" class="form-label">Subject:</label>
+                                <input asp-for="Subject" class="form-control" value="@Model.Subject" />
+                                <span asp-validation-for="Subject" class="text-danger"></span>
+                            </div>
+                            <label asp-for="Body" class="form-label">Message:</label>
+                            <textarea asp-for="Body" class="form-control" rows="10" value="@Model.Body"></textarea>
+                            <span asp-validation-for="Body" class="text-danger"></span>
+                            <input asp-for="RecruitmentId" hidden value="@Model.RecruitmentId" />
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Send Email</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

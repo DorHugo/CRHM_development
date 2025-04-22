@@ -11,12 +11,7 @@ public class OptionRepository : BaseRepository<Option>, IOptionRepository
     {
     }
 
-    public void AddChosenOptionToUsedOption(Option option, UsedOption question)
-    {
-        question.Option = option;
-        _context.UsedOptions.Add(question);
-        _context.SaveChanges();
-    }
+
 
     public string? ReadOptionTextById(Guid optionId)
     {

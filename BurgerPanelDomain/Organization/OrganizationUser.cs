@@ -18,10 +18,4 @@ public class OrganizationUser
     public OrganizationClass Organization { get; set; }
     public UserClass User { get; set; }
     
-    public List<QuestionGroup> QuestionGroups { get; set; } = new List<QuestionGroup>();
-
-    public void AddQuestionGroup(QuestionGroup questionGroup)
-    {
-        QuestionGroups.Add(questionGroup);
-    }
 }

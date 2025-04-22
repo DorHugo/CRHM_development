@@ -14,7 +14,7 @@ public class QuestionGroupRepository : BaseRepository<QuestionGroup>, IQuestionG
 
     public IEnumerable<QuestionGroup> ReadQuestionGroupsByRecruitmentId(Guid recruitmentId)
     {
-        return _context.QuestionGroups.Where(Qg => Qg.RecruitmentId == recruitmentId).Where(q => q.isLotingGroup)
+        return _context.QuestionGroups.Where(Qg => Qg.RecruitmentId == recruitmentId).Include(c => c.Codes).Where(q => q.isLotingGroup)
             .ToList();
     }
 

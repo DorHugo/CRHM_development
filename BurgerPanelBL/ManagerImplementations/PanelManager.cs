@@ -16,4 +16,18 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     {
         return Repository.ReadByName(test);
     }
+
+    public PanelClass AddUserToPanel(PanelParticipant panelParticipant, PanelClass panelPanel)
+    {
+        Repository.AddNewPanelParticipant(panelParticipant);
+         panelPanel.Participants.Add(panelParticipant);
+         Repository.UpdateAsync(panelPanel);
+         return panelPanel;
+    }
+
+    public IEnumerable<PanelClass> GetPanelsFromOrganizationId(Guid organizationId)
+    {
+        return Repository.ReadPanelsFromOrganizationId(organizationId);
+    }
 }
+
