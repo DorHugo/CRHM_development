@@ -191,11 +191,11 @@ public class DataSeeder
 
         var documents = new List<Document>
         {
-            new (Guid.NewGuid(), "Advies Mobiliteit", panel, panel.PanelId, Visibility.Publiek, File.ReadAllBytes("wwwroot/dummy1.pdf"), now.AddDays(-30)),
-            new (Guid.NewGuid(), "Klimaatplan Burgerideeën", panel, panel.PanelId, Visibility.PanelLeden, File.ReadAllBytes("wwwroot/dummy2.pdf"), now.AddDays(-20)),
-            new (Guid.NewGuid(), "Advies Jeugdbeleid", panel, panel.PanelId, Visibility.Publiek, File.ReadAllBytes("wwwroot/dummy3.pdf"), now.AddDays(-15)),
-            new (Guid.NewGuid(), "Voorstel Groene Ruimte", panel, panel.PanelId, Visibility.Prive, File.ReadAllBytes("wwwroot/dummy4.pdf"), now.AddDays(-10)),
-            new (Guid.NewGuid(), "Burgerbevraging Mobiliteit", panel, panel.PanelId, Visibility.Publiek, File.ReadAllBytes("wwwroot/dummy5.pdf"), now.AddDays(-5)),
+            new (Guid.NewGuid(), "Advies Mobiliteit", panel, panel.PanelId, Visibility.Publiek, File.ReadAllBytes("wwwroot/dummy1.pdf"), now.AddDays(-30), ".pdf"),
+            new (Guid.NewGuid(), "Klimaatplan Burgerideeën", panel, panel.PanelId, Visibility.PanelLeden, File.ReadAllBytes("wwwroot/dummy2.pdf"), now.AddDays(-20), ".pdf"),
+            new (Guid.NewGuid(), "Advies Jeugdbeleid", panel, panel.PanelId, Visibility.Publiek, File.ReadAllBytes("wwwroot/dummy3.pdf"), now.AddDays(-15), ".pdf"),
+            new (Guid.NewGuid(), "Voorstel Groene Ruimte", panel, panel.PanelId, Visibility.Prive, File.ReadAllBytes("wwwroot/dummy4.pdf"), now.AddDays(-10), ".pdf"),
+            new (Guid.NewGuid(), "Burgerbevraging Mobiliteit", panel, panel.PanelId, Visibility.Publiek, File.ReadAllBytes("wwwroot/dummy5.pdf"), now.AddDays(-5), ".pdf"),
         };
 
         _context.Documents.AddRange(documents);

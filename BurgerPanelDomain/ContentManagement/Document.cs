@@ -6,15 +6,16 @@ namespace BurgerPanelDomain.ContentManagement;
 public class Document
 {
     public Document(Guid documentId, string title, PanelClass panel, Guid panelId,
-        Visibility visibility,byte[] pdfData, DateTime dateCreated)
+        Visibility visibility, byte[] data, DateTime dateCreated, string fileType)
     {
         DocumentId = documentId;
         Title = title;
         Visibility = visibility;
         Panel = panel;
         PanelId = panelId;
-        PdfData = pdfData;
+        Data = data;
         CreatedAt = dateCreated;
+        FileType = fileType;
     }
 
     public Document()
@@ -22,11 +23,13 @@ public class Document
     }
 
     [Key] [Required] public Guid DocumentId { get; set; }
+    public string? FileType { get; set; }
     public string Title { get; set; }
-    [Required]
-    public Guid PanelId { get; set; }
-    [Required]
-    public byte[] PdfData { get; set; }
+
+    [Required] public Guid PanelId { get; set; }
+
+    [Required] public byte[] Data { get; set; }
+
     public DateTime CreatedAt { get; set; }
     public PanelClass Panel { get; set; }
     public Visibility Visibility { get; set; }

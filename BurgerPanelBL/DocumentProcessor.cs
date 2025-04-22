@@ -4,6 +4,7 @@ using BurgerPanelBL.ManagerInterfaces;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using UglyToad.PdfPig;
 
 namespace BurgerPanelBL;
@@ -12,9 +13,9 @@ public class DocumentProcessor
 {
     private readonly IAiManager _aiManager;
 
-    public DocumentProcessor(IConfiguration configuration)
+    public DocumentProcessor(IConfiguration configuration, IHttpClientFactory httpClientFactory, ILogger<AiManager> logger)
     {
-        _aiManager = new AiManager(configuration);
+        _aiManager = new AiManager(configuration,  httpClientFactory, logger);
     }
 
     public async Task<string> ProcessDocument(byte[] fileContent, string fileExtension)
@@ -28,11 +29,23 @@ public class DocumentProcessor
             case ".docx":
                 text = ReadWordDocument(fileContent);
                 break;
+            case ".txt":
+                text = ReadTextFile(fileContent);
+                break;
             default:
                 throw new NotSupportedException("Unsupported file format");
         }
 
         return await SummarizeContent(text);
+    }
+
+    private string ReadTextFile(byte[] fileContent)
+    {
+        using (var stream = new MemoryStream(fileContent))
+        using (var reader = new StreamReader(stream, true))
+        {
+            return reader.ReadToEnd();
+        }
     }
 
     private async Task<string> SummarizeContent(string text)

@@ -8,13 +8,21 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!documentId) return;
 
             try {
-                const getPdfResponse = await fetch(`/Files/GetPdf?id=${documentId}`);
-                if (!getPdfResponse.ok) throw new Error("Kon het document niet ophalen");
+                const getFileResponse = await fetch(`/Files/GetFile?id=${documentId}`);
+                if (!getFileResponse.ok) throw new Error("Kon het document niet ophalen");
 
-                const pdfBlob = await getPdfResponse.blob();
+                const contentType = getFileResponse.headers.get("Content-Type");
+                let extension = "pdf";
+                if (contentType?.includes("vnd.openxmlformats-officedocument.wordprocessingml.document")) {
+                    extension = "docx";
+                } else if (contentType === "text/plain") {
+                    extension = "txt";
+                }
+
+                const fileBlob = await getFileResponse.blob();
 
                 const formData = new FormData();
-                formData.append("file", pdfBlob, "document.pdf");
+                formData.append("file", fileBlob, `document.${extension}`);
 
                 const uploadResponse = await fetch("/Files/UploadFile", {
                     method: "POST",
@@ -38,7 +46,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const formData = new FormData(verslagForm);
         const panelId = formData.get("PanelId") as string;
 
-
         const requiredFields = ["PanelId", "Title", "CreatedAt", "Visibility", "PdfFile"];
         for (const field of requiredFields) {
             if (!formData.get(field) || formData.get(field)?.toString().trim() === "") {
@@ -52,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 method: "POST",
                 body: formData
             });
-            
+
             if (response.ok) {
                 location.reload();
             } else {

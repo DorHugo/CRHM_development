@@ -52,7 +52,7 @@ ViewData["Title"] = "Verslagenbeheer";
                         </button>
 
                         <a class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 px-2"
-                           href="@Url.Action("GetPdf", "Files", new { id = item.DocumentId })"
+                           href="@Url.Action("GetFile", "Files", new { id = item.DocumentId })"
                            target="_blank">
                             <i class="bi bi-download"></i> Download
                         </a>
@@ -110,8 +110,8 @@ ViewData["Title"] = "Verslagenbeheer";
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Upload PDF (inhoud verslag)</label>
-                        <input type="file" class="form-control" name="PdfFile" accept=".pdf" required />
+                        <label class="form-label">Upload Document (inhoud verslag)</label>
+                        <input type="file" class="form-control" name="PdfFile" accept=".pdf, .txt, .docx" required/>
                     </div>
 
                     <input type="hidden" name="CreatedAt" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
