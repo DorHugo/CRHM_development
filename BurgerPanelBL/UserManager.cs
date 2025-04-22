@@ -49,10 +49,7 @@ public class UserManager : UserManager<UserClass>
         return _userRepository.FindByNameWithOrganizationAsync(name);
     }
 
-    public virtual Task<UserClass?> CheckCodeExists(string code)
-    {
-        return _userRepository.CheckCodeExists(code);
-    }
+
 
     public virtual byte[] GenerateQrCode(string code)
     {
@@ -114,5 +111,10 @@ public class UserManager : UserManager<UserClass>
     {
         return _userRepository.GetUserByCode(code);
        
+    }
+
+    public Task<Roles> GetRoleByNameAsync(string panellid)
+    {
+        return _userRepository.ReadRoleByNameAsync(panellid);
     }
 }
