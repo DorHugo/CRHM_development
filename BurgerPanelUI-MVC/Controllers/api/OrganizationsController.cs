@@ -73,7 +73,7 @@ public class OrganizationsController : Controller
             await _questionManager.AddNewUsedQuestion(newUsedQuestion);
         }
 
-        return Ok();
+        return Ok(newQuestionGroup.QuestionGroupId);
     }
 
     [HttpPost("AddExtraQuestion")]
@@ -134,7 +134,25 @@ public class OrganizationsController : Controller
         
         return Ok();
     }
-    
+
+    [HttpGet("GetQuestionGroupInformation/{questionGroupId}")]
+    public async Task<IActionResult> GetQuestionGroupInformation(Guid questionGroupId)
+    {
+        var UsedQuestion = _questionManager.GetUsedQuestionsOfQuestionGroup(questionGroupId);
+        return Ok(UsedQuestion.Select(b => new RecruitmentViewModel()
+        {
+            QuestionGroupName = b.QuestionGroup.Name,
+            DefaultQuestions = new [] { new QuestionInfo()
+                {
+                  QuestionText = b.Question.QuestionText,
+                  OptionIds = new []{new OptionsInfo()
+                  {
+                      Text = b.Question.Options.First().OptionText,
+                  }}
+                }
+            }
+        }));
+    }
 
     [HttpPost("finishRekruitment")]
      public async Task<ActionResult<Question>> FinishRekruitment([FromBody] RecruitmentViewModel dto)
@@ -175,17 +193,16 @@ public class OrganizationsController : Controller
 
     #region Codes
 
-    [HttpGet("GetCodes/{RecruitmentId}")]
-    public async Task<ActionResult> GetCodes(string RecruitmentId)
+    [HttpGet("GetCodes/{questionGroupId}")]
+    public async Task<ActionResult> GetCodes(Guid questionGroupId)
     {
-        var code = _questionManager.GetAllQuestionGroupsWithCodes(RecruitmentId);
-        List<string> codes = new List<string>();
-        foreach (var code1 in code)
+        var codes = _questionManager.GetCodesFromQuestionGroupId(questionGroupId);
+        
+        return Ok(codes.Select(c => new CodesViewModel
         {
-            codes.Add(code1.Value);
-        }
-
-        return Ok(codes);
+            Code = c.Value,
+            QrCode = _userManager.GenerateQrCode(c.Value),
+        }));
     }
 
     #endregion
@@ -193,14 +210,9 @@ public class OrganizationsController : Controller
     #region FinalLoting
 
     [HttpGet("GetQuestionGroups/{recruitmentId}")]
-    public async Task<IActionResult> GetQuestionGroups(string recruitmentId)
+    public async Task<IActionResult> GetQuestionGroups(Guid recruitmentId)
     {
-        if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
-        {
-            return BadRequest("Ongeldige RecruitmentId.");
-        }
-
-        var questiongroups = _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
+        var questiongroups = _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentId);
 
         return Ok(questiongroups.Select(q => new LotingDto()
         {

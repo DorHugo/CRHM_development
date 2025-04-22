@@ -1,4 +1,5 @@
-﻿using BurgerPanelDAL.DBContext_package;
+﻿using System.Collections;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Recruitment;
@@ -15,7 +16,11 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
 
     public IEnumerable<UsedQuestion> ReadUsedQuestionsOfQuestionGroup(Guid questionGroup)
     {
-        return _context.UsedQuestions.Where(q => q.QuestionGroup.QuestionGroupId == questionGroup).ToList();
+        return _context.UsedQuestions.Where(q => q.QuestionGroup.QuestionGroupId == questionGroup)
+            .Include(q => q.Question)
+            .Include(o => o.Option)
+            .Include(qG => qG.QuestionGroup)
+            .ToList();
     }
 
     public QuestionGroup? ReadDefaultQuestions()
@@ -47,5 +52,10 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
         _context.SaveChanges();
         _context.ChangeTracker.Clear();
         return Task.CompletedTask;
+    }
+
+    public IEnumerable<Code> ReadCodesFromQuestionGroupId(Guid questionGroupId)
+    {
+        return _context.Codes.Where(q => q.GroupId == questionGroupId);
     }
 }

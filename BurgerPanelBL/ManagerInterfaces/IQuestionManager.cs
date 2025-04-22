@@ -19,4 +19,5 @@ public interface IQuestionManager : IManager<Question>
     Recruitment GetRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId);
     IEnumerable<Option> GetOptionsByQuestionId(Guid questionQuestionId);
     Task AddNewUsedQuestion(UsedQuestion newUsedQuestion);
+    IEnumerable<Code> GetCodesFromQuestionGroupId(Guid questionGroupId);
 }

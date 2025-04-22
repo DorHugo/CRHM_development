@@ -1,4 +1,6 @@
-﻿let Gemeente = document.getElementById("Gemeente") as HTMLInputElement;
+﻿import {Modal} from "bootstrap";
+
+let Gemeente = document.getElementById("Gemeente") as HTMLInputElement;
 let AantalDeelnemers = document.getElementById("AantalDeelnemers") as HTMLInputElement;
 let RecruitmentId = document.getElementById("recruitmentId") as HTMLInputElement;
 
@@ -71,14 +73,43 @@ Form.addEventListener("submit", async (event) => {
         const errorText = await response.text();
         throw new Error(`Fout bij het toevoegen van QuestionGroup: ${response.status} - ${errorText}`);
     }
+    let body:string = await response.json();
     let QuestionGroups = document.getElementById("QuestionGroups") as HTMLInputElement;
     QuestionGroups.insertAdjacentHTML("beforebegin", `
      <div class="d-flex align-items-center border rounded p-2 gap-3 mt-3">
-        <label data-QuestionGroup-Id="1" class="fw-bold flex-grow-1">${newQuestionGroup.questionGroupName}</label>
+        <a id="${body}" 
+           class="fw-bold flex-grow-1 text-decoration-none text-dark question-group-link">${newQuestionGroup.questionGroupName}</a>
         <label for="GroupsPercentage" class="mb-0 small">Percentage:</label>
         <input type="number" id="GroupsPercentage" value="${newQuestionGroup.questionGroupPercentage}" class="form-control form-control-sm text-center" style="width: 70px;">
     </div>
     `)
+    
+    let element = document.getElementById(`${body}`) as HTMLElement;
+    element.addEventListener('click', async (e) => {
+        const response = await fetch(`/api/Organizations/GetQuestionGroupInformation/${element.id}`, {
+            method: "GET",
+        });
+        const body: RecruitmentViewModel[] = await response.json();
+
+        let modalBody = document.getElementById(`modalContent`) as HTMLDivElement;
+
+        modalBody.innerHTML = `
+             <div class="card">
+                 <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                      ${body.map(question => `
+                      <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>${(question.defaultQuestions ?? []).map(q => q.questionText)}</span>
+                        <span class="badge bg-primary rounded-pill">${(question.defaultQuestions ?? []).map(q => (q.optionIds ?? []).map(o => o.text))}</span>
+                      </li>
+                     `).join('')}
+                    </ul>
+                </div>
+             </div>
+        `;
+        const modal = new Modal(document.getElementById('questionGroupModal')!);
+        modal.show();
+    })  
 
     const radios = document.querySelectorAll<HTMLInputElement>('input[type="radio"]');
     radios.forEach(radio => radio.checked = false);
@@ -248,6 +279,37 @@ addEventListener("DOMContentLoaded", async (e) => {
             let div = document.getElementById(`${element.id}`) as HTMLDivElement;
             div.remove();
         });
+    })
+    
+    let questionGroups = document.querySelectorAll('.question-group-link');
+    
+    
+    questionGroups.forEach(element => {
+        element.addEventListener('click', async (e) => {
+            const response = await fetch(`/api/Organizations/GetQuestionGroupInformation/${element.id}`, {
+              method: "GET",
+            });
+            const body: RecruitmentViewModel[] = await response.json();
+            
+            let modalBody = document.getElementById(`modalContent`) as HTMLDivElement;
+
+            modalBody.innerHTML = `
+    <div class="card">
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                ${body.map(question => `
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>${(question.defaultQuestions ?? []).map(q => q.questionText)}</span>
+                        <span class="badge bg-primary rounded-pill">${(question.defaultQuestions ?? []).map(q => (q.optionIds ?? []).map(o => o.text))}</span>
+                    </li>
+                `).join('')}
+            </ul>
+        </div>
+    </div>
+`;
+            const modal = new Modal(document.getElementById('questionGroupModal')!);
+            modal.show();
+        })
     })
 
 

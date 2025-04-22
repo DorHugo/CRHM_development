@@ -69,6 +69,9 @@ public class OrganizationController : Controller
             _recruitmentManager.AddAsync(newRecruitment);
             return View(new RecruitmentViewModel()
             {
+                RecruitmentId = newRecruitment.RecruitmentId,
+                Gemeente = newRecruitment.Gemeente,
+                SizeOfRecruitment = newRecruitment.SizeOfRecruitment,
                 DefaultQuestions = defaultQuestions.Questions.Select(dq => new QuestionInfo()
                 {
                     QuestionId = dq.QuestionId,
@@ -145,8 +148,20 @@ public class OrganizationController : Controller
     [Route("Codes")]
     public ViewResult Codes()
     {
-        ViewBag.code = _recruitmentManager.GetRecruitment().RecruitmentId;
-        return View();
+        var user = _userManger.GetUserAsync(User).Result;
+        var organization = _organizationManager.GetOrganizationFromUser(user);
+        var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
+        
+        List<Recruitment> recruitments = new List<Recruitment>();
+        
+        foreach (var panel in panels)
+        {
+            var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panel.PanelId);
+            
+            if(recruitment != null)
+                recruitments.Add(recruitment);
+        }
+        return View(recruitments);
     }
     
     [Route("Mails/{recruitmentId}")]

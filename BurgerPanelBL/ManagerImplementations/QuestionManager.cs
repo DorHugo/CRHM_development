@@ -1,4 +1,5 @@
-﻿using System.Linq.Expressions;
+﻿using System.Collections;
+using System.Linq.Expressions;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.GenericRepository;
@@ -75,5 +76,10 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuest
     public Task AddNewUsedQuestion(UsedQuestion newUsedQuestion)
     {
         return Repository.CreateNewUsedQuestion(newUsedQuestion);
+    }
+
+    public IEnumerable<Code> GetCodesFromQuestionGroupId(Guid questionGroupId)
+    {
+        return Repository.ReadCodesFromQuestionGroupId(questionGroupId);
     }
 }

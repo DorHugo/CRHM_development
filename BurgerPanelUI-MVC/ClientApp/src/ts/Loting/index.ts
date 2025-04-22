@@ -1,7 +1,7 @@
 ﻿const finalLotingButton = document.getElementById("FinalLoting") as HTMLButtonElement;
 let recruitmentId = document.getElementById("recruitmentId") as HTMLInputElement;
 
-interface Groupies {
+export interface LotingDto {
     name: string,
     lotingId: string
     aantalNietAangemeld: number,
@@ -22,7 +22,7 @@ async function main() {
     if (!Groep.ok) {
         throw new Error(`HTTP error! status: ${Groep.status}`);
     }
-    const questions: Groupies[] = await Groep.json();
+    const questions: LotingDto[] = await Groep.json();
 
 
     const pieChartsRow = document.getElementById("PieChartsRow") as HTMLDivElement;
@@ -48,7 +48,7 @@ async function main() {
     }     
 }
 
-async function voegPieChartToe(question:Groupies, id:string) {
+async function voegPieChartToe(question:LotingDto, id:string) {
 
     const canvas = document.getElementById(`${id}`) as HTMLCanvasElement;
 

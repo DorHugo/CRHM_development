@@ -1,80 +1,119 @@
-const recruitmentsi = document.getElementById("recruitmentsi") as HTMLInputElement;
-const map = document.getElementById("codes") as HTMLInputElement;
+import {LotingDto} from "../Loting";
 
-// Create simple modal
-const modal = document.createElement('div');
-modal.innerHTML = `
-<div id="qrModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:1000;justify-content:center;align-items:center;">
-  <div style="background:white;padding:20px;border-radius:8px;max-width:90%;max-height:90%;">
-    <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
-      <h5>QR Code</h5>
-      <button id="closeModal" style="background:none;border:none;font-size:1.5rem;">&times;</button>
-    </div>
-    <div style="overflow:auto;">
-      <img id="enlargedQr" src="" style="max-width:100%;max-height:70vh;">
-    </div>
-  </div>
-</div>`;
-document.body.appendChild(modal);
+export interface CodesViewModel {
+    code: string;
+    qrCode: number[];
+}
 
-// Close modal handler
-document.getElementById('closeModal')?.addEventListener('click', () => {
-    modal.style.display = 'none';
-});
+let chosenQuestionGroup = document.getElementById("ChosenQuestionGroup") as HTMLSelectElement;
+let ChosenPanel = document.getElementById("ChosenPanel") as HTMLSelectElement;
+let CodesList = document.getElementById("CodesList") as HTMLElement;
+let submitButton = document.getElementById("SubmitButton") as HTMLButtonElement;
+let Codes: CodesViewModel[] = []
 
-addEventListener("DOMContentLoaded", async (e) => {
+ChosenPanel.addEventListener("change", async (e) => {
     e.preventDefault();
 
-    // Add headers row first
-    map.insertAdjacentHTML('beforeend', `
-        <div class="row mb-2 fw-bold border-bottom pb-2">
-            <div class="col">Code</div>
-            <div class="col">Question Group</div>
-            <div class="col">QR Code</div>
-        </div>
-    `);
+    const selectedOption = ChosenPanel.options[ChosenPanel.selectedIndex];
+    const recruitmentId = selectedOption.id;
 
-    GetCodes();
-});
+    const response = await fetch(`/api/Organizations/GetQuestionGroups/${recruitmentId}`, {
+        method: 'Get',
+    })
 
-let i = 0;
-async function GetCodes() {
-    const response = await fetch(`/api/Organizations/GetCodes/${recruitmentsi.value}`);
-    if (response.status === 200) {
-        const data: string[] = await response.json();
-        for (const dat of data) {
-            const qrId = `qr-${i}`;
+    const questionGroups: LotingDto[] = await response.json();
 
-            map.insertAdjacentHTML('beforeend', `
-            <div class="row mb-2 border-bottom pb-2 align-items-center">
-                <div class="col">
-                    <span>${dat}</span>
-                </div>
-                <div class="col">
-                    <span></span>
-                </div>
-                <div class="col">
-                    <img id="${qrId}" class="qr-mini" style="width:50px;height:50px;cursor:pointer;" alt="QR Code">
-                </div>
+    questionGroups.forEach((questionGroup) => {
+        chosenQuestionGroup.insertAdjacentHTML("beforeend", `
+        <option id="${questionGroup.lotingId}">${questionGroup.name}</option>
+     `)
+    })
+    chosenQuestionGroup.disabled = false;
+    submitButton.disabled = false;
+})
+let currentSlide = 1;
+let codesCount = 15;
+submitButton.addEventListener("click", async (e) => {
+    e.preventDefault()
+    CodesList.innerHTML=`
+                   <div class="d-flex justify-content-center">
+                      <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                `;
+    const selectedOption = chosenQuestionGroup.options[chosenQuestionGroup.selectedIndex];
+    const questionGroupId = selectedOption.id;
+
+    const response = await fetch(`/api/Organizations/GetCodes/${questionGroupId}`, {
+        method: 'Get',
+    })
+
+    
+    Codes = await response.json();
+    
+    let firstFifteen=Codes.slice(0,10)
+    currentSlide = 1;
+    codesCount = 9;
+    CodesList.innerHTML='';
+    
+    firstFifteen.forEach((code) => {
+        CodesList.insertAdjacentHTML("beforeend", `
+            <div class="mb-2 p-2 bg-light rounded d-flex align-items-center">
+                <span class="badge bg-primary me-2">Code</span>
+                <span class="font-monospace">${code.code}</span>
             </div>
-            `);
+        `)
+    })
+    next.disabled = false;
+    
+})
 
-            const qrResponse = await fetch(`/api/Accounts/qrcode/${dat}`);
-            if (qrResponse.ok) {
-                const blob = await qrResponse.blob();
-                const imageUrl = URL.createObjectURL(blob);
-                const imgElement = document.getElementById(qrId) as HTMLImageElement;
-                imgElement.src = imageUrl;
 
-                imgElement.addEventListener('click', () => {
-                    const enlargedImg = document.getElementById('enlargedQr') as HTMLImageElement;
-                    enlargedImg.src = imageUrl;
-                    const modal = document.getElementById('qrModal') as HTMLDivElement;
-                    modal.style.display = 'flex';
-                });
-            }
+let next = document.getElementById("next") as HTMLButtonElement;
+let prev = document.getElementById("prev") as HTMLButtonElement;
 
-            i++;
-        }
+
+next.addEventListener("click", async (e) => {
+    e.preventDefault()
+    
+        
+    codesCount++;
+    let nextFifteen = Codes.slice(codesCount,(codesCount+9))
+    CodesList.innerHTML='';
+    currentSlide++;
+    codesCount = 9+codesCount;
+    nextFifteen.forEach((code) => {
+        CodesList.insertAdjacentHTML("beforeend", `
+            <div class="mb-2 p-2 bg-light rounded d-flex align-items-center">
+                <span class="badge bg-primary me-2">Code</span>
+                <span class="font-monospace">${code.code}</span>
+            </div>
+        `)
+    })
+    if(currentSlide == 2) {
+        prev.disabled = false;
     }
-}
+})
+
+prev.addEventListener("click", async (e) => {
+    e.preventDefault()
+    
+    codesCount--;
+    let nextFifteen = Codes.slice((codesCount-19),codesCount)
+    CodesList.innerHTML='';
+    currentSlide--;
+    codesCount = codesCount-19;
+    nextFifteen.forEach((code) => {
+        CodesList.insertAdjacentHTML("beforeend", `
+            <div class="mb-2 p-2 bg-light rounded d-flex align-items-center">
+                <span class="badge bg-primary me-2">Code</span>
+                <span class="font-monospace">${code.code}</span>
+            </div>
+        `)
+    })
+    
+    if(currentSlide == 1) {
+        prev.disabled = true;
+    }
+})
