@@ -21,7 +21,6 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public DbSet<Recruitment> Recruitments { get; set; }
     public DbSet<Question> Questions { get; set; }
     public DbSet<UsedQuestion> UsedQuestions { get; set; }
-    public DbSet<UsedOption> UsedOptions { get; set; }
     public DbSet<QuestionGroup> QuestionGroups { get; set; }
     public DbSet<Phase> Phases { get; set; }
     public DbSet<Draw> Draws { get; set; }
@@ -120,19 +119,35 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .HasForeignKey(r => r.RecruitmentId);
 
         builder.Entity<UsedQuestion>()
+            .Property<Guid>("QuestionId");
+        builder.Entity<UsedQuestion>()
+            .Property<Guid>("QuestionGroupId");
+        builder.Entity<UsedQuestion>()
+            .Property<Guid>("OptionId");
+        
+        builder.Entity<UsedQuestion>()
+            .HasKey("QuestionId", "QuestionGroupId", "OptionId");
+
+        builder.Entity<UsedQuestion>()
+            .HasOne(uq => uq.Question)
+            .WithMany()
+            .HasForeignKey("QuestionId");
+
+        builder.Entity<UsedQuestion>()
             .HasOne(uq => uq.QuestionGroup)
             .WithMany()
-            .HasForeignKey(uq => uq.QuestionGroupId);
+            .HasForeignKey("QuestionGroupId");
 
-        builder.Entity<UsedOption>()
+        builder.Entity<UsedQuestion>()
             .HasOne(uq => uq.Option)
             .WithMany()
-            .HasForeignKey(uq => uq.OptionId);
-
+            .HasForeignKey("OptionId");
+        
         builder.Entity<Question>()
             .HasOne(q => q.QuestionGroup)
             .WithMany(qg => qg.Questions)
-            .HasForeignKey(q => q.QuestionGroupId);
+            .HasForeignKey(q => q.QuestionGroupId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         builder.Entity<Option>()
             .HasOne(q => q.Question)

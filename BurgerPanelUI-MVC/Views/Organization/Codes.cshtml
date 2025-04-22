@@ -1,15 +1,74 @@
-﻿@{
+﻿@model IEnumerable<BurgerPanelDomain.Recruitment.Recruitment>
+
+@{
     ViewBag.Title = "title";
     Layout = "_Layout";
 }
-<img id="qrCodeImage" style="display: none;" alt="QR Code">
-<h2>title</h2>
-<div id="codes">
-    
-</div>
-<input type="hidden" value="@ViewBag.code" id="recruitmentsi"/>
+<div class="container mt-5 position-relative">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h4 mb-0">Codes</h2>
+                </div>
 
-@section Scripts
-{
-    <script src="~/dist/Codes.entry.js" type="module"></script>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <label for="ChosenPanel" class="form-label fw-bold">Selecteer een Panel</label>
+                        <select id="ChosenPanel" class="form-select">
+                            <option value="" selected disabled>Kies een panel...</option>
+                            @foreach (var panel in Model)
+                            {
+                                if (panel.DefaultQuestions.Any(q => q.Codes.Any()))
+                                {
+                                    <option id="@panel.RecruitmentId">@panel.Panel?.Topic</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="ChosenQuestionGroup" class="form-label fw-bold">Selecteer een Vragen Groep</label>
+                        <select id="ChosenQuestionGroup" class="form-select" disabled>
+                            <option value="" selected disabled>Selecteer eerst een panel</option>
+                        </select>
+                    </div>
+                    <div class="d-grid">
+                        <button id="SubmitButton" class="btn btn-primary btn-lg" disabled>
+                            <span id="buttonText">Codes Laden</span>
+                            <span id="loadingSpinner" class="spinner-border spinner-border-sm d-none"
+                                  role="status"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light position-relative">
+                    <div id="CodesLists" class="carousel slide" data-bs-ride="false">
+                        <div class="carousel-inner" id="CodesList">
+                            <div class="text-center py-4">
+                                <div class="text-muted">
+                                    <i class="bi bi-upc-scan fs-1"></i>
+                                    <p class="mt-2">Selecteer een panel en vragen groep om codes te tonen</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center mt-3 gap-2">
+                        <button id="prev" class="btn btn-outline-secondary" type="button" disabled>
+                            <i class="bi bi-chevron-left"></i> Vorige
+                        </button>
+                        <button id="next" class="btn btn-outline-secondary" type="button" disabled>
+                            Volgende <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        @section Scripts
+        {
+            <script src="~/dist/Codes.entry.js" type="module"></script>
 }

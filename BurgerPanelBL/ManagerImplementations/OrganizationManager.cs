@@ -1,10 +1,12 @@
 using System.Reflection.Emit;
+using System.Security.Principal;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
+using BurgerPanelDomain.User;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
@@ -29,6 +31,11 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
     public void DeleteDocumentById(Guid documentId)
     {
         Repository.RemoveDocumentById(documentId);
+    }
+
+    public OrganizationClass GetOrganizationFromUser(UserClass user)
+    {
+        return Repository.ReadOrganizationFromUser(user);
     }
 
     public IEnumerable<Document> GetAllDocuments()

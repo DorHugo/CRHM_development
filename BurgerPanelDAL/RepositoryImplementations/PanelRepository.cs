@@ -16,4 +16,16 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     {
         return _context.Panels.Where(p => p.Topic == test).SingleOrDefault();
     }
+
+    public void AddNewPanelParticipant(PanelParticipant panelParticipant)
+    {
+          _context.PanelParticipants.Add(panelParticipant);
+          _context.SaveChanges();
+          
+    }
+
+    public IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId)
+    {
+        return _context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToList();
+    }
 }

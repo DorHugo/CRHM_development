@@ -1,4 +1,5 @@
-﻿using System.Linq.Expressions;
+﻿using System.Collections;
+using System.Linq.Expressions;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.GenericRepository;
@@ -25,11 +26,7 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuest
     {
         _usedQuestionRepository?.AddQuestionGroupToUsedQuestion(question, questionGroup);
     } 
-
-    public void AddChosenOptionToUsedOption(Option option, UsedOption question)
-    {
-        _optionRepository?.AddChosenOptionToUsedOption(option, question);
-    }
+    
     
     public string? GetOptionTextById(Guid optionId)
     {
@@ -51,5 +48,38 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuest
         return _questionGroupRepository?.ReadAllQuestionGroupsWithCodes(codes)!;
     }
 
+    public IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentGuid)
+    {
+        return _questionGroupRepository.ReadQuestionGroupsByRecruitmentId(recruitmentGuid) ;
+    }
 
+    public IEnumerable<UsedQuestion> GetUsedQuestionsOfQuestionGroup(Guid questionGroup)
+    {
+        return Repository.ReadUsedQuestionsOfQuestionGroup(questionGroup);
+    }
+
+    public QuestionGroup? GetDefaultQuestions()
+    {
+        return Repository.ReadDefaultQuestions();
+    }
+
+    public Recruitment GetRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId)
+    {
+        return Repository.ReadRecruitmentWithExtraQuestionGroup(dtoRecruitmentId);
+    }
+
+    public IEnumerable<Option> GetOptionsByQuestionId(Guid questionQuestionId)
+    {
+        return Repository.ReadOptionsByQuestionId(questionQuestionId);
+    }
+
+    public Task AddNewUsedQuestion(UsedQuestion newUsedQuestion)
+    {
+        return Repository.CreateNewUsedQuestion(newUsedQuestion);
+    }
+
+    public IEnumerable<Code> GetNextTenCodesFromQuestionGroupId(Guid questionGroupId, int currentPosition)
+    {
+        return Repository.ReadNextTenCodesFromQuestionGroupId(questionGroupId, currentPosition);
+    }
 }

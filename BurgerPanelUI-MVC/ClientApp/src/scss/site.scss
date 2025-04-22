@@ -206,5 +206,16 @@ footer.footer.expanded {
 }
 
 
+.qr-mini {
+  transition: transform 0.2s;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  padding: 2px;
+  background: white;
+}
+.qr-mini:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
 
 
