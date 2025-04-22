@@ -193,7 +193,7 @@ public class OrganizationsController : Controller
 
     #region Codes
 
-    [HttpGet("GetNextTenCodes/{questionGroupId}")]
+    [HttpPost("GetNextTenCodes/{questionGroupId}")]
     public async Task<ActionResult> GetNextTenCodes(Guid questionGroupId,[FromBody]int currentPosition)
     {
         var codes = _questionManager.GetNextTenCodesFromQuestionGroupId(questionGroupId,currentPosition);
