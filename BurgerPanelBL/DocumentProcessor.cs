@@ -4,6 +4,7 @@ using BurgerPanelBL.ManagerInterfaces;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using UglyToad.PdfPig;
 
 namespace BurgerPanelBL;
@@ -12,9 +13,9 @@ public class DocumentProcessor
 {
     private readonly IAiManager _aiManager;
 
-    public DocumentProcessor(IConfiguration configuration)
+    public DocumentProcessor(IConfiguration configuration, IHttpClientFactory httpClientFactory, ILogger<AiManager> logger)
     {
-        _aiManager = new AiManager(configuration);
+        _aiManager = new AiManager(configuration,  httpClientFactory, logger);
     }
 
     public async Task<string> ProcessDocument(byte[] fileContent, string fileExtension)
