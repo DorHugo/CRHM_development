@@ -3865,6 +3865,7 @@
           "QRCoder": "1.6.0",
           "SkiaSharp": "3.116.1",
           "SkiaSharp.NativeAssets.Linux": "3.116.1",
+          "StackExchange.Redis": "2.7.27",
           "System.Linq.Async": "6.0.1"
         },
         "runtime": {
