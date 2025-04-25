@@ -45,7 +45,7 @@ public class ProvincieInCijfersManager
         return peopleInHuishouden;
     }
     
-    public async Task<int[]> GetAmountOfPeopleWithAgesFromGemeenteWithStepsOf10Async(string gemeenteCode)
+    public async Task<int[]> GetAmountOfPeopleWithAgesFromGemeenteWithStepsOf20Async(string gemeenteCode)
     {
         int[] peopleWithAges = new int[5];
         peopleWithAges[0] = await _apiClient.GetAge0To19ByGemeenteAsync(gemeenteCode);
