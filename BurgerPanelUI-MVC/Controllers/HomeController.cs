@@ -25,9 +25,8 @@ public class HomeController : Controller
     public IActionResult Privacy()
     {
         string code = _provincieInCijfersManager.GetGemeenteCode("Antwerpen").GetAwaiter().GetResult();
-        int percentage = _provincieInCijfersManager.GetPercentageMalePopFromGemeente(code).GetAwaiter().GetResult();
-        int pop = _provincieInCijfersManager.GetAmountOfResidentsOfGemeente(code).GetAwaiter().GetResult();
-        var test = _provincieInCijfersManager.GetAmountOfPeopleWithBelgianNationalityInGemeente(code).GetAwaiter().GetResult();
+        var test = _provincieInCijfersManager.GetAmountOfResidentsWithEuHeritageInGemeente(code).GetAwaiter().GetResult();
+        var test2 = _provincieInCijfersManager.GetAmountOfResidentsWithNonEuHeritageInGemeente(code).GetAwaiter().GetResult();
         return View();
     }
 

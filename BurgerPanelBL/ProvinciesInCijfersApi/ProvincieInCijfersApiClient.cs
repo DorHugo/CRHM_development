@@ -5,6 +5,7 @@ using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using StackExchange.Redis;
 
 namespace BurgerPanelBL.ProvinciesInCijfersApi;
 
@@ -40,6 +41,7 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
 
         client.DefaultRequestHeaders.Add("apikey", apiKey);
     }
+
 
     #region Distributed Cache Helpers
 
@@ -80,6 +82,181 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
 
     #endregion
 
+    #region Leeftijden
+
+    /// <summary>
+    /// Haalt het aantal inwoners 0–19 jaar op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetAge0To19ByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1111a_0_19";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Haalt het aantal inwoners 20–39 jaar op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetAge20To39ByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1111a_20_39";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Haalt het aantal inwoners 40–59 jaar op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetAge40To59ByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1111a_40_59";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Haalt het aantal inwoners 60–79 jaar op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetAge60To79ByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1111a_60_79";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Haalt het aantal inwoners 80 jaar en ouder op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetAge80PlusByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1111a_80p";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    #endregion
+
+
+    #region Heritage en Nationaliteiten
+
+    /// <summary>
+    /// Haalt het aantal inwoners met niet-EU herkomst op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetNonEuHeritageByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1116a_neu_herk";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Haalt het aantal inwoners met EU-herkomst op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetEuHeritageByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1116a_eu_herk";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Haalt het aantal inwoners met Belgische herkomst op voor een gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetBelgianHeritageByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1116a_bel_herk";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
     /// <summary>
     /// Haalt het aantal inwoners met niet-Europese nationaliteit op
     /// </summary>
@@ -117,6 +294,8 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
         return GetSingleValueAsync("v1118a_bel_nat", "gemeente", "year", MostRecentPeriod, gemeenteCode,
             cancellationToken);
     }
+
+    #endregion
 
     /// <summary>
     /// Haalt het totaal aantal inwoners in een gemeente op
@@ -202,9 +381,16 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
 
             var result = gemeentesResponse?.Value ?? new List<GemeentesValueItem>();
 
-            if (result.Count > 0)
+            try
             {
-                await SetCacheAsync(GemeentesCacheKey, result, cancellationToken);
+                if (result.Count > 0)
+                {
+                    await SetCacheAsync(GemeentesCacheKey, result, cancellationToken);
+                }
+            }
+            catch (RedisConnectionException ex)
+            {
+                _logger.LogWarning("Failed too cache gemeentes.");
             }
 
             return result;
