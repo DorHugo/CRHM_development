@@ -19,9 +19,9 @@ public class OrganizationController : Controller
     private readonly IFacilitationManager _facilitationManager;
     private readonly UserManager _userManger;
     private readonly IQuestionManager _questionManager;
-    private readonly ICodeManager _codeManager;
 
-    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager, ICodeManager codeManager)
+
+    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager)
     {
         _recruitmentManager = recruitmentManager;
         _organizationManager = organizationManager;
@@ -29,7 +29,6 @@ public class OrganizationController : Controller
         _facilitationManager = facilitationManager;
         _userManger = userManger;
         _questionManager = questionManager;
-        _codeManager = codeManager;
     }
 
 
@@ -217,30 +216,40 @@ public class OrganizationController : Controller
                 DocumentId = Guid.NewGuid(),
                 Title = "ProjectPagina",
                 PanelId = panels.PanelId,
-                Data = Encoding.UTF8.GetBytes($"Hey\nwaaaaaaat"),
+                Data = Encoding.UTF8.GetBytes($"\n"),
                 CreatedAt = DateTime.UtcNow,
-                FileType = "txt",
+                FileType = ".txt",
                 Visibility = Visibility.Prive
             };
             
-            View(new ProjectPaginaViewModel
-            {
-                Title = "",
-                Description = "",
-                Documents = _panelManager.GetDocumentsFromPanel(panels.PanelId).ToList()
-            });
+            _organizationManager.AddDocumentToPanel(document, panels);
+
+            var documents = _panelManager.GetDocumentsFromPanel(panels.PanelId);
             
+            return View(new ProjectPaginaViewModel
+            {
+                Documents = documents.Select(d => new DocumentViewModel
+                {
+                    Title = d.Title,
+                })
+            });
         }
+        
         var content = Encoding.UTF8.GetString(projectPagina.Data);
         var lines = content.Split('\n');
         var title = lines[0];
-        var description = string.Join('\n', lines.Skip(1));
-        
+        var description = string.Join('\n', lines.Skip(1)); 
+        var documentss = _panelManager.GetDocumentsFromPanel(panels.PanelId);
+
         return View(new ProjectPaginaViewModel
         {
             Title = title,
             Description = description,
-            Documents = _panelManager.GetDocumentsFromPanel(panels.PanelId).ToList()
+            Documents = documentss.Select(d => new DocumentViewModel
+            {
+                Title = d.Title,
+                Content = Encoding.UTF8.GetString(d.Data)
+            })        
         });
     }
     

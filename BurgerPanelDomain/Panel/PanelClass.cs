@@ -53,7 +53,6 @@ public class PanelClass
     [Required] public OrganizationClass Organization { get; set; }
     [Required] public List<PanelParticipant> Participants { get; set; }
     [Required] [Column(Order = 0)] public List<Phase> Phases { get; set; }
-    public Document ProjectPagina { get; set; }
     public List<Recommendation> Recommendations { get; set; }
     public IEnumerable<Facilitation>? Facilitations { get; set; }
     [Column(Order = 1)] public Phase? CurrentPhase { get; private set; }

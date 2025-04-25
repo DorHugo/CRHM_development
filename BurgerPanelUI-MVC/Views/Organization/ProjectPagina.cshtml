@@ -10,7 +10,7 @@
     <div class="overflow-auto" style="height: 300px;">
         @foreach (var document in Model.Documents)
         {
-            <p>@document.DocumentId</p>
+            <p>@document.Title: @document.Content</p>
         }
         <p>Long content that will scroll...</p>
         <p>More content...</p>
