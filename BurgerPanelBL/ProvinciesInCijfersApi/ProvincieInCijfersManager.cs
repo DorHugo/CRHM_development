@@ -26,7 +26,25 @@ public class ProvincieInCijfersManager
 
         return gemeente != null ? gemeente.ExternalCode : String.Empty;
     }
-
+    
+    public async Task<int[]> GetAmountOfPeopleWithPositionInHuishoudenFromGemeenteAsync(string gemeenteCode)
+    {
+        int[] peopleInHuishouden = new int[12];
+        peopleInHuishouden[0] = await _apiClient.GetAloneLivingHouseholdsByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[1] = await _apiClient.GetSingleParentHouseholdsByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[2] = await  _apiClient.GetChildrenWithSingleParentByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[3] = await  _apiClient.GetMarriedWithChildrenByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[4] = await  _apiClient.GetMarriedWithoutChildrenByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[5] = await _apiClient.GetChildAtMarriedCoupleByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[6] = await _apiClient.GetUnmarriedWithChildrenByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[7] = await _apiClient.GetUnmarriedWithoutChildrenByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[8] = await _apiClient.GetChildWithUnmarriedCoupleByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[9] = await _apiClient.GetResidentOtherPersonByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[10] = await _apiClient.GetOtherPersonInHouseholdByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[11] = await _apiClient.GetCollectiveHouseholdMemberByGemeenteAsync(gemeenteCode);
+        return peopleInHuishouden;
+    }
+    
     public async Task<int[]> GetAmountOfPeopleWithAgesFromGemeenteWithStepsOf10Async(string gemeenteCode)
     {
         int[] peopleWithAges = new int[5];

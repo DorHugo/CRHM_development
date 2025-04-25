@@ -42,7 +42,6 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
         client.DefaultRequestHeaders.Add("apikey", apiKey);
     }
 
-
     #region Distributed Cache Helpers
 
     private async Task<T?> GetFromCacheAsync<T>(string key, CancellationToken cancellationToken)
@@ -82,6 +81,263 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
 
     #endregion
 
+    #region Positie in huishouden
+    
+    /// <summary>
+    /// Haalt het aantal personen in de positie 'lid van collectief huishouden' op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetCollectiveHouseholdMemberByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable    = "v1114a_coll";
+        const string geoLevel    = "gemeente";
+        const string periodLevel = "year";
+        const string period      = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+    
+    /// <summary>
+    /// Haalt het aantal personen in de positie 'andere persoon (in ander type huishouden)' op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetOtherPersonInHouseholdByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable    = "v1114a_ove";
+        const string geoLevel    = "gemeente";
+        const string periodLevel = "year";
+        const string period      = "mrp"; 
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+    
+    /// <summary>
+    /// Haalt het aantal personen in de positie 'inwonende andere persoon' op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetResidentOtherPersonByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable    = "v1114a_inw_and";
+        const string geoLevel    = "gemeente";
+        const string periodLevel = "year";
+        const string period      = "mrp"; 
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+    
+    /// <summary>
+    /// Haalt het aantal personen in de positie 'kind bij ongehuwd samenwonend paar' op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetChildWithUnmarriedCoupleByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable    = "v1114a_kind_sp";
+        const string geoLevel    = "gemeente";
+        const string periodLevel = "year";
+        const string period      = "mrp";  
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+    
+    /// <summary>
+    /// Haalt het aantal personen in de positie 'ongehuwd samenwonend zonder kinderen' op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetUnmarriedWithoutChildrenByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable    = "v1114a_sam_zk";
+        const string geoLevel    = "gemeente";
+        const string periodLevel = "year";
+        const string period      = "mrp";  
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+    
+    /// <summary>
+    /// Haalt het aantal personen in de positie 'ongehuwd samenwonend met kind(eren)' op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetUnmarriedWithChildrenByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable    = "v1114a_sam_mk";
+        const string geoLevel    = "gemeente";
+        const string periodLevel = "year";
+        const string period      = "mrp"; 
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+    
+    /// <summary>
+    /// Haalt het aantal personen in de positie 'kind bij gehuwd paar' op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetChildAtMarriedCoupleByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable    = "v1114a_kind_gp";
+        const string geoLevel    = "gemeente";
+        const string periodLevel = "year";
+        const string period      = "mrp";  
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+    
+    /// <summary>
+    /// Haalt het aantal huishoudens 'gehuwd zonder kinderen' op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetMarriedWithoutChildrenByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable    = "v1114a_geh_zk";
+        const string geoLevel    = "gemeente";
+        const string periodLevel = "year";
+        const string period      = "mrp"; 
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+    
+    /// <summary>
+    /// Haalt het aantal huishoudens 'gehuwd met kind(eren)' op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetMarriedWithChildrenByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable    = "v1114a_geh_mk";
+        const string geoLevel    = "gemeente";
+        const string periodLevel = "year";
+        const string period      = "mrp"; 
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+    
+    /// <summary>
+    /// Haalt het aantal kinderen bij alleenstaande ouder op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetChildrenWithSingleParentByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable    = "v1114a_kind_allst";
+        const string geoLevel    = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+    
+    /// <summary>
+    /// Haalt het aantal huishoudenstype 'alleenstaande ouder' op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetSingleParentHouseholdsByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable    = "v1114a_allst_oud";
+        const string geoLevel    = "gemeente";
+        const string periodLevel = "year";
+        const string period      = "mrp";  
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    
+    /// <summary>
+    /// Haalt het aantal alleenwonende huishoudens op voor een specifieke gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetAloneLivingHouseholdsByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable    = "v1115a_alleenw";
+        const string geoLevel    = "gemeente";
+        const string periodLevel = "year";
+        const string period      = "mrp"; 
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+    
+    #endregion
+    
     #region Leeftijden
 
     /// <summary>
@@ -190,8 +446,7 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     }
 
     #endregion
-
-
+    
     #region Heritage en Nationaliteiten
 
     /// <summary>

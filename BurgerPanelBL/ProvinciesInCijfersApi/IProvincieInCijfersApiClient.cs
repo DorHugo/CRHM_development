@@ -2,6 +2,18 @@
 
 public interface IProvincieInCijfersApiClient
 {
+    Task<int> GetCollectiveHouseholdMemberByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
+    Task<int> GetOtherPersonInHouseholdByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
+    Task<int> GetResidentOtherPersonByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
+    Task<int> GetChildWithUnmarriedCoupleByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
+    Task<int> GetUnmarriedWithoutChildrenByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
+    Task<int> GetUnmarriedWithChildrenByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
+    Task<int> GetChildAtMarriedCoupleByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
+    Task<int> GetMarriedWithoutChildrenByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
+    Task<int> GetMarriedWithChildrenByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
+    Task<int> GetChildrenWithSingleParentByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
+    Task<int> GetSingleParentHouseholdsByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
+    Task<int> GetAloneLivingHouseholdsByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
     Task<int> GetAge0To19ByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
     Task<int> GetAge20To39ByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
     Task<int> GetAge40To59ByGemeenteAsync(string gemeenteCode, CancellationToken cancellationToken = default);
