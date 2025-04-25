@@ -124,7 +124,7 @@ public class AccountsController : Controller
 
         DateOnly.TryParse(dto.Geboortedatum, out DateOnly date);
         var result = await _userManager.CreateAsync(
-            new UserClass { Email = dto.Email, UserName = $"{dto.Voornaam}_{dto.Achternaam}", BirthDate = date,PersonalCode = dto.Code},
+            new UserClass { Email = dto.Email,EmailConfirmed = true, UserName = dto.Email, BirthDate = date,PersonalCode = dto.Code},
             $"{dto.Code}t&");
         if (!result.Succeeded) return BadRequest(result.Errors);
 

@@ -28,7 +28,7 @@ public class UserSeeder
         result = await _roleManager.CreateAsync(burgerRole);
         if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
 
-        var panelLidRole = new PanelLidRole("1");
+        var panelLidRole = new PanelLidRole();
         result = await _roleManager.CreateAsync(panelLidRole);
         if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
 
@@ -49,14 +49,14 @@ public class UserSeeder
             Email = "Test@gmail.com",
             EmailConfirmed = true,
             PersonalCode = "123456",
-            Roles = panelLidRole,
+            Roles = organisatieRole,
         };
 
         result = await _userManager.CreateAsync(panelLid, "Test_123!");
         if (result.Succeeded)
         {
             result = await _userManager.AddToRoleAsync(panelLid,
-                "PanelLid");
+                "Organisatie");
             if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
         }
         else

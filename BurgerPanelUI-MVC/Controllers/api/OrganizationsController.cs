@@ -4,6 +4,7 @@ using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
@@ -193,7 +194,7 @@ public class OrganizationsController : Controller
 
     #region Codes
 
-    [HttpGet("GetNextTenCodes/{questionGroupId}")]
+    [HttpPost("GetNextTenCodes/{questionGroupId}")]
     public async Task<ActionResult> GetNextTenCodes(Guid questionGroupId,[FromBody]int currentPosition)
     {
         var codes = _questionManager.GetNextTenCodesFromQuestionGroupId(questionGroupId,currentPosition);
@@ -256,6 +257,9 @@ public class OrganizationsController : Controller
                 var result = await _userManager.AddToRoleAsync(user,
                     "PanelLid");
                 if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
+                var panelLidRole = await _userManager.GetRoleByNameAsync("PanelLid");
+                user.Roles = panelLidRole;
+                await _userManager.UpdateAsync(user);
                 var panel = _recruitmentManager.GetPanelFromRecruitmentId(recruitmentGuid);
                 var PanelParticipant = new PanelParticipant(false, user, panel.Panel);
                 var panels = _panelManager.AddUserToPanel(PanelParticipant, panel.Panel);

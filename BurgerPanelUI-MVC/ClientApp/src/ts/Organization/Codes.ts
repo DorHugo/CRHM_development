@@ -11,15 +11,14 @@ let CodesList = document.getElementById("CodesList") as HTMLElement;
 let submitButton = document.getElementById("SubmitButton") as HTMLButtonElement;
 let Codes: string[] = []
 let questionGroupId :string = ""
+
 async function GetCodes(currentPosition:number): Promise<string[]> {
     const response = await fetch(`/api/Organizations/GetNextTenCodes/${questionGroupId}`, {
-        method: 'GET',
+        method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-            currentPosition: currentPosition
-        })
+        body: JSON.stringify(currentPosition)
     });
     let codes : string[] = await response.json();
     return codes
@@ -104,5 +103,20 @@ next.addEventListener("click", async (e) => {
 
 prev.addEventListener("click", async (e) => {
     e.preventDefault()
-    
+    codesCount--;
+    let codes = await GetCodes(-codesCount);
+    CodesList.innerHTML='';
+    currentSlide--;
+    codesCount = codesCount-9;
+    codes.forEach((code) => {
+        CodesList.insertAdjacentHTML("beforeend", `
+            <div class="mb-2 p-2 bg-light rounded d-flex align-items-center">
+                <span class="badge bg-primary me-2">Code</span>
+                <span class="font-monospace">${code}</span>
+            </div>
+        `)
+    })
+    if(currentSlide == 1) {
+        prev.disabled = true;
+    }
 })

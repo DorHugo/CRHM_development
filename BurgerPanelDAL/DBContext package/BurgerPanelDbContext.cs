@@ -111,7 +111,6 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .WithMany()
             .HasForeignKey("RoleId");
 
-        builder.Entity<PanelLidRole>().HasIndex(p => p.UniqueCode).IsUnique();
 
         builder.Entity<QuestionGroup>()
             .HasOne(qg => qg.Recruitment)

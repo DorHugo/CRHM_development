@@ -4,11 +4,8 @@ namespace BurgerPanelDomain.User;
 
 public sealed class PanelLidRole : Roles
 {
-    public PanelLidRole(string uniqueCode) : base("PanelLid")
+    public PanelLidRole() : base("PanelLid")
     {
-        UniqueCode = uniqueCode;
     }
-
-    [Required(AllowEmptyStrings = false, ErrorMessage = "Please Enter an unique code")]
-    public string UniqueCode { get; set; }
+    
 }
