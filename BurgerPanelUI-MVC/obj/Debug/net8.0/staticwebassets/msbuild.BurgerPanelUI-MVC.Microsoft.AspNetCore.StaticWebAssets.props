@@ -12,8 +12,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>xaowxcheg6</Fingerprint>
-      <Integrity>97v70bOtY9ObXRirUciKNq6UZ7ZXcUGV2QY47u/zPDI=</Integrity>
+      <Fingerprint>5acf5nfbkf</Fingerprint>
+      <Integrity>7Xx+szvhlKsmu0XtSlTTfd6t6ha1F1R0FJlQYgh4Bog=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\assets\bootstrap.esm-B0YAJBZY.js'))</OriginalItemSpec>
@@ -84,8 +84,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>4bp261qe27</Fingerprint>
-      <Integrity>oHazXxw9DR85PFK+cWI2TtQa1sIzj7HQ54/ije8FGwY=</Integrity>
+      <Fingerprint>krhuofu9bw</Fingerprint>
+      <Integrity>kHZkWgHbyZvMlaftpxQy6KNkR+ulrAhCrdCq+DCt7+Y=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\Codes.entry.js'))</OriginalItemSpec>
@@ -102,8 +102,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>hjq6gx5i09</Fingerprint>
-      <Integrity>IzCSsrId7RT0VccnidIASmNQhgcPjcfQQuxE1oseZOY=</Integrity>
+      <Fingerprint>hm7uvcw0nc</Fingerprint>
+      <Integrity>506nQNPzhsaPwQdyWYpEwIzO0gHI0GTG+oogA026jys=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\Codes.entry.js.map'))</OriginalItemSpec>
@@ -264,8 +264,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>l7ncgew3u0</Fingerprint>
-      <Integrity>fzcNIyck69bVXnHMsuPhgC6VIFZ8GllMZGDxEQ+WGGs=</Integrity>
+      <Fingerprint>2t7o1g7t36</Fingerprint>
+      <Integrity>hs5Giip5mF0tCVLbgpZP2RryQ2nS/WT74fAGeL57Aqg=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\Loting.entry.js'))</OriginalItemSpec>
@@ -300,8 +300,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>kjqpv5bm8c</Fingerprint>
-      <Integrity>YMqG+DfJzsK+GzoV194KTiyqcq+BdEu7AX4293aHnZg=</Integrity>
+      <Fingerprint>iugco6nhp5</Fingerprint>
+      <Integrity>tn/mihRbw/+AxXGBFO1d/aghmCNF36l6eM6FSfLWBCU=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\RekruteringIndex.entry.js'))</OriginalItemSpec>
@@ -336,8 +336,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>0aqpg9zlfa</Fingerprint>
-      <Integrity>SJW9YyGfIlssLDZk+5qOrW2007R51FUKTnnpKmXiwE4=</Integrity>
+      <Fingerprint>qudjs6i8fh</Fingerprint>
+      <Integrity>4mAv60cPvFg1pvo7J2qCFk2vqEGAXrEp/B9nDJkoI3Y=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\RekruteringQuestionGroup.entry.js'))</OriginalItemSpec>
@@ -372,8 +372,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>5lqj75ytuv</Fingerprint>
-      <Integrity>p/eBbwzHUYXbRwWzjvv3Z7Muo6NTM7rWmhG6u/zfhC8=</Integrity>
+      <Fingerprint>kda732b2a1</Fingerprint>
+      <Integrity>SIt3NVhh37xeG/fpJVRQznKgiNtO3dMdT2cwNjAhEDc=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\SignUpPanelLid.entry.js'))</OriginalItemSpec>
@@ -408,8 +408,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>50seeb3bs6</Fingerprint>
-      <Integrity>RU+k78EGglw7oMigwVSeQczrv3UzBGTXwgWezY4dtU4=</Integrity>
+      <Fingerprint>fbj3j9kxib</Fingerprint>
+      <Integrity>i7va7dh5vRgHt4XHpXJpIRAzTgXIhgtqFuhxfD0Rv5I=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\site.css'))</OriginalItemSpec>
@@ -426,8 +426,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>pjum1t5k1k</Fingerprint>
-      <Integrity>2zaYa8VHQPvoWr0sxAS6Hj222jyyF+iiJn39Hoktb+g=</Integrity>
+      <Fingerprint>d0lj5jiat9</Fingerprint>
+      <Integrity>4x0ZlzhK86zN6RJv4vOBIXUQe+BjKQ1j3dsVGioGd5I=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\site.entry.js'))</OriginalItemSpec>
@@ -498,8 +498,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>fy7s8cj7t2</Fingerprint>
-      <Integrity>uUAI2+OaEmyP0xy9fzCSUu23gqnIQo0+seDBh8jkucs=</Integrity>
+      <Fingerprint>0dwfc531a2</Fingerprint>
+      <Integrity>lIGxPYuhxjJTYaM2EjaFNZwI3RIkb/ZdUxYOXbUHiPE=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\Verslag.entry.js'))</OriginalItemSpec>
