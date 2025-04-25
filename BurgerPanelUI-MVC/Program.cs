@@ -74,7 +74,7 @@ builder.Services.AddHttpClient("Ollama", client => {
 
 builder.Services.AddHttpClient("Gemini", client => {
     client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
-    client.Timeout = TimeSpan.FromSeconds(builder.Configuration.GetValue<double>("Gemini:Timeout"));
+    client.Timeout = TimeSpan.FromSeconds(90) ;
 });builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<OptionRepository>();
 builder.Services.AddScoped<QuestionGroupRepository>();

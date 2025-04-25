@@ -313,16 +313,35 @@ public class OrganizationsController : Controller
 
         using var memoryStream = new MemoryStream();
         await dto.PdfFile.CopyToAsync(memoryStream);
+        
+        var fileType = string.Empty;
+        
+        switch (dto.PdfFile.ContentType)
+        {
+            case "application/pdf":
+                fileType = ".pdf";
+                break;
+            case "application/.docx":
+                fileType = ".docx";
+                break;
+            case "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+                fileType = ".docx";
+                break;
+            case "text/plain":
+                fileType = ".txt";
+                break;
+        }
 
         var document = new Document
         {
             DocumentId = Guid.NewGuid(),
             Title = dto.Title,
-            FileType = ".pdf",
+            Data = memoryStream.ToArray(), 
+            FileType = fileType,
             PanelId = panelId,
             CreatedAt = dto.CreatedAt,
             Visibility = dto.Visibility,
-            Panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult()
+            Panel = await _panelManager.GetByIdAsync(panelId) 
         };
 
         _organizationManager.AddDocumentToPanel(document, document.Panel);
