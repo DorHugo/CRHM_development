@@ -9,6 +9,7 @@ let chosenQuestionGroup = document.getElementById("ChosenQuestionGroup") as HTML
 let ChosenPanel = document.getElementById("ChosenPanel") as HTMLSelectElement;
 let CodesList = document.getElementById("CodesList") as HTMLElement;
 let submitButton = document.getElementById("SubmitButton") as HTMLButtonElement;
+let DownloadButton = document.getElementById("DownloadButton") as HTMLButtonElement;
 let Codes: string[] = []
 let questionGroupId :string = ""
 
@@ -37,7 +38,7 @@ ChosenPanel.addEventListener("change", async (e) => {
 
     questionGroups.forEach((questionGroup) => {
         chosenQuestionGroup.insertAdjacentHTML("beforeend", `
-        <option id="${questionGroup.lotingId}">${questionGroup.name}</option>
+        <option value="${questionGroup.lotingId}">${questionGroup.name}</option>
      `)
     })
     chosenQuestionGroup.disabled = false;
@@ -55,7 +56,7 @@ submitButton.addEventListener("click", async (e) => {
                     </div>
                 `;
     const selectedOption = chosenQuestionGroup.options[chosenQuestionGroup.selectedIndex];
-    questionGroupId = selectedOption.id;
+    questionGroupId = selectedOption.value;
 
     Codes = await GetCodes(0);
     
@@ -120,3 +121,8 @@ prev.addEventListener("click", async (e) => {
         prev.disabled = true;
     }
 })
+DownloadButton.addEventListener("click", async (e) => {
+    e.preventDefault();
+    window.location.href = `/api/Organizations/DownloadCSVCodes/${chosenQuestionGroup.value}`;
+    
+});

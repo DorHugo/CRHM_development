@@ -1,4 +1,5 @@
-﻿using BurgerPanelBL;
+﻿using System.Text;
+using BurgerPanelBL;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.ContentManagement;
@@ -200,6 +201,26 @@ public class OrganizationsController : Controller
         var codes = _questionManager.GetNextTenCodesFromQuestionGroupId(questionGroupId,currentPosition);
         
         return Ok(codes.Select(c => c.Value));
+    }
+    
+    [HttpGet("DownloadCSVCodes/{questionGroupId}")]
+    public FileContentResult DownloadCsvCodes(Guid questionGroupId)
+    {
+        
+        var codes = _codeManager.GetCodesFromQuestionGroup(questionGroupId);
+        
+        var csv = new StringBuilder();
+    
+        csv.AppendLine("Code,Used");
+    
+        foreach (var code in codes)
+        {
+            csv.AppendLine($"{code.Value},{code.SignedUp}");
+        }
+    
+        var buffer = Encoding.UTF8.GetBytes(csv.ToString());
+        
+        return File(buffer, "text/csv", "InviteCodes.csv");
     }
 
     #endregion

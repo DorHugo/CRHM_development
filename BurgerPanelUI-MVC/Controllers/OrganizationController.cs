@@ -1,11 +1,11 @@
-﻿using BurgerPanelBL;
+﻿using System.Text;
+using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.Panel;
+using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.Tokens;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -19,8 +19,9 @@ public class OrganizationController : Controller
     private readonly IFacilitationManager _facilitationManager;
     private readonly UserManager _userManger;
     private readonly IQuestionManager _questionManager;
+    private readonly ICodeManager _codeManager;
 
-    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager)
+    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager, ICodeManager codeManager)
     {
         _recruitmentManager = recruitmentManager;
         _organizationManager = organizationManager;
@@ -28,6 +29,7 @@ public class OrganizationController : Controller
         _facilitationManager = facilitationManager;
         _userManger = userManger;
         _questionManager = questionManager;
+        _codeManager = codeManager;
     }
 
 
@@ -199,6 +201,50 @@ public class OrganizationController : Controller
         };
         return View(model);
     }
+
+    [Route("ProjectPagina")]
+    public ViewResult ProjectPagina()
+    {
+        var user = _userManger.GetUserAsync(User).Result;
+        var organization = _organizationManager.GetOrganizationFromUser(user);
+        var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId).SingleOrDefault(c => c.Topic=="Mobiliteit");
+        var projectPagina = _panelManager.GetProjectPaginaDocumentFromPanelId(panels.PanelId);
+
+        if (projectPagina is null)
+        {
+            var document = new Document
+            {
+                DocumentId = Guid.NewGuid(),
+                Title = "ProjectPagina",
+                PanelId = panels.PanelId,
+                Data = Encoding.UTF8.GetBytes($"Hey\nwaaaaaaat"),
+                CreatedAt = DateTime.UtcNow,
+                FileType = "txt",
+                Visibility = Visibility.Prive
+            };
+            
+            View(new ProjectPaginaViewModel
+            {
+                Title = "",
+                Description = "",
+                Documents = _panelManager.GetDocumentsFromPanel(panels.PanelId).ToList()
+            });
+            
+        }
+        var content = Encoding.UTF8.GetString(projectPagina.Data);
+        var lines = content.Split('\n');
+        var title = lines[0];
+        var description = string.Join('\n', lines.Skip(1));
+        
+        return View(new ProjectPaginaViewModel
+        {
+            Title = title,
+            Description = description,
+            Documents = _panelManager.GetDocumentsFromPanel(panels.PanelId).ToList()
+        });
+    }
+    
+    
     [Route("SendMail")]
     public RedirectToActionResult SendMail(EmailViewModel emailViewModel)
     {

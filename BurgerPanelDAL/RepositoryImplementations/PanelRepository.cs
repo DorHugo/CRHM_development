@@ -1,6 +1,7 @@
 ﻿using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
+using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 
@@ -27,5 +28,18 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     public IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId)
     {
         return _context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToList();
+    }
+
+
+    
+
+    public IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId)
+    {
+        return _context.Documents.Where(p => p.PanelId == panelId).ToList();
+    }
+
+    public Document ReadProjectPaginaDocumentFromPanelId(Guid panelId)
+    {
+        return _context.Documents.Where(p => p.PanelId == panelId && p.Title=="ProjectPagina").SingleOrDefault();
     }
 }

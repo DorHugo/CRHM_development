@@ -1,6 +1,7 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
+using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 
@@ -28,6 +29,17 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     public IEnumerable<PanelClass> GetPanelsFromOrganizationId(Guid organizationId)
     {
         return Repository.ReadPanelsFromOrganizationId(organizationId);
+    }
+    
+
+    public IEnumerable<Document> GetDocumentsFromPanel(Guid PanelId)
+    {
+        return Repository.ReadDocumentsFromPanel(PanelId);
+    }
+
+    public Document GetProjectPaginaDocumentFromPanelId(Guid PanelId)
+    {
+        return Repository.ReadProjectPaginaDocumentFromPanelId(PanelId);
     }
 }
 

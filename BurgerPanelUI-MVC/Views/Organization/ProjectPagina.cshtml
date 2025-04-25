@@ -1,0 +1,18 @@
+﻿@model BurgerPanelUI_MVC.Models.ProjectPaginaViewModel
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2 id="Title">@Model.Title</h2>
+<textarea id="Description">@Model.Description</textarea>
+<div class="container">
+    <div class="overflow-auto" style="height: 300px;">
+        @foreach (var document in Model.Documents)
+        {
+            <p>@document.DocumentId</p>
+        }
+        <p>Long content that will scroll...</p>
+        <p>More content...</p>
+    </div>
+</div>

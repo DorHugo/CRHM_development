@@ -24,7 +24,6 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public DbSet<QuestionGroup> QuestionGroups { get; set; }
     public DbSet<Phase> Phases { get; set; }
     public DbSet<Draw> Draws { get; set; }
-    
     public DbSet<Document> Documents { get; set; }
     public DbSet<PanelClass> Panels { get; set; }
     public DbSet<PanelParticipant> PanelParticipants { get; set; }
@@ -56,14 +55,17 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
                 .HasForeignKey("CurrentPhaseId") // Foreign key property
                 .OnDelete(DeleteBehavior.Restrict) // Voorkom cascade delete
                 .IsRequired(false); // Maak de relatie optioneel
+            
+            entity.Property<Guid?>("ProjectPaginaId");
 
             // Relatie tussen PanelClass en Phase (Phases)
             entity.HasMany(p => p.Phases)
                 .WithOne() // Geen inverse navigatie
                 .HasForeignKey("PanelId") // Foreign key property
                 .OnDelete(DeleteBehavior.Cascade); // Cascade delete voor Phases
+            
         });
-
+        
         // Configureer Phase
         builder.Entity<Phase>(entity =>
         {
@@ -105,7 +107,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .HasValue<BurgerRole>("Burger")
             .HasValue<PanelLidRole>("PanelLid")
             .HasValue<OrganisatieRole>("Organisatie");
-
+        
         builder.Entity<UserClass>()
             .HasOne(u => u.Roles)
             .WithMany()
