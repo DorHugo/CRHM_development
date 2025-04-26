@@ -1,4 +1,4 @@
-﻿using BurgerPanelDAL.DBContext_package;
+﻿﻿using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
@@ -13,14 +13,16 @@ public class DataSeeder
 {
     private readonly BurgerPanelDbContext _context;
 
+
     public DataSeeder(BurgerPanelDbContext context)
     {
         _context = context;
+   
     }
 
 
     //TODO implement criteria
-    public async Task Seed()
+    public async Task Seed(IConfiguration config)
     {
         var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException("TenantId is null");
 
@@ -118,7 +120,8 @@ public class DataSeeder
             Questions = defaultQuestions,
             Codes = new (),
             isLotingGroup = false,
-            isExtraQuestions = false
+            isExtraQuestions = false,
+            TenantId = tenantId
         };
 
         _context.QuestionGroups.Add(recruitmentQuestionGroup);
@@ -134,7 +137,6 @@ public class DataSeeder
         organization.OrganizationUsers.Add(organizationUser);
         _context.Organizations.Add(organization); 
         _context.SaveChanges();
-
         
         #endregion
         
@@ -149,11 +151,19 @@ public class DataSeeder
 
         #region Panels
         
-        var panel = new PanelClass("Mobiliteit", organization, phases);
-        var panel2 = new PanelClass("Energie & Klimaat", organization, phases);
-        var panel3 = new PanelClass("Woonbeleid", organization, phases);
+        var panel = new PanelClass("Mobiliteit", organization, phases) {
+            TenantId = tenantId
+        };
+       var panel2 = new PanelClass("Energie & Klimaat", organization, phases) {
+            TenantId = tenantId
+        };
+        var panel3 = new PanelClass("Woonbeleid", organization, phases) {
+            TenantId = tenantId
+        };
 
-        PanelClass panelss = new PanelClass("Test", organization, phases);
+        PanelClass panelss = new PanelClass("Test", organization, phases){
+            TenantId = tenantId
+        };
         _context.Panels.Add(panelss);
         _context.Panels.Add(panel2);
         _context.Panels.Add(panel3);
@@ -170,15 +180,23 @@ public class DataSeeder
         #endregion
 
         #region Recruitments
-
+        
         Recruitment recruitment1 = new Recruitment()
         {
-            Panel = panel
+            Panel = panel,
         };
+        var ExtraQuestions = new QuestionGroup()
+        {
+            RecruitmentId = recruitment1.RecruitmentId,
+            Name = "Extra Questions",
+            isLotingGroup = false,
+            isExtraQuestions = true,
+            TenantId = tenantId
+        };
+        recruitment1.ExtraQuestions = ExtraQuestions;
         recruitment1.Draws.Add(draw);
         _context.Recruitments.Add(recruitment1);
         _context.SaveChanges();
-        
         #endregion
 
         #region Facilitations
@@ -203,7 +221,6 @@ public class DataSeeder
         _context.Documents.AddRange(documents);
         _context.SaveChanges();
         #endregion
-        
         
         _context.ChangeTracker.Clear();
     }

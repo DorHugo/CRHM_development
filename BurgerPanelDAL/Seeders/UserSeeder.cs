@@ -1,5 +1,8 @@
-﻿using BurgerPanelDomain.User;
+﻿﻿using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDomain.Organization;
+using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 
 namespace BurgerPanelDAL.Seeders;
 
@@ -12,7 +15,7 @@ public class UserSeeder
     {
         _userManager = userManager;
         _roleManager = roleManager;
-    }
+   }
 
     public async Task SeedAsync(IConfiguration config)
     {
@@ -36,12 +39,13 @@ public class UserSeeder
         
         
         #endregion
-
-
+        
         //User seeding
 
         #region UserSeeding
-
+        
+        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException("TenantId is null");
+        
         var panelLid = new UserClass
         {
             UserName = "Test@gmail.com",
@@ -64,7 +68,6 @@ public class UserSeeder
             throw new Exception(result.Errors.First().Description);
         }
         
-
         #endregion
     }
 }

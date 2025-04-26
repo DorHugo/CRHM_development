@@ -4,13 +4,16 @@ using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelBL.ProvinciesInCijfersApi;
+using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
+using BurgerPanelDomain;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
+using BurgerPanelUI_MVC.Middleware;
 using BurgerPanelUI_MVC.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
@@ -159,6 +162,7 @@ using (var scope = app.Services.CreateScope())
         var dataSeeder = new DataSeeder(appDbContext);
         dataSeeder.Seed(config);
     }
+
 }
 
 // Configure the HTTP request pipeline.

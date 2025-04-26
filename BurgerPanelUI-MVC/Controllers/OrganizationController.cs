@@ -66,6 +66,14 @@ public class OrganizationController : Controller
             {
                 Panel = _panelManager.GetByIdAsync(panelId).Result
             };
+            var extraQuestionGroup = new QuestionGroup()
+            {
+                RecruitmentId = newRecruitment.RecruitmentId,
+                Name = "Extra Questions",
+                isLotingGroup = false,
+                isExtraQuestions = true,
+            };
+            newRecruitment.ExtraQuestions = extraQuestionGroup;
             _recruitmentManager.AddAsync(newRecruitment);
             return View(new RecruitmentViewModel()
             {
