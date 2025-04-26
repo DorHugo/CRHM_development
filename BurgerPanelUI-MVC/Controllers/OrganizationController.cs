@@ -19,9 +19,10 @@ public class OrganizationController : Controller
     private readonly IFacilitationManager _facilitationManager;
     private readonly UserManager _userManger;
     private readonly IQuestionManager _questionManager;
+    private readonly DocumentProcessor _DocumentProcessor;
 
 
-    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager)
+    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager, DocumentProcessor documentProcessor)
     {
         _recruitmentManager = recruitmentManager;
         _organizationManager = organizationManager;
@@ -29,6 +30,7 @@ public class OrganizationController : Controller
         _facilitationManager = facilitationManager;
         _userManger = userManger;
         _questionManager = questionManager;
+        _DocumentProcessor = documentProcessor;
     }
 
 
@@ -216,7 +218,7 @@ public class OrganizationController : Controller
                 DocumentId = Guid.NewGuid(),
                 Title = "ProjectPagina",
                 PanelId = panels.PanelId,
-                Data = Encoding.UTF8.GetBytes($"\n"),
+                Data = Encoding.UTF8.GetBytes($"a\nb"),
                 CreatedAt = DateTime.UtcNow,
                 FileType = ".txt",
                 Visibility = Visibility.Prive
@@ -231,11 +233,12 @@ public class OrganizationController : Controller
                 Documents = documents.Select(d => new DocumentViewModel
                 {
                     Title = d.Title,
+                    Content = _DocumentProcessor.ProcessDocument(d.Data,d.FileType,false).GetAwaiter().GetResult()
                 })
             });
         }
         
-        var content = Encoding.UTF8.GetString(projectPagina.Data);
+        var content = _DocumentProcessor.ProcessDocument(projectPagina.Data,projectPagina.FileType,false).GetAwaiter().GetResult();
         var lines = content.Split('\n');
         var title = lines[0];
         var description = string.Join('\n', lines.Skip(1)); 
@@ -248,7 +251,7 @@ public class OrganizationController : Controller
             Documents = documentss.Select(d => new DocumentViewModel
             {
                 Title = d.Title,
-                Content = Encoding.UTF8.GetString(d.Data)
+                Content = _DocumentProcessor.ProcessDocument(d.Data, d.FileType,false).GetAwaiter().GetResult()
             })        
         });
     }
