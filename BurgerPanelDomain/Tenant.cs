@@ -8,6 +8,12 @@ public class Tenant
 {
     public string Id { get; set; }
     public string Name { get; set; }
+
+    public Tenant(string id, string name)
+    {
+        Id = id;
+        Name = name;
+    }
 }
 
 public class TenantContextAccessor
@@ -26,7 +32,7 @@ public static class TenantContextAccessorExtensions
     public static IServiceCollection AddTenantContext(this IServiceCollection services)
     {
         services.AddScoped<TenantContextAccessor>();
-        services.AddTransient<Tenant>(p => p.GetRequiredService<TenantContextAccessor>().Tenant ?? new Tenant());
+        services.AddTransient<Tenant>(p => p.GetRequiredService<TenantContextAccessor>().Tenant ?? new Tenant("Default", "Default"));
         services.AddSingleton<IConfigureOptions<AvailableTenants>, AvailableTenantsSetup>();
         return services;
     }
@@ -42,5 +48,5 @@ public class AvailableTenantsSetup(IConfiguration configuration) : IConfigureOpt
 
 public class TenantContext
 {
-    public Tenant Tenant { get; set; } = new();
+    public Tenant Tenant { get; set; } = new("Default", "Default");
 }

@@ -85,7 +85,6 @@ builder.Services.AddHttpClient("Gemini", client => {
     client.Timeout = TimeSpan.FromSeconds(90) ;
 });
 builder.Services.AddScoped<TenantContext>();
-
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<OptionRepository>();
 builder.Services.AddScoped<QuestionGroupRepository>();
@@ -136,11 +135,6 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 });
 
-/*builder.Services.AddDefaultIdentity<UserClass>(options => options.SignIn.RequireConfirmedAccount = true)
-    .AddEntityFrameworkStores<BurgerPanelDbContext>()
-    .AddUserStore<ApplicationUserStore>()
-    .AddSignInManager<MultiTenantSigninManager>();*/
-
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -180,9 +174,9 @@ app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
-app.MapControllerRoute(
+/*app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}");*/
 app.MapRazorPages();
 
 app.MapControllerRoute(

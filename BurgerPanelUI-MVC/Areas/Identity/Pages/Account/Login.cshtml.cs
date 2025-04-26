@@ -4,12 +4,15 @@
 #nullable disable
 
 using System.ComponentModel.DataAnnotations;
+using BurgerPanelBL;
+using BurgerPanelDomain;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Options;
 
 namespace BurgerPanelUI_MVC.Areas.Identity.Pages.Account;
 
@@ -18,11 +21,15 @@ public class LoginModel : PageModel
 {
     private readonly ILogger<LoginModel> _logger;
     private readonly SignInManager<UserClass> _signInManager;
+    private readonly UserManager _userManager;
+    private readonly IOptionsSnapshot<AvailableTenants> _availableTenants;
 
-    public LoginModel(SignInManager<UserClass> signInManager, ILogger<LoginModel> logger)
+    public LoginModel(SignInManager<UserClass> signInManager, ILogger<LoginModel> logger, UserManager userManager, IOptionsSnapshot<AvailableTenants> availableTenants)
     {
         _signInManager = signInManager;
         _logger = logger;
+        _userManager = userManager;
+        _availableTenants = availableTenants;
     }
 
     /// <summary>
@@ -68,7 +75,7 @@ public class LoginModel : PageModel
     public async Task<IActionResult> OnPostAsync(string returnUrl = null)
     {
         returnUrl ??= Url.Content("~/");
-
+        // /Organization/Verslagen
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
 
         if (ModelState.IsValid)
@@ -80,6 +87,16 @@ public class LoginModel : PageModel
             if (result.Succeeded)
             {
                 _logger.LogInformation("User logged in.");
+                var user = await _userManager.FindByEmailAsync(Input.Email);
+                if (user == null)
+                {
+                    ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                    return Page();
+                }
+                var tenantId = user.TenantId;
+
+                returnUrl = InjectTenantIdIntoPath(returnUrl, tenantId);
+                
                 return LocalRedirect(returnUrl);
             }
 
@@ -100,7 +117,34 @@ public class LoginModel : PageModel
         // If we got this far, something failed, redisplay form
         return Page();
     }
+    
+    private string InjectTenantIdIntoPath(string returnUrl, string tenantId)
+    {
+        var uri = new Uri(returnUrl, UriKind.RelativeOrAbsolute);
+        var path = uri.IsAbsoluteUri ? uri.AbsolutePath : uri.OriginalString;
 
+        var segments = path.Trim('/').Split('/');
+
+        if (segments.Length == 0 || string.IsNullOrEmpty(segments[0]))
+            return returnUrl;
+
+        var isFirstSegmentTenantId = _availableTenants.Value.Tenants.Any(t => t.Id == segments[0]);
+
+        if (isFirstSegmentTenantId)
+        {
+            segments[0] = tenantId;
+        }
+        else
+        {
+            segments = new[] { tenantId }.Concat(segments).ToArray();
+        }
+
+        var adjustedPath = $"/{string.Join("/", segments)}";
+        return uri.IsAbsoluteUri 
+            ? new Uri(uri, adjustedPath).ToString() 
+            : adjustedPath;
+    }
+    
     /// <summary>
     ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
     ///     directly from your code. This API may change or be removed in future releases.
