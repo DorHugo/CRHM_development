@@ -10,10 +10,13 @@ public class Option
         OptionText = optionText;
     }
 
-    public Option(string optionText)
+    public Option(string optionText, int order = 0)
     {
         OptionText = optionText;
+        OptionId = Guid.NewGuid();
+        Order = order;
     }
+
 
     public Option()
     {
@@ -23,8 +26,8 @@ public class Option
 
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter an option")]
     public string OptionText { get; set; }
+    public int? Order { get; set; }
     public virtual Question Question { get; set; }
-    
     public Guid? QuestionId { get; set; }
 
 }

@@ -5,13 +5,12 @@ namespace BurgerPanelDomain.Recruitment;
 
 public class UsedQuestion
 {
-    [Key]
-    public Guid UsedQuestionId { get; set; } = Guid.NewGuid();
-    public virtual QuestionGroup QuestionGroup { get; set; } = null!;
-    public Guid QuestionGroupId { get; set; }
 
+    public virtual QuestionGroup QuestionGroup { get; set; } = null!;
+    public virtual Question Question { get; set; } = null!;
+    public virtual Option Option { get; set; } = null!;
+    
     public UsedQuestion()
     {
-        QuestionGroupId = Guid.NewGuid();
     }
 }

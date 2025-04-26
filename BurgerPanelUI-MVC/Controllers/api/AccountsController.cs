@@ -1,8 +1,11 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.VisualBasic;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 
@@ -10,41 +13,58 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 [Route("api/[controller]")]
 public class AccountsController : Controller
 {
+    private readonly ICodeManager _codeManager;
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly IQuestionManager _questionManager;
     private readonly UserManager _userManager;
-
-
-    public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager, IQuestionManager questionManager)
+    
+    public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager, IQuestionManager questionManager, ICodeManager codeManager)
     {
         _recruitmentManager = recruitmentManager;
         _userManager = userManager;
         _questionManager = questionManager;
+        _codeManager = codeManager;
     }
 
     [HttpPost("LoginWithCode/{code}")]
-    public async Task<IActionResult> LoginWithCodeAsync(string code)
+    public async Task<IActionResult> LoginWithCode(string code)
     {
-        //TODO : EERSTE CHECK VOOR ALS ZE NIET AL ZIJN AANGEMELD
-        
-        var recruitment = _recruitmentManager.GetRecruitmentFromCode(code);
-
-        if (recruitment == null)
+        try
         {
-            return BadRequest("Invalid code");
-        }
+            var recruitment = _recruitmentManager.GetRecruitmentFromCode(code);
+            var codeResult = await _codeManager.GetCodeByCodeString(code);
 
+            if (codeResult is { SignedUp: true }) return Forbid();
+
+            if (recruitment == null)
+                return NotFound(new
+                {
+                    Type = "InvalidCode",
+                    Message = "Ongeldige toegangscode"
+                });
+
+            return Json(new
+            {
+                RedirectUrl = Url.Action("SignUpPanelLid", new { code })
+            });
+        }
+        catch (Exception ex)
+        {
+            //IGNORE
+        }
 
         var redirectUrl = Url.Action("SignUpPanelLid", "Accounts", new { code = code }, Request.Scheme);
         return Ok(new { redirectUrl = redirectUrl });
     }
-    
+
     [HttpGet("SignUpPanelLid")]
-    public ViewResult SignUpPanelLid(string code)
+    public async Task<ViewResult> SignUpPanelLid(string code)
     {
         //TODO : ZORGEN DAT JE HET GESLACHT KAN MEEGEVEN VAN HUN QUESTION GROUP
 
-        var g = _recruitmentManager.GetRecruitmentFromCode(code);
+        var g =  await _recruitmentManager.GetRecruitmentFromCode(code);
+        if (g == null) return View();
+
         var login = new LogInDto()
         {
             Code = code,
@@ -54,50 +74,67 @@ public class AccountsController : Controller
         };
         return View(login);
     }
-    
+
     [HttpGet("/LoginWithCode/")]
     public ViewResult LoginWithCode()
     {
         return View();
     }
-    
+
     [HttpGet("GetExtraQuestions/{recruitmentId}")]
-    public async Task<IActionResult> GetExtraQuestions(string recruitmentId)
+    public Task<IActionResult> GetExtraQuestions(string recruitmentId)
     {
         if (!Guid.TryParse(recruitmentId, out Guid guid))
         {
-            return BadRequest();
+            return Task.FromResult<IActionResult>(BadRequest());
         }
-        var extraQuestions = _questionManager.GetExtraQuestionFromRecruitmentId(guid);
-        
-        return Ok(extraQuestions.Questions.Select(dq => new ExtraQuestionDto
+
+        var extraQuestion =  _questionManager.GetExtraQuestionFromRecruitmentId(guid);
+        if (extraQuestion == null)
+        {
+            return Task.FromResult<IActionResult>(NoContent());
+        }
+        return Task.FromResult<IActionResult>(Ok(extraQuestion.Questions.Select(dq => new ExtraQuestionDto
         {
             Text = dq.QuestionText,
             Id = dq.QuestionId.ToString(),
-            Options = dq.Options.Select(o => new ExtraOptionsDto
+            Options = dq.Options.Select(o => new ExtraOptionsDto()
             {
                 Id = o.OptionId.ToString(),
                 Text = o.OptionText,
             }).ToList()
-        }));
+        })));
     }
 
-    
+
     [HttpPost("AanmakenUser")]
     public async Task<IActionResult> AanmakenUser(GegevensDto dto)
     {
-        if(!ModelState.IsValid)
+        if (!ModelState.IsValid)
             return BadRequest("Model is not valid");
-
-        if (!dto.Meedoen) return Ok();
         
-        DateOnly.TryParse(dto.Geboortedatum, out DateOnly date);
-       await _userManager.CreateAsync(new UserClass() { Email = dto.Email, UserName = $"{dto.Voornaam} {dto.Achternaam}", BirthDate = date}, dto.Code);
-       Dictionary<string, string> answers = new Dictionary<string, string>();
-       dto.ExtraQuestionsAntwoorden.ForEach(answer => answers.Add(answer.QuestionId, answer.OptionId));
-       _recruitmentManager.AddAnswersTooExtraQuestion(await _userManager.FindByNameAsync($"{dto.Voornaam} {dto.Achternaam}") ?? throw new Exception("Something went wrong with saving the answers"), answers);
+        var code = await _codeManager.GetCodeByCodeString(dto.Code);
+        if (code == null) return BadRequest();
 
-       return Ok();
+        code.SignedUp = true;
+        code.Participating = dto.Meedoen;
+        await _codeManager.ChangeAsync(code);
+        
+        if (!dto.Meedoen) return Ok();
+
+        DateOnly.TryParse(dto.Geboortedatum, out DateOnly date);
+        var result = await _userManager.CreateAsync(
+            new UserClass { Email = dto.Email,EmailConfirmed = true, UserName = dto.Email, BirthDate = date,PersonalCode = dto.Code},
+            $"{dto.Code}t&");
+        if (!result.Succeeded) return BadRequest(result.Errors);
+
+        Dictionary<string, string> answers = new Dictionary<string, string>();
+        dto.ExtraQuestionsAntwoorden.ForEach(answer => answers.Add(answer.QuestionId, answer.OptionId));
+        _recruitmentManager.AddAnswersTooExtraQuestion(
+            await _userManager.FindByNameAsync($"{dto.Voornaam}_{dto.Achternaam}") ??
+            throw new Exception("Something went wrong with saving the answers"), answers);
+
+        return Ok();
     }
 
     [HttpGet("qrcode/{QrCode}")]

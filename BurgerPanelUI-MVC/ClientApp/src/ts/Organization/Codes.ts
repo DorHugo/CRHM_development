@@ -1,42 +1,122 @@
-const recruitmentsi = document.getElementById("recruitmentsi") as HTMLInputElement;
-const map = document.getElementById("codes") as HTMLInputElement;
+import {LotingDto} from "../Loting";
 
-addEventListener("DOMContentLoaded", async (e) => {
+export interface CodesViewModel {
+    code: string;
+    qrCode: number[];
+}
+
+let chosenQuestionGroup = document.getElementById("ChosenQuestionGroup") as HTMLSelectElement;
+let ChosenPanel = document.getElementById("ChosenPanel") as HTMLSelectElement;
+let CodesList = document.getElementById("CodesList") as HTMLElement;
+let submitButton = document.getElementById("SubmitButton") as HTMLButtonElement;
+let Codes: string[] = []
+let questionGroupId :string = ""
+
+async function GetCodes(currentPosition:number): Promise<string[]> {
+    const response = await fetch(`/api/Organizations/GetNextTenCodes/${questionGroupId}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(currentPosition)
+    });
+    let codes : string[] = await response.json();
+    return codes
+}
+ChosenPanel.addEventListener("change", async (e) => {
     e.preventDefault();
+
+    const selectedOption = ChosenPanel.options[ChosenPanel.selectedIndex];
+    const recruitmentId = selectedOption.id;
+
+    const response = await fetch(`/api/Organizations/GetQuestionGroups/${recruitmentId}`, {
+        method: 'Get',
+    })
+
+    const questionGroups: LotingDto[] = await response.json();
+
+    questionGroups.forEach((questionGroup) => {
+        chosenQuestionGroup.insertAdjacentHTML("beforeend", `
+        <option id="${questionGroup.lotingId}">${questionGroup.name}</option>
+     `)
+    })
+    chosenQuestionGroup.disabled = false;
+    submitButton.disabled = false;
+})
+let currentSlide = 1;
+let codesCount = 10;
+submitButton.addEventListener("click", async (e) => {
+    e.preventDefault()
+    CodesList.innerHTML=`
+                   <div class="d-flex justify-content-center">
+                      <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                `;
+    const selectedOption = chosenQuestionGroup.options[chosenQuestionGroup.selectedIndex];
+    questionGroupId = selectedOption.id;
+
+    Codes = await GetCodes(0);
     
-    GetCodes();
+    currentSlide = 1;
+    codesCount = 9;
+    CodesList.innerHTML='';
+
+    Codes.forEach((code) => {
+        CodesList.insertAdjacentHTML("beforeend", `
+            <div class="mb-2 p-2 bg-light rounded d-flex align-items-center">
+                <span class="badge bg-primary me-2">Code</span>
+                <span class="font-monospace">${code}</span>
+            </div>
+        `)
+    })
+    next.disabled = false;
 })
 
-let i = 0;
-async function GetCodes() {
-    const response = await fetch(`/api/Organization/GetCodes/${recruitmentsi.value}`);
-    if (response.status === 200) {
-        const data : string[] = await response.json();
-        for (const dat of data) {
-            map.insertAdjacentHTML('beforeend', `
-            <div class="card" >
-                    <label>${dat}</label>
-                    <input type="button" name="${dat}" value="Press Here to make Qr code" id="${i}">  
+
+let next = document.getElementById("next") as HTMLButtonElement;
+let prev = document.getElementById("prev") as HTMLButtonElement;
+
+
+next.addEventListener("click", async (e) => {
+    e.preventDefault()
+    
+        
+    codesCount++;
+    let codes = await GetCodes(codesCount);
+    CodesList.innerHTML='';
+    currentSlide++;
+    codesCount = 9+codesCount;
+    codes.forEach((code) => {
+        CodesList.insertAdjacentHTML("beforeend", `
+            <div class="mb-2 p-2 bg-light rounded d-flex align-items-center">
+                <span class="badge bg-primary me-2">Code</span>
+                <span class="font-monospace">${code}</span>
             </div>
-            `);
-            const get = document.getElementById(`${i}`) as HTMLInputElement;
-            get.addEventListener("click", async () => {
-                let code = get.name
-                const response = await fetch(`/api/Accounts/qrcode/${code}`);
-                if (!response.ok) {
-                    console.error("Failed to fetch QR code");
-                    return;
-                }
-
-                const blob = await response.blob(); // Convert response to a Blob
-                const imageUrl = URL.createObjectURL(blob); // Create a URL for the image
-
-// Set the image source in an <img> tag
-                const imgElement = document.getElementById("qrCodeImage") as HTMLImageElement;
-                imgElement.src = imageUrl;
-                imgElement.style.display = "block";
-            })
-            i++;
-        }
+        `)
+    })
+    if(currentSlide == 2) {
+        prev.disabled = false;
     }
-}
+})
+
+prev.addEventListener("click", async (e) => {
+    e.preventDefault()
+    codesCount--;
+    let codes = await GetCodes(-codesCount);
+    CodesList.innerHTML='';
+    currentSlide--;
+    codesCount = codesCount-9;
+    codes.forEach((code) => {
+        CodesList.insertAdjacentHTML("beforeend", `
+            <div class="mb-2 p-2 bg-light rounded d-flex align-items-center">
+                <span class="badge bg-primary me-2">Code</span>
+                <span class="font-monospace">${code}</span>
+            </div>
+        `)
+    })
+    if(currentSlide == 1) {
+        prev.disabled = true;
+    }
+})

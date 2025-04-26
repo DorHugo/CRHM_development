@@ -13,16 +13,14 @@ public class DataSeeder
 {
     private readonly BurgerPanelDbContext _context;
 
-
     public DataSeeder(BurgerPanelDbContext context)
     {
         _context = context;
-   
     }
 
 
     //TODO implement criteria
-    public async Task Seed(IConfiguration config)
+    public async Task Seed()
     {
         var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException("TenantId is null");
 
@@ -136,6 +134,7 @@ public class DataSeeder
         organization.OrganizationUsers.Add(organizationUser);
         _context.Organizations.Add(organization); 
         _context.SaveChanges();
+
         
         #endregion
         
@@ -179,6 +178,7 @@ public class DataSeeder
         recruitment1.Draws.Add(draw);
         _context.Recruitments.Add(recruitment1);
         _context.SaveChanges();
+        
         #endregion
 
         #region Facilitations
@@ -203,6 +203,7 @@ public class DataSeeder
         _context.Documents.AddRange(documents);
         _context.SaveChanges();
         #endregion
+        
         
         _context.ChangeTracker.Clear();
     }

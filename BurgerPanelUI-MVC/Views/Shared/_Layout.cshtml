@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"] - BurgerPanelUI_MVC</title>
-    <script src="~/dist/site.entry.js" defer></script>
+    <script type="module" src="~/dist/site.entry.js" defer></script>
     <link rel="stylesheet" href="~/dist/site.css">
 </head>
 <body>
@@ -16,9 +16,9 @@
     </ul>
     <ul class="nav flex-column">
         <li class="nav-item"><strong>Fase 2 - Rekrutering van Deelnemers</strong></li>
-        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="Dashboard">Dashboard</a></li>
-        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="Rekruting">Rekrutering</a></li>
-        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="Loting">Codes en URL's</a></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="RekrutingDashboard">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="RecruitmentOverZicht">Rekrutering</a></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="Codes">Codes en URL's</a></li>
     </ul>
     <ul class="nav flex-column">
         <li class="nav-item"><strong>Fase 3 - Informatie Project</strong></li>
@@ -53,7 +53,7 @@
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Organization" asp-action="Dashboard">Home</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
@@ -64,6 +64,9 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Files" asp-action="Upload">Upload</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Organization" asp-action="Dashboard">Dasboard</a>
                     </li>
 
                 </ul>

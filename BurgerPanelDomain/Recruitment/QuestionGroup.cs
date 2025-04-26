@@ -15,7 +15,7 @@ public class QuestionGroup : ITenanted
     public string? Name { get; set; }
     public List<Code> Codes { get; set; } = new List<Code>();
 
-    public int Percentage { get; set; }
+    public int? Percentage { get; set; }
 
     public QuestionGroup()
     {
