@@ -185,10 +185,9 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 app.MapRazorPages();
 
-app.MapGet("/", context => {
-    context.Response.Redirect("/Test/Home/Index");
-    return Task.CompletedTask;
-});
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{__tenant__?}/{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
 
