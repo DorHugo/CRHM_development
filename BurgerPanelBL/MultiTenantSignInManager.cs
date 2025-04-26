@@ -1,22 +1,34 @@
-﻿using BurgerPanelDomain.User;
+﻿using BurgerPanelDomain;
+using BurgerPanelDomain.User;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace BurgerPanelBL;
 
-public class MultiTenantSignInManager(
+public class MultiTenantSigninManager(
     UserManager<UserClass> userManager,
     IHttpContextAccessor contextAccessor,
-    ITenantContext tenantContext) 
-    : SignInManager<UserClass>(userManager, contextAccessor, null, null, null, null, null)
+    IUserClaimsPrincipalFactory<UserClass> claimsFactory,
+    IOptions<IdentityOptions> optionsAccessor,
+    ILogger<SignInManager<UserClass>> logger,
+    IAuthenticationSchemeProvider schemes,
+    IUserConfirmation<UserClass> confirmation,
+    Tenant tenant
+)
+    : SignInManager<UserClass>(userManager, contextAccessor, claimsFactory, optionsAccessor, logger, schemes,
+        confirmation)
 {
-    public override async Task<SignInResult> PasswordSignInAsync(
-        string userName, string password, bool isPersistent, bool lockoutOnFailure)
+    public override Task<SignInResult> PasswordSignInAsync(UserClass user, string password, bool isPersistent,
+        bool lockoutOnFailure)
     {
-        var user = await UserManager.FindByNameAsync(userName);
-        if (user?.TenantId != tenantContext.OrganizationClass.TenantId)
-            return SignInResult.Failed;
-        
-        return await base.PasswordSignInAsync(userName, password, isPersistent, lockoutOnFailure);
+        if (user.TenantId != tenant.Id)
+        {
+            return Task.FromResult(SignInResult.Failed);
+        }
+
+        return base.PasswordSignInAsync(user, password, isPersistent, lockoutOnFailure);
     }
-}
+};

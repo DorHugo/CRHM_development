@@ -1,7 +1,25 @@
-const l=document.getElementById("recruitmentsi"),m=document.getElementById("codes");addEventListener("DOMContentLoaded",async e=>{e.preventDefault(),u()});let t=0;async function u(){const e=await fetch(`/api/Organization/GetCodes/${l.value}`);if(e.status===200){const s=await e.json();for(const n of s){m.insertAdjacentHTML("beforeend",`
-            <div class="card" >
-                    <label>${n}</label>
-                    <input type="button" name="${n}" value="Press Here to make Qr code" id="${t}">  
+let o=document.getElementById("ChosenQuestionGroup"),i=document.getElementById("ChosenPanel"),s=document.getElementById("CodesList"),u=document.getElementById("SubmitButton"),p=[],m="";async function c(e){return await(await fetch(`/api/Organizations/GetNextTenCodes/${m}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(e)})).json()}i.addEventListener("change",async e=>{e.preventDefault();const t=i.options[i.selectedIndex].id;(await(await fetch(`/api/Organizations/GetQuestionGroups/${t}`,{method:"Get"})).json()).forEach(r=>{o.insertAdjacentHTML("beforeend",`
+        <option id="${r.lotingId}">${r.name}</option>
+     `)}),o.disabled=!1,u.disabled=!1});let d=1,n=10;u.addEventListener("click",async e=>{e.preventDefault(),s.innerHTML=`
+                   <div class="d-flex justify-content-center">
+                      <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                `,m=o.options[o.selectedIndex].id,p=await c(0),d=1,n=9,s.innerHTML="",p.forEach(t=>{s.insertAdjacentHTML("beforeend",`
+            <div class="mb-2 p-2 bg-light rounded d-flex align-items-center">
+                <span class="badge bg-primary me-2">Code</span>
+                <span class="font-monospace">${t}</span>
             </div>
-            `);const o=document.getElementById(`${t}`);o.addEventListener("click",async()=>{let d=o.name;const c=await fetch(`/api/Accounts/qrcode/${d}`);if(!c.ok){console.error("Failed to fetch QR code");return}const i=await c.blob(),r=URL.createObjectURL(i),a=document.getElementById("qrCodeImage");a.src=r,a.style.display="block"}),t++}}}
+        `)}),f.disabled=!1});let f=document.getElementById("next"),l=document.getElementById("prev");f.addEventListener("click",async e=>{e.preventDefault(),n++;let a=await c(n);s.innerHTML="",d++,n=9+n,a.forEach(t=>{s.insertAdjacentHTML("beforeend",`
+            <div class="mb-2 p-2 bg-light rounded d-flex align-items-center">
+                <span class="badge bg-primary me-2">Code</span>
+                <span class="font-monospace">${t}</span>
+            </div>
+        `)}),d==2&&(l.disabled=!1)});l.addEventListener("click",async e=>{e.preventDefault(),n--;let a=await c(-n);s.innerHTML="",d--,n=n-9,a.forEach(t=>{s.insertAdjacentHTML("beforeend",`
+            <div class="mb-2 p-2 bg-light rounded d-flex align-items-center">
+                <span class="badge bg-primary me-2">Code</span>
+                <span class="font-monospace">${t}</span>
+            </div>
+        `)}),d==1&&(l.disabled=!0)});
 //# sourceMappingURL=Codes.entry.js.map

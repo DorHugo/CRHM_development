@@ -1,17 +1,19 @@
 @using BurgerPanelBL
 @using BurgerPanelDomain.User
 @using Microsoft.AspNetCore.Identity
-@inject SignInManager<UserClass> SignInManager
+@inject MultiTenantSigninManager SignInManager
 @inject UserManager UserManager
 
 <ul class="navbar-nav">
     @if (SignInManager.IsSignedIn(User))
     {
+        if (User.IsInRole("Organisatie")){
         <li class="nav-item">
             <a id="manage" class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index"
-               title="Manage">Hello @UserManager.GetUserName(User)!</a>
+               title="Manage">My Panels</a>
         </li>
-        <li class="nav-item">
+    }
+    <li class="nav-item">
             <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout"
                   asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
                 @Html.AntiForgeryToken()

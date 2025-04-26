@@ -1,5 +1,8 @@
-﻿using BurgerPanelDomain.User;
+﻿using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDomain.Organization;
+using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 
 namespace BurgerPanelDAL.Seeders;
 
@@ -12,9 +15,9 @@ public class UserSeeder
     {
         _userManager = userManager;
         _roleManager = roleManager;
-    }
+   }
 
-    public async Task SeedAsync()
+    public async Task SeedAsync(IConfiguration config)
     {
         #region RoleSeeding
 
@@ -26,7 +29,7 @@ public class UserSeeder
         result = await _roleManager.CreateAsync(burgerRole);
         if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
 
-        var panelLidRole = new PanelLidRole("Test56");
+        var panelLidRole = new PanelLidRole("123456");
         result = await _roleManager.CreateAsync(panelLidRole);
         if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
 
@@ -36,26 +39,28 @@ public class UserSeeder
         
         
         #endregion
-
-
+        
         //User seeding
 
         #region UserSeeding
-
+        
+        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException("TenantId is null");
+        
         var panelLid = new UserClass
         {
             UserName = "Test@gmail.com",
             Email = "Test@gmail.com",
             EmailConfirmed = true,
-            Roles = panelLidRole,
-            TenantId = "tenant1"
+            PersonalCode = "123456",
+            Roles = organisatieRole,
+            TenantId = tenantId
         };
 
         result = await _userManager.CreateAsync(panelLid, "Test_123!");
         if (result.Succeeded)
         {
             result = await _userManager.AddToRoleAsync(panelLid,
-                "PanelLid");
+                "Organisatie");
             if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
         }
         else
@@ -63,7 +68,6 @@ public class UserSeeder
             throw new Exception(result.Errors.First().Description);
         }
         
-
         #endregion
     }
 }

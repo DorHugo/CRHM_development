@@ -1,34 +1,61 @@
-﻿using System.Security.Claims;
-using BurgerPanelDAL.DBContext_package;
-using BurgerPanelDomain.User;
-using Microsoft.EntityFrameworkCore;
+﻿using BurgerPanelDomain;
+using Microsoft.Extensions.Options;
 
 namespace BurgerPanelUI_MVC.Middleware;
 
-public class TenantMiddleware(ITenantContext tenantContext, BurgerPanelDbContext dbContext) : IMiddleware
+public class TenantMiddleware : IMiddleware
 {
+    private readonly TenantContext _tenantContext;
+    private readonly IOptionsSnapshot<AvailableTenants> _availableTenants;
+
+    public TenantMiddleware(TenantContext tenantContext, IOptionsSnapshot<AvailableTenants> availableTenants)
+    {
+        _tenantContext = tenantContext;
+        _availableTenants = availableTenants;
+    }
+
     public async Task InvokeAsync(HttpContext context, RequestDelegate next)
     {
-        var tenantId = context.User.FindFirstValue("TenantId");
+        var host = context.Request.Host.Host;
+        string? tenantId = null;
         
-        if (string.IsNullOrEmpty(tenantId))
+        if (host.Contains('.') && !char.IsDigit(host[0]))
         {
-            context.Response.StatusCode = 403;
-            await context.Response.WriteAsync("Tenant niet gespecificeerd.");
+            tenantId = host.Split('.')[0];
+        }
+        
+        if (string.IsNullOrEmpty(tenantId) || tenantId.Equals("www", StringComparison.OrdinalIgnoreCase))
+        {
+            var pathSegments = context.Request.Path.Value?.Split('/', StringSplitOptions.RemoveEmptyEntries);
+            if (pathSegments?.Length > 0)
+            {
+                var potentialTenantId = pathSegments[0];
+                if (_availableTenants.Value.Tenants.Any(t => t.Id == potentialTenantId))
+                {
+                    tenantId = potentialTenantId;
+                }
+            }
+        }
+
+        if (!string.IsNullOrEmpty(tenantId))
+        {
+            var matchingTenant = _availableTenants.Value.Tenants.FirstOrDefault(t => t.Id == tenantId);
+            if (matchingTenant != null)
+            {
+                _tenantContext.Tenant = matchingTenant;
+                await next(context);
+                return;
+            }
+        }
+
+        var defaultTenant = _availableTenants.Value.Tenants.FirstOrDefault(t => t.Id == "Test");
+        if (defaultTenant != null)
+        {
+            _tenantContext.Tenant = defaultTenant;
+            await next(context);
             return;
         }
 
-        var organizationExists = await dbContext.Organizations
-            .AnyAsync(o => o.TenantId == tenantId);
-        
-        if (!organizationExists)
-        {
-            context.Response.StatusCode = 403;
-            await context.Response.WriteAsync("Ongeldige tenant.");
-            return;
-        }
-        
-        tenantContext.OrganizationClass.TenantId = tenantId;
-        await next(context);
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
     }
 }

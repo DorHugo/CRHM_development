@@ -5,7 +5,7 @@ using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 
 namespace BurgerPanelDAL.Seeders;
 
@@ -13,23 +13,27 @@ public class DataSeeder
 {
     private readonly BurgerPanelDbContext _context;
 
+
     public DataSeeder(BurgerPanelDbContext context)
     {
         _context = context;
+   
     }
 
 
     //TODO implement criteria
-    public void Seed()
+    public async Task Seed(IConfiguration config)
     {
+        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException("TenantId is null");
+
         #region DefaultQuestions
         List<Question> defaultQuestions = new List<Question>();
         
         #region Geslacht
 
         var options = new List<Option>();
-        options.Add(new Option("Man"));
-        options.Add(new Option("Vrouw"));
+        options.Add(new Option("Man",1));
+        options.Add(new Option("Vrouw",2));
         var defaultQuestion1 = new Question("Geslacht", options, null);
         _context.Questions.Add(defaultQuestion1);
         defaultQuestions.Add(defaultQuestion1);
@@ -38,9 +42,9 @@ public class DataSeeder
         #region Huidige nationaliteit
 
         options = new List<Option>();
-        options.Add(new Option("Belgische"));
-        options.Add(new Option("niet-belgische(EU nationaliteit)"));
-        options.Add(new Option("niet-belgische(niet EU nationaliteit)"));
+        options.Add(new Option("Belgische",1));
+        options.Add(new Option("niet-belgische(EU nationaliteit)",2));
+        options.Add(new Option("niet-belgische(niet EU nationaliteit)",3));
 
         var defaultQuestion2 = new Question("Huidige nationaliteit", options, null);
         _context.Questions.Add(defaultQuestion2);
@@ -50,9 +54,9 @@ public class DataSeeder
         #region Geboorte nationaliteit
         
         options = new List<Option>();
-        options.Add(new Option("Belgische"));
-        options.Add(new Option("niet-belgische(EU nationaliteit)"));
-        options.Add(new Option("niet-belgische(niet EU nationaliteit)"));
+        options.Add(new Option("Belgische",1));
+        options.Add(new Option("niet-belgische(EU nationaliteit)",2));
+        options.Add(new Option("niet-belgische(niet EU nationaliteit)",3));
         var defaultQuestion3 = new Question("Geboorte nationaliteit", options, null);
         _context.Questions.Add(defaultQuestion3);
         defaultQuestions.Add(defaultQuestion3);
@@ -61,9 +65,9 @@ public class DataSeeder
         #region Herkomst
         
         options = new List<Option>();
-        options.Add(new Option("Belgische"));
-        options.Add(new Option("niet-belgische(EU nationaliteit)"));
-        options.Add(new Option("niet-belgische(niet EU nationaliteit)"));
+        options.Add(new Option("Belgische",1));
+        options.Add(new Option("niet-belgische(EU nationaliteit)",2));
+        options.Add(new Option("niet-belgische(niet EU nationaliteit)",3));
         
         var defaultQuestion4 = new Question("Herkomst", options, null);
         _context.Questions.Add(defaultQuestion4);
@@ -73,14 +77,14 @@ public class DataSeeder
         #region Positie in huishouden
         
         options = new List<Option>();
-        options.Add(new Option("alleenwoned"));
-        options.Add(new Option("aleenstaande ouder kind bij alleenstaande"));
-        options.Add(new Option("ouder gehuwd zonder kinderen"));
-        options.Add(new Option("kind bij gehuwd paar"));
-        options.Add(new Option("ongehuwd samenwonend met kind(eren)"));
-        options.Add(new Option("ongehuwd samenwonend zonder kind(eren)"));
-        options.Add(new Option("kind bij ongehuwd samenwonend paar"));
-        options.Add(new Option("inwonende andere persoon andere persoon"));
+        options.Add(new Option("alleenwoned",1));
+        options.Add(new Option("aleenstaande ouder kind bij alleenstaande",2));
+        options.Add(new Option("ouder gehuwd zonder kinderen",3));
+        options.Add(new Option("kind bij gehuwd paar",4));
+        options.Add(new Option("ongehuwd samenwonend met kind(eren)",4));
+        options.Add(new Option("ongehuwd samenwonend zonder kind(eren)",5));
+        options.Add(new Option("kind bij ongehuwd samenwonend paar",6));
+        options.Add(new Option("inwonende andere persoon andere persoon",7));
 
         var defaultQuestion5 = new Question("Positie in huishouden", options, null);
         _context.Questions.Add(defaultQuestion5);
@@ -90,12 +94,12 @@ public class DataSeeder
         #region Leeftijd
         
         options = new List<Option>();
-        options.Add(new Option("0-11"));
-        options.Add(new Option("12-17"));
-        options.Add(new Option("18-24"));
-        options.Add(new Option("25-49"));
-        options.Add(new Option("50-64"));
-        options.Add(new Option("65+"));
+        options.Add(new Option("0-11",1));
+        options.Add(new Option("12-17",2));
+        options.Add(new Option("18-24",3));
+        options.Add(new Option("25-49",4));
+        options.Add(new Option("50-64",5));
+        options.Add(new Option("65+",6));
 
 
         var defaultQuestion6 = new Question("Leeftijd", options, null);
@@ -111,37 +115,27 @@ public class DataSeeder
 
         #region QuestionGroups
 
-        var recruitmentQuestionGroup = new List<QuestionGroup>();
-        recruitmentQuestionGroup.Add(new QuestionGroup
+        var recruitmentQuestionGroup = new QuestionGroup
         {
             Questions = defaultQuestions,
             Codes = new (),
             isLotingGroup = false,
-            isExtraQuestions = false,
-            TenantId = "tenant1"
-        });
-        
+            isExtraQuestions = false
+        };
+
+        _context.QuestionGroups.Add(recruitmentQuestionGroup);
+
         #endregion
 
         #region Organizations
 
-        OrganizationClass organization = new OrganizationClass("TestOrganization"){TenantId = "tenant1"};
-        var boss = new UserClass
-        {
-            UserName = "BigBoss",
-            Email = "BigBoss@gmail.com",
-            EmailConfirmed = true,
-            TenantId = "tenant1"
-        };
-        
-        OrganizationClass defaultOrganiation = new OrganizationClass("DefaultOrganization"){TenantId = "tenant1"};
-
-        _context.Users.Add(boss);
+        OrganizationClass organization = new OrganizationClass("TestOrganization"){TenantId = tenantId};
+        var boss = _context.Users.SingleOrDefault(a => a.UserName == "Test@gmail.com");
         organization.ContactPersoon = boss;
-        _context.Organizations.Add(organization);
-        _context.Organizations.Add(defaultOrganiation);
+        var organizationUser = new OrganizationUser(organization,boss) {TenantId = tenantId};
+        organization.OrganizationUsers.Add(organizationUser);
+        _context.Organizations.Add(organization); 
         _context.SaveChanges();
-
         
         #endregion
         
@@ -156,54 +150,40 @@ public class DataSeeder
 
         #region Panels
         
-        var panel = new PanelClass("Mobiliteit", organization, phases){TenantId = "tenant1"};
-        var panel2 = new PanelClass("Energie & Klimaat", organization, phases){TenantId = "tenant1"};
-        var panel3 = new PanelClass("Woonbeleid", organization, phases){TenantId = "tenant1"};
+        var panel = new PanelClass("Mobiliteit", organization, phases);
+        var panel2 = new PanelClass("Energie & Klimaat", organization, phases);
+        var panel3 = new PanelClass("Woonbeleid", organization, phases);
 
-        _context.Panels.AddRange(panel, panel2, panel3);
+        PanelClass panelss = new PanelClass("Test", organization, phases);
+        _context.Panels.Add(panelss);
+        _context.Panels.Add(panel2);
+        _context.Panels.Add(panel3);
         _context.SaveChanges();
 
         
         #endregion
 
         #region Draw
-        var alleUsers = _context.Users
-            .IgnoreQueryFilters()
-            .ToList();
         
         Draw draw = new Draw(true, 1);
-        draw.Users.Add(alleUsers.First());
+        draw.Users.Add(_context.Users.FirstOrDefault());
 
         #endregion
 
         #region Recruitments
-        var recruitmentQuestionGroup1 = new List<QuestionGroup>
-        {
-            new()
-            {
-                Questions = defaultQuestions,
-                Codes = new List<Code>(),
-                isLotingGroup = false,
-                isExtraQuestions = false,
-                TenantId = "tenant1"
-            }
-        };
-        _context.QuestionGroups.AddRange(recruitmentQuestionGroup1);
-        _context.SaveChanges();
-        
-        var user = _context.Users.FirstOrDefault();
-        if (user != null) draw.Users.Add(user);
-        _context.Draws.Add(draw);
-        _context.SaveChanges();
 
-        Recruitment recruitment1 = new Recruitment(panel, recruitmentQuestionGroup1) 
-        { 
-            ExtraQuestions = new QuestionGroup() { TenantId = "tenant1" },
-            //TenantId = "tenant1" // 👈 Verplicht voor ITenanted
+        Recruitment recruitment1 = new Recruitment()
+        {
+            Panel = panel
         };
         recruitment1.Draws.Add(draw);
-
         _context.Recruitments.Add(recruitment1);
+        _context.SaveChanges();
+        #endregion
+
+        #region Facilitations
+        Facilitation facilitation = new Facilitation(organization, panel, DateTime.Now.AddDays(12), 20, Facilitation.MeetingType.Fysiek) {TenantId = tenantId};
+        _context.Facilitations.Add(facilitation);
         _context.SaveChanges();
         #endregion
         
@@ -223,7 +203,6 @@ public class DataSeeder
         _context.Documents.AddRange(documents);
         _context.SaveChanges();
         #endregion
-        
         
         _context.ChangeTracker.Clear();
     }

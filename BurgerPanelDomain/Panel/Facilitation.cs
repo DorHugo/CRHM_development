@@ -1,6 +1,5 @@
 using System.ComponentModel.DataAnnotations;
 using BurgerPanelDomain.Organization;
-using BurgerPanelDomain.User;
 
 namespace BurgerPanelDomain.Panel;
 

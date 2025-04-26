@@ -3,12 +3,14 @@ using BurgerPanelBL;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelBL.ProvinciesInCijfersApi;
+using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
-using BurgerPanelDomain.Organization;
+using BurgerPanelDomain;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Middleware;
@@ -18,7 +20,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Caching.Memory;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,8 +40,10 @@ else
     var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
                            throw new InvalidOperationException(
                                "Connection string 'BurgerPanelDbContextConnection' not found.");
-    builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
-        optionsbuilder.UseSqlite(connectionString));
+    builder.Services.AddDbContext<BurgerPanelDbContext>(options => 
+        options.UseSqlite(connectionString)
+            //.EnableSensitiveDataLogging()
+            .LogTo(Console.WriteLine, LogLevel.Information));
 }
 
 builder.Services.AddRazorPages();
@@ -50,24 +54,38 @@ builder.Services.AddIdentity<UserClass, Roles>(options =>
         options.User.RequireUniqueEmail = false;
     })
     .AddEntityFrameworkStores<BurgerPanelDbContext>()
-    .AddDefaultTokenProviders();
+    .AddDefaultTokenProviders()
+    .AddUserStore<ApplicationUserStore>() 
+    .AddSignInManager<MultiTenantSigninManager>(); 
+
+
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = builder.Configuration.GetConnectionString("Redis");
+    options.InstanceName = "BurgerPanel:";
+});
+
+builder.Services.AddHttpClient<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>((provider, client) => 
+{
+    var config = provider.GetRequiredService<IConfiguration>();
+    client.BaseAddress = new Uri("https://provincies.incijfers.be/");
+    client.DefaultRequestHeaders.Add("apikey", config["ApiKeyProvinciesInCijfers"]);
+});
 
 builder.Services.AddTransient<IEmailSender, MailSender>();
 builder.Services.AddSingleton<CloudStorageService>();
 builder.Services.AddScoped<DocumentProcessor>();
-builder.Services.AddHttpClient("Ollama", client =>
-{
+builder.Services.AddHttpClient("Ollama", client => {
     client.BaseAddress = new Uri(builder.Configuration["Ollama:BaseUrl"]);
     client.Timeout = TimeSpan.FromSeconds(builder.Configuration.GetValue<double>("Ollama:Timeout"));
 });
 
-builder.Services.AddHttpClient("Gemini", client =>
-{
+builder.Services.AddHttpClient("Gemini", client => {
     client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
-    client.Timeout = TimeSpan.FromSeconds(builder.Configuration.GetValue<double>("Gemini:Timeout"));
+    client.Timeout = TimeSpan.FromSeconds(90) ;
 });
+builder.Services.AddScoped<TenantContext>();
 
-builder.Services.AddTransient<TenantMiddleware>();
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<OptionRepository>();
 builder.Services.AddScoped<QuestionGroupRepository>();
@@ -87,17 +105,22 @@ builder.Services.AddScoped<IFaciliationRepository, FacilitationRepository>();
 builder.Services.AddScoped<IOrganizationManager, OrganizationManager>();
 builder.Services.AddScoped<IOrganizationRepository, OrganizationRepository>();
 builder.Services.AddScoped(typeof(IManager<Option>), typeof(BaseManager<Option, OptionRepository>));
-builder.Services.AddScoped(typeof(IManager<QuestionGroup>),
-    typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
+builder.Services.AddScoped(typeof(IManager<QuestionGroup>), typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
+builder.Services.AddScoped<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>();
+builder.Services.AddScoped<ProvincieInCijfersManager>();
+
+builder.Services
+    .AddTenantContext()
+    .AddScoped<TenantMiddleware>();
+
+TenantContextAccessorExtensions.AddTenantContext(builder.Services);
+
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
         options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });
-
-builder.Services.AddScoped<ITenantContext, TenantContext>();
-builder.Services.AddTransient<OrganizationClass>(p => p.GetRequiredService<TenantContext>().OrganizationClass);
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -106,48 +129,37 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.HttpOnly = true;
     options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
     options.LoginPath = "/Identity/Account/Login";
-    // ReturnUrlParameter requires 
+    // ReturnUrlParameter requires
     //using Microsoft.AspNetCore.Authentication.Cookies;
     options.ReturnUrlParameter = CookieAuthenticationDefaults.ReturnUrlParameter;
     options.SlidingExpiration = true;
 });
 
+/*builder.Services.AddDefaultIdentity<UserClass>(options => options.SignIn.RequireConfirmedAccount = true)
+    .AddEntityFrameworkStores<BurgerPanelDbContext>()
+    .AddUserStore<ApplicationUserStore>()
+    .AddSignInManager<MultiTenantSigninManager>();*/
 
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
-    var userManager = scope.ServiceProvider.GetRequiredService<UserManager>();
-    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<Roles>>();
-    var context = scope.ServiceProvider.GetRequiredService<BurgerPanelDbContext>();
-    var tenantContext = scope.ServiceProvider.GetRequiredService<ITenantContext>();
-    
-    var contactPerson = new UserClass
-    {
-        UserName = "admin@default.com",
-        Email = "admin@default.com",
-        TenantId = "default" 
-    };
-    await userManager.CreateAsync(contactPerson, "Default_123!");
+    var appDbContext = scope.ServiceProvider.GetService<BurgerPanelDbContext>();
+    var userManager = scope.ServiceProvider.GetService<UserManager<UserClass>>();
+    var roleManager = scope.ServiceProvider.GetService<RoleManager<Roles>>();
+    var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
+    const bool dropDatabase = true;
 
-    var organization = new OrganizationClass
-    {
-        TenantId = "default",
-        Name = "Default Tenant",
-        ContactPersoonId = contactPerson.Id 
-    };
-    tenantContext.OrganizationClass = organization;
+    if (dropDatabase)
+        appDbContext.Database.EnsureDeleted();
 
-    context.Organizations.Add(organization);
-    await context.SaveChangesAsync();
-
-    if (context.CreateDatabase(dropDatabase: true))
+    var isDbCreated = appDbContext.Database.EnsureCreated(); // Code First-trigger
+    if (isDbCreated)
     {
         var userSeeder = new UserSeeder(userManager, roleManager);
-        await userSeeder.SeedAsync();
-        
-        var dataSeeder = new DataSeeder(context);
-        dataSeeder.Seed();
+        await userSeeder.SeedAsync(config);
+        var dataSeeder = new DataSeeder(appDbContext);
+        dataSeeder.Seed(config);
     }
 }
 
@@ -158,72 +170,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.Use(async (context, next) =>
-{
-    var tenantContext = context.RequestServices.GetRequiredService<ITenantContext>();
-    var logger = context.RequestServices.GetRequiredService<ILogger<Program>>();
-    
-    var host = context.Request.Host.Host;
-    var subdomain = host.Contains('.') ? host.Split('.')[0] : "default";
-    
-    if (subdomain == "localhost")
-    {
-        subdomain = "default";
-    }
-
-    using var scope = context.RequestServices.CreateScope();
-    var dbContext = scope.ServiceProvider.GetRequiredService<BurgerPanelDbContext>();
-    
-    var allOrgs = await dbContext.Organizations.ToListAsync();
-    logger.LogInformation($"Available organizations: {string.Join(", ", allOrgs.Select(o => $"{o.TenantId}:{o.Name}"))}");
-    
-    var organization = await dbContext.Organizations
-        .FirstOrDefaultAsync(o => o.TenantId.ToLower() == subdomain.ToLower());
-
-    if (organization == null)
-    {
-        logger.LogWarning($"Organization not found for tenant ID: {subdomain}. Attempting to use Default Tenant by name.");
-        organization = await dbContext.Organizations
-            .FirstOrDefaultAsync(o => o.Name == "Default Tenant");
-            
-        if (organization == null)
-        {
-            logger.LogError("Cannot find any suitable organization for this request.");
-            organization = allOrgs.FirstOrDefault();
-            
-            if (organization != null)
-            {
-                logger.LogInformation($"Using first available organization: {organization.TenantId}:{organization.Name}");
-            }
-            else
-            {
-                // If there are no organizations at all, create a default one
-                logger.LogError("No organizations found in database. Creating default organization...");
-                organization = new OrganizationClass
-                {
-                    TenantId = "default", 
-                    Name = "Default Tenant",
-                };
-                
-                // If you're creating a new organization here, you should add it to the database
-                dbContext.Organizations.Add(organization);
-                await dbContext.SaveChangesAsync();
-            }
-        }
-    }
-
-    if (organization != null)
-    {
-        tenantContext.OrganizationClass = organization;
-        logger.LogInformation($"Using organization: {organization.TenantId}:{organization.Name}");
-    }
-    else
-    {
-        throw new Exception("Could not determine organization for request");
-    }
-    
-    await next();
-});
+app.UseDeveloperExceptionPage();
 
 app.UseMiddleware<TenantMiddleware>();
 app.UseHttpsRedirection();
@@ -233,8 +180,14 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{__tenant__?}/{controller=Home}/{action=Index}/{id?}");
 app.MapRazorPages();
+
+app.MapGet("/", context => {
+    context.Response.Redirect("/Test/Home/Index");
+    return Task.CompletedTask;
+});
+
 app.Run();
 
 public partial class Program
