@@ -218,7 +218,7 @@ public class OrganizationController : Controller
                 DocumentId = Guid.NewGuid(),
                 Title = "ProjectPagina",
                 PanelId = panels.PanelId,
-                Data = Encoding.UTF8.GetBytes($"a\nb"),
+                Data = Encoding.UTF8.GetBytes($"\n"),
                 CreatedAt = DateTime.UtcNow,
                 FileType = ".txt",
                 Visibility = Visibility.Prive
@@ -230,6 +230,7 @@ public class OrganizationController : Controller
             
             return View(new ProjectPaginaViewModel
             {
+                PanelId = panels.PanelId,
                 Documents = documents.Select(d => new DocumentViewModel
                 {
                     Title = d.Title,
@@ -246,6 +247,7 @@ public class OrganizationController : Controller
 
         return View(new ProjectPaginaViewModel
         {
+            PanelId = panels.PanelId,
             Title = title,
             Description = description,
             Documents = documentss.Select(d => new DocumentViewModel

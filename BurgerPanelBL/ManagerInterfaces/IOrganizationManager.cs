@@ -15,4 +15,5 @@ public interface IOrganizationManager : IManager<OrganizationClass>
     Document GetDocumentById(Guid documentId);
     void DeleteDocumentById(Guid documentId);
     OrganizationClass GetOrganizationFromUser(UserClass user);
+    void ChangeDocument(Document document);
 }

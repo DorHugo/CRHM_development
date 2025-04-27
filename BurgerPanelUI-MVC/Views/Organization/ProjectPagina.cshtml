@@ -1,18 +1,196 @@
-﻿@model BurgerPanelUI_MVC.Models.ProjectPaginaViewModel
+﻿@using Microsoft.IdentityModel.Tokens
+@model BurgerPanelUI_MVC.Models.ProjectPaginaViewModel
 @{
     ViewBag.Title = "title";
     Layout = "_Layout";
 }
+<input hidden value="@Model.PanelId" id="panelId"/>
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center order-1" id="EditTitleArea">
+                    <h2 class="mb-0 me-3" id="TitleTekst"><strong>@(Model.Title.IsNullOrEmpty() ? "Hier komt de Titel" : Model.Title)</strong></h2>
+                    <button class="btn btn-sm btn-outline-secondary me-2" id="EditTitleButton">
+                        <i class="bi bi-pencil"></i> Edit
+                    </button>
+                </div>
+                <div class="d-flex align-items-center order-0" id="SaveTitleArea" hidden>
+                    <textarea id="SaveTitleTekst" rows="1" cols="50" hidden></textarea>               
+                    <button class="btn btn-sm btn-outline-secondary me-2" id="SaveTitleButton" hidden>
+                        <i class="bi bi-floppy"></i> Save Title
+                    </button>
+                </div>
+                <button class="btn btn-primary order-2">Publish Page</button>
+            </div>
+        </div>
+    </div>
 
-<h2 id="Title">@Model.Title</h2>
-<textarea id="Description">@Model.Description</textarea>
-<div class="container">
-    <div class="overflow-auto" style="height: 300px;">
-        @foreach (var document in Model.Documents)
-        {
-            <p>@document.Title: @document.Content</p>
-        }
-        <p>Long content that will scroll...</p>
-        <p>More content...</p>
+    <div class="row mb-4">
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title">Body Text</h5>
+                        <button class="btn btn-sm btn-outline-secondary" id="EditBodyButton">
+                            <i class="bi bi-pencil"></i> Edit
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary" id="SaveBodyButton" hidden>
+                            <i class="bi bi-floppy"></i> Save
+                        </button>
+                    </div>
+                    <p class="card-text" id="BodyTekst">@(Model.Description.IsNullOrEmpty() ? "Hier komt je uitleg over je organisatie en burgerpanel" : Model.Description)</p>
+                    <textarea id="SaveBodyTekst" style="width: 100%; min-height: 200px; resize: none;"
+hidden></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Verslagen</h5>
+                    @if (Model.Documents is null)
+                    {
+                        <p class="text-muted">Geen Verslagen</p>
+                    }
+                    else
+                    {
+                        <div class="d-flex flex-column gap-3">
+                            @foreach (var doc in Model.Documents.Take(3))
+                            {
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title fw-bold mb-2">@doc.Title</h6>
+                                            <p class="card-text text-muted small text-truncate mb-0">@(doc.Content.Length > 100 ? doc.Content.Substring(0, 100)+"..." : doc.Content)</p>
+                                        </div>
+                                    </div>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="card-footer bg-transparent border-top-0 d-flex justify-content-center gap-2">
+                    @if (Model.Documents is null || Model.Documents.Count() > 3)
+                    {
+                        <button class="btn btn-sm btn-outline-secondary text-nowrap" data-bs-toggle="modal" data-bs-target="#documentsModal">
+                            Meer Verslagen
+                        </button>
+                    }
+                    <form asp-action="Verslagen" method="POST" class="mb-0">
+                        <button class="btn btn-sm btn-outline-secondary text-nowrap">
+                            Beheer Verslagen
+                        </button>    
+                    </form>
+                </div>
+            </div>
+                        
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Aanbevelingen</h5>
+                    @if (Model.Documents is not null)
+                    {
+                        <p class="text-muted">Geen Verslagen</p>
+                    }
+                    else
+                    {
+                        <div class="d-flex flex-column gap-3">
+                            @foreach (var doc in Model.Documents.Take(3))
+                            {
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6 class="card-title fw-bold mb-2">@doc.Title</h6>
+                                        <p class="card-text text-muted small text-truncate mb-0">@(doc.Content.Length > 100 ? doc.Content.Substring(0, 100)+"..." : doc.Content)</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <div class="card-footer bg-transparent border-top-0 d-flex justify-content-center gap-2">
+                        @if (Model.Documents is null || Model.Documents.Count() > 3)
+                        {
+                            <button class="btn btn-sm btn-outline-secondary text-nowrap" data-bs-toggle="modal" data-bs-target="#aanbevelingenModal">
+                                Meer Aanbevelingen
+                            </button>
+                        }
+                        <form asp-action="Verslagen" method="POST" class="mb-0">
+                            <button class="btn btn-sm btn-outline-secondary text-nowrap">
+                                Beheer Aanbevelingen
+                            </button>    
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="~/dist/ProjectPagina.entry.js" type="module"></script>
+}
+
+<div class="modal fade" id="documentsModal" tabindex="-1" aria-labelledby="documentsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header text-center"> 
+                <h5 class="modal-title w-100" id="documentsModalLabel">Alle Documenten</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                @if (Model.Documents is not null)
+                {
+                    <div class="d-flex flex-column gap-3 mx-auto" style="max-width: 800px;"> 
+                        @foreach (var doc in Model.Documents)
+                        {
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h6 class="card-title fw-bold mb-2">@doc.Title</h6>
+                                    <p class="card-text text-muted small mb-0"> @(doc.Content.Length > 100 ? doc.Content.Substring(0, 100)+"..." : doc.Content)</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="aanbevelingenModal" tabindex="-1" aria-labelledby="aanbevelingenModalLabal" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header text-center"> 
+                <h5 class="modal-title w-100" id="aanbevelingenModalLabal">Alle Documenten</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                @if (Model.Documents is not null)
+                {
+                    <div class="d-flex flex-column gap-3 mx-auto" style="max-width: 800px;"> 
+                        @foreach (var doc in Model.Documents)
+                        {
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h6 class="card-title fw-bold mb-2">@doc.Title</h6>
+                                    <p class="card-text text-muted small mb-0"> @(doc.Content.Length > 100 ? doc.Content.Substring(0, 100)+"..." : doc.Content)</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
     </div>
 </div>

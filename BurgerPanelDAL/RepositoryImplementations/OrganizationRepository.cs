@@ -49,4 +49,10 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
     {
         return _context.Organizations.SingleOrDefault(OrgUser => OrgUser.OrganizationUsers.Any(a => a.User==user));
     }
+
+    public void UpdateDocument(Document document)
+    {
+        _context.Documents.Update(document);
+        _context.SaveChanges();
+    }
 }

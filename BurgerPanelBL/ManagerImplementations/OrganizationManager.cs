@@ -38,6 +38,11 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
         return Repository.ReadOrganizationFromUser(user);
     }
 
+    public void ChangeDocument(Document document)
+    {
+        Repository.UpdateDocument(document);
+    }
+
     public IEnumerable<Document> GetAllDocuments()
     {
         return Repository.ReadAllDocuments()?.ToList() ?? new List<Document>();

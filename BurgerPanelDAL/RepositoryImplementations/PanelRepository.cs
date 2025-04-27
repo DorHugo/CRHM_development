@@ -35,7 +35,7 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 
     public IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId)
     {
-        return _context.Documents.Where(p => p.PanelId == panelId).ToList();
+        return _context.Documents.Where(p => p.PanelId == panelId && p.Title!="ProjectPagina").ToList();
     }
 
     public Document ReadProjectPaginaDocumentFromPanelId(Guid panelId)

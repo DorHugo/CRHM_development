@@ -356,4 +356,14 @@ public class OrganizationsController : Controller
         _organizationManager.DeleteDocumentById(id);
         return NoContent();
     }
+
+    [HttpPut("UpdateProjectPagine")]
+    public async Task<IActionResult> UpdateProjectPagine([FromBody]ProjectPaginaViewModel projectPagina)
+    {
+        var document = _panelManager.GetProjectPaginaDocumentFromPanelId(projectPagina.PanelId);
+        document.Data = Encoding.UTF8.GetBytes($"{projectPagina.Title}\n{projectPagina.Description}");
+        _organizationManager.ChangeDocument(document);
+        
+        return Ok();
+    }
 }
