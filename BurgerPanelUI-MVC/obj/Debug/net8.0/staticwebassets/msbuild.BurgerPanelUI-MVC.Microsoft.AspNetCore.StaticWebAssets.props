@@ -498,8 +498,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>fy7s8cj7t2</Fingerprint>
-      <Integrity>uUAI2+OaEmyP0xy9fzCSUu23gqnIQo0+seDBh8jkucs=</Integrity>
+      <Fingerprint>8ksmyp9ghv</Fingerprint>
+      <Integrity>GDA64oFDI1BtEYAzyVI3/DhO6ZqOVH/c9bx16Vhu0Zg=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\Verslag.entry.js'))</OriginalItemSpec>
@@ -516,8 +516,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>2tdzz9b11l</Fingerprint>
-      <Integrity>pueiTFGYhuZvbu+4YA71jqxaSGbKihIhWqcj5mPMQjY=</Integrity>
+      <Fingerprint>mrh1gyhqxi</Fingerprint>
+      <Integrity>zoev4K+STRnHCCcU43+YnOMpgP8TIQw4ZS2/4Pp3abM=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\Verslag.entry.js.map'))</OriginalItemSpec>

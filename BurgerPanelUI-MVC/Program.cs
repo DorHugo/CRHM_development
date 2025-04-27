@@ -179,6 +179,17 @@ app.UseAuthorization();
     pattern: "{controller=Home}/{action=Index}/{id?}");*/
 app.MapRazorPages();
 
+app.UseEndpoints(endpoints =>
+{
+    // This is important for attribute routing
+    endpoints.MapControllers();
+    
+    // Your conventional routes
+    endpoints.MapControllerRoute(
+        name: "default",
+        pattern: "{controller=Home}/{action=Index}/{id?}");
+});
+
 app.MapControllerRoute(
     name: "default",
     pattern: "{__tenant__?}/{controller=Home}/{action=Index}/{id?}");
