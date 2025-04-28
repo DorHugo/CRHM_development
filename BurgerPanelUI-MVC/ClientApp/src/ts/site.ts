@@ -5,6 +5,8 @@ import 'bootstrap/dist/css/bootstrap.css';
 
 // Custom CSS imports
 import '../scss/site.scss';
+import '../scss/TimeLine.scss'
+
 document.addEventListener("DOMContentLoaded", () => {
     const toggleSideBtn = document.getElementById("toggleSidebarBtn") as HTMLButtonElement;
     const sidebar = document.getElementById("sidebar");

@@ -27,27 +27,81 @@
     </div>
 
     <div class="row mb-4">
-        <div class="col">
-            <div class="card">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="card-title">Body Text</h5>
-                        <button class="btn btn-sm btn-outline-secondary" id="EditBodyButton">
-                            <i class="bi bi-pencil"></i> Edit
-                        </button>
-                        <button class="btn btn-sm btn-outline-secondary" id="SaveBodyButton" hidden>
-                            <i class="bi bi-floppy"></i> Save
-                        </button>
-                    </div>
-                    <p class="card-text" id="BodyTekst">@(Model.Description.IsNullOrEmpty() ? "Hier komt je uitleg over je organisatie en burgerpanel" : Model.Description)</p>
-                    <textarea id="SaveBodyTekst" style="width: 100%; min-height: 200px; resize: none;"
-hidden></textarea>
-                </div>
+    <div class="col">
+    <div class="card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="card-title">Body Text</h5>
+            <div class="d-flex gap-2"> <!-- Nieuwe div toegevoegd voor de button groep -->
+                <button class="btn btn-sm btn-outline-secondary" id="EditBodyButton">
+                    <i class="bi bi-pencil"></i> Edit
+                </button>
+                <button class="btn btn-sm btn-outline-secondary" id="TextBold" hidden>
+                    <i class="bi bi-type-bold"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-secondary" id="TextUnderlined" hidden>
+                    <i class="bi bi-type-underline"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-secondary" id="TextSlant" hidden>
+                    <i class="bi bi-type-italic"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-secondary" id="SaveBodyButton" hidden>
+                    <i class="bi bi-floppy"></i> Save
+                </button>
             </div>
+        </div>
+    <p class="card-text" id="BodyTekst">@(Model.Description.IsNullOrEmpty() ? "Hier komt je uitleg over je organisatie en burgerpanel" : Model.Description)</p>
+    <textarea id="SaveBodyTekst" style="width: 100%; min-height: 200px; resize: none;" hidden></textarea>
+    </div>
+        </div>
+        </div>
         </div>
     </div>
 
+<div class="container-fluid py-5">
     <div class="row">
+        <div class="col-lg-12">
+            <div class="horizontal-timeline">
+                <ul class="list-inline items">
+                    <li class="list-inline-item items-list">
+                        <div class="px-4">
+                            <div class="event-date badge bg-info p-2 fs-6">Vorige Fasen</div>
+                            <h5 class="pt-2">Stuurgroepen</h5>
+                            <p class="text-muted">It will be as simple as occidental in fact it will be Occidental Cambridge friend</p>
+                            <div>
+                                <a href="#" data-mdb-ripple-init class="btn btn-primary btn-sm">Read more</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-inline-item items-list">
+                        <div class="px-4">
+                            <div class="event-date badge bg-success p-2 fs-6">Huidige Fasen</div>
+                            <h5 class="pt-2">Recruitment</h5>
+                            <p class="text-muted">Everyone realizes why a new common language one could refuse translators.</p>
+                            <div>
+                                <a href="#" data-mdb-ripple-init class="btn btn-primary btn-sm">Read more</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-inline-item items-list">
+                        <div class="px-4">
+                            <div class="event-date badge bg-danger p-2 fs-6">Volgende Fasen</div>
+                            <h5 class="pt-2">Bijeenkomstens</h5>
+                            <p class="text-muted">If several languages coalesce the grammar of the resulting simple and regular</p>
+                            <div>
+                                <a href="#" data-mdb-ripple-init class="btn btn-primary btn-sm">Read more</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="row">
         <div class="col-md-6 mb-4">
             <div class="card text-center">
                 <div class="card-body">
@@ -85,7 +139,6 @@ hidden></textarea>
                     </form>
                 </div>
             </div>
-                        
         </div>
         <div class="col-md-6 mb-4">
             <div class="card text-center">
@@ -128,7 +181,7 @@ hidden></textarea>
             </div>
         </div>
     </div>
-</div>
+
 
 @section Scripts
 {
