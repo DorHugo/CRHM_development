@@ -135,9 +135,14 @@ public class OrganizationController : Controller
     }
 
     [Route("RecruitmentOverZicht")]
+    [Authorize(Roles = "Organisatie,Admin")]
     public ViewResult RecruitmentOverZicht()
     {
         var user = _userManger.GetUserAsync(User).Result;
+        if (user == null)
+        {
+            return View();
+        }
         var organization = _organizationManager.GetOrganizationFromUser(user);
         var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
         

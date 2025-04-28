@@ -41,9 +41,9 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         return codes;
     }
 
-    public Recruitment? GetRecruitmentWithPanel(Guid userId)
+    public Recruitment? GetRecruitmentWithPanelFromUser(Guid userId)
     {
-        return Repository.ReadRecruitmentWithPanel(userId);
+        return Repository.ReadRecruitmentWithPanelByUser(userId);
     }
     
     public void SendMailsTooSelectedParticipants(Recruitment recruitment, string subject,string body)
@@ -54,9 +54,9 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
                     subject,body);
     }
 
-    public Recruitment GetRecruitment()
+    public Recruitment GetRecruitmentWithPanel(Guid id = default)
     {
-        return Repository.ReadRecruitment();
+        return Repository.ReadRecruitmentWithPanel(id);
     }
 
     public Recruitment GetExtraQuestionFromRecruitmentId(Guid result)

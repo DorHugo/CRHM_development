@@ -7,9 +7,9 @@ namespace BurgerPanelBL.ManagerInterfaces;
 public interface IRecruitmentManager : IManager<Recruitment>
 {
     public List<Code> GenerateCodes(int? amount, QuestionGroup questionGroup);
-    public Recruitment? GetRecruitmentWithPanel(Guid userId);
+    public Recruitment? GetRecruitmentWithPanelFromUser(Guid userId);
     public void SendMailsTooSelectedParticipants(Recruitment recruitment, string subject, string body);
-    Recruitment GetRecruitment();
+    Recruitment GetRecruitmentWithPanel(Guid id = default);
     Recruitment GetExtraQuestionFromRecruitmentId(Guid result);
     Recruitment GetPanelFromRecruitmentId(Guid recruitmentGuid);
     IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentId);

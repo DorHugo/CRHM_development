@@ -19,7 +19,7 @@ public sealed class UserClass : IdentityUser
 
     public UserClass()
     {
-        TenantId = "DefaultTenant";
+        TenantId = "Default";
     }
 
     public UserClass(Role role, bool isActive, Roles roles, string tenantId)
@@ -38,7 +38,7 @@ public sealed class UserClass : IdentityUser
     public bool IsActive { get; set; }
 
     public Roles Roles { get; set; }
-    public string PersonalCode { get; set; }
+    public string? PersonalCode { get; set; }
     
     public DateOnly BirthDate { get; set; }
 

@@ -1,6 +1,7 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelUI_MVC.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
@@ -21,6 +22,7 @@ public class FilesController : Controller
     }
 
     [HttpPost("UploadFile")]
+    [Authorize(Roles = "Organisatie")]
     public async Task<ActionResult> UploadFile(IFormFile file)
     {
         var fileType = string.Empty;
@@ -55,6 +57,7 @@ public class FilesController : Controller
     }
 
     [HttpGet("GetFile")]
+    [Authorize(Roles = "Organisatie,Admin")]
     public Task<IActionResult> GetFile(Guid id)
     {
         var doc = _organizationManager.GetDocumentById(id);
