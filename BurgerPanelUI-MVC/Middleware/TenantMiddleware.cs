@@ -51,8 +51,6 @@ public class TenantMiddleware : IMiddleware
                 var newPath = $"/{string.Join("/", pathSegments.Skip(1))}";
                 
                 context.Request.Path = newPath;
-                
-                Console.WriteLine($"Modified Path: {context.Request.Path}, Query: {context.Request.QueryString}");
             }
 
             await next(context);
