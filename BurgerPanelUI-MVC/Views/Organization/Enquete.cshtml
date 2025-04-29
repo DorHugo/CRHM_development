@@ -4,80 +4,81 @@
     ViewBag.Title = "Enquête maken";
     Layout = "_Layout";
 }
-
+<input type="hidden" value="@Model.QuestionGroupId" id="questionGroupId"/>
 <div class="container mt-4">
     <h2 class="mb-4">Enquête maken</h2>
-    
+
     <div class="card mb-4">
         <div class="card-body">
-            <p class="card-text">Op deze pagina kan je zelf een enquête maken en laten doorsturen of via onze mail service kan je mails naar al de panelleden met je externe enquête link.</p>
-            
+            <p class="card-text">Op deze pagina kan je zelf een enquête maken en laten doorsturen of via onze mail
+                service kan je mails naar al de panelleden met je externe enquête link.</p>
+
             <div class="d-flex gap-3 mb-4">
                 <button class="btn btn-outline-primary">Externe Enquête service</button>
                 <button class="btn btn-primary">Onze Enquête service</button>
             </div>
         </div>
     </div>
-
-    <div class="card mb-4">
+    <div class="card mb-4 shadow-sm">
         <div class="card-header bg-light">
-            <h5 class="mb-0">Nieuwe vraag toevoegen</h5>
+            <h2 class="h5 mb-0">Extra vragen bij het aanloggen</h2>
         </div>
         <div class="card-body">
-            <div class="mb-3">
-                <label for="newQuestionText" class="form-label">Vraagtekst</label>
-                <input type="text" class="form-control" id="newQuestionText" placeholder="Voer hier je vraag in">
-            </div>
-            
-            <div class="mb-3">
-                <label for="addOptionText" class="form-label">Antwoordoptie</label>
-                <div class="input-group">
-                    <input type="text" class="form-control" id="addOptionText" placeholder="Voer hier een optie in">
-                    <button class="btn btn-outline-secondary" type="button">Optie toevoegen</button>
-                </div>
-            </div>
-            
-            <div id="Options" class="mb-3">
-                <!-- Options will be added here -->
-            </div>
-            
-            <button id="addQuestion" class="btn btn-success">Vraag toevoegen</button>
-        </div>
-    </div>
+            <div id="newQuestionTemplate">
+                <h5 class="mb-3 text-primary">Nieuwe vraag</h5>
 
-    <div class="card">
-        <div class="card-header bg-light">
-            <h5 class="mb-0">Jouw vragen</h5>
-        </div>
-        <div class="card-body" id="Vragen">
-            @if (!Model.Questions.IsNullOrEmpty())
-            {
-                <div class="list-group">
-                    @foreach (var question in Model.Questions)
+                <div class="mb-3">
+                    <label for="questionInput" class="form-label small fw-bold">Vraag:</label>
+                    <input type="text" id="questionInput" class="form-control" placeholder="Typ vraag...">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Opties:</label>
+                    <div id="optionsContainer" class="mb-2">
+
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="optionInput" class="form-control" placeholder="Nieuwe optie">
+                        <button id="addOptionBtn" class="btn btn-primary" type="button">
+                            <i class="bi bi-plus"></i> Toevoegen
+                        </button>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <button class="btn btn-success" id="addExtraQuestion" type="button">
+                        <i class="bi bi-check"></i> Opslaan
+                    </button>
+                </div>
+                <div id="ExtraQuestionsList">
+                    @if (!Model.Questions.IsNullOrEmpty())
                     {
-                        <div class="list-group-item mb-3">
-                            <h6 class="mb-2 fw-bold">@question.QuestionText</h6>
-                            <div class="d-flex flex-wrap gap-2">
-                                @foreach (var option in question.Options)
-                                {
-                                    <span class="badge bg-primary">@option.OptionText</span>
-                                }
-                            </div>
+                        <div class="list-group">
+                            @foreach (var question in Model.Questions)
+                            {
+                                <div class="list-group-item mb-3">
+                                    <h6 class="mb-2 fw-bold">@question.QuestionText</h6>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var option in question.Options)
+                                        {
+                                            <span class="badge bg-primary">@option.OptionText</span>
+                                        }
+                                    </div>
+                                </div>
+                            }
                         </div>
                     }
+                    else
+                    {
+                        <p class="text-muted">Nog geen vragen toegevoegd.</p>
+                    }
                 </div>
-            }
-            else
-            {
-                <p class="text-muted">Nog geen vragen toegevoegd.</p>
-            }
+            </div>
         </div>
     </div>
 </div>
 
-<style>
-    .badge {
-        padding: 0.5em 1em;
-        font-size: 0.9em;
-    }
-</style>
+@section Scripts
+{
+    <script src="~/dist/Enquete.entry.js" type="module"></script>
+}

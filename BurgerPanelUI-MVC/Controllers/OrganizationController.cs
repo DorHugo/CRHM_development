@@ -224,7 +224,7 @@ public class OrganizationController : Controller
         {
             var Enquete = new QuestionGroup()
             {
-
+                Name = "Enquete"
             };
             panels.Enquete = Enquete; 
             _panelManager.ChangeAsync(panels);

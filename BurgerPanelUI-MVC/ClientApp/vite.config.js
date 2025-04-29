@@ -25,6 +25,8 @@ export default defineConfig({
                 Facilitation:resolve(__dirname, 'src/ts/PanelManagement/Facilitation.ts'),
                 Verslag:resolve(__dirname, 'src/ts/PanelManagement/Verslag.ts'),
                 Dashboard:resolve(__dirname, 'src/ts/Organization/Dashboard.ts'),
+                Enquete:resolve(__dirname, 'src/ts/Organization/Enquete.ts'),
+
             },
             output: {
                 entryFileNames: '[name].entry.js',
