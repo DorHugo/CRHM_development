@@ -83,7 +83,7 @@ Form.addEventListener("submit", async (event) => {
         <input type="number" id="GroupsPercentage" value="${newQuestionGroup.questionGroupPercentage}" class="form-control form-control-sm text-center" style="width: 70px;">
     </div>
     `)
-    
+
     let element = document.getElementById(`${body}`) as HTMLElement;
     element.addEventListener('click', async (e) => {
         const response = await fetch(`/api/Organizations/GetQuestionGroupInformation/${element.id}`, {
@@ -109,7 +109,7 @@ Form.addEventListener("submit", async (event) => {
         `;
         const modal = new Modal(document.getElementById('questionGroupModal')!);
         modal.show();
-    })  
+    })
 
     const radios = document.querySelectorAll<HTMLInputElement>('input[type="radio"]');
     radios.forEach(radio => radio.checked = false);
@@ -280,17 +280,17 @@ addEventListener("DOMContentLoaded", async (e) => {
             div.remove();
         });
     })
-    
+
     let questionGroups = document.querySelectorAll('.question-group-link');
-    
-    
+
+
     questionGroups.forEach(element => {
         element.addEventListener('click', async (e) => {
             const response = await fetch(`/api/Organizations/GetQuestionGroupInformation/${element.id}`, {
-              method: "GET",
+                method: "GET",
             });
             const body: RecruitmentViewModel[] = await response.json();
-            
+
             let modalBody = document.getElementById(`modalContent`) as HTMLDivElement;
 
             modalBody.innerHTML = `
@@ -314,4 +314,3 @@ addEventListener("DOMContentLoaded", async (e) => {
 
 
 })
-
