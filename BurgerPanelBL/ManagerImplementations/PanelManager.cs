@@ -39,6 +39,11 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return panelPanel;
     }
 
+    public void DeleteRecommendation(Guid recommendationId)
+    {
+        Repository.RemoveRecommendation(recommendationId);
+    }
+
     public IEnumerable<PanelClass> GetPanelsFromOrganizationId(Guid organizationId)
     {
         return Repository.ReadPanelsFromOrganizationId(organizationId);

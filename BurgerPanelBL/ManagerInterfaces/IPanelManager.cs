@@ -13,6 +13,7 @@ public interface IPanelManager : IManager<PanelClass>
     IEnumerable<Document> GetDocumentsFromPanel(Guid PanelId);
     IEnumerable<Recommendation> GetRecommendations();
     Document GetProjectPaginaDocumentFromPanelId(Guid PanelId);
+    void DeleteRecommendation(Guid recommendationId);
     IEnumerable<Recommendation> GetRecommendationsForPanel(Guid PanelId);
     PanelClass AddRecommendationToPanel(Recommendation recommendation, PanelClass panelPanel);
 }

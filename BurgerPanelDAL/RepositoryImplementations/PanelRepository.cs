@@ -37,6 +37,12 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
           
     }
 
+    public void RemoveRecommendation(Guid recommendationId)
+    {
+        _context.Recommendations.Remove(_context.Recommendations.Find(recommendationId)!);
+        _context.SaveChanges();
+    }
+
     public IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId)
     {
         return _context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToList();

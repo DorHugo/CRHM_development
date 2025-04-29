@@ -66,11 +66,13 @@ public class PanelManagementController : Controller
         };
 
         _panelManager.AddRecommendationToPanel(recommendation,_panelManager.GetByName(dto.PanelName));
-        return CreatedAtAction(nameof(AddFacilitation), new { id = recommendation.RecommendationId }, recommendation);
+        return CreatedAtAction(nameof(AddRecommendation), new { id = recommendation.RecommendationId }, recommendation);
     }
     
-    
-    
-    
-
+    [HttpDelete("DeleteRecommendation/{id}")]
+    public async Task<IActionResult> DeleteRecommendation(Guid id)
+    {
+        _panelManager.DeleteRecommendation(id);
+        return NoContent(); 
+    }
 }
