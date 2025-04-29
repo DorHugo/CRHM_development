@@ -208,19 +208,25 @@ public class OrganizationsController : Controller
     {
         
         var codes = _codeManager.GetCodesFromQuestionGroup(questionGroupId);
-        
+        var usedQuestions = _questionManager.GetUsedQuestionsOfQuestionGroup(questionGroupId);
         var csv = new StringBuilder();
-    
-        csv.AppendLine("Code,Used");
-    
+        var questions = "";
+        var options = "";
+        foreach (var question in usedQuestions)
+        {
+            questions+=","+question.Question.QuestionText;
+            options+=","+question.Option.OptionText;
+        }
+        csv.AppendLine("Code,Used"+questions);
+        
         foreach (var code in codes)
         {
-            csv.AppendLine($"{code.Value},{code.SignedUp}");
+            csv.AppendLine($"{code.Value},{code.SignedUp}"+options);
         }
     
         var buffer = Encoding.UTF8.GetBytes(csv.ToString());
         
-        return File(buffer, "text/csv", "InviteCodes.csv");
+        return File(buffer, "text/csv", usedQuestions.First().QuestionGroup.Name+".csv");
     }
 
     #endregion

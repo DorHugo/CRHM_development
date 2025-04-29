@@ -27,19 +27,25 @@
                         </select>
                     </div>
 
-                    <div class="mb-4">
-                        <label for="ChosenQuestionGroup" class="form-label fw-bold">Selecteer een Vragen Groep</label>
-                        <select id="ChosenQuestionGroup" class="form-select" disabled>
-                            <option value="" selected disabled>Selecteer eerst een panel</option>
-                        </select>
+                    <div class="mb-4 d-flex align-items-end gap-3">
+                        <div class="flex-grow-1">
+                            <label for="ChosenQuestionGroup" class="form-label fw-bold">Selecteer een Vragen Groep</label>
+                            <select id="ChosenQuestionGroup" class="form-select" disabled>
+                                <option value="" selected disabled>Selecteer eerst een panel</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" style="height: 38px;" id="ToonQuestionGroup" disabled>
+                            <span>Info</span>
+                        </button>
                     </div>
-                    <div class="d-grid">
+                    <div class="d-flex gap-2">
                         <button id="SubmitButton" class="btn btn-primary btn-lg" disabled>
                             <span id="buttonText">Codes Laden</span>
-                            <span id="loadingSpinner" class="spinner-border spinner-border-sm d-none"
-                                  role="status"></span>
+                            <span id="loadingSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
                         </button>
-                            <button type="submit" id="DownloadButton" class="btn btn-danger">codes downloaden</button>
+                        <button id="DownloadButton" class="btn btn-danger btn-lg">
+                            <span>codes downloaden</span>
+                        </button>
                     </div>
 
                 </div>
@@ -69,7 +75,22 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="questionGroupModal" tabindex="-1" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Question Group Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="modalContent">
 
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
         @section Scripts
         {
             <script src="~/dist/Codes.entry.js" type="module"></script>

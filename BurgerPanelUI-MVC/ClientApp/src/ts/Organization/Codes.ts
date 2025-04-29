@@ -1,10 +1,14 @@
-import {LotingDto} from "../Loting";
+import {LotingDto} from "../Loting/Index";
+import {Modal} from "bootstrap";
+import {RecruitmentViewModel} from "./QuestionGroup";
 
 export interface CodesViewModel {
     code: string;
     qrCode: number[];
 }
 
+
+const ToonQuestionGroup = document.getElementById("ToonQuestionGroup") as HTMLButtonElement;
 let chosenQuestionGroup = document.getElementById("ChosenQuestionGroup") as HTMLSelectElement;
 let ChosenPanel = document.getElementById("ChosenPanel") as HTMLSelectElement;
 let CodesList = document.getElementById("CodesList") as HTMLElement;
@@ -12,6 +16,7 @@ let submitButton = document.getElementById("SubmitButton") as HTMLButtonElement;
 let DownloadButton = document.getElementById("DownloadButton") as HTMLButtonElement;
 let Codes: string[] = []
 let questionGroupId :string = ""
+
 
 async function GetCodes(currentPosition:number): Promise<string[]> {
     const response = await fetch(`/api/Organizations/GetNextTenCodes/${questionGroupId}`, {
@@ -43,6 +48,7 @@ ChosenPanel.addEventListener("change", async (e) => {
     })
     chosenQuestionGroup.disabled = false;
     submitButton.disabled = false;
+    ToonQuestionGroup.disabled = false;
 })
 let currentSlide = 1;
 let codesCount = 10;
@@ -126,3 +132,28 @@ DownloadButton.addEventListener("click", async (e) => {
     window.location.href = `/api/Organizations/DownloadCSVCodes/${chosenQuestionGroup.value}`;
     
 });
+ToonQuestionGroup.addEventListener("click", async () => {
+    const response = await fetch(`/api/Organizations/GetQuestionGroupInformation/${chosenQuestionGroup.value}`, {
+        method: "GET",
+    });
+    const body: RecruitmentViewModel[] = await response.json();
+
+    let modalBody = document.getElementById(`modalContent`) as HTMLDivElement;
+
+    modalBody.innerHTML = `
+             <div class="card">
+                 <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                      ${body.map(question => `
+                      <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>${(question.defaultQuestions ?? []).map(q => q.questionText)}</span>
+                        <span class="badge bg-primary rounded-pill">${(question.defaultQuestions ?? []).map(q => (q.optionIds ?? []).map(o => o.text))}</span>
+                      </li>
+                     `).join('')}
+                    </ul>
+                </div>
+             </div>
+        `;
+    const modal = new Modal(document.getElementById('questionGroupModal')!);
+    modal.show();
+})
