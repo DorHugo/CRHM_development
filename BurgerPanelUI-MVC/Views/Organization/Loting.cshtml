@@ -4,13 +4,26 @@
     Layout = "_Layout";
 }
 
-<h2>Finale Loting</h2>
+<h2 class="text-center mb-4">Finale Loting</h2>
 <input type="hidden" value="@Model.RecruitmentId" id="recruitmentId"/>
+<div class="container">
+    <div class="row justify-content-center g-4 mb-4">
+        <div class="col-md-4 text-center">
+            <div class="stat-card" id="PieChart">
+                <div class="d-inline-block">
+                    <select id="LotingGroups" class="form-select form-select-sm shadow-sm w-auto mx-auto">
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8" id="ExtraInfoDeelGroep" style="display: none; background: #f8f9fa; border-radius: 8px; padding: 20px;"></div>
+    </div>
 
-
-<div class="container mt-4">
-    <div class="row" id="PieChartsRow">
-
+    <!-- InfoBox - blijft onderaan -->
+    <div class="row justify-content-center mt-2">
+        <div class="col-md-12 text-center" id="InfoBox" style="background: #f8f9fa; border-radius: 8px; padding: 20px;">
+            <p class="m-0">Hey guysssssssssss</p>
+        </div>
     </div>
 </div>
 

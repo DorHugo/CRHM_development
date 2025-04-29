@@ -168,14 +168,74 @@ public class DataSeeder
 
         #endregion
 
-        #region Recruitments
-
+        #region Recruitments Test
         Recruitment recruitment1 = new Recruitment()
         {
-            Panel = panel
+            Panel = panel,
+            Gemeente = "Antwerpen",
+            SizeOfRecruitment = 10
         };
+
+        #region QuestionGroup+usedQuestions
+
+        QuestionGroup questionGroup = new QuestionGroup()
+        {
+            Recruitment = recruitment1,
+            Name = "Test Groep 1",
+            isLotingGroup = true,
+            isExtraQuestions = false,
+            Percentage = 50
+        };
+        UsedQuestion used1 = new UsedQuestion()
+        {
+            Option = defaultQuestion1.Options.FirstOrDefault(),
+            Question = defaultQuestion1,
+            QuestionGroup = questionGroup
+
+        };
+        UsedQuestion used2 = new UsedQuestion()
+        {
+            Option = defaultQuestion2.Options.FirstOrDefault(),
+            Question = defaultQuestion2,
+            QuestionGroup = questionGroup
+
+        };
+        
+        QuestionGroup questionGroup2 = new QuestionGroup()
+        {
+            Recruitment = recruitment1,
+            Name = "Test Groep 2",
+            isLotingGroup = true,
+            isExtraQuestions = false,
+            Percentage = 50
+        };
+        UsedQuestion used3 = new UsedQuestion()
+        {
+            Option = defaultQuestion1.Options.FirstOrDefault(),
+            Question = defaultQuestion1,
+            QuestionGroup = questionGroup2
+
+        };
+        UsedQuestion used4 = new UsedQuestion()
+        {
+            Option = defaultQuestion4.Options.FirstOrDefault(),
+            Question = defaultQuestion4,
+            QuestionGroup = questionGroup2
+
+        };
+        #endregion
+
+        
+        recruitment1.DefaultQuestions.Add(questionGroup);
+        recruitment1.DefaultQuestions.Add(questionGroup2);
         recruitment1.Draws.Add(draw);
         _context.Recruitments.Add(recruitment1);
+        _context.QuestionGroups.Add(questionGroup);
+        _context.QuestionGroups.Add(questionGroup2);
+        _context.UsedQuestions.Add(used1);
+        _context.UsedQuestions.Add(used2);
+        _context.UsedQuestions.Add(used3);
+        _context.UsedQuestions.Add(used4);
         _context.SaveChanges();
         #endregion
 
@@ -201,6 +261,7 @@ public class DataSeeder
         _context.Documents.AddRange(documents);
         _context.SaveChanges();
         #endregion
+        
         
         
         

@@ -50,7 +50,7 @@
                 </button>
             </div>
         </div>
-    <p class="card-text" id="BodyTekst">@(Model.Description.IsNullOrEmpty() ? "Hier komt je uitleg over je organisatie en burgerpanel" : Model.Description)</p>
+    <p class="card-text" id="BodyTekst">@(Model.Description.IsNullOrEmpty() ? "Hier komt je uitleg over je organisatie en burgerpanel" : Html.Raw(Model.Description))</p>
     <textarea id="SaveBodyTekst" style="width: 100%; min-height: 200px; resize: none;" hidden></textarea>
     </div>
         </div>

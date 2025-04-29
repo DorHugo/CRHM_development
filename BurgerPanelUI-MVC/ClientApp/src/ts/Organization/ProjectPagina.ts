@@ -78,7 +78,7 @@ let SaveBodyTekst = document.getElementById("SaveBodyTekst") as HTMLTextAreaElem
 
 EditBodyButton.addEventListener("click", function (e) {
     if (BodyTekst.textContent != null) {
-        SaveBodyTekst.innerHTML = BodyTekst.textContent
+        SaveBodyTekst.value = BodyTekst.innerHTML
     }
    
     EditBodyButton.hidden = true;
