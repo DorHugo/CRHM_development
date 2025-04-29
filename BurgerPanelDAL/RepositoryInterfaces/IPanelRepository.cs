@@ -9,7 +9,9 @@ public interface IPanelRepository : IRepository<PanelClass>
     PanelClass ReadByName(string test);
     void AddNewPanelParticipant(PanelParticipant panelParticipant);
     IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId);
-
+    IEnumerable<Recommendation> ReadRecommendations();
     IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId);
     Document ReadProjectPaginaDocumentFromPanelId(Guid panelId);
+    IEnumerable<Recommendation> ReadRecommendationsFromPanel(Guid PanelId);
+    void AddNewPanelRecommendation(Recommendation recommendation);
 }

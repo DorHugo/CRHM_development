@@ -182,7 +182,7 @@ public class OrganizationController : Controller
     [Route("Verslagen")]
     public async Task<ViewResult> Verslagen()
     {
-        var documenten = _organizationManager.GetAllDocuments();
+        var documenten = _organizationManager.GetAllDocumentsFromPanel();
         ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
 
         return View(documenten);
@@ -190,13 +190,11 @@ public class OrganizationController : Controller
     [Route("Dashboard")]
     public async Task<IActionResult> Dashboard()
     {
-        var totalAdviezen = _organizationManager.GetAllDocuments().Count();
         var actievePanels = await _panelManager.GetAllAsync().CountAsync();
         var laatsteFacilitation = await _facilitationManager.GetAllAsync().LastAsync();
 
         var model = new DashboardViewModel
         {
-            AantalAdviezen = totalAdviezen,
             ActievePanels = actievePanels,
             LaatsteFacilitation = laatsteFacilitation,
         };
@@ -208,8 +206,8 @@ public class OrganizationController : Controller
     {
         var user = _userManger.GetUserAsync(User).Result;
         var organization = _organizationManager.GetOrganizationFromUser(user);
-        var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId).SingleOrDefault(c => c.Topic=="Mobiliteit");
-        var projectPagina = _panelManager.GetProjectPaginaDocumentFromPanelId(panels.PanelId);
+        var panel = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId).SingleOrDefault(c => c.Topic=="Mobiliteit");
+        var projectPagina = _panelManager.GetProjectPaginaDocumentFromPanelId(panel.PanelId);
 
         if (projectPagina is null)
         {
@@ -217,20 +215,20 @@ public class OrganizationController : Controller
             {
                 DocumentId = Guid.NewGuid(),
                 Title = "ProjectPagina",
-                PanelId = panels.PanelId,
+                PanelId = panel.PanelId,
                 Data = Encoding.UTF8.GetBytes($"\n"),
                 CreatedAt = DateTime.UtcNow,
                 FileType = ".txt",
                 Visibility = Visibility.Prive
             };
             
-            _organizationManager.AddDocumentToPanel(document, panels);
+            _organizationManager.AddDocumentToPanel(document, panel);
 
-            var documents = _panelManager.GetDocumentsFromPanel(panels.PanelId);
+            var documents = _panelManager.GetDocumentsFromPanel(panel.PanelId);
             
             return View(new ProjectPaginaViewModel
             {
-                PanelId = panels.PanelId,
+                PanelId = panel.PanelId,
                 Documents = documents.Select(d => new DocumentViewModel
                 {
                     Title = d.Title,
@@ -243,11 +241,11 @@ public class OrganizationController : Controller
         var lines = content.Split('\n');
         var title = lines[0];
         var description = string.Join('\n', lines.Skip(1)); 
-        var documentss = _panelManager.GetDocumentsFromPanel(panels.PanelId);
+        var documentss = _panelManager.GetDocumentsFromPanel(panel.PanelId);
 
         return View(new ProjectPaginaViewModel
         {
-            PanelId = panels.PanelId,
+            PanelId = panel.PanelId,
             Title = title,
             Description = description,
             Documents = documentss.Select(d => new DocumentViewModel

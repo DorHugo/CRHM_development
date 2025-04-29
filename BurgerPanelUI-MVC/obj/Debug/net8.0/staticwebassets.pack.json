@@ -49,6 +49,14 @@
       "PackagePath": "staticwebassets\\dist\\ProjectPagina.entry.js.map"
     },
     {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Recommendation.entry.js"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Recommendation.entry.js.map"
+    },
+    {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js",
       "PackagePath": "staticwebassets\\dist\\RekruteringIndex.entry.js"
     },

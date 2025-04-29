@@ -26,6 +26,7 @@ export default defineConfig({
                 Verslag:resolve(__dirname, 'src/ts/PanelManagement/Verslag.ts'),
                 Dashboard:resolve(__dirname, 'src/ts/Organization/Dashboard.ts'),
                 ProjectPagina:resolve(__dirname, 'src/ts/Organization/ProjectPagina.ts'),
+                Recommendation:resolve(__dirname, 'src/ts/PanelManagement/Recommendation.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',

@@ -1,3 +1,4 @@
+using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.User;
@@ -13,14 +14,16 @@ public class PanelManagementController : Controller
 {
     private readonly IFacilitationManager _facilitationManager;
     private readonly IOrganizationManager _organizationManager;
+    private readonly UserManager _userManager;
     private readonly IPanelManager _panelManager;
 
 
-    public PanelManagementController(IFacilitationManager facilitationManager, IOrganizationManager organizationManager, IPanelManager panelManager)
+    public PanelManagementController(IFacilitationManager facilitationManager, IOrganizationManager organizationManager, IPanelManager panelManager, UserManager userManager)
     {
         _facilitationManager = facilitationManager;
         _organizationManager = organizationManager;
         _panelManager = panelManager;
+        _userManager = userManager;
     }
     
     [Route("Index")]
@@ -38,6 +41,14 @@ public class PanelManagementController : Controller
         }
         
         return View(facilitations);
+    }
+    
+    [Route("Voting")]  
+    public  async Task<ViewResult> Voting()
+    {
+        ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
+        var aanbevelingen = _panelManager.GetRecommendations().ToList();
+        return View(aanbevelingen);
     }
 
 

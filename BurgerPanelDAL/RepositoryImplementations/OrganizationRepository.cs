@@ -28,7 +28,7 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
         _context.SaveChanges();
     }
 
-    public IEnumerable<Document> ReadAllDocuments()
+    public IEnumerable<Document> ReadAllDocumentsFromPanel()
     {
         return _context.Documents.ToList();
     }

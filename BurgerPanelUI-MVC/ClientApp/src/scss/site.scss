@@ -169,7 +169,7 @@ footer.footer.expanded {
 .stat-card {
   background-color: #f8f9fa;
   border-radius: 0.75rem;
-  padding: 1.40rem;
+  
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   transition: transform 0.2s ease;
   text-align: center;
@@ -184,6 +184,7 @@ footer.footer.expanded {
   font-weight: 700;
   color: #0d6efd;
 }
+
 
 .custom-alert {
   max-width: 600px;
