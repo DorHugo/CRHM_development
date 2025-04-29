@@ -1,4 +1,5 @@
 ﻿using BurgerPanelBL;
+using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
@@ -19,8 +20,10 @@ public class OrganizationController : Controller
     private readonly IFacilitationManager _facilitationManager;
     private readonly UserManager _userManger;
     private readonly IQuestionManager _questionManager;
+    private readonly IManager<QuestionGroup> _questionGroupManager;
 
-    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager)
+
+    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager, IManager<QuestionGroup> questionGroupManager)
     {
         _recruitmentManager = recruitmentManager;
         _organizationManager = organizationManager;
@@ -28,6 +31,7 @@ public class OrganizationController : Controller
         _facilitationManager = facilitationManager;
         _userManger = userManger;
         _questionManager = questionManager;
+        _questionGroupManager = questionGroupManager;
     }
 
 
@@ -206,5 +210,37 @@ public class OrganizationController : Controller
         _recruitmentManager.SendMailsTooSelectedParticipants(recruitment, emailViewModel.Subject,emailViewModel.Body);
         
         return RedirectToAction("Mails", new { recruitmentId = emailViewModel.RecruitmentId });
+    }
+
+    [Route("Enquete")]
+    public ViewResult Enquete()
+    {
+        var user = _userManger.GetUserAsync(User).Result;
+        var organization = _organizationManager.GetOrganizationFromUser(user);
+        var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId).First();
+        var panel = _questionManager.GetEnqueteFromPanelId(panels.PanelId);
+
+        if (panel is null)
+        {
+            var Enquete = new QuestionGroup()
+            {
+
+            };
+            panels.Enquete = Enquete; 
+            _panelManager.ChangeAsync(panels);
+            _questionGroupManager.AddAsync(Enquete);
+            
+            
+        }
+        return View(panels.Enquete);
+    }
+
+    [Route("MyPanels")]
+    public ViewResult MyPanels()
+    {
+        var user = _userManger.GetUserAsync(User).Result;
+        var organization = _organizationManager.GetOrganizationFromUser(user);
+        var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
+        return View(panels);
     }
 }

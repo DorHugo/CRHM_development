@@ -12,6 +12,6 @@ public class GegevensDto
 }
 public class ExtraQuestionAnswerDto
 {
-    public string QuestionId { get; set; }
-    public string OptionId { get; set; }
+    public Guid QuestionId { get; set; }
+    public Guid OptionId { get; set; }
 }

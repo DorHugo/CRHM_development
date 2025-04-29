@@ -20,4 +20,6 @@ public interface IQuestionManager : IManager<Question>
     IEnumerable<Option> GetOptionsByQuestionId(Guid questionQuestionId);
     Task AddNewUsedQuestion(UsedQuestion newUsedQuestion);
     IEnumerable<Code> GetNextTenCodesFromQuestionGroupId(Guid questionGroupId,int currentPosition);
+    QuestionGroup? GetEnqueteFromPanelId(Guid PanelId);
+    OptionSelection AddOptionSelection(OptionSelection optionSelection);
 }

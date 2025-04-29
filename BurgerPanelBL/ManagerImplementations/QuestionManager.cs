@@ -82,4 +82,14 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuest
     {
         return Repository.ReadNextTenCodesFromQuestionGroupId(questionGroupId, currentPosition);
     }
+
+    public QuestionGroup? GetEnqueteFromPanelId(Guid PanelId)
+    {
+        return Repository.ReadEnqueteFromPanelId(PanelId);
+    }
+
+    public OptionSelection AddOptionSelection(OptionSelection optionSelection)
+    {
+        return Repository.CreateOptionSelection(optionSelection);
+    }
 }

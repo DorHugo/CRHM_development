@@ -123,16 +123,21 @@ public class AccountsController : Controller
         if (!dto.Meedoen) return Ok();
 
         DateOnly.TryParse(dto.Geboortedatum, out DateOnly date);
-        var result = await _userManager.CreateAsync(
-            new UserClass { Email = dto.Email,EmailConfirmed = true, UserName = dto.Email, BirthDate = date,PersonalCode = dto.Code},
-            $"{dto.Code}t&");
+        var user = new UserClass
+        {
+            Email = dto.Email, EmailConfirmed = true, UserName = dto.Email, BirthDate = date, PersonalCode = dto.Code
+        };
+
+        var result = await _userManager.CreateAsync(user,$"{dto.Code}t&");
         if (!result.Succeeded) return BadRequest(result.Errors);
 
-        Dictionary<string, string> answers = new Dictionary<string, string>();
-        dto.ExtraQuestionsAntwoorden.ForEach(answer => answers.Add(answer.QuestionId, answer.OptionId));
-        _recruitmentManager.AddAnswersTooExtraQuestion(
-            await _userManager.FindByNameAsync($"{dto.Voornaam}_{dto.Achternaam}") ??
-            throw new Exception("Something went wrong with saving the answers"), answers);
+        dto.ExtraQuestionsAntwoorden.ForEach(answer => _questionManager.AddOptionSelection(new OptionSelection
+        {
+           Question = _questionManager.GetByIdAsync(answer.QuestionId).GetAwaiter().GetResult(),
+           Option =  _questionManager.GetOptionsByQuestionId(answer.QuestionId).SingleOrDefault(o => o.OptionId == answer.OptionId),
+           User = _userManager.GetUserById(user.Id)
+        }));
+       
 
         return Ok();
     }

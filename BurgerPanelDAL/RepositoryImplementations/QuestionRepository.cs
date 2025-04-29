@@ -32,7 +32,7 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
             .ThenInclude(o => o.Options
                 .OrderBy(op => op.Order)
             )
-            .FirstOrDefault(q => !(q.isLotingGroup) && !(q.isExtraQuestions));
+            .FirstOrDefault(q => !(q.isLotingGroup) && !(q.isExtraQuestions) && q.Name == "DefaultQuestions");
     }
 
     public Recruitment ReadRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId)
@@ -61,5 +61,17 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
             .OrderBy(c => c.Value)
             .Skip(currentPosition)
             .Take(10);
+    }
+
+    public QuestionGroup? ReadEnqueteFromPanelId(Guid panelId)
+    {
+        return _context.Panels.Where(p => panelId == p.PanelId).Include(panelClass => panelClass.Enquete).SingleOrDefault()?.Enquete;
+    }
+
+    public OptionSelection CreateOptionSelection(OptionSelection optionSelection)
+    {
+        _context.OptionSelections.Add(optionSelection);
+        _context.SaveChanges();
+        return optionSelection;
     }
 }
