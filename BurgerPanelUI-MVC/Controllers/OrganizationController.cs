@@ -1,13 +1,10 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.ContentManagement;
-using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
-using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.Tokens;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -15,12 +12,12 @@ namespace BurgerPanelUI_MVC.Controllers;
 [Route("[controller]")]
 public class OrganizationController : Controller
 {
-    private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IFacilitationManager _facilitationManager;
     private readonly IOrganizationManager _organizationManager;
     private readonly IPanelManager _panelManager;
-    private readonly IFacilitationManager _facilitationManager;
-    private readonly UserManager _userManager;
     private readonly IQuestionManager _questionManager;
+    private readonly IRecruitmentManager _recruitmentManager;
+    private readonly UserManager _userManager;
 
     public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager,
         IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManager,
@@ -185,7 +182,7 @@ public class OrganizationController : Controller
     [Authorize(Roles = "Organisatie")]
     public ViewResult Codes()
     {
-        var user = _userManager.GetUserAsync(User).Result;
+        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
         var organization = _organizationManager.GetOrganizationFromUser(user);
         var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
 
@@ -227,6 +224,7 @@ public class OrganizationController : Controller
         {
             return View(new List<Document>());
         }
+
         var documenten = await _organizationManager.GetDocumentsForTenant(user.TenantId);
         ViewBag.Panels = await _panelManager.GetPanelsForTenantAsync(user.TenantId);
 
@@ -260,6 +258,7 @@ public class OrganizationController : Controller
         {
             return RedirectToAction("Index", "Home");
         }
+
         _recruitmentManager.SendMailsTooSelectedParticipants(recruitment, emailViewModel.Subject, emailViewModel.Body);
 
         return RedirectToAction("Mails", new { recruitmentId = emailViewModel.RecruitmentId });
