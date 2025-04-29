@@ -1,7 +1,9 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -17,54 +19,68 @@ public class OrganizationController : Controller
     private readonly IOrganizationManager _organizationManager;
     private readonly IPanelManager _panelManager;
     private readonly IFacilitationManager _facilitationManager;
-    private readonly UserManager _userManger;
+    private readonly UserManager _userManager;
     private readonly IQuestionManager _questionManager;
 
-    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager)
+    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager,
+        IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManager,
+        IQuestionManager questionManager)
     {
         _recruitmentManager = recruitmentManager;
         _organizationManager = organizationManager;
         _panelManager = panelManager;
         _facilitationManager = facilitationManager;
-        _userManger = userManger;
+        _userManager = userManager;
         _questionManager = questionManager;
     }
 
-
+    [Authorize(Roles = "Organisatie,Admin")]
     public async Task<ViewResult> RekrutingDashboard()
     {
-        var user = await _userManger.GetUserAsync(User);
+        var user = await _userManager.GetUserAsync(User);
         var organization = _organizationManager.GetOrganizationFromUser(user);
         var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
-        
+
         List<PanelRecruitmentsModel> panelRecruitments = new List<PanelRecruitmentsModel>();
-        
-       foreach (var panel in panels)
+
+        foreach (var panel in panels)
         {
-            var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panel.PanelId);
-            var dto = new PanelRecruitmentsModel()
+            if (panel.TenantId.Equals(user.TenantId))
             {
-                Panel = panel,
-                Recruitments = recruitment
-            };
-            panelRecruitments.Add(dto);
+                var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panel.PanelId);
+                var dto = new PanelRecruitmentsModel()
+                {
+                    Panel = panel,
+                    Recruitments = recruitment
+                };
+                panelRecruitments.Add(dto);
+            }
         }
-        
+
         return View(panelRecruitments);
     }
-    
-    
+
+
     [Route("Rekruting/{panelId}")]
+    [Authorize(Roles = "Organisatie")]
     public ViewResult Rekruting(Guid panelId)
     {
+        var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
+        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
+
+        if (user == null || !panel.TenantId.Equals(user.TenantId))
+        {
+            return View(new RecruitmentViewModel());
+        }
+
         var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panelId);
         var defaultQuestions = _questionManager.GetDefaultQuestions();
-        
+
         if (recruitment == null)
         {
             var newRecruitment = new Recruitment()
             {
-                Panel = _panelManager.GetByIdAsync(panelId).Result
+                Panel = panel
             };
             var extraQuestionGroup = new QuestionGroup()
             {
@@ -92,7 +108,7 @@ public class OrganizationController : Controller
                 })
             });
         }
-        
+
         var QuestionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
         return View(new RecruitmentViewModel()
         {
@@ -101,9 +117,9 @@ public class OrganizationController : Controller
             SizeOfRecruitment = recruitment.SizeOfRecruitment,
             DefaultQuestionGroups = QuestionGroups.Select(dq => new QuestionGroupInfo()
             {
-                 QuestionGroupId = dq.QuestionGroupId,
-                 QuestionGroupName = dq.Name,
-                 QuestionGroupPercentage = dq.Percentage
+                QuestionGroupId = dq.QuestionGroupId,
+                QuestionGroupName = dq.Name,
+                QuestionGroupPercentage = dq.Percentage
             }),
             DefaultQuestions = defaultQuestions.Questions.Select(dq => new QuestionInfo()
             {
@@ -116,7 +132,8 @@ public class OrganizationController : Controller
                 }).ToList()
             }),
             ExtraQuestions = recruitment.ExtraQuestions?.Questions.Select(dq => new QuestionInfo()
-            {QuestionId = dq.QuestionId,
+            {
+                QuestionId = dq.QuestionId,
                 QuestionText = dq.QuestionText,
                 OptionIds = dq.Options.Select(o => new OptionsInfo()
                 {
@@ -126,8 +143,9 @@ public class OrganizationController : Controller
             }),
         });
     }
-        
+
     [Route("Loting/{recruitmentId}")]
+    [Authorize(Roles = "Organisatie")]
     public ViewResult Loting(Guid recruitmentId)
     {
         var recruitment = _recruitmentManager.GetByIdAsync(recruitmentId).Result;
@@ -138,45 +156,55 @@ public class OrganizationController : Controller
     [Authorize(Roles = "Organisatie,Admin")]
     public ViewResult RecruitmentOverZicht()
     {
-        var user = _userManger.GetUserAsync(User).Result;
+        var user = _userManager.GetUserAsync(User).Result;
         if (user == null)
         {
-            return View();
+            return View(new List<Recruitment>());
         }
+
         var organization = _organizationManager.GetOrganizationFromUser(user);
         var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
-        
+
         List<Recruitment> recruitments = new List<Recruitment>();
-        
+
         foreach (var panel in panels)
         {
-            var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panel.PanelId);
-            
-            if(recruitment != null)
-             recruitments.Add(recruitment);
+            if (panel.TenantId.Equals(user.TenantId))
+            {
+                var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panel.PanelId);
+
+                if (recruitment != null)
+                    recruitments.Add(recruitment);
+            }
         }
-            return View(recruitments);
+
+        return View(recruitments);
     }
 
     [Route("Codes")]
+    [Authorize(Roles = "Organisatie")]
     public ViewResult Codes()
     {
-        var user = _userManger.GetUserAsync(User).Result;
+        var user = _userManager.GetUserAsync(User).Result;
         var organization = _organizationManager.GetOrganizationFromUser(user);
         var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
-        
+
         List<Recruitment> recruitments = new List<Recruitment>();
-        
+
         foreach (var panel in panels)
         {
-            var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panel.PanelId);
-            
-            if(recruitment != null)
-                recruitments.Add(recruitment);
+            if (panel.TenantId.Equals(user.TenantId))
+            {
+                var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panel.PanelId);
+
+                if (recruitment != null)
+                    recruitments.Add(recruitment);
+            }
         }
+
         return View(recruitments);
     }
-    
+
     [Route("Mails/{recruitmentId}")]
     public ViewResult Mails(Guid recruitmentId)
     {
@@ -184,20 +212,29 @@ public class OrganizationController : Controller
         {
             RecruitmentId = recruitmentId,
             Subject = $"You have been selected too participate in the panel about ...",
-            Body = "Congratulations, you will get more details in 1 - 2 weeks. If you are not available, please contact the organisator of this panel."
+            Body =
+                "Congratulations, you will get more details in 1 - 2 weeks. If you are not available, please contact the organisator of this panel."
         });
     }
 
-    
+
     [Route("Verslagen")]
+    [Authorize(Roles = "Organisatie,Admin")]
     public async Task<ViewResult> Verslagen()
     {
-        var documenten = _organizationManager.GetAllDocuments();
-        ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null)
+        {
+            return View(new List<Document>());
+        }
+        var documenten = await _organizationManager.GetDocumentsForTenant(user.TenantId);
+        ViewBag.Panels = await _panelManager.GetPanelsForTenantAsync(user.TenantId);
 
         return View(documenten);
     }
+
     [Route("Dashboard")]
+    [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> Dashboard()
     {
         var totalAdviezen = _organizationManager.GetAllDocuments().Count();
@@ -212,12 +249,19 @@ public class OrganizationController : Controller
         };
         return View(model);
     }
+
     [Route("SendMail")]
+    [Authorize(Roles = "Organisatie")]
     public RedirectToActionResult SendMail(EmailViewModel emailViewModel)
     {
         var recruitment = _recruitmentManager.GetRecruitmentWithPanelAndParticipants(emailViewModel.RecruitmentId);
-        _recruitmentManager.SendMailsTooSelectedParticipants(recruitment, emailViewModel.Subject,emailViewModel.Body);
-        
+        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
+        if (user == null || recruitment.Panel == null || !recruitment.Panel.TenantId.Equals(user.TenantId))
+        {
+            return RedirectToAction("Index", "Home");
+        }
+        _recruitmentManager.SendMailsTooSelectedParticipants(recruitment, emailViewModel.Subject, emailViewModel.Body);
+
         return RedirectToAction("Mails", new { recruitmentId = emailViewModel.RecruitmentId });
     }
 }

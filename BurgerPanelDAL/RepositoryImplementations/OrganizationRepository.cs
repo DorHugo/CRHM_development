@@ -6,6 +6,7 @@ using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.User;
+using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
@@ -19,6 +20,11 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
     {
         return _context.Organizations
             .FirstOrDefault();
+    }
+
+    public async Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId)
+    {
+        return await _context.Documents.Include(document => document.Panel).Where(doc => doc.Panel.TenantId.Equals(tenantId)).ToListAsync();
     }
 
     public void CreateDocumentToPanel(Document document, PanelClass panel)

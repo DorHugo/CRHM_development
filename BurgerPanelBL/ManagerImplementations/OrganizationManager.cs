@@ -42,7 +42,12 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
     {
         return Repository.ReadAllDocuments()?.ToList() ?? new List<Document>();
     }
-    
+
+    public Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId)
+    {
+        return Repository.ReadDocumentsForTenant(tenantId);
+    }
+
     public Document GetDocumentById(Guid documentId)
     {
         return Repository.ReadDocumentById(documentId);

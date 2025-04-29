@@ -12,6 +12,7 @@ public interface IOrganizationManager : IManager<OrganizationClass>
     OrganizationClass GetFirstOrganization();
     void AddDocumentToPanel(Document document, PanelClass panel);
     IEnumerable<Document> GetAllDocuments();
+    Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId);
     Document GetDocumentById(Guid documentId);
     void DeleteDocumentById(Guid documentId);
     OrganizationClass GetOrganizationFromUser(UserClass user);

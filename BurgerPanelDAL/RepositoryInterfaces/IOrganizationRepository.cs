@@ -10,6 +10,7 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 public interface IOrganizationRepository : IRepository<OrganizationClass>
 {
     OrganizationClass? ReadFirstOrganization();
+    Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId);
     void CreateDocumentToPanel(Document document, PanelClass panel);
     IEnumerable<Document> ReadAllDocuments();
     Document ReadDocumentById(Guid documentId);
