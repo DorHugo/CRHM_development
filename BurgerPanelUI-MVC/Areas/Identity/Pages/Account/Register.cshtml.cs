@@ -6,6 +6,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using System.Text.Encodings.Web;
+using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
@@ -23,6 +25,7 @@ public class RegisterModel : PageModel
     private readonly IEmailSender _emailSender;
     private readonly IUserEmailStore<UserClass> _emailStore;
     private readonly ILogger<RegisterModel> _logger;
+    private readonly IOrganizationManager _organizationManager;
     private readonly SignInManager<UserClass> _signInManager;
     private readonly UserManager<UserClass> _userManager;
     private readonly IUserStore<UserClass> _userStore;
@@ -32,7 +35,7 @@ public class RegisterModel : PageModel
         IUserStore<UserClass> userStore,
         SignInManager<UserClass> signInManager,
         ILogger<RegisterModel> logger,
-        IEmailSender emailSender)
+        IEmailSender emailSender, IOrganizationManager organizationManager)
     {
         _userManager = userManager;
         _userStore = userStore;
@@ -40,6 +43,7 @@ public class RegisterModel : PageModel
         _signInManager = signInManager;
         _logger = logger;
         _emailSender = emailSender;
+        _organizationManager = organizationManager;
     }
 
     /// <summary>
@@ -72,9 +76,18 @@ public class RegisterModel : PageModel
     {
         returnUrl ??= Url.Content("~/");
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+
         if (ModelState.IsValid)
         {
+            if (Input.UserType == "Organization" && string.IsNullOrEmpty(Input.OrganizationName))
+            {
+                ModelState.AddModelError(string.Empty, "Organization Name is required when selecting Organization.");
+                return Page();
+            }
+
             var user = CreateUser();
+            user.IsActive = Input.UserType == "Public"; // Lock if Organization
+            user.Role = Input.UserType == "Organization" ? Role.Organisatie : Role.Burger;
 
             await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
             await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
@@ -84,6 +97,24 @@ public class RegisterModel : PageModel
             {
                 _logger.LogInformation("User created a new account with password.");
 
+                if (Input.UserType == "Organization")
+                {
+                    var organization = new OrganizationClass
+                    {
+                        Name = Input.OrganizationName,
+                        ContactPersoon = user,
+                        TenantId = user.TenantId,
+                        IsActive = false
+                    };
+
+                    await _organizationManager.AddAsync(organization);
+
+                    user.LockoutEnabled = true;
+                    user.Organization = new OrganizationUser { Organization = organization };
+                    await _userManager.UpdateAsync(user);
+                }
+
+                // Send confirmation email
                 var userId = await _userManager.GetUserIdAsync(user);
                 var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
                 code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
@@ -97,17 +128,18 @@ public class RegisterModel : PageModel
                     $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
 
                 if (_userManager.Options.SignIn.RequireConfirmedAccount)
-                    return RedirectToPage("RegisterConfirmation",
-                        new { email = Input.Email, returnUrl });
+                    return RedirectToPage("RegisterConfirmation", new { email = Input.Email, returnUrl });
 
-                await _signInManager.SignInAsync(user, false);
+                if (user.IsActive)
+                    await _signInManager.SignInAsync(user, false);
+
                 return LocalRedirect(returnUrl);
             }
 
-            foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
+            foreach (var error in result.Errors)
+                ModelState.AddModelError(string.Empty, error.Description);
         }
 
-        // If we got this far, something failed, redisplay form
         return Page();
     }
 
@@ -139,6 +171,12 @@ public class RegisterModel : PageModel
     /// </summary>
     public class InputModel
     {
+        [Required]
+        [Display(Name = "User Type")]
+        public string UserType { get; set; }
+
+        [Display(Name = "Organization Name")] public string? OrganizationName { get; set; }
+
         /// <summary>
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
         ///     directly from your code. This API may change or be removed in future releases.
