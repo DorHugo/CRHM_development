@@ -5,6 +5,7 @@ using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Xunit.Sdk;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -43,13 +44,25 @@ public class PanelManagementController : Controller
         return View(facilitations);
     }
     
-    [Route("Voting")]  
-    public  async Task<ViewResult> Voting()
+    [Route("RecommendationPage")]  
+    public  async Task<ViewResult> RecommendationPage()
     {
         ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
         var aanbevelingen = _panelManager.GetRecommendations().ToList();
         return View(aanbevelingen);
     }
-
-
+    
+    [Route("Details/{recId}")]  
+    public ViewResult Details(Guid recId)
+    {
+        var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
+        return View(recommendation);
+    }
+    
+    [Route("Voting/{recId}")]  
+    public ViewResult Voting(Guid recId)
+    {
+        var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
+        return View(recommendation);
+    }
 }
