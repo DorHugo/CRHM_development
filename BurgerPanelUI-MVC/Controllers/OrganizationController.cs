@@ -31,6 +31,29 @@ public class OrganizationController : Controller
         _questionManager = questionManager;
     }
 
+    [Authorize(Roles = "Admin")]
+    [HttpGet]
+    public async Task<IActionResult> Pending()
+    {
+        var organizations = await _organizationManager.GetAllOrganizationsWithContactPerson();
+        return View(organizations.ToList());
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "Admin")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Approve(Guid id)
+    {
+        var organization = await _organizationManager.GetOrganizationWithContactPerson(id);
+        if (organization == null) return NotFound();
+        organization.IsActive = true;
+        organization.ContactPersoon.IsActive = true;
+        organization.ContactPersoon.LockoutEnabled = false;
+        await _organizationManager.ChangeAsync(organization);
+        var result = await _userManager.UpdateAsync(organization.ContactPersoon);
+        return RedirectToAction(nameof(Pending));
+    }
+
     [Authorize(Roles = "Organisatie,Admin")]
     public async Task<ViewResult> RekrutingDashboard()
     {
@@ -160,6 +183,8 @@ public class OrganizationController : Controller
         }
 
         var organization = _organizationManager.GetOrganizationFromUser(user);
+        if (organization == null) return View(new List<Recruitment>());
+
         var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
 
         List<Recruitment> recruitments = new List<Recruitment>();
@@ -184,6 +209,8 @@ public class OrganizationController : Controller
     {
         var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
         var organization = _organizationManager.GetOrganizationFromUser(user);
+        if (organization == null) return View(new List<Recruitment>());
+
         var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
 
         List<Recruitment> recruitments = new List<Recruitment>();

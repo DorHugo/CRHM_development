@@ -1,12 +1,11 @@
-// Licensed to the .NET Foundation under one or more agreements.
-// The .NET Foundation licenses this file to you under the MIT license.
-
 #nullable disable
 
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using System.Text.Encodings.Web;
+using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Authentication;
@@ -19,6 +18,7 @@ using Microsoft.AspNetCore.WebUtilities;
 
 namespace BurgerPanelUI_MVC.Areas.Identity.Pages.Account;
 
+#nullable enable
 [AllowAnonymous]
 public class RegisterModel : PageModel
 {
@@ -26,16 +26,22 @@ public class RegisterModel : PageModel
     private readonly IUserEmailStore<UserClass> _emailStore;
     private readonly ILogger<RegisterModel> _logger;
     private readonly IOrganizationManager _organizationManager;
-    private readonly SignInManager<UserClass> _signInManager;
+    private readonly RoleManager<Roles> _roleManager;
+    private readonly MultiTenantSigninManager _signInManager;
+    private readonly TenantContext _tenantContext;
+    private readonly ITenantManager _tenantManager;
     private readonly UserManager<UserClass> _userManager;
     private readonly IUserStore<UserClass> _userStore;
 
     public RegisterModel(
         UserManager<UserClass> userManager,
         IUserStore<UserClass> userStore,
-        SignInManager<UserClass> signInManager,
+        MultiTenantSigninManager signInManager,
         ILogger<RegisterModel> logger,
-        IEmailSender emailSender, IOrganizationManager organizationManager)
+        IEmailSender emailSender,
+        IOrganizationManager organizationManager,
+        RoleManager<Roles> roleManager,
+        TenantContext tenantContext, ITenantManager tenantManager)
     {
         _userManager = userManager;
         _userStore = userStore;
@@ -44,38 +50,46 @@ public class RegisterModel : PageModel
         _logger = logger;
         _emailSender = emailSender;
         _organizationManager = organizationManager;
+        _roleManager = roleManager;
+        _tenantContext = tenantContext;
+        _tenantManager = tenantManager;
     }
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
-    [BindProperty]
-    public InputModel Input { get; set; }
+    public string CurrentTenantId { get; set; }
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
+    [BindProperty] public InputModel Input { get; set; }
+
     public string ReturnUrl { get; set; }
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
     public IList<AuthenticationScheme> ExternalLogins { get; set; }
 
+    public List<string> ExistingTenantIds { get; set; }
 
     public async Task OnGetAsync(string returnUrl = null)
     {
         ReturnUrl = returnUrl;
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+        ExistingTenantIds = new List<string>();
+        var tenants = _tenantManager.GetAllAsync().GetAsyncEnumerator();
+        while (tenants.MoveNextAsync().GetAwaiter().GetResult()) ExistingTenantIds.Add(tenants.Current.Id);
+
+        CurrentTenantId = HttpContext.Session.GetString("CurrentTenantId") ?? "Default";
     }
 
+    [HttpPost]
     public async Task<IActionResult> OnPostAsync(string returnUrl = null)
     {
+        _logger.LogInformation("Register POST request received");
+
         returnUrl ??= Url.Content("~/");
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+        ExistingTenantIds = new List<string>();
+        var tenantsEnumerator = _tenantManager.GetAllAsync().GetAsyncEnumerator();
+        while (tenantsEnumerator.MoveNextAsync().GetAwaiter().GetResult())
+            ExistingTenantIds.Add(tenantsEnumerator.Current.Id);
+
+        var currentTenantId = HttpContext.Session.GetString("CurrentTenantId") ?? "Default";
+        _logger.LogInformation($"Registering user with tenant ID: {currentTenantId}");
 
         if (ModelState.IsValid)
         {
@@ -85,9 +99,29 @@ public class RegisterModel : PageModel
                 return Page();
             }
 
+            if (Input.UserType == "Organization" && ExistingTenantIds.Any(t =>
+                    t.Equals(Input.OrganizationName, StringComparison.OrdinalIgnoreCase)))
+            {
+                ModelState.AddModelError(string.Empty,
+                    "This organization name is already registered. Please choose a different name.");
+                return Page();
+            }
+
             var user = CreateUser();
-            user.IsActive = Input.UserType == "Public"; // Lock if Organization
+            //TODO remove this in deployment so that the user can confirm their email account
+            user.EmailConfirmed = true;
+            user.IsActive = Input.UserType == "Public";
+
+            if (Input.UserType == "Organization")
+                user.TenantId = Input.OrganizationName;
+            else
+                user.TenantId = currentTenantId;
+
+            _logger.LogInformation($"Creating user with tenant ID: {user.TenantId}");
+
             user.Role = Input.UserType == "Organization" ? Role.Organisatie : Role.Burger;
+            user.Roles = await _roleManager.FindByNameAsync("Organisatie") ??
+                         throw new Exception("Organization role could not be found in the database!");
 
             await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
             await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
@@ -104,20 +138,22 @@ public class RegisterModel : PageModel
                         Name = Input.OrganizationName,
                         ContactPersoon = user,
                         TenantId = user.TenantId,
-                        IsActive = false
+                        IsActive = false,
+                        OrganizationUsers = new List<OrganizationUser>
+                            { new() { User = user, TenantId = user.TenantId } }
                     };
 
+                    user.Organization = new OrganizationUser
+                        { Organization = organization, User = user, TenantId = user.TenantId };
                     await _organizationManager.AddAsync(organization);
-
-                    user.LockoutEnabled = true;
-                    user.Organization = new OrganizationUser { Organization = organization };
                     await _userManager.UpdateAsync(user);
+                    await _tenantManager.AddAsync(new Tenant(Input.OrganizationName, Input.OrganizationName));
                 }
 
-                // Send confirmation email
                 var userId = await _userManager.GetUserIdAsync(user);
                 var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
                 code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
+
                 var callbackUrl = Url.Page(
                     "/Account/ConfirmEmail",
                     null,
@@ -131,8 +167,23 @@ public class RegisterModel : PageModel
                     return RedirectToPage("RegisterConfirmation", new { email = Input.Email, returnUrl });
 
                 if (user.IsActive)
+                {
                     await _signInManager.SignInAsync(user, false);
 
+                    HttpContext.Session.SetString("CurrentTenantId", user.TenantId);
+
+                    var matchingTenant = await _tenantManager.FindByTenantIdAsync(user.TenantId);
+
+                    if (matchingTenant != null) _tenantContext.Tenant = matchingTenant;
+
+                    returnUrl = EnsureTenantIdInPath(returnUrl, user.TenantId);
+                }
+                else
+                {
+                    return RedirectToPage("RegisterAwaitingApproval");
+                }
+
+                returnUrl = $"/{user.TenantId}";
                 return LocalRedirect(returnUrl);
             }
 
@@ -141,6 +192,43 @@ public class RegisterModel : PageModel
         }
 
         return Page();
+    }
+
+    private string EnsureTenantIdInPath(string returnUrl, string tenantId)
+    {
+        if (string.IsNullOrWhiteSpace(returnUrl)) return $"/{tenantId}";
+
+        var path = returnUrl.TrimStart('/');
+        var segments = path.Split('/');
+
+        if (returnUrl.StartsWith("http://") || returnUrl.StartsWith("https://"))
+        {
+            var uri = new Uri(returnUrl);
+            segments = uri.AbsolutePath.Trim('/').Split('/');
+
+            if (segments.Length == 0 || string.IsNullOrEmpty(segments[0]))
+                return new Uri(uri, $"/{tenantId}/").ToString();
+
+            var existingTenantInPath = _tenantManager.FindByTenantIdAsync(tenantId).GetAwaiter().GetResult() != null;
+            if (existingTenantInPath)
+                segments[0] = tenantId;
+            else
+                segments = new[] { tenantId }.Concat(segments).ToArray();
+
+            var newPath = $"/{string.Join("/", segments)}";
+            return new Uri(uri, newPath).ToString();
+        }
+
+        if (string.IsNullOrWhiteSpace(path)) return $"/{tenantId}";
+
+        var existingTenant = _tenantManager.FindByTenantIdAsync(tenantId).GetAwaiter().GetResult() != null;
+
+        if (existingTenant)
+            segments[0] = tenantId;
+        else
+            segments = new[] { tenantId }.Concat(segments).ToArray();
+
+        return $"/{string.Join("/", segments)}";
     }
 
     private UserClass CreateUser()
@@ -165,10 +253,6 @@ public class RegisterModel : PageModel
         return (IUserEmailStore<UserClass>)_userStore;
     }
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
     public class InputModel
     {
         [Required]
@@ -177,19 +261,11 @@ public class RegisterModel : PageModel
 
         [Display(Name = "Organization Name")] public string? OrganizationName { get; set; }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
         [Required]
         [EmailAddress]
         [Display(Name = "Email")]
         public string Email { get; set; }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
         [Required]
         [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.",
             MinimumLength = 6)]
@@ -197,10 +273,6 @@ public class RegisterModel : PageModel
         [Display(Name = "Password")]
         public string Password { get; set; }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
         [DataType(DataType.Password)]
         [Display(Name = "Confirm password")]
         [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
