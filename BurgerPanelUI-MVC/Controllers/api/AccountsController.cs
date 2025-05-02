@@ -1,4 +1,5 @@
 ﻿using BurgerPanelBL;
+using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
@@ -17,13 +18,16 @@ public class AccountsController : Controller
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly IQuestionManager _questionManager;
     private readonly UserManager _userManager;
+    private readonly IManager<Option> _optionManager;
+
     
-    public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager, IQuestionManager questionManager, ICodeManager codeManager)
+    public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager, IQuestionManager questionManager, ICodeManager codeManager, IManager<Option> optionManager)
     {
         _recruitmentManager = recruitmentManager;
         _userManager = userManager;
         _questionManager = questionManager;
         _codeManager = codeManager;
+        _optionManager = optionManager;
     }
 
     [HttpPost("LoginWithCode/{code}")]
@@ -131,11 +135,12 @@ public class AccountsController : Controller
         var result = await _userManager.CreateAsync(user,$"{dto.Code}t&");
         if (!result.Succeeded) return BadRequest(result.Errors);
 
-        dto.ExtraQuestionsAntwoorden.ForEach(answer => _questionManager.AddOptionSelection(new OptionSelection
+        dto.ExtraQuestionsAntwoorden.ForEach(answer => _questionManager.AddNewUsedQuestion(new UsedQuestion()
         {
-           Question = _questionManager.GetByIdAsync(answer.QuestionId).GetAwaiter().GetResult(),
-           Option =  _questionManager.GetOptionsByQuestionId(answer.QuestionId).SingleOrDefault(o => o.OptionId == answer.OptionId),
-           User = _userManager.GetUserById(user.Id)
+            Option = _optionManager.GetByIdAsync(answer.OptionId).GetAwaiter().GetResult(),
+            Question = _questionManager.GetByIdAsync(answer.QuestionId).GetAwaiter().GetResult(),
+            User = _userManager.GetUserById(user.Id),
+            QuestionGroup = _questionManager.GetExtraQuestionFromRecruitmentId(dto.RecruitmentId)
         }));
        
 

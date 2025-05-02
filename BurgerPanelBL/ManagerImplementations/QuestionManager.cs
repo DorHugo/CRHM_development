@@ -88,8 +88,4 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuest
         return Repository.ReadEnqueteFromPanelId(PanelId);
     }
 
-    public OptionSelection AddOptionSelection(OptionSelection optionSelection)
-    {
-        return Repository.CreateOptionSelection(optionSelection);
-    }
 }

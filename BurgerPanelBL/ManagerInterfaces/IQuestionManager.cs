@@ -21,5 +21,4 @@ public interface IQuestionManager : IManager<Question>
     Task AddNewUsedQuestion(UsedQuestion newUsedQuestion);
     IEnumerable<Code> GetNextTenCodesFromQuestionGroupId(Guid questionGroupId,int currentPosition);
     QuestionGroup? GetEnqueteFromPanelId(Guid PanelId);
-    OptionSelection AddOptionSelection(OptionSelection optionSelection);
 }

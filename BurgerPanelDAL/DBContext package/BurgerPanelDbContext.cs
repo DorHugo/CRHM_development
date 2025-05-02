@@ -24,7 +24,6 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public DbSet<QuestionGroup> QuestionGroups { get; set; }
     public DbSet<Phase> Phases { get; set; }
     public DbSet<Draw> Draws { get; set; }
-    public DbSet<OptionSelection> OptionSelections { get; set; }
     
     public DbSet<Document> Documents { get; set; }
     public DbSet<PanelClass> Panels { get; set; }
@@ -142,6 +141,12 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .HasOne(uq => uq.Option)
             .WithMany()
             .HasForeignKey("OptionId");
+        builder.Entity<UsedQuestion>()
+            .HasOne(os => os.User)
+            .WithMany()
+            .HasForeignKey("UserId")
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.SetNull);
         
         builder.Entity<Question>()
             .HasOne(q => q.QuestionGroup)
@@ -188,29 +193,6 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .WithMany()
             .HasForeignKey(o => o.ContactPersoonId);
 
-        
-        builder.Entity<OptionSelection>(entity =>
-        {
-            entity.HasOne(os => os.Option)
-                .WithMany()
-                .HasForeignKey("OptionId")
-                .IsRequired()
-                .OnDelete(DeleteBehavior.Cascade);
-
-            entity.HasOne(os => os.Question)
-                .WithMany()
-                .HasForeignKey("QuestionId")
-                .IsRequired();
-
-            entity.HasOne(os => os.User)
-                .WithMany()
-                .HasForeignKey("UserId")
-                .IsRequired(false)
-                .OnDelete(DeleteBehavior.SetNull);
-
-            entity.HasIndex("OptionId");
-            entity.HasIndex("QuestionId");
-            entity.HasIndex("UserId");
-        });
+   
     }
 }

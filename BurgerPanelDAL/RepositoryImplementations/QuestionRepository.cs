@@ -65,13 +65,12 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
 
     public QuestionGroup? ReadEnqueteFromPanelId(Guid panelId)
     {
-        return _context.Panels.Where(p => panelId == p.PanelId).Include(panelClass => panelClass.Enquete).SingleOrDefault()?.Enquete;
+        return _context.Panels.Where(p => panelId == p.PanelId)
+            .Include(panelClass => panelClass.Enquete)
+            .ThenInclude(q => q.Questions)
+            .ThenInclude(o => o.Options)
+            .SingleOrDefault()?.Enquete;
     }
 
-    public OptionSelection CreateOptionSelection(OptionSelection optionSelection)
-    {
-        _context.OptionSelections.Add(optionSelection);
-        _context.SaveChanges();
-        return optionSelection;
-    }
+
 }

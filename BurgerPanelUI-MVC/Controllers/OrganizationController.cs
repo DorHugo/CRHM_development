@@ -229,8 +229,6 @@ public class OrganizationController : Controller
             panels.Enquete = Enquete; 
             _panelManager.ChangeAsync(panels);
             _questionGroupManager.AddAsync(Enquete);
-            
-            
         }
         return View(panels.Enquete);
     }

@@ -3,6 +3,8 @@ using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
+using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
@@ -27,5 +29,13 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     public IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId)
     {
         return _context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToList();
+    }
+
+    public PanelClass ReadPanelFromPanelLidByUser(UserClass? user)
+    {
+        return _context.Panels.Include(e => e.Enquete)
+            .ThenInclude(q => q.Questions)
+            .ThenInclude(o => o.Options)
+            .Where(p => p.Participants.Any(participant => participant.User == user)).SingleOrDefault();
     }
 }

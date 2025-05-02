@@ -1,0 +1,16 @@
+﻿@model BurgerPanelDomain.Recruitment.QuestionGroup
+
+@{
+    ViewBag.Title = "title";
+    Layout = "";
+}
+
+<h2>title</h2>
+@foreach (var question in Model.Questions)
+{
+    <label>@question.QuestionText</label>
+    foreach (var option in question.Options)
+    {
+        <input type="radio" name="@question.QuestionId" value="@option.OptionText" />
+    }
+}

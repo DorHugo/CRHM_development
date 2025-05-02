@@ -7,6 +7,7 @@ public class GegevensDto
     public string Achternaam { get; set; }
     public string Email { get; set; }
     public string Geboortedatum { get; set; }
+    public Guid RecruitmentId { get; set; }
     public List<ExtraQuestionAnswerDto> ExtraQuestionsAntwoorden { get; set; } = new();
     public string Code { get; set; }
 }

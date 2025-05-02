@@ -3,6 +3,7 @@ using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
@@ -28,6 +29,11 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     public IEnumerable<PanelClass> GetPanelsFromOrganizationId(Guid organizationId)
     {
         return Repository.ReadPanelsFromOrganizationId(organizationId);
+    }
+
+    public PanelClass GetPanelFromPanelLidByUser(UserClass? user)
+    {
+        return Repository.ReadPanelFromPanelLidByUser(user);
     }
 }
 
