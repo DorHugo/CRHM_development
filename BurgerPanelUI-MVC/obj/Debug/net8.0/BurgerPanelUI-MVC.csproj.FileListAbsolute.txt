@@ -5227,3 +5227,17 @@ C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Micr
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.csproj.AssemblyReference.cache
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\MvcTestingAppManifest.json
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.AssemblyInfoInputs.cache
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.AssemblyInfo.cs
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.csproj.CoreCompileInputs.cache
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.RazorAssemblyInfo.cache
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.RazorAssemblyInfo.cs
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.sourcelink.json
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.dll
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\refint\BurgerPanelUI-MVC.dll
+C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.pdb

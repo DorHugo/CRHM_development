@@ -214,7 +214,7 @@ public class DataSeeder
         #region Facilitations
 
         var facilitation =
-            new Facilitation(organization, panel, DateTime.Now.AddDays(12), 20, Facilitation.MeetingType.Fysiek)
+            new Facilitation(organization, panel, DateTime.UtcNow.AddDays(12), 20, Facilitation.MeetingType.Fysiek)
                 { TenantId = tenantId };
         _context.Facilitations.Add(facilitation);
         _context.SaveChanges();
@@ -223,7 +223,7 @@ public class DataSeeder
 
         #region Documents
 
-        var now = DateTime.Now;
+        var now = DateTime.UtcNow;
 
         var documents = new List<Document>
         {
