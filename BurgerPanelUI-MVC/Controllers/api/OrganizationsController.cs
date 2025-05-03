@@ -7,6 +7,7 @@ using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 
@@ -40,14 +41,37 @@ public class OrganizationsController : Controller
         _organizationManager = organizationManager;
     }
 
+    private async Task<UnauthorizedResult?> ValidateTenant(Guid recruitmentId)
+    {
+        var recruitment = _recruitmentManager.GetRecruitmentWithPanel(recruitmentId);
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null || recruitment.Panel == null)
+        {
+            return Unauthorized();
+        }
+        if (recruitment.Panel.TenantId != user.TenantId)
+        {
+            return Unauthorized();
+        }
+
+        return null;
+    }
+
     #region Rekruting
 
     [HttpPost("AddQuestionGroup")]
+    [Authorize(Roles = ("Organisatie"))]
     public async Task<IActionResult> AddQuestionGroup([FromBody] RecruitmentViewModel dto)
     {
         if (!ModelState.IsValid)
             return BadRequest(ModelState);
-
+        
+        var result = await ValidateTenant(dto.RecruitmentId);
+        if (result != null)
+        {
+            return result;
+        }
+        
         var newQuestionGroup = new QuestionGroup
         {
             Name = dto.QuestionGroupName,
@@ -78,13 +102,19 @@ public class OrganizationsController : Controller
     }
 
     [HttpPost("AddExtraQuestion")]
+    [Authorize(Roles = ("Organisatie"))]
     public async Task<ActionResult<Guid>> AddExtraQuestions([FromBody] RecruitmentViewModel dto)
     {
         if (!ModelState.IsValid)
             return BadRequest();
-
-        var ExtraQuestions = _questionManager.GetExtraQuestionFromRecruitmentId(dto.RecruitmentId);
         
+        var result = await ValidateTenant(dto.RecruitmentId);
+        if (result != null)
+        {
+            return result;
+        }
+        
+        var ExtraQuestions = _questionManager.GetExtraQuestionFromRecruitmentId(dto.RecruitmentId);
         
         var newQuestion = new Question();
         newQuestion.QuestionText = dto.ExtraQuestions.First().QuestionText;
@@ -112,7 +142,7 @@ public class OrganizationsController : Controller
     {
         if (!Guid.TryParse(questionId, out Guid questionGuid))
             return BadRequest("Invalid question ID format");
-        
+           
         var question = await _questionManager.GetByIdAsync(questionGuid);
         var options = _questionManager.GetOptionsByQuestionId(question.QuestionId);
         foreach (var option in options)
@@ -161,7 +191,13 @@ public class OrganizationsController : Controller
          if (!ModelState.IsValid)
              return BadRequest();
          
-         var recruitment = _recruitmentManager.GetRecruitmentWithPanel(dto.RecruitmentId);
+         var result = await ValidateTenant(dto.RecruitmentId);
+         if (result != null)
+         {
+             return result; 
+         }
+         
+         var recruitment = _recruitmentManager.GetRecruitmentWithPanelFromUser(dto.RecruitmentId);
          recruitment.SizeOfRecruitment = dto.SizeOfRecruitment*10;
          recruitment.Gemeente = dto.Gemeente;
 
@@ -269,7 +305,7 @@ public class OrganizationsController : Controller
 
         return Ok();
     }
-
+    
     [HttpPost("ForceFinalLoting/{recruitmentId}")]
     public async Task<IActionResult> ForceFinalLoting(string recruitmentId)
     {

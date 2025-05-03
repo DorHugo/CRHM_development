@@ -1,5 +1,3 @@
-using System.Reflection.Emit;
-using System.Security.Principal;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
@@ -12,9 +10,19 @@ namespace BurgerPanelBL.ManagerImplementations;
 
 public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationRepository>, IOrganizationManager
 {
-    
     public OrganizationManager(IOrganizationRepository repository) : base(repository)
     {
+    }
+
+
+    public Task<OrganizationClass?> GetOrganizationWithContactPerson(Guid id)
+    {
+        return Repository.ReadOrganizationThatIsNotActiveWithContactPerson(id);
+    }
+
+    public Task<IEnumerable<OrganizationClass>> GetAllOrganizationsWithContactPerson()
+    {
+        return Repository.ReadOrganizationsThatAreNotActiveWithContactPerson();
     }
 
     public OrganizationClass GetFirstOrganization()
@@ -33,6 +41,11 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
         Repository.RemoveDocumentById(documentId);
     }
 
+    public Task<List<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId)
+    {
+        return Repository.GetOrganizationFromTenantAndUser(tenantId, userId);
+    }
+
     public OrganizationClass GetOrganizationFromUser(UserClass user)
     {
         return Repository.ReadOrganizationFromUser(user);
@@ -42,7 +55,12 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
     {
         return Repository.ReadAllDocuments()?.ToList() ?? new List<Document>();
     }
-    
+
+    public Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId)
+    {
+        return Repository.ReadDocumentsForTenant(tenantId);
+    }
+
     public Document GetDocumentById(Guid documentId)
     {
         return Repository.ReadDocumentById(documentId);

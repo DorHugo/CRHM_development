@@ -1,20 +1,25 @@
-﻿using BurgerPanelDomain.ContentManagement;
+﻿using System.Linq.Expressions;
+using BurgerPanelDomain;
+using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Microsoft.EntityFrameworkCore.Query;
+using Microsoft.EntityFrameworkCore.ValueGeneration;
 
 namespace BurgerPanelDAL.DBContext_package;
 
-public class BurgerPanelDbContext : IdentityDbContext<UserClass>
+public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenantContext)
+    : IdentityDbContext<UserClass>(options)
 {
-    public BurgerPanelDbContext(DbContextOptions options) : base(options)
-    {
-    }
-
     public DbSet<OrganizationClass> Organizations { get; set; }
+
+    public DbSet<Tenant> Tenants { get; set; }
     public DbSet<UserClass> Users { get; set; }
     public DbSet<Roles> Roles { get; set; }
     public DbSet<Code> Codes { get; set; }
@@ -24,13 +29,15 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public DbSet<QuestionGroup> QuestionGroups { get; set; }
     public DbSet<Phase> Phases { get; set; }
     public DbSet<Draw> Draws { get; set; }
-    
+
     public DbSet<Document> Documents { get; set; }
     public DbSet<PanelClass> Panels { get; set; }
     public DbSet<PanelParticipant> PanelParticipants { get; set; }
 
     public DbSet<Option> Options { get; set; }
     public DbSet<Facilitation> Facilitations { get; set; }
+
+    public string TenantId => tenantContext.Tenant.Id;
 
     public bool CreateDatabase(bool dropDatabase = false)
     {
@@ -42,6 +49,29 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
+        var tenantedModels = builder.Model.GetEntityTypes()
+                .Where(entity => typeof(ITenanted).IsAssignableFrom(entity.ClrType))
+            ;
+
+        foreach (var tenantedModel in tenantedModels)
+        {
+            builder.Entity(tenantedModel.ClrType)
+                .HasQueryFilter<ITenanted>(e => e.TenantId == TenantId)
+                .HasIndex(nameof(ITenanted.TenantId))
+                ;
+            builder.Entity(tenantedModel.ClrType)
+                .Property(nameof(ITenanted.TenantId))
+                .IsRequired()
+                .HasValueGenerator<TenantIdValueGenerator>()
+                ;
+        }
+
+
+        builder.ApplyConfigurationsFromAssembly(typeof(BurgerPanelDbContext).Assembly);
+
+        // builder.Entity<HealingPod>().HasQueryFilter(e => e.TenantId == TenantId);
+        // builder.Entity<PokemonAdmission>().HasQueryFilter(e => e.TenantId == TenantId);
+
         base.OnModelCreating(builder);
 
         // Configureer PanelClass
@@ -123,7 +153,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .Property<Guid>("QuestionGroupId");
         builder.Entity<UsedQuestion>()
             .Property<Guid>("OptionId");
-        
+
         builder.Entity<UsedQuestion>()
             .HasKey("QuestionId", "QuestionGroupId", "OptionId");
 
@@ -141,7 +171,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .HasOne(uq => uq.Option)
             .WithMany()
             .HasForeignKey("OptionId");
-        
+
         builder.Entity<Question>()
             .HasOne(q => q.QuestionGroup)
             .WithMany(qg => qg.Questions)
@@ -157,14 +187,14 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .HasOne(qg => qg.Recruitment)
             .WithMany(r => r.DefaultQuestions)
             .HasForeignKey(qg => qg.RecruitmentId);
-        
+
         builder.Entity<Code>()
             .HasKey(c => c.Value);
-        
+
         builder.Entity<Code>()
             .HasOne(c => c.Group)
             .WithMany(g => g.Codes);
-        
+
         builder.Entity<Question>()
             .Ignore(q => q.Choices);
 
@@ -172,12 +202,12 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .HasOne(f => f.Organization)
             .WithMany(o => o.Facilitations)
             .HasForeignKey(f => f.OrganizationId);
-        
+
         builder.Entity<Facilitation>()
             .HasOne(f => f.Panel)
             .WithMany(o => o.Facilitations)
             .HasForeignKey(f => f.PanelId);
-        
+
         builder.Entity<Facilitation>()
             .Property(f => f.Meeting)
             .HasConversion<string>();
@@ -187,26 +217,55 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .WithMany()
             .HasForeignKey(o => o.ContactPersoonId);
 
-        
-        
+
         builder.SharedTypeEntity<Dictionary<Guid, Option>>("QuestionChoice", entity =>
         {
             entity.ToTable("QuestionChoices");
-            
+
             entity.Property<Guid>("QuestionId");
             entity.Property<Guid>("OptionId");
             entity.HasKey("QuestionId", "OptionId");
-            
+
             entity.HasOne<Question>()
                 .WithMany()
                 .HasForeignKey("QuestionId")
                 .OnDelete(DeleteBehavior.Cascade);
-            
+
             entity.HasOne<Option>()
                 .WithMany()
                 .HasForeignKey("OptionId")
                 .OnDelete(DeleteBehavior.Cascade);
-            
         });
+    }
+}
+
+public static class QueryFilterExtensions
+{
+    public static EntityTypeBuilder HasQueryFilter<TInterface>(this EntityTypeBuilder entityTypeBuilder,
+        Expression<Func<TInterface, bool>> filterExpression)
+    {
+        var param = Expression.Parameter(entityTypeBuilder.Metadata.ClrType);
+        var body = ReplacingExpressionVisitor.Replace(filterExpression.Parameters.Single(), param,
+            filterExpression.Body);
+
+        var lambdaExpression = Expression.Lambda(body, param);
+
+        return entityTypeBuilder.HasQueryFilter(lambdaExpression);
+    }
+}
+
+public class TenantIdValueGenerator : ValueGenerator<string>
+{
+    public override bool GeneratesTemporaryValues { get; }
+        = false;
+
+    public override string Next(EntityEntry entry)
+    {
+        if (entry is { Entity: ITenanted, Context: BurgerPanelDbContext appDbContext })
+        {
+            return appDbContext.TenantId;
+        }
+
+        throw new InvalidOperationException("Could not generate a new TenantId");
     }
 }

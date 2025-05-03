@@ -1,8 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using BurgerPanelDomain.User;
 
 namespace BurgerPanelDomain.Recruitment;
 
-public class QuestionGroup
+public class QuestionGroup : ITenanted
 {
     [Key] [Required] public Guid QuestionGroupId { get; set; }
     
@@ -20,4 +21,6 @@ public class QuestionGroup
     {
         QuestionGroupId = Guid.NewGuid();
     }
+
+    public string TenantId { get; set; }
 }

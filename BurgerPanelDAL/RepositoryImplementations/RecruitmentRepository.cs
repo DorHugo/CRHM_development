@@ -11,18 +11,17 @@ namespace BurgerPanelDAL.RepositoryImplementations;
 public class RecruitmentRepository(BurgerPanelDbContext context)
     : BaseRepository<Recruitment>(context), IRecruitmentRepository
 {
-    public Recruitment? ReadRecruitmentWithPanel(Guid userId)
+    public Recruitment? ReadRecruitmentWithPanelByUser(Guid userId)
     {
         return _context.Recruitments
             .Include(r => r.Panel)
-            .Include(q => q.DefaultQuestions)
-            .Where(a => a.RecruitmentId == userId).FirstOrDefault();
+            .Include(q => q.DefaultQuestions).FirstOrDefault(a => a.RecruitmentId == userId);
     }
     
 
-    public Recruitment ReadRecruitment()
+    public Recruitment ReadRecruitmentWithPanel(Guid id = default)
     {
-        return _context.Recruitments.FirstOrDefault()!;
+        return _context.Recruitments.Include(r => r.Panel).SingleOrDefault(r => r.RecruitmentId == id) ?? _context.Recruitments.Include(r => r.Panel).First();
     }
 
     public Recruitment? ReadExtraQuestionFromRecruitmentId(Guid result)
