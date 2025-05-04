@@ -68,13 +68,13 @@ builder.Services.AddTransient<IEmailSender, MailSender>();
 builder.Services.AddSingleton<CloudStorageService>();
 builder.Services.AddScoped<DocumentProcessor>();
 builder.Services.AddHttpClient("Ollama", client => {
-    client.BaseAddress = new Uri(builder.Configuration["Ollama:BaseUrl"] ?? String.Empty);
+    client.BaseAddress = new Uri(builder.Configuration["Ollama:BaseUrl"]);
     client.Timeout = TimeSpan.FromSeconds(builder.Configuration.GetValue<double>("Ollama:Timeout"));
 });
 
 builder.Services.AddHttpClient("Gemini", client => {
     client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
-    client.Timeout = TimeSpan.FromSeconds(90);
+    client.Timeout = TimeSpan.FromSeconds(90) ;
 });builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<OptionRepository>();
 builder.Services.AddScoped<QuestionGroupRepository>();
@@ -93,6 +93,7 @@ builder.Services.AddScoped<IFacilitationManager, FacilitationManager>();
 builder.Services.AddScoped<IFaciliationRepository, FacilitationRepository>();
 builder.Services.AddScoped<IOrganizationManager, OrganizationManager>();
 builder.Services.AddScoped<IOrganizationRepository, OrganizationRepository>();
+builder.Services.AddScoped(typeof(IManager<Option>), typeof(BaseManager<Option, OptionRepository>));
 builder.Services.AddScoped(typeof(IManager<Option>), typeof(BaseManager<Option, OptionRepository>));
 builder.Services.AddScoped(typeof(IManager<QuestionGroup>), typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
 builder.Services.AddScoped<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>();

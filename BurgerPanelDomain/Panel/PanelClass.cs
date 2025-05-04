@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Reflection.Metadata;
 using BurgerPanelDomain.Organization;
+using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelDomain.Panel;
 
@@ -56,6 +57,7 @@ public class PanelClass
     public List<Recommendation> Recommendations { get; set; }
     public IEnumerable<Facilitation>? Facilitations { get; set; }
     [Column(Order = 1)] public Phase? CurrentPhase { get; private set; }
+    public Enquete? Enquete { get; set; }
 
     public void NextPhase()
     {

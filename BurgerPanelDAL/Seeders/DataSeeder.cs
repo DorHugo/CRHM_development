@@ -115,6 +115,7 @@ public class DataSeeder
         var recruitmentQuestionGroup = new QuestionGroup
         {
             Questions = defaultQuestions,
+            Name = "DefaultQuestions",
             Codes = new (),
             isLotingGroup = false,
             isExtraQuestions = false

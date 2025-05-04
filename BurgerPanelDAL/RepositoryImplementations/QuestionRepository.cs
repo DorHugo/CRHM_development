@@ -32,7 +32,7 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
             .ThenInclude(o => o.Options
                 .OrderBy(op => op.Order)
             )
-            .FirstOrDefault(q => !(q.isLotingGroup) && !(q.isExtraQuestions));
+            .FirstOrDefault(q => !(q.isLotingGroup) && !(q.isExtraQuestions) && q.Name == "DefaultQuestions");
     }
 
     public Recruitment ReadRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId)
@@ -61,5 +61,10 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
             .OrderBy(c => c.Value)
             .Skip(currentPosition)
             .Take(10);
+    }
+
+    public int ReadAmountOptionChosenInEnqueteFromOptionId(Guid optionId)
+    {
+        return _context.UsedQuestions.Count(o => o.Option.OptionId == optionId);
     }
 }

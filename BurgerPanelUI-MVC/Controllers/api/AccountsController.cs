@@ -1,4 +1,5 @@
 ﻿using BurgerPanelBL;
+using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
@@ -17,13 +18,16 @@ public class AccountsController : Controller
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly IQuestionManager _questionManager;
     private readonly UserManager _userManager;
+    private readonly IManager<Option> _optionManager;
+
     
-    public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager, IQuestionManager questionManager, ICodeManager codeManager)
+    public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager, IQuestionManager questionManager, ICodeManager codeManager, IManager<Option> optionManager)
     {
         _recruitmentManager = recruitmentManager;
         _userManager = userManager;
         _questionManager = questionManager;
         _codeManager = codeManager;
+        _optionManager = optionManager;
     }
 
     [HttpPost("LoginWithCode/{code}")]
@@ -123,16 +127,22 @@ public class AccountsController : Controller
         if (!dto.Meedoen) return Ok();
 
         DateOnly.TryParse(dto.Geboortedatum, out DateOnly date);
-        var result = await _userManager.CreateAsync(
-            new UserClass { Email = dto.Email,EmailConfirmed = true, UserName = dto.Email, BirthDate = date,PersonalCode = dto.Code},
-            $"{dto.Code}t&");
+        var user = new UserClass
+        {
+            Email = dto.Email, EmailConfirmed = true, UserName = dto.Email, BirthDate = date, PersonalCode = dto.Code
+        };
+
+        var result = await _userManager.CreateAsync(user,$"{dto.Code}t&");
         if (!result.Succeeded) return BadRequest(result.Errors);
 
-        Dictionary<string, string> answers = new Dictionary<string, string>();
-        dto.ExtraQuestionsAntwoorden.ForEach(answer => answers.Add(answer.QuestionId, answer.OptionId));
-        _recruitmentManager.AddAnswersTooExtraQuestion(
-            await _userManager.FindByNameAsync($"{dto.Voornaam}_{dto.Achternaam}") ??
-            throw new Exception("Something went wrong with saving the answers"), answers);
+        dto.ExtraQuestionsAntwoorden.ForEach(answer => _questionManager.AddNewUsedQuestion(new UsedQuestion()
+        {
+            Option = _optionManager.GetByIdAsync(answer.OptionId).GetAwaiter().GetResult(),
+            Question = _questionManager.GetByIdAsync(answer.QuestionId).GetAwaiter().GetResult(),
+            User = _userManager.GetUserById(user.Id),
+            QuestionGroup = _questionManager.GetExtraQuestionFromRecruitmentId(dto.RecruitmentId)
+        }));
+       
 
         return Ok();
     }

@@ -1,9 +1,10 @@
 ﻿using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
-using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
+using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
@@ -28,6 +29,52 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     public IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId)
     {
         return _context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToList();
+    }
+
+    public PanelClass ReadPanelFromPanelLidByUser(UserClass? user)
+    {
+        return _context.Panels.Include(e => e.Enquete)
+            .ThenInclude(q => q.Questions)
+            .ThenInclude(o => o.Options)
+            .Where(p => p.Participants.Any(participant => participant.User == user)).SingleOrDefault();
+    }
+
+    public Enquete? ReadEnqueteFromPanelId(Guid panelId)
+    {
+        return _context.Panels.
+            Include(panelClass => panelClass.Enquete)
+            .ThenInclude(q => q.Questions)
+            .ThenInclude(o => o.Options)
+            .SingleOrDefault(e => e.PanelId == panelId)?.Enquete;
+    }
+
+    public Enquete? ReadEnqueteById(Guid enqueteId)
+    {
+        return _context.Enquetes
+            .Include(q => q.Questions)
+            .ThenInclude(o => o.Options)
+            .SingleOrDefault(e => e.EnqueteId == enqueteId);
+    }
+
+    public void CreateEnquete(Enquete enquete)
+    {
+        _context.Enquetes.Add(enquete);
+        _context.SaveChanges();
+    }
+
+    public void UpdateEnquete(Enquete enquete)
+    {
+        _context.Enquetes.Update(enquete);
+        _context.SaveChanges();
+    }
+
+    public PanelClass ReadPanelFromEnquete(Guid enqueteEnqueteId)
+    {
+        return _context.Panels
+            .Include(p => p.Participants)
+            .ThenInclude(u => u.User)
+            .Include(r => r.Enquete)
+            .SingleOrDefault(e => e.Enquete.EnqueteId == enqueteEnqueteId);
     }
 
 

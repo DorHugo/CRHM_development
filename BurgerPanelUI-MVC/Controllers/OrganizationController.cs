@@ -1,11 +1,13 @@
-﻿using System.Text;
+using System.Text;
 using BurgerPanelBL;
+using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -20,9 +22,12 @@ public class OrganizationController : Controller
     private readonly UserManager _userManger;
     private readonly IQuestionManager _questionManager;
     private readonly DocumentProcessor _DocumentProcessor;
+    private readonly IManager<QuestionGroup> _questionGroupManager;
 
 
     public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager, DocumentProcessor documentProcessor)
+
+    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager, IManager<QuestionGroup> questionGroupManager)
     {
         _recruitmentManager = recruitmentManager;
         _organizationManager = organizationManager;
@@ -31,6 +36,7 @@ public class OrganizationController : Controller
         _userManger = userManger;
         _questionManager = questionManager;
         _DocumentProcessor = documentProcessor;
+        _questionGroupManager = questionGroupManager;
     }
 
 
@@ -167,17 +173,6 @@ public class OrganizationController : Controller
         return View(recruitments);
     }
     
-    [Route("Mails/{recruitmentId}")]
-    public ViewResult Mails(Guid recruitmentId)
-    {
-        return View(new EmailViewModel()
-        {
-            RecruitmentId = recruitmentId,
-            Subject = $"You have been selected too participate in the panel about ...",
-            Body = "Congratulations, you will get more details in 1 - 2 weeks. If you are not available, please contact the organisator of this panel."
-        });
-    }
-
     
     [Route("Verslagen")]
     public async Task<ViewResult> Verslagen()
@@ -202,6 +197,52 @@ public class OrganizationController : Controller
         };
         return View(model);
     }
+
+    [Route("Enquete")]
+    public ViewResult Enquete()
+    {
+        var user = _userManger.GetUserAsync(User).Result;
+        var organization = _organizationManager.GetOrganizationFromUser(user);
+        var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId).First(p => p.Topic == "Mobiliteit");
+        var enquete = _panelManager.GetEnqueteFromPanelId(panels.PanelId);
+
+        if (enquete is null)
+        {
+            var Enquete = new Enquete
+            {
+                Published = false
+            };
+            panels.Enquete = Enquete; 
+            _panelManager.ChangeAsync(panels);
+            _panelManager.AddEnquete(Enquete);
+        }
+        return View(panels.Enquete);
+    }
+    
+    
+    [Route("MyPanels")]
+    public ViewResult MyPanels()
+    {
+        var user = _userManger.GetUserAsync(User).Result;
+        var organization = _organizationManager.GetOrganizationFromUser(user);
+        var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
+        return View(panels);
+    }
+    
+    [Route("PublishEnquete/{EnqueteId}")]
+    public RedirectToActionResult PublishEnquete(Guid EnqueteId)
+    {
+        var enquete = _panelManager.GetEnqueteById(EnqueteId);
+        enquete.Published = true;
+        _panelManager.ChangeEnquete(enquete);
+
+        var panel = _panelManager.GetPanelFromEnquete(enquete.EnqueteId);
+        
+        _panelManager.SendMailsTooPanelParticipants(panel,"Lol",_userManger.GetUrlForView("PanelLid/Enquete"));
+        
+        return RedirectToAction("Enquete");
+    }
+    
 
     [Route("ProjectPagina")]
     public ViewResult ProjectPagina()
@@ -262,9 +303,19 @@ public class OrganizationController : Controller
     [Route("SendMail")]
     public RedirectToActionResult SendMail(EmailViewModel emailViewModel)
     {
-        var recruitment = _recruitmentManager.GetRecruitmentWithPanelAndParticipants(emailViewModel.RecruitmentId);
+        var recruitment = _recruitmentManager.GetRecruitmentWithPanelAndParticipants((Guid)emailViewModel.RecruitmentId);
         _recruitmentManager.SendMailsTooSelectedParticipants(recruitment, emailViewModel.Subject,emailViewModel.Body);
         
         return RedirectToAction("Mails", new { recruitmentId = emailViewModel.RecruitmentId });
     }
+    [Route("Mails/{RecruitmentId}")]
+    public ViewResult Mails(Guid RecruitmentId)
+    {
+        return View(new EmailViewModel()
+        {
+            RecruitmentId = RecruitmentId,
+        });
+    }
+
+
 }

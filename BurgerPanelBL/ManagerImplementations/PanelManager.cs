@@ -4,13 +4,18 @@ using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
 public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelManager
 {
-    public PanelManager(IPanelRepository repository) : base(repository)
+    private readonly IEmailSender _emailSender;
+    public PanelManager(IPanelRepository repository, IEmailSender emailSender) : base(repository)
     {
+        _emailSender = emailSender;
     }
 
     public PanelClass GetByName(string test)
@@ -21,14 +26,39 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     public PanelClass AddUserToPanel(PanelParticipant panelParticipant, PanelClass panelPanel)
     {
         Repository.AddNewPanelParticipant(panelParticipant);
-         panelPanel.Participants.Add(panelParticipant);
-         Repository.UpdateAsync(panelPanel);
-         return panelPanel;
+        panelPanel.Participants.Add(panelParticipant);
+        Repository.UpdateAsync(panelPanel);
+        return panelPanel;
     }
 
     public IEnumerable<PanelClass> GetPanelsFromOrganizationId(Guid organizationId)
     {
         return Repository.ReadPanelsFromOrganizationId(organizationId);
+    }
+
+    public PanelClass GetPanelFromPanelLidByUser(UserClass? user)
+    {
+        return Repository.ReadPanelFromPanelLidByUser(user);
+    }
+
+    public Enquete? GetEnqueteFromPanelId(Guid PanelId)
+    {
+        return Repository.ReadEnqueteFromPanelId(PanelId);
+    }
+
+    public Enquete? GetEnqueteById(Guid enqueteId)
+    {
+        return Repository.ReadEnqueteById(enqueteId);
+    }
+
+    public void AddEnquete(Enquete enquete)
+    {
+         Repository.CreateEnquete(enquete);
+    }
+
+    public void ChangeEnquete(Enquete enquete)
+    {
+        Repository.UpdateEnquete(enquete);
     }
     
 
@@ -43,3 +73,14 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     }
 }
 
+    public PanelClass GetPanelFromEnquete(Guid enqueteEnqueteId)
+    {
+        return Repository.ReadPanelFromEnquete(enqueteEnqueteId);
+    }
+
+    public async void SendMailsTooPanelParticipants(PanelClass panel, string subject, string body)
+    {
+        foreach (var person in panel.Participants)
+           await _emailSender.SendEmailAsync(person.User.Email, subject, body);
+    }
+}

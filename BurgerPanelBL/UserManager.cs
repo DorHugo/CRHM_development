@@ -50,7 +50,6 @@ public class UserManager : UserManager<UserClass>
     }
 
 
-
     public virtual byte[] GenerateQrCode(string code)
     {
         var request = _httpContextAccessor.HttpContext?.Request;
@@ -67,6 +66,12 @@ public class UserManager : UserManager<UserClass>
                 return RenderQrCodeWithSkia(moduleMatrix);
             }
         }
+    }
+
+    public string GetUrlForView(string ViewRoute)
+    {
+        var request = _httpContextAccessor.HttpContext?.Request;
+        return $"{request.Scheme}://{request.Host}/"+ViewRoute;
     }
 
     private byte[] RenderQrCodeWithSkia(List<BitArray> moduleMatrix, int pixelsPerModule = 20)
@@ -110,11 +115,15 @@ public class UserManager : UserManager<UserClass>
     public Task<UserClass> GetUserByCode(Code code)
     {
         return _userRepository.GetUserByCode(code);
-       
     }
 
     public Task<Roles> GetRoleByNameAsync(string panellid)
     {
         return _userRepository.ReadRoleByNameAsync(panellid);
+    }
+
+    public UserClass? GetUserById(string userId)
+    {
+        return _userRepository.ReadUserById(userId);
     }
 }
