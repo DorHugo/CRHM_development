@@ -1,10 +1,12 @@
-﻿using BurgerPanelDAL.DBContext_package;
+﻿using System.Reflection.Metadata;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.EntityFrameworkCore;
+using Document = BurgerPanelDomain.ContentManagement.Document;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
@@ -76,9 +78,6 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
             .Include(r => r.Enquete)
             .SingleOrDefault(e => e.Enquete.EnqueteId == enqueteEnqueteId);
     }
-
-
-    
 
     public IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId)
     {

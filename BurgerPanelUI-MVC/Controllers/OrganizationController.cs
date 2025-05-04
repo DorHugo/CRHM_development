@@ -3,6 +3,7 @@ using BurgerPanelBL;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.ContentManagement;
+using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -21,13 +22,11 @@ public class OrganizationController : Controller
     private readonly IFacilitationManager _facilitationManager;
     private readonly UserManager _userManger;
     private readonly IQuestionManager _questionManager;
-    private readonly DocumentProcessor _DocumentProcessor;
+    private readonly DocumentProcessor _documentProcessor;
     private readonly IManager<QuestionGroup> _questionGroupManager;
 
-
-    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager, DocumentProcessor documentProcessor)
-
-    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager, IManager<QuestionGroup> questionGroupManager)
+    
+    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManger, IQuestionManager questionManager, DocumentProcessor documentProcessor, IManager<QuestionGroup> questionGroupManager)
     {
         _recruitmentManager = recruitmentManager;
         _organizationManager = organizationManager;
@@ -35,7 +34,7 @@ public class OrganizationController : Controller
         _facilitationManager = facilitationManager;
         _userManger = userManger;
         _questionManager = questionManager;
-        _DocumentProcessor = documentProcessor;
+        _documentProcessor = documentProcessor;
         _questionGroupManager = questionGroupManager;
     }
 
@@ -275,12 +274,12 @@ public class OrganizationController : Controller
                 Documents = documents.Select(d => new DocumentViewModel
                 {
                     Title = d.Title,
-                    Content = _DocumentProcessor.ProcessDocument(d.Data,d.FileType,false).GetAwaiter().GetResult()
+                    Content = _documentProcessor.ProcessDocument(d.Data,d.FileType,false).GetAwaiter().GetResult()
                 })
             });
         }
         
-        var content = _DocumentProcessor.ProcessDocument(projectPagina.Data,projectPagina.FileType,false).GetAwaiter().GetResult();
+        var content = _documentProcessor.ProcessDocument(projectPagina.Data,projectPagina.FileType,false).GetAwaiter().GetResult();
         var lines = content.Split('\n');
         var title = lines[0];
         var description = string.Join('\n', lines.Skip(1)); 
@@ -294,7 +293,7 @@ public class OrganizationController : Controller
             Documents = documentss.Select(d => new DocumentViewModel
             {
                 Title = d.Title,
-                Content = _DocumentProcessor.ProcessDocument(d.Data, d.FileType,false).GetAwaiter().GetResult()
+                Content = _documentProcessor.ProcessDocument(d.Data, d.FileType,false).GetAwaiter().GetResult()
             })        
         });
     }

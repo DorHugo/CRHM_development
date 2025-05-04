@@ -60,18 +60,6 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     {
         Repository.UpdateEnquete(enquete);
     }
-    
-
-    public IEnumerable<Document> GetDocumentsFromPanel(Guid PanelId)
-    {
-        return Repository.ReadDocumentsFromPanel(PanelId);
-    }
-
-    public Document GetProjectPaginaDocumentFromPanelId(Guid PanelId)
-    {
-        return Repository.ReadProjectPaginaDocumentFromPanelId(PanelId);
-    }
-}
 
     public PanelClass GetPanelFromEnquete(Guid enqueteEnqueteId)
     {
@@ -81,6 +69,18 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     public async void SendMailsTooPanelParticipants(PanelClass panel, string subject, string body)
     {
         foreach (var person in panel.Participants)
-           await _emailSender.SendEmailAsync(person.User.Email, subject, body);
+            await _emailSender.SendEmailAsync(person.User.Email, subject, body);
+        
+    }
+
+
+    public IEnumerable<Document> GetDocumentsFromPanel(Guid PanelId)
+    {
+        return Repository.ReadDocumentsFromPanel(PanelId);
+    }
+
+    public Document GetProjectPaginaDocumentFromPanelId(Guid PanelId)
+    {
+        return Repository.ReadProjectPaginaDocumentFromPanelId(PanelId);
     }
 }

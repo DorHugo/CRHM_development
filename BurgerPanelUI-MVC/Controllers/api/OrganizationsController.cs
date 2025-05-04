@@ -1,4 +1,5 @@
-﻿using BurgerPanelBL;
+﻿using System.Text;
+using BurgerPanelBL;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.ContentManagement;
