@@ -22,47 +22,56 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// === Secret Manager ophalen ===
+var smtpSettingsJson = await SecretManagerService.GetSecretAsync("smtp-settings");
+var smtpSettings = JsonSerializer.Deserialize<SmtpSettings>(smtpSettingsJson);
+
+builder.Services.Configure<SmtpSettings>(options =>
+{
+    options.Host = smtpSettings.Host;
+    options.Port = smtpSettings.Port;
+    options.Username = smtpSettings.Username;
+    options.Password = smtpSettings.Password;
+    options.From = smtpSettings.From;
+});
+
+var provincieApiKey = await SecretManagerService.GetSecretAsync("provincie-api-key");
+builder.Configuration["ApiKeyProvinciesInCijfers"] = provincieApiKey;
+
+var geminiApiKey = await SecretManagerService.GetSecretAsync("gemini-api-key");
+builder.Configuration["GEMINI_API_KEY"] = geminiApiKey;
+
+var ollamaBaseUrl = await SecretManagerService.GetSecretAsync("ollama-base-url");
+builder.Configuration["Ollama:BaseUrl"] = ollamaBaseUrl;
+
+// === PostgreSQL connectie via environment ===
+var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING")
+    ?? throw new InvalidOperationException("DB_CONNECTION_STRING not found.");
+
+builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
+    options.UseNpgsql(connectionString));
+
+// === Services en dependencies ===
 builder.Services.AddControllersWithViews();
+builder.Services.AddRazorPages();
 builder.Services.AddHttpContextAccessor();
 
-// Check whether to connect with Google database or use local one
-if (builder.Configuration.GetValue<bool>("UsePostgres"))
-{
-    var connectionString = builder.Configuration.GetConnectionString("PostgresConnection") ??
-                           throw new Exception("No or wrong connection string");
-    builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseNpgsql(connectionString));
-}
-else
-{
-    var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
-                           throw new InvalidOperationException(
-                               "Connection string 'BurgerPanelDbContextConnection' not found.");
-    builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
-        options.UseSqlite(connectionString)
-            //.EnableSensitiveDataLogging()
-            .LogTo(Console.WriteLine, LogLevel.Information));
-}
-
-builder.Services.AddRazorPages();
-
 builder.Services.AddIdentity<UserClass, Roles>(options =>
-    {
-        options.SignIn.RequireConfirmedAccount = true;
-        options.User.RequireUniqueEmail = false;
-    })
-    .AddEntityFrameworkStores<BurgerPanelDbContext>()
-    .AddDefaultTokenProviders()
-    .AddUserStore<ApplicationUserStore>()
-    .AddSignInManager<MultiTenantSigninManager>();
-
+{
+    options.SignIn.RequireConfirmedAccount = true;
+    options.User.RequireUniqueEmail = false;
+})
+.AddEntityFrameworkStores<BurgerPanelDbContext>()
+.AddDefaultTokenProviders()
+.AddUserStore<ApplicationUserStore>()
+.AddSignInManager<MultiTenantSigninManager>();
 
 builder.Services.AddStackExchangeRedisCache(options =>
 {
     options.Configuration = builder.Configuration.GetConnectionString("Redis");
     options.InstanceName = "BurgerPanel:";
 });
-builder.Services.AddDistributedMemoryCache();
+
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(30);
@@ -80,6 +89,7 @@ builder.Services.AddHttpClient<IProvincieInCijfersApiClient, ProvincieInCijfersA
 builder.Services.AddTransient<IEmailSender, MailSender>();
 builder.Services.AddSingleton<CloudStorageService>();
 builder.Services.AddScoped<DocumentProcessor>();
+
 builder.Services.AddHttpClient("Ollama", client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["Ollama:BaseUrl"]);
@@ -89,8 +99,10 @@ builder.Services.AddHttpClient("Ollama", client =>
 builder.Services.AddHttpClient("Gemini", client =>
 {
     client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
-    client.Timeout = TimeSpan.FromSeconds(90);
+    client.Timeout = TimeSpan.FromSeconds(builder.Configuration.GetValue<double>("Gemini:Timeout", 90));
 });
+
+// === Dependency Injection ===
 builder.Services.AddScoped<TenantContext>();
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<OptionRepository>();
@@ -111,8 +123,7 @@ builder.Services.AddScoped<IFaciliationRepository, FacilitationRepository>();
 builder.Services.AddScoped<IOrganizationManager, OrganizationManager>();
 builder.Services.AddScoped<IOrganizationRepository, OrganizationRepository>();
 builder.Services.AddScoped(typeof(IManager<Option>), typeof(BaseManager<Option, OptionRepository>));
-builder.Services.AddScoped(typeof(IManager<QuestionGroup>),
-    typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
+builder.Services.AddScoped(typeof(IManager<QuestionGroup>), typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
 builder.Services.AddScoped<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>();
 builder.Services.AddScoped<ProvincieInCijfersManager>();
 builder.Services.AddScoped<ITenantRepository, TenantRepository>();
@@ -131,7 +142,6 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });
 
-
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.AccessDeniedPath = "/Identity/Account/AccessDenied";
@@ -139,73 +149,63 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.HttpOnly = true;
     options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
     options.LoginPath = "/Identity/Account/Login";
-    // ReturnUrlParameter requires
-    //using Microsoft.AspNetCore.Authentication.Cookies;
     options.ReturnUrlParameter = CookieAuthenticationDefaults.ReturnUrlParameter;
     options.SlidingExpiration = true;
 });
 
 var app = builder.Build();
 
+// === Seeding ===
 using (var scope = app.Services.CreateScope())
 {
-    var appDbContext = scope.ServiceProvider.GetService<BurgerPanelDbContext>();
+    var dbContext = scope.ServiceProvider.GetService<BurgerPanelDbContext>();
     var userManager = scope.ServiceProvider.GetService<UserManager<UserClass>>();
     var roleManager = scope.ServiceProvider.GetService<RoleManager<Roles>>();
     var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
     const bool dropDatabase = true;
 
     if (dropDatabase)
-        appDbContext.Database.EnsureDeleted();
+        dbContext?.Database.EnsureDeleted();
 
-    var isDbCreated = appDbContext.Database.EnsureCreated(); // Code First-trigger
-    if (isDbCreated)
+    if (dbContext?.Database.EnsureCreated() == true)
     {
         var userSeeder = new UserSeeder(userManager, roleManager);
         await userSeeder.SeedAsync(config);
-        var dataSeeder = new DataSeeder(appDbContext);
+        var dataSeeder = new DataSeeder(dbContext);
         dataSeeder.Seed(config);
     }
 }
 
-// Configure the HTTP request pipeline.
+// === Middleware pipeline ===
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 
-app.UseDeveloperExceptionPage();
+// app.UseHttpsRedirection(); // Tijdelijk uitgeschakeld
 
-app.UseSession();
-app.UseMiddleware<TenantMiddleware>();
-app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+app.UseSession();
+app.UseMiddleware<TenantMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
-/*app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");*/
-app.MapRazorPages();
 
-app.UseEndpoints(endpoints =>
+// === Extra endpoints ===
+app.MapGet("/health", () => Results.Ok("Healthy"));
+app.MapGet("/", context =>
 {
-    // This is important for attribute routing
-    endpoints.MapControllers();
-
-    // Your conventional routes
-    endpoints.MapControllerRoute(
-        name: "default",
-        pattern: "{controller=Home}/{action=Index}/{id?}");
+    context.Response.Redirect("/home/index");
+    return Task.CompletedTask;
 });
 
+// === Routing ===
 app.MapControllerRoute(
     name: "default",
     pattern: "{__tenant__?}/{controller=Home}/{action=Index}/{id?}");
 
+app.MapRazorPages();
 app.Run();
 
-public partial class Program
-{
-}
+public partial class Program {}
