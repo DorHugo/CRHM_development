@@ -5241,3 +5241,13 @@ C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8
 C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.dll
 C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\refint\BurgerPanelUI-MVC.dll
 C:\Users\Chris\RiderProjects\development_deploy\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.pdb
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Api.CommonProtos.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Api.Gax.Grpc.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Cloud.Iam.V1.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Cloud.Location.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Cloud.SecretManager.V1.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Protobuf.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Auth.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Core.Api.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Net.Client.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Net.Common.dll

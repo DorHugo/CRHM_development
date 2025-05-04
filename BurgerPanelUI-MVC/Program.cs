@@ -46,7 +46,7 @@ builder.Configuration["Ollama:BaseUrl"] = ollamaBaseUrl;
 
 // === PostgreSQL connectie via environment ===
 var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING")
-    ?? throw new InvalidOperationException("DB_CONNECTION_STRING not found.");
+                       ?? throw new InvalidOperationException("DB_CONNECTION_STRING not found.");
 
 builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
     options.UseNpgsql(connectionString));
@@ -57,14 +57,14 @@ builder.Services.AddRazorPages();
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddIdentity<UserClass, Roles>(options =>
-{
-    options.SignIn.RequireConfirmedAccount = true;
-    options.User.RequireUniqueEmail = false;
-})
-.AddEntityFrameworkStores<BurgerPanelDbContext>()
-.AddDefaultTokenProviders()
-.AddUserStore<ApplicationUserStore>()
-.AddSignInManager<MultiTenantSigninManager>();
+    {
+        options.SignIn.RequireConfirmedAccount = true;
+        options.User.RequireUniqueEmail = false;
+    })
+    .AddEntityFrameworkStores<BurgerPanelDbContext>()
+    .AddDefaultTokenProviders()
+    .AddUserStore<ApplicationUserStore>()
+    .AddSignInManager<MultiTenantSigninManager>();
 
 builder.Services.AddStackExchangeRedisCache(options =>
 {
@@ -123,7 +123,8 @@ builder.Services.AddScoped<IFaciliationRepository, FacilitationRepository>();
 builder.Services.AddScoped<IOrganizationManager, OrganizationManager>();
 builder.Services.AddScoped<IOrganizationRepository, OrganizationRepository>();
 builder.Services.AddScoped(typeof(IManager<Option>), typeof(BaseManager<Option, OptionRepository>));
-builder.Services.AddScoped(typeof(IManager<QuestionGroup>), typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
+builder.Services.AddScoped(typeof(IManager<QuestionGroup>),
+    typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
 builder.Services.AddScoped<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>();
 builder.Services.AddScoped<ProvincieInCijfersManager>();
 builder.Services.AddScoped<ITenantRepository, TenantRepository>();
@@ -203,9 +204,15 @@ app.MapGet("/", context =>
 // === Routing ===
 app.MapControllerRoute(
     name: "default",
-    pattern: "{__tenant__?}/{controller=Home}/{action=Index}/{id?}");
+    "{controller=Home}/{action=Index}/{id?}");
+
+// Special route for when the tenant is in the URL path
+app.MapControllerRoute(
+    "tenant",
+    "{tenant}/{controller=Home}/{action=Index}/{id?}");
 
 app.MapRazorPages();
-app.Run();
 
-public partial class Program {}
+public partial class Program
+{
+}
