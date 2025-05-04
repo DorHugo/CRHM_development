@@ -10,4 +10,9 @@ public interface IPanelRepository : IRepository<PanelClass>
     void AddNewPanelParticipant(PanelParticipant panelParticipant);
     IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId);
     PanelClass ReadPanelFromPanelLidByUser(UserClass? user);
+    Enquete? ReadEnqueteFromPanelId(Guid panelId);
+    Enquete? ReadEnqueteById(Guid enqueteId);
+    void CreateEnquete(Enquete enquete);
+    void UpdateEnquete(Enquete enquete);
+    PanelClass ReadPanelFromEnquete(Guid enqueteEnqueteId);
 }

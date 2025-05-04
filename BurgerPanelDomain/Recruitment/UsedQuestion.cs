@@ -7,7 +7,8 @@ namespace BurgerPanelDomain.Recruitment;
 public class UsedQuestion
 {
 
-    public virtual QuestionGroup QuestionGroup { get; set; } = null!;
+    public Guid UsedQuestionId { get; set; }
+    public virtual QuestionGroup? QuestionGroup { get; set; } = null!;
     public virtual Question Question { get; set; } = null!;
     public virtual Option Option { get; set; } = null!;
     public virtual UserClass? User { get; set; }
@@ -15,5 +16,6 @@ public class UsedQuestion
     
     public UsedQuestion()
     {
+        UsedQuestionId = Guid.NewGuid();
     }
 }

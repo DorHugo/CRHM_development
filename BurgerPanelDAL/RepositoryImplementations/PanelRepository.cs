@@ -38,4 +38,42 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
             .ThenInclude(o => o.Options)
             .Where(p => p.Participants.Any(participant => participant.User == user)).SingleOrDefault();
     }
+
+    public Enquete? ReadEnqueteFromPanelId(Guid panelId)
+    {
+        return _context.Panels.
+            Include(panelClass => panelClass.Enquete)
+            .ThenInclude(q => q.Questions)
+            .ThenInclude(o => o.Options)
+            .SingleOrDefault(e => e.PanelId == panelId)?.Enquete;
+    }
+
+    public Enquete? ReadEnqueteById(Guid enqueteId)
+    {
+        return _context.Enquetes
+            .Include(q => q.Questions)
+            .ThenInclude(o => o.Options)
+            .SingleOrDefault(e => e.EnqueteId == enqueteId);
+    }
+
+    public void CreateEnquete(Enquete enquete)
+    {
+        _context.Enquetes.Add(enquete);
+        _context.SaveChanges();
+    }
+
+    public void UpdateEnquete(Enquete enquete)
+    {
+        _context.Enquetes.Update(enquete);
+        _context.SaveChanges();
+    }
+
+    public PanelClass ReadPanelFromEnquete(Guid enqueteEnqueteId)
+    {
+        return _context.Panels
+            .Include(p => p.Participants)
+            .ThenInclude(u => u.User)
+            .Include(r => r.Enquete)
+            .SingleOrDefault(e => e.Enquete.EnqueteId == enqueteEnqueteId);
+    }
 }

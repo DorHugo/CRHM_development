@@ -29,4 +29,5 @@ public class PanelLidController : Controller
         
         return View(panel.Enquete);
     }
+    
 }

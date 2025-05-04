@@ -68,6 +68,12 @@ public class UserManager : UserManager<UserClass>
         }
     }
 
+    public string GetUrlForView(string ViewRoute)
+    {
+        var request = _httpContextAccessor.HttpContext?.Request;
+        return $"{request.Scheme}://{request.Host}/"+ViewRoute;
+    }
+
     private byte[] RenderQrCodeWithSkia(List<BitArray> moduleMatrix, int pixelsPerModule = 20)
     {
         var moduleCount = moduleMatrix.Count;

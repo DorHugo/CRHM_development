@@ -26,6 +26,7 @@ export default defineConfig({
                 Verslag:resolve(__dirname, 'src/ts/PanelManagement/Verslag.ts'),
                 Dashboard:resolve(__dirname, 'src/ts/Organization/Dashboard.ts'),
                 Enquete:resolve(__dirname, 'src/ts/Organization/Enquete.ts'),
+                EnquetePanelLid:resolve(__dirname, 'src/ts/PanelLid.ts'),
 
             },
             output: {

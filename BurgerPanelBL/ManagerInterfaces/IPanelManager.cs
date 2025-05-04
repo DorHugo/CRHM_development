@@ -11,4 +11,10 @@ public interface IPanelManager : IManager<PanelClass>
     PanelClass AddUserToPanel(PanelParticipant panelParticipant, PanelClass panelPanel);
     IEnumerable<PanelClass> GetPanelsFromOrganizationId(Guid organizationId);
     PanelClass GetPanelFromPanelLidByUser(UserClass? user);
+    Enquete? GetEnqueteFromPanelId(Guid PanelId);
+    Enquete? GetEnqueteById(Guid enqueteId);
+    void AddEnquete(Enquete enquete);
+    void ChangeEnquete(Enquete enquete);
+    PanelClass GetPanelFromEnquete(Guid enqueteEnqueteId);
+    void SendMailsTooPanelParticipants(PanelClass panel, string subject, string body);
 }

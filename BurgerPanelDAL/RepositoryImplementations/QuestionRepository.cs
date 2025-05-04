@@ -63,14 +63,8 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
             .Take(10);
     }
 
-    public QuestionGroup? ReadEnqueteFromPanelId(Guid panelId)
+    public int ReadAmountOptionChosenInEnqueteFromOptionId(Guid optionId)
     {
-        return _context.Panels.Where(p => panelId == p.PanelId)
-            .Include(panelClass => panelClass.Enquete)
-            .ThenInclude(q => q.Questions)
-            .ThenInclude(o => o.Options)
-            .SingleOrDefault()?.Enquete;
+        return _context.UsedQuestions.Count(o => o.Option.OptionId == optionId);
     }
-
-
 }

@@ -168,17 +168,6 @@ public class OrganizationController : Controller
         return View(recruitments);
     }
     
-    [Route("Mails/{recruitmentId}")]
-    public ViewResult Mails(Guid recruitmentId)
-    {
-        return View(new EmailViewModel()
-        {
-            RecruitmentId = recruitmentId,
-            Subject = $"You have been selected too participate in the panel about ...",
-            Body = "Congratulations, you will get more details in 1 - 2 weeks. If you are not available, please contact the organisator of this panel."
-        });
-    }
-
     
     [Route("Verslagen")]
     public async Task<ViewResult> Verslagen()
@@ -203,36 +192,29 @@ public class OrganizationController : Controller
         };
         return View(model);
     }
-    [Route("SendMail")]
-    public RedirectToActionResult SendMail(EmailViewModel emailViewModel)
-    {
-        var recruitment = _recruitmentManager.GetRecruitmentWithPanelAndParticipants(emailViewModel.RecruitmentId);
-        _recruitmentManager.SendMailsTooSelectedParticipants(recruitment, emailViewModel.Subject,emailViewModel.Body);
-        
-        return RedirectToAction("Mails", new { recruitmentId = emailViewModel.RecruitmentId });
-    }
 
     [Route("Enquete")]
     public ViewResult Enquete()
     {
         var user = _userManger.GetUserAsync(User).Result;
         var organization = _organizationManager.GetOrganizationFromUser(user);
-        var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId).First();
-        var panel = _questionManager.GetEnqueteFromPanelId(panels.PanelId);
+        var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId).First(p => p.Topic == "Mobiliteit");
+        var enquete = _panelManager.GetEnqueteFromPanelId(panels.PanelId);
 
-        if (panel is null)
+        if (enquete is null)
         {
-            var Enquete = new QuestionGroup()
+            var Enquete = new Enquete
             {
-                Name = "Enquete"
+                Published = false
             };
             panels.Enquete = Enquete; 
             _panelManager.ChangeAsync(panels);
-            _questionGroupManager.AddAsync(Enquete);
+            _panelManager.AddEnquete(Enquete);
         }
         return View(panels.Enquete);
     }
-
+    
+    
     [Route("MyPanels")]
     public ViewResult MyPanels()
     {
@@ -241,4 +223,37 @@ public class OrganizationController : Controller
         var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
         return View(panels);
     }
+    
+    [Route("PublishEnquete/{EnqueteId}")]
+    public RedirectToActionResult PublishEnquete(Guid EnqueteId)
+    {
+        var enquete = _panelManager.GetEnqueteById(EnqueteId);
+        enquete.Published = true;
+        _panelManager.ChangeEnquete(enquete);
+
+        var panel = _panelManager.GetPanelFromEnquete(enquete.EnqueteId);
+        
+        _panelManager.SendMailsTooPanelParticipants(panel,"Lol",_userManger.GetUrlForView("PanelLid/Enquete"));
+        
+        return RedirectToAction("Enquete");
+    }
+    
+    [Route("SendMail")]
+    public RedirectToActionResult SendMail(EmailViewModel emailViewModel)
+    {
+        var recruitment = _recruitmentManager.GetRecruitmentWithPanelAndParticipants((Guid)emailViewModel.RecruitmentId);
+        _recruitmentManager.SendMailsTooSelectedParticipants(recruitment, emailViewModel.Subject,emailViewModel.Body);
+        
+        return RedirectToAction("Mails", new { recruitmentId = emailViewModel.RecruitmentId });
+    }
+    [Route("Mails/{RecruitmentId}")]
+    public ViewResult Mails(Guid RecruitmentId)
+    {
+        return View(new EmailViewModel()
+        {
+            RecruitmentId = RecruitmentId,
+        });
+    }
+
+
 }

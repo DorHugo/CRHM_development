@@ -1,16 +1,19 @@
-﻿@model BurgerPanelDomain.Recruitment.QuestionGroup
+﻿@model BurgerPanelDomain.Panel.Enquete
 
 @{
     ViewBag.Title = "title";
-    Layout = "";
+    Layout = "_Layout";
 }
 
-<h2>title</h2>
+<h2>Enquete</h2>
 @foreach (var question in Model.Questions)
 {
     <label>@question.QuestionText</label>
     foreach (var option in question.Options)
     {
-        <input type="radio" name="@question.QuestionId" value="@option.OptionText" />
+        <input type="radio" name="@question.QuestionId" id="@option.OptionId" value="@option.OptionText" />
     }
 }
+<input type="submit" value="Submit je antwoorden" id="submit" />
+
+<script src="~/dist/EnquetePanelLid.entry.js" type="module"></script>

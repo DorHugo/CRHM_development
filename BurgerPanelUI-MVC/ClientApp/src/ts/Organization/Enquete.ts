@@ -1,5 +1,6 @@
 ﻿import {OptionsInfo, QuestionInfo} from "./QuestionGroup";
-let questionGroupId = document.getElementById("questionGroupId") as HTMLInputElement;
+
+let EnqueteId = document.getElementById("EnqueteId") as HTMLInputElement;
 let addOptionBtn = document.getElementById("addOptionBtn") as HTMLButtonElement;
 let currentOptions: OptionsInfo[] = [];
 
@@ -28,7 +29,6 @@ addOptionBtn.addEventListener("click", async (e) => {
         optionElement.remove();
         currentOptions = currentOptions.filter(item => item.text !== optionElement.id);
     });
-    console.log(currentOptions);
 })
 
 let addExtraQuestion = document.getElementById("addExtraQuestion") as HTMLButtonElement;
@@ -39,13 +39,13 @@ addExtraQuestion.addEventListener("click", async (e) => {
         //TODO : melding geen opties
     }
     let questionInput = document.getElementById("questionInput") as HTMLInputElement;
-    
+
     let newQuestion: QuestionInfo = {
         questionId: null,
         questionText: questionInput.value,
         optionIds: currentOptions
     };
-    const response = await fetch(`/api/Organizations/AddQuestion/${questionGroupId.value}`, {
+    const response = await fetch(`/api/Organizations/AddEnqueteQuestion/${EnqueteId.value}`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -83,7 +83,7 @@ addExtraQuestion.addEventListener("click", async (e) => {
 
     const optionsContainer = document.getElementById(`options-${body}`) as HTMLDivElement;
 
-    currentOptions.forEach((option, index) => {
+    currentOptions.forEach((option) => {
         const optionElement = document.createElement('div');
         optionElement.className = 'form-check mb-2';
         optionElement.innerHTML = `
@@ -96,8 +96,8 @@ addExtraQuestion.addEventListener("click", async (e) => {
     });
 
     questionElement.querySelector('.delete-question')?.addEventListener('click', async function () {
-        const response = await fetch(`/api/Organizations/DeleteExtraQuestion/${questionElement.id}`, {
-            method: "POST",
+        const response = await fetch(`/api/Organizations/DeleteEnqueteQuestion/${questionElement.id}`, {
+            method: "DELETE",
             headers: {
                 "Content-Type": "application/json",
             },
@@ -113,3 +113,65 @@ addExtraQuestion.addEventListener("click", async (e) => {
     questionInput.value = '';
     optionsContainer2.innerHTML = '';
 })
+
+let loadQuestions = document.getElementById("loadQuestions") as HTMLDivElement;
+
+loadQuestions.addEventListener('click', async (e) => {
+    e.preventDefault();
+
+    let questionStatContainer = document.getElementById('questionStatContainer') as HTMLDivElement;
+
+    const response = await fetch(`/api/Organizations/GetEnqueteQuestionStats/${EnqueteId.value}`, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+    });
+    if (!response.ok) {
+        const errorText = await response.text();
+    }
+    let body: QuestionStats[] = await response.json();
+
+    body.forEach((item) => {
+        questionStatContainer.insertAdjacentHTML("beforeend", `
+        <h3>${item.questionText}</h3>
+        <div class="poll-answers">
+                    <div class="poll-answer mb-3" id="${item.questionText}">
+                        <small class="text-muted">${item.totalAnswers} stemmen</small>
+                    </div>
+            </div>
+        `)
+
+        item.options.forEach((option) => {
+            let options = document.getElementById(`${item.questionText}`) as HTMLDivElement;
+            let percentage = (option.amountChosen/item.totalAnswers)*100
+            
+            options.insertAdjacentHTML("beforebegin", `
+                <div class="d-flex justify-content-between mb-1">
+                    <span>${option.optionText}</span>
+                    <span>${option.amountChosen}</span>
+                </div>
+                <div class="progress" style="height: 20px;">
+                    <div class="progress-bar bg-primary"
+                                 style="width:${percentage}%"
+                                 role="progressbar"
+                                 aria-valuenow="${percentage}"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100">
+                    </div>
+                </div>
+            `)
+        })
+    })
+})
+
+export interface QuestionStats {
+    questionText?: string;
+    totalAnswers: number;
+    options: OptionStats[];
+}
+
+export interface OptionStats {
+    optionText?: string;
+    amountChosen: number;
+}

@@ -24,7 +24,8 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public DbSet<QuestionGroup> QuestionGroups { get; set; }
     public DbSet<Phase> Phases { get; set; }
     public DbSet<Draw> Draws { get; set; }
-    
+    public DbSet<Enquete> Enquetes { get; set; }
+
     public DbSet<Document> Documents { get; set; }
     public DbSet<PanelClass> Panels { get; set; }
     public DbSet<PanelParticipant> PanelParticipants { get; set; }
@@ -62,8 +63,25 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
                 .WithOne() // Geen inverse navigatie
                 .HasForeignKey("PanelId") // Foreign key property
                 .OnDelete(DeleteBehavior.Cascade); // Cascade delete voor Phases
+            
+            entity.HasOne(p => p.Enquete)
+                .WithOne()
+                .HasForeignKey<Enquete>("PanelId")
+                .IsRequired(false);
         });
+        
+        builder.Entity<Enquete>()
+            .HasKey(e => e.EnqueteId);
 
+        builder.Entity<Enquete>()
+            .HasMany(q => q.Questions)
+            .WithOne(q => q.Enquete)
+            .HasForeignKey("EnqueteId")
+            .IsRequired(false);
+        
+        builder.Entity<Enquete>()
+            .Property<Guid>("PanelId");
+        
         // Configureer Phase
         builder.Entity<Phase>(entity =>
         {
@@ -120,12 +138,10 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
         builder.Entity<UsedQuestion>()
             .Property<Guid>("QuestionId");
         builder.Entity<UsedQuestion>()
-            .Property<Guid>("QuestionGroupId");
-        builder.Entity<UsedQuestion>()
             .Property<Guid>("OptionId");
-        
+
         builder.Entity<UsedQuestion>()
-            .HasKey("QuestionId", "QuestionGroupId", "OptionId");
+            .HasKey("UsedQuestionId", "QuestionId", "OptionId");
 
         builder.Entity<UsedQuestion>()
             .HasOne(uq => uq.Question)
@@ -135,12 +151,14 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
         builder.Entity<UsedQuestion>()
             .HasOne(uq => uq.QuestionGroup)
             .WithMany()
+            .IsRequired(false)
             .HasForeignKey("QuestionGroupId");
 
         builder.Entity<UsedQuestion>()
             .HasOne(uq => uq.Option)
             .WithMany()
             .HasForeignKey("OptionId");
+        
         builder.Entity<UsedQuestion>()
             .HasOne(os => os.User)
             .WithMany()
@@ -192,6 +210,8 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
             .HasOne(o => o.ContactPersoon)
             .WithMany()
             .HasForeignKey(o => o.ContactPersoonId);
+        
+      
 
    
     }

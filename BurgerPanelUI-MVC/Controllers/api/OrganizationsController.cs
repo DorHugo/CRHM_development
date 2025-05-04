@@ -374,4 +374,81 @@ public class OrganizationsController : Controller
         await _questionManager.AddAsync(newQuestion);
         return Ok(newQuestion.QuestionId);
     }
+
+    #region Enquete
+    [HttpPost("AddEnqueteQuestion/{EnqueteId}")]
+    public async Task<ActionResult<Guid>> AddEnqueteQuestion(Guid EnqueteId,[FromBody] QuestionInfo dto)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest();
+
+        var enquete = _panelManager.GetEnqueteById(EnqueteId);
+
+
+        var newQuestion = new Question();
+        newQuestion.QuestionText = dto.QuestionText;
+
+        foreach (var options in dto.OptionIds)
+        {
+            var newOption = new Option()
+            {
+                OptionId = new Guid(),
+                OptionText = options.Text,
+            };
+            newQuestion.Options.Add(newOption);
+            newQuestion.Enquete = enquete;
+        }
+        
+        var question = await _questionManager.AddAsync(newQuestion);
+
+        return Ok(question.QuestionId);
+    }
+    
+    [HttpDelete("DeleteEnqueteQuestion/{QuestionId}")]
+    public async Task<ActionResult<Guid>> DeleteEnqueteQuestion(Guid QuestionId)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest();
+
+        var question = await _questionManager.GetByIdAsync(QuestionId);
+        var option = _questionManager.GetOptionsByQuestionId(QuestionId);
+        foreach (var option1 in option)
+        {
+            await _optionManager.RemoveAsync(option1);
+        }
+        await _questionManager.RemoveAsync(question);
+        return Ok();
+    }
+
+    [HttpGet("GetEnqueteQuestionStats/{EnqueteId}")]
+    public async Task<IActionResult> GetEnqueteQuestionStats(Guid enqueteId)
+    {
+        var enquete =_panelManager.GetEnqueteById(enqueteId);
+        
+        List<QuestionStatsDto> questionStats = new List<QuestionStatsDto>();
+        
+        enquete?.Questions.ForEach(q =>
+        {
+            var questionStat = new QuestionStatsDto
+            {
+                QuestionText = q.QuestionText
+            };
+            foreach (var o in q.Options)
+            {
+                var option = new OptionStatsDto
+                {
+                    OptionText = o.OptionText,
+                    AmountChosen = _questionManager.GetAmountOptionChosenInEnqueteFromOptionId(o.OptionId)
+                };
+                questionStat.Options.Add(option);
+                questionStat.TotalAnswers += option.AmountChosen;
+            }
+            questionStats.Add(questionStat);
+        });
+        
+        return Ok(questionStats);
+    }
+    #endregion
+
+    
 }
