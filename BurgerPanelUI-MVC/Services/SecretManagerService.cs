@@ -1,3 +1,4 @@
+                                                                                                                                             
 namespace BurgerPanelUI_MVC.Services;
 
 using Google.Cloud.SecretManager.V1;
@@ -6,7 +7,7 @@ public static class SecretManagerService
 {
     public static async Task<string> GetSecretAsync(string secretName)
     {
-        var projectId = Environment.GetEnvironmentVariable("GOOGLE_CLOUD_PROJECT");
+        var projectId = Environment.GetEnvironmentVariable("GCloud__ProjectId");
         var client = await SecretManagerServiceClient.CreateAsync();
         var secretVersionName = new SecretVersionName(projectId, secretName, "latest");
 

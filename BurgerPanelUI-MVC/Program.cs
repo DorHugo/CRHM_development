@@ -20,6 +20,12 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 
+
+using DotNetEnv;
+
+DotNetEnv.Env.Load("/etc/burgerpanel/.env");
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // === Secret Manager ophalen ===
