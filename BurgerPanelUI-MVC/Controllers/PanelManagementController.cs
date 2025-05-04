@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BurgerPanelUI_MVC.Controllers;
 
 [Authorize]
-[Route("[controller]")]
+[Route("{tenant}/[controller]")]
 public class PanelManagementController : Controller
 {
     private readonly IFacilitationManager _facilitationManager;
@@ -24,7 +24,6 @@ public class PanelManagementController : Controller
         _userManager = userManager;
     }
 
-    [Route("Index")]
     public async Task<ViewResult> Index()
     {
         var user = await _userManager.GetUserAsync(User);

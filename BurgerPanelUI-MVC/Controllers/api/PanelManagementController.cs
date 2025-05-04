@@ -7,9 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 
-
 [ApiController]
-[Route("api/[controller]")]
+[Route("{tenant}/api/[controller]")]
 public class PanelManagementController : Controller
 {
     private readonly IFacilitationManager _facilitationManager;
@@ -17,7 +16,8 @@ public class PanelManagementController : Controller
     private readonly IPanelManager _panelManager;
     private readonly UserManager _userManager;
 
-    public PanelManagementController(IFacilitationManager facilitationManager, IOrganizationManager organizationManager, IPanelManager panelManager, UserManager userManager)
+    public PanelManagementController(IFacilitationManager facilitationManager, IOrganizationManager organizationManager,
+        IPanelManager panelManager, UserManager userManager)
     {
         _facilitationManager = facilitationManager;
         _organizationManager = organizationManager;
@@ -50,16 +50,16 @@ public class PanelManagementController : Controller
         {
             return BadRequest("Ongeldige OrganizationId.");
         }
-        
+
         var resultValidation = await ValidateTenant(organizationGuid);
         if (resultValidation != null)
         {
             return resultValidation;
         }
-        
+
         var facilitation = new Facilitation
         {
-            Organization =  await _organizationManager.GetByIdAsync(organizationGuid),
+            Organization = await _organizationManager.GetByIdAsync(organizationGuid),
             Panel = _panelManager.GetByName(dto.PanelName),
             Date = dto.Date,
             Duration = dto.Duration,
@@ -69,8 +69,9 @@ public class PanelManagementController : Controller
         await _facilitationManager.AddAsync(facilitation);
         return CreatedAtAction(nameof(AddFacilitation), new { id = facilitation.FacilitationId }, facilitation);
     }
-    
+
     [HttpDelete("DeleteFacilitation/{id}")]
+    [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> DeleteFacilitation(Guid id)
     {
         var facilitation = await _facilitationManager.GetByIdAsync(id);
@@ -79,12 +80,13 @@ public class PanelManagementController : Controller
         {
             return Unauthorized();
         }
+
         if (!facilitation.TenantId.Equals(user.TenantId))
         {
             return Unauthorized();
         }
-        _facilitationManager.DeleteFacilitationById(id);
-        return NoContent(); 
-    }
 
+        _facilitationManager.DeleteFacilitationById(id);
+        return NoContent();
+    }
 }

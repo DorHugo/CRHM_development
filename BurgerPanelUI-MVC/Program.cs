@@ -23,7 +23,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // === Secret Manager ophalen ===
-var smtpSettingsJson = await SecretManagerService.GetSecretAsync("smtp-settings");
+/*var smtpSettingsJson = await SecretManagerService.GetSecretAsync("smtp-settings");
 var smtpSettings = JsonSerializer.Deserialize<SmtpSettings>(smtpSettingsJson);
 
 builder.Services.Configure<SmtpSettings>(options =>
@@ -49,7 +49,14 @@ var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING"
                        ?? throw new InvalidOperationException("DB_CONNECTION_STRING not found.");
 
 builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
-    options.UseNpgsql(connectionString));
+    options.UseNpgsql(connectionString));*/
+
+var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
+                       throw new InvalidOperationException(
+                           "Connection string 'BurgerPanelDbContextConnection' not found.");
+builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
+    optionsbuilder.UseSqlite(connectionString));
+
 
 // === Services en dependencies ===
 builder.Services.AddControllersWithViews();
@@ -187,9 +194,9 @@ if (!app.Environment.IsDevelopment())
 // app.UseHttpsRedirection(); // Tijdelijk uitgeschakeld
 
 app.UseStaticFiles();
-app.UseRouting();
 app.UseSession();
 app.UseMiddleware<TenantMiddleware>();
+app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -200,6 +207,8 @@ app.MapGet("/", context =>
     context.Response.Redirect("/home/index");
     return Task.CompletedTask;
 });
+
+app.MapControllers();
 
 // === Routing ===
 app.MapControllerRoute(
@@ -212,6 +221,7 @@ app.MapControllerRoute(
     "{tenant}/{controller=Home}/{action=Index}/{id?}");
 
 app.MapRazorPages();
+app.Run();
 
 public partial class Program
 {
