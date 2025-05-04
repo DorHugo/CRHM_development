@@ -49,7 +49,8 @@ public class TenantMiddleware : IMiddleware
             var potentialTenantId = pathSegments[0];
             _logger.LogInformation($"Potential tenant ID from path: {potentialTenantId}");
 
-            if (_tenantManager.FindByTenantIdAsync(potentialTenantId).GetAwaiter().GetResult() != null)
+            var tenantFromPath = await _tenantManager.FindByTenantIdAsync(potentialTenantId);
+            if (tenantFromPath != null)
             {
                 if (!string.IsNullOrEmpty(tenantId) &&
                     !tenantId.Equals(potentialTenantId, StringComparison.OrdinalIgnoreCase))
@@ -97,10 +98,16 @@ public class TenantMiddleware : IMiddleware
 
         // Host-based tenant has lowest priority
         var host = context.Request.Host.Host;
-        if (string.IsNullOrEmpty(tenantId) && host.Contains('.') && !char.IsDigit(host[0]))
+        _logger.LogInformation($"Checking host: {host}");
+
+        // Skip host-based tenant resolution for IP addresses
+        if (string.IsNullOrEmpty(tenantId) && host.Contains('.') && !IsIpAddress(host))
         {
             var subdomain = host.Split('.')[0];
-            if (_tenantManager.FindByTenantIdAsync(subdomain).GetAwaiter().GetResult() != null)
+            _logger.LogInformation($"Checking subdomain: {subdomain}");
+
+            var tenantFromHost = await _tenantManager.FindByTenantIdAsync(subdomain);
+            if (tenantFromHost != null)
             {
                 tenantId = subdomain;
                 _logger.LogInformation($"Tenant ID from host: {tenantId}");
@@ -162,5 +169,23 @@ public class TenantMiddleware : IMiddleware
 
         _logger.LogWarning("No tenant found, including default. Returning 404.");
         context.Response.StatusCode = StatusCodes.Status404NotFound;
+    }
+
+    // Helper method to check if a hostname is an IP address
+    private bool IsIpAddress(string host)
+    {
+        if (host.Any(char.IsDigit) && !host.Any(char.IsLetter))
+        {
+            _logger.LogInformation($"Host {host} appears to be an IP address");
+            return true;
+        }
+
+        if (host.Contains(':'))
+        {
+            _logger.LogInformation($"Host {host} appears to be an IPv6 address");
+            return true;
+        }
+
+        return false;
     }
 }
