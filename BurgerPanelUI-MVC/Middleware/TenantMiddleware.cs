@@ -1,4 +1,5 @@
-﻿using BurgerPanelBL.ManagerInterfaces;
+﻿using System.Net;
+using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain;
 
 namespace BurgerPanelUI_MVC.Middleware;
@@ -22,14 +23,22 @@ public class TenantMiddleware : IMiddleware
     {
         var path = context.Request.Path.Value ?? string.Empty;
         if (path.StartsWith("/dist/") || path.StartsWith("/lib/") || path.StartsWith("/css/") ||
-            path.StartsWith("/js/"))
+            path.StartsWith("/js/") || path.StartsWith("/health"))
         {
-            _logger.LogDebug($"Skipping tenant middleware for static resource: {path}");
+            _logger.LogDebug($"Skipping tenant middleware for static resource or health check: {path}");
             await next(context);
             return;
         }
 
         _logger.LogDebug($"Original request path: {path}");
+
+        // Always try to load Default tenant first as a fallback
+        var defaultTenant = await _tenantManager.FindByTenantIdAsync("Default");
+        if (defaultTenant != null)
+            _logger.LogDebug("Default tenant found - will be used as fallback if no other tenant is identified");
+        // Don't set the tenant context yet - we'll do that later if needed
+        else
+            _logger.LogWarning("Default tenant not found in database!");
 
         // Important: Don't exit early if tenant context already exists - we need to respect
         // the priority order and session updates every time
@@ -49,7 +58,9 @@ public class TenantMiddleware : IMiddleware
             var potentialTenantId = pathSegments[0];
             _logger.LogInformation($"Potential tenant ID from path: {potentialTenantId}");
 
-            if (_tenantManager.FindByTenantIdAsync(potentialTenantId).GetAwaiter().GetResult() != null)
+            // Make an asynchronous call and properly await it
+            var tenantFromPath = await _tenantManager.FindByTenantIdAsync(potentialTenantId);
+            if (tenantFromPath != null)
             {
                 if (!string.IsNullOrEmpty(tenantId) &&
                     !tenantId.Equals(potentialTenantId, StringComparison.OrdinalIgnoreCase))
@@ -97,17 +108,28 @@ public class TenantMiddleware : IMiddleware
 
         // Host-based tenant has lowest priority
         var host = context.Request.Host.Host;
-        if (string.IsNullOrEmpty(tenantId) && host.Contains('.') && !char.IsDigit(host[0]))
+        _logger.LogInformation($"Checking host: {host}");
+
+        // Skip host-based tenant resolution for IP addresses
+        if (string.IsNullOrEmpty(tenantId) && !IsIpAddressImproved(host))
         {
-            var subdomain = host.Split('.')[0];
-            if (_tenantManager.FindByTenantIdAsync(subdomain).GetAwaiter().GetResult() != null)
+            // Only try to extract subdomain if there's actually a domain with dots
+            if (host.Contains('.'))
             {
-                tenantId = subdomain;
-                _logger.LogInformation($"Tenant ID from host: {tenantId}");
-                context.Session.SetString("CurrentTenantId", tenantId);
+                var subdomain = host.Split('.')[0];
+                _logger.LogInformation($"Checking subdomain: {subdomain}");
+
+                var tenantFromHost = await _tenantManager.FindByTenantIdAsync(subdomain);
+                if (tenantFromHost != null)
+                {
+                    tenantId = subdomain;
+                    _logger.LogInformation($"Tenant ID from host: {tenantId}");
+                    context.Session.SetString("CurrentTenantId", tenantId);
+                }
             }
         }
 
+        // Process valid tenant if found
         if (!string.IsNullOrEmpty(tenantId))
         {
             var matchingTenant = await _tenantManager.FindByTenantIdAsync(tenantId);
@@ -139,8 +161,9 @@ public class TenantMiddleware : IMiddleware
             }
         }
 
+        // Fall back to default tenant if no valid tenant was found
         _logger.LogInformation("No valid tenant found, falling back to default tenant");
-        var defaultTenant = await _tenantManager.FindByTenantIdAsync("Default");
+
         if (defaultTenant != null)
         {
             _tenantContext.Tenant = defaultTenant;
@@ -162,5 +185,35 @@ public class TenantMiddleware : IMiddleware
 
         _logger.LogWarning("No tenant found, including default. Returning 404.");
         context.Response.StatusCode = StatusCodes.Status404NotFound;
+    }
+
+    // Improved method to check if a hostname is an IP address
+    private bool IsIpAddressImproved(string host)
+    {
+        _logger.LogDebug($"Checking if '{host}' is an IP address");
+
+        // Try parsing as IPv4 or IPv6
+        if (IPAddress.TryParse(host, out _))
+        {
+            _logger.LogInformation($"Host '{host}' is a valid IP address");
+            return true;
+        }
+
+        // Check for typical IP address patterns (all digits and dots for IPv4)
+        if (host.All(c => char.IsDigit(c) || c == '.'))
+        {
+            _logger.LogInformation($"Host '{host}' appears to be an IP address (digits and dots only)");
+            return true;
+        }
+
+        // Check for IPv6 format (contains colons)
+        if (host.Contains(':'))
+        {
+            _logger.LogInformation($"Host '{host}' appears to be an IPv6 address (contains colons)");
+            return true;
+        }
+
+        _logger.LogDebug($"Host '{host}' is not an IP address");
+        return false;
     }
 }
