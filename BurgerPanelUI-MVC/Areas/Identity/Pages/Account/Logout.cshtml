@@ -4,26 +4,19 @@
     ViewData["Title"] = "Log out";
 }
 
-
 <header>
     <h1>@ViewData["Title"]</h1>
-    <p>You have successfully logged out of the application.</p>
-</header>
-
-<div class="row">
-    <div class="col-md-4">
-        <form class="form-horizontal" method="post">
-            <p>Click below to complete the logout process:</p>
-            <button type="submit" class="btn btn-primary">Logout</button>
-        </form>
-    </div>
-</div>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.has('handler') && urlParams.get('handler') === 'logout') {
-            document.querySelector('form').submit();
+    @{
+        if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout"
+                  asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+                <button type="submit" class="nav-link btn btn-link text-dark">Click here to Logout</button>
+            </form>
         }
-    });
-</script>
+        else
+        {
+            <p>You have successfully logged out of the application.</p>
+        }
+    }
+</header>

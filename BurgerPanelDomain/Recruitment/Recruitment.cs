@@ -10,6 +10,13 @@ public class Recruitment
         RecruitmentId = Guid.NewGuid();
         DefaultQuestions = new ();
         Draws = new ();
+        ExtraQuestions = new()
+        {
+            RecruitmentId = RecruitmentId,
+            Name = "Extra Questions",
+            isLotingGroup = false,
+            isExtraQuestions = true
+        };
     }
 
     public Recruitment(Guid recruitmentId, PanelClass panel, List<QuestionGroup> defaultQuestions,

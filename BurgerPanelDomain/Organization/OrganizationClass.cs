@@ -4,7 +4,7 @@ using BurgerPanelDomain.User;
 
 namespace BurgerPanelDomain.Organization;
 
-public class OrganizationClass : ITenanted
+public class OrganizationClass
 {
     public OrganizationClass(Guid organizationId, string name, List<OrganizationUser> organizationUsers,
         UserClass contactPersoon)
@@ -34,7 +34,4 @@ public class OrganizationClass : ITenanted
     public string ContactPersoonId { get; set; }
     public virtual UserClass ContactPersoon { get; set; } = null!;
 
-    public bool IsActive { get; set; }
-
-    public string TenantId { get; set; }
 }

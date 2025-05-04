@@ -5,8 +5,8 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 
 public interface IRecruitmentRepository : IRepository<Recruitment>
 {
-    public Recruitment? ReadRecruitmentWithPanelByUser(Guid userId);
-    Recruitment ReadRecruitmentWithPanel(Guid id = default);
+    public Recruitment? ReadRecruitmentWithPanel(Guid userId);
+    Recruitment? ReadRecruitment();
     Recruitment? ReadExtraQuestionFromRecruitmentId(Guid result);
     Recruitment ReadPanelFromRecruitmentId(Guid recruitmentGuid);
     Task<Recruitment> ReadRecruitmentFromCode(string code);

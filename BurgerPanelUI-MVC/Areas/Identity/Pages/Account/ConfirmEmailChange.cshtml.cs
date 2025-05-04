@@ -4,7 +4,8 @@
 #nullable disable
 
 using System.Text;
-using BurgerPanelBL;
+using BurgerPanelDomain.User;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
@@ -13,10 +14,10 @@ namespace BurgerPanelUI_MVC.Areas.Identity.Pages.Account;
 
 public class ConfirmEmailChangeModel : PageModel
 {
-    private readonly MultiTenantSigninManager _signInManager;
-    private readonly UserManager _userManager;
+    private readonly SignInManager<UserClass> _signInManager;
+    private readonly UserManager<UserClass> _userManager;
 
-    public ConfirmEmailChangeModel(UserManager userManager, MultiTenantSigninManager signInManager)
+    public ConfirmEmailChangeModel(UserManager<UserClass> userManager, SignInManager<UserClass> signInManager)
     {
         _userManager = userManager;
         _signInManager = signInManager;

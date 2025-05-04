@@ -3,7 +3,6 @@ using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
-using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
@@ -11,11 +10,6 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 {
     public PanelRepository(BurgerPanelDbContext context) : base(context)
     {
-    }
-
-    public async Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId)
-    {
-        return await _context.Panels.Where(p => p.TenantId == tenantId).ToListAsync();
     }
 
     public PanelClass ReadByName(string test)

@@ -5,12 +5,10 @@ document.addEventListener("DOMContentLoaded", () => {
     summarizeButtons.forEach(button => {
         button.addEventListener("click", async () => {
             const documentId = button.dataset.id;
-            const tenantId = button.dataset.tenant;
             if (!documentId) return;
 
             try {
-                const tenantPath = tenantId ? `/${tenantId}` : '';
-                const getFileResponse = await fetch(`${tenantPath}/Files/GetFile?id=${documentId}`);
+                const getFileResponse = await fetch(`/Files/GetFile?id=${documentId}`);
                 if (!getFileResponse.ok) throw new Error("Kon het document niet ophalen");
 
                 const contentType = getFileResponse.headers.get("Content-Type");
@@ -26,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const formData = new FormData();
                 formData.append("file", fileBlob, `document.${extension}`);
 
-                const uploadResponse = await fetch(`${tenantPath}/Files/UploadFile`, {
+                const uploadResponse = await fetch("/Files/UploadFile", {
                     method: "POST",
                     body: formData
                 });
@@ -47,7 +45,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const formData = new FormData(verslagForm);
         const panelId = formData.get("PanelId") as string;
-        const tenantId = formData.get("TenantId") as string;
 
         const requiredFields = ["PanelId", "Title", "CreatedAt", "Visibility", "PdfFile"];
         for (const field of requiredFields) {
@@ -58,8 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         try {
-            const tenantPath = tenantId ? `/${tenantId}` : '';
-            const response = await fetch(`${tenantPath}/api/Organizations/AddDocument/${panelId}`, {
+            const response = await fetch(`/api/Organizations/AddDocument/${panelId}`, {
                 method: "POST",
                 body: formData
             });
@@ -79,7 +75,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("#btnRemove").forEach(button => {
         button.addEventListener("click", async () => {
             const documentId = (button as HTMLElement).getAttribute("data-id");
-            const tenantId = (button as HTMLElement).getAttribute("data-tenant");
 
             if (!documentId) {
                 alert("Document ID ontbreekt!");
@@ -90,8 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!confirmDelete) return;
 
             try {
-                const tenantPath = tenantId ? `/${tenantId}` : '';
-                const response = await fetch(`${tenantPath}/api/Organizations/DeleteDocument/${documentId}`, {
+                const response = await fetch(`/api/Organizations/DeleteDocument/${documentId}`, {
                     method: "DELETE"
                 });
 
