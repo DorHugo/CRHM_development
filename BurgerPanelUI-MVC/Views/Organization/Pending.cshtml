@@ -31,7 +31,7 @@
                     <td>@org.ContactPersoon.UserName</td>
                     <td>@org.ContactPersoon.Email</td>
                     <td>
-                        <form action="/Default/api/Organizations/Approve/@org.OrganizationId" method="post">
+                        <form action="/Default/Organization/Approve/@org.OrganizationId" method="post">
                             @Html.AntiForgeryToken()
                             <button type="submit" class="btn btn-success btn-sm">
                                 <i class="fas fa-check"></i> Approve

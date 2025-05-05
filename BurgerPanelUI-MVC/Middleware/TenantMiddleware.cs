@@ -125,8 +125,22 @@ public class TenantMiddleware : IMiddleware
             }
             else
             {
+                var redirectPath = string.Empty;
+                var containsATenant = false;
+                var allTenants = _tenantManager.GetAllAsync().GetAsyncEnumerator();
+                while (allTenants.MoveNextAsync().GetAwaiter().GetResult())
+                {
+                    var currentTenant = allTenants.Current;
+                    if (path.StartsWith($"/{currentTenant.Id}", StringComparison.OrdinalIgnoreCase))
+                        containsATenant = true;
+                }
+
+                if (containsATenant)
+                    await next(context);
+                else
+                    redirectPath = "/" + tenantId + path;
+
                 // Redirect non-POST to include tenant
-                var redirectPath = "/" + tenantId + path;
                 _logger.LogInformation($"Redirecting GET to include tenant: {redirectPath}");
                 context.Response.Redirect(redirectPath);
                 return;

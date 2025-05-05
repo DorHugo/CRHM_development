@@ -39,6 +39,21 @@ public class OrganizationController : Controller
         return View(organizations.ToList());
     }
 
+    [HttpPost("Approve/{id}")]
+    [Authorize(Roles = "Admin")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Approve(Guid id)
+    {
+        var organization = await _organizationManager.GetOrganizationWithContactPerson(id);
+        if (organization == null) return NotFound();
+        organization.IsActive = true;
+        organization.ContactPersoon.IsActive = true;
+        organization.ContactPersoon.LockoutEnabled = false;
+        await _organizationManager.ChangeAsync(organization);
+        var result = await _userManager.UpdateAsync(organization.ContactPersoon);
+        return RedirectToAction(nameof(Pending));
+    }
+
     [Route("RekrutingDashboard")]
     [Authorize(Roles = "Organisatie,Admin")]
     public async Task<ViewResult> RekrutingDashboard()
