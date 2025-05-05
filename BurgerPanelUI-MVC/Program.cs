@@ -23,7 +23,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // === Secret Manager ophalen ===
-/*var smtpSettingsJson = await SecretManagerService.GetSecretAsync("smtp-settings");
+var smtpSettingsJson = await SecretManagerService.GetSecretAsync("smtp-settings");
 var smtpSettings = JsonSerializer.Deserialize<SmtpSettings>(smtpSettingsJson);
 
 builder.Services.Configure<SmtpSettings>(options =>
@@ -49,13 +49,13 @@ var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING"
                        ?? throw new InvalidOperationException("DB_CONNECTION_STRING not found.");
 
 builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
-    options.UseNpgsql(connectionString));*/
+    options.UseNpgsql(connectionString));
 
-var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
+/*var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
                        throw new InvalidOperationException(
                            "Connection string 'BurgerPanelDbContextConnection' not found.");
 builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
-    optionsbuilder.UseSqlite(connectionString));
+    optionsbuilder.UseSqlite(connectionString));*/
 
 
 // === Services en dependencies ===
@@ -221,7 +221,7 @@ app.MapControllerRoute(
     "{tenant}/{controller=Home}/{action=Index}/{id?}");
 
 app.MapRazorPages();
-app.Run();
+//app.Run();
 
 public partial class Program
 {
