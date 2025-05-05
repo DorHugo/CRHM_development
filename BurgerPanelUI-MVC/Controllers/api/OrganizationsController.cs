@@ -378,6 +378,13 @@ public class OrganizationsController : Controller
         };
 
         _organizationManager.AddDocumentToPanel(document, document.Panel);
+        var panel = await _panelManager.GetByIdAsync(panelId);
+        if(document.Visibility is Visibility.PanelLeden or Visibility.Publiek)
+            _panelManager.SendMailsTooPanelParticipants(
+                panel,
+                "Nieuwe verslag is upgeload voor BurgerPanel "+panel.Topic,
+                $"Er is een nieuwe verslag upgeload, ga naar de project pagina {_userManager.GetUrlForView("PanelLid/ProjectPagina")}" +
+                $"of ga naar verslag pagina {_userManager.GetUrlForView("PanelLid/ProjectPagina/Verslag")}");
         return CreatedAtAction(nameof(AddDocument), new { id = document.DocumentId }, document);
     }
 

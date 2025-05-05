@@ -1,3 +1,4 @@
+using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelUI_MVC.Models.Dto;
@@ -22,23 +23,26 @@ public class PanelManagementController : Controller
     }
 
     [HttpPost("AddFacilitation/{organizationId}")]
-    public async Task<IActionResult> AddFacilitation(String organizationId, FacilitationDto dto)
+    public async Task<IActionResult> AddFacilitation(Guid organizationId, FacilitationDto dto)
     {
-        if (!Guid.TryParse(organizationId, out Guid organizationGuid))
-        {
-            return BadRequest("Ongeldige OrganizationId.");
-        }
-        
+        var panel = _panelManager.GetByName(dto.PanelName);
+
         var facilitation = new Facilitation
         {
-            Organization =  await _organizationManager.GetByIdAsync(organizationGuid),
-            Panel = _panelManager.GetByName(dto.PanelName),
+            Organization =  await _organizationManager.GetByIdAsync(organizationId),
+            Panel = panel,
             Date = dto.Date,
             Duration = dto.Duration,
             Meeting = dto.MeetingType
         };
 
         await _facilitationManager.AddAsync(facilitation);
+        
+        _panelManager.SendMailsTooPanelParticipants(
+            panel,
+            $"Nieuwe Facilitation voor {panel.Topic}",
+            $"Er is een nieuwe Facilitation toegevoegd aan {panel.Topic}. Deze zal zich plaatse vinden {facilitation.Date}," +
+            $"en zal {facilitation.Duration} minuten duren. En zal zich {facilitation.Meeting} plaast vinden.");
         return CreatedAtAction(nameof(AddFacilitation), new { id = facilitation.FacilitationId }, facilitation);
     }
     

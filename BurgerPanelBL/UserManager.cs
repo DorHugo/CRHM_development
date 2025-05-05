@@ -70,6 +70,9 @@ public class UserManager : UserManager<UserClass>
 
     public string GetUrlForView(string ViewRoute)
     {
+        if(ViewRoute.Substring(0,1) == "/")
+            ViewRoute = ViewRoute.Substring(1, ViewRoute.Length - 1);
+        
         var request = _httpContextAccessor.HttpContext?.Request;
         return $"{request.Scheme}://{request.Host}/"+ViewRoute;
     }
