@@ -33,7 +33,7 @@ public class PanelManagementController : Controller
         if (organization.FirstOrDefault() == null) return View(new List<Facilitation>());
 
         ViewBag.OrganizationId = organization.First().OrganizationId;
-        ViewBag.Panels = _panelManager.GetPanelsFromOrganizationId(organization.First().OrganizationId);
+        ViewBag.Panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.First().OrganizationId);
         var facilitations = new List<Facilitation>();
 
         await foreach (var facilitation in _facilitationManager.GetAllAsync())

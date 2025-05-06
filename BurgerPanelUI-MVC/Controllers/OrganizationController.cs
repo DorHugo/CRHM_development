@@ -60,7 +60,7 @@ public class OrganizationController : Controller
     {
         var user = await _userManager.GetUserAsync(User);
         var organization = _organizationManager.GetOrganizationFromUser(user);
-        var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
+        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
 
         List<PanelRecruitmentsModel> panelRecruitments = new List<PanelRecruitmentsModel>();
 
@@ -68,7 +68,7 @@ public class OrganizationController : Controller
         {
             if (panel.TenantId.Equals(user.TenantId))
             {
-                var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panel.PanelId);
+                var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panel.PanelId);
                 var dto = new PanelRecruitmentsModel()
                 {
                     Panel = panel,
@@ -84,7 +84,7 @@ public class OrganizationController : Controller
 
     [Route("Rekruting/{panelId}")]
     [Authorize(Roles = "Organisatie")]
-    public ViewResult Rekruting(Guid panelId)
+    public async Task<ViewResult> Rekruting(Guid panelId)
     {
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
         var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
@@ -94,24 +94,23 @@ public class OrganizationController : Controller
             return View(new RecruitmentViewModel());
         }
 
-        var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panelId);
+        var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
         var defaultQuestions = _questionManager.GetDefaultQuestions();
 
         if (recruitment == null)
         {
-            var newRecruitment = new Recruitment()
-            {
-                Panel = panel
-            };
-            var extraQuestionGroup = new QuestionGroup()
+            var newRecruitment = await _recruitmentManager.AddAsync(r => { r.Panel = panel; });
+
+            var extraQuestionGroup = new QuestionGroup
             {
                 RecruitmentId = newRecruitment.RecruitmentId,
                 Name = "Extra Questions",
                 isLotingGroup = false,
-                isExtraQuestions = true,
+                isExtraQuestions = true
             };
+
             newRecruitment.ExtraQuestions = extraQuestionGroup;
-            _recruitmentManager.AddAsync(newRecruitment);
+
             return View(new RecruitmentViewModel()
             {
                 RecruitmentId = newRecruitment.RecruitmentId,
@@ -186,7 +185,7 @@ public class OrganizationController : Controller
         var organization = _organizationManager.GetOrganizationFromUser(user);
         if (organization == null) return View(new List<Recruitment>());
 
-        var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
+        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
 
         List<Recruitment> recruitments = new List<Recruitment>();
 
@@ -194,7 +193,7 @@ public class OrganizationController : Controller
         {
             if (panel.TenantId.Equals(user.TenantId))
             {
-                var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panel.PanelId);
+                var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panel.PanelId);
 
                 if (recruitment != null)
                     recruitments.Add(recruitment);
@@ -212,7 +211,7 @@ public class OrganizationController : Controller
         var organization = _organizationManager.GetOrganizationFromUser(user);
         if (organization == null) return View(new List<Recruitment>());
 
-        var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
+        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
 
         List<Recruitment> recruitments = new List<Recruitment>();
 
@@ -220,7 +219,7 @@ public class OrganizationController : Controller
         {
             if (panel.TenantId.Equals(user.TenantId))
             {
-                var recruitment = _recruitmentManager.GetRecruitmentFromPanelId(panel.PanelId);
+                var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panel.PanelId);
 
                 if (recruitment != null)
                     recruitments.Add(recruitment);
@@ -263,8 +262,8 @@ public class OrganizationController : Controller
     [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> Dashboard()
     {
-        var totalAdviezen = _organizationManager.GetAllDocuments().Count();
-        var actievePanels = await _panelManager.GetAllAsync().CountAsync();
+        var totalAdviezen = await _organizationManager.GetAmountOfDocuments();
+        var actievePanels = await _panelManager.GetAmountOfPanels();
         var laatsteFacilitation = await _facilitationManager.GetAllAsync().LastAsync();
 
         var model = new DashboardViewModel

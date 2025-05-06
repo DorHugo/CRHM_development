@@ -2,7 +2,6 @@
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Panel;
-using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
@@ -10,6 +9,11 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
 {
     public PanelManager(IPanelRepository repository) : base(repository)
     {
+    }
+
+    public Task<int> GetAmountOfPanels()
+    {
+        return Repository.GetAmountOfPanelsAsync();
     }
 
     public PanelClass GetByName(string test)
@@ -25,14 +29,13 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     public PanelClass AddUserToPanel(PanelParticipant panelParticipant, PanelClass panelPanel)
     {
         Repository.AddNewPanelParticipant(panelParticipant);
-         panelPanel.Participants.Add(panelParticipant);
-         Repository.UpdateAsync(panelPanel);
-         return panelPanel;
+        panelPanel.Participants.Add(panelParticipant);
+        Repository.UpdateAsync(panelPanel);
+        return panelPanel;
     }
 
-    public IEnumerable<PanelClass> GetPanelsFromOrganizationId(Guid organizationId)
+    public IEnumerable<PanelClass> GetPanelsFromOrganizationIdWithCodes(Guid organizationId)
     {
         return Repository.ReadPanelsFromOrganizationId(organizationId);
     }
 }
-

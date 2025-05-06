@@ -1,7 +1,5 @@
 ﻿using BurgerPanelBL;
-using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelUI_MVC.Models;
@@ -17,16 +15,16 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 public class OrganizationsController : Controller
 {
     private readonly ICodeManager _codeManager;
-    private readonly IManager<Option> _optionManager;
+    private readonly IOptionManager _optionManager;
     private readonly IOrganizationManager _organizationManager;
     private readonly IPanelManager _panelManager;
-    private readonly IManager<QuestionGroup> _questionGroupManager;
+    private readonly IQuestionGroupManager _questionGroupManager;
     private readonly IQuestionManager _questionManager;
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly UserManager _userManager;
 
     public OrganizationsController(IRecruitmentManager recruitmentManager,
-        IManager<Option> optionManager, IManager<QuestionGroup> questionGroupManager,
+        IOptionManager optionManager, IQuestionGroupManager questionGroupManager,
         IQuestionManager questionManager, ICodeManager codeManager, IPanelManager panelManager,
         UserManager userManager, IOrganizationManager organizationManager)
     {
@@ -97,27 +95,16 @@ public class OrganizationsController : Controller
                 break;
         }
 
-        var document = new Document
-        {
-            DocumentId = Guid.NewGuid(),
-            Title = dto.Title,
-            Data = memoryStream.ToArray(),
-            FileType = fileType,
-            PanelId = panelId,
-            CreatedAt = dto.CreatedAt,
-            Visibility = dto.Visibility,
-            Panel = await _panelManager.GetByIdAsync(panelId)
-        };
-
-        _organizationManager.AddDocumentToPanel(document, document.Panel);
+        var document = _organizationManager.AddDocumentToPanel(dto.Title, memoryStream.ToArray(), fileType, panelId,
+            dto.CreatedAt, dto.Visibility);
         return CreatedAtAction(nameof(AddDocument), new { id = document.DocumentId }, document);
     }
 
     [HttpDelete("DeleteDocument/{id}")]
-    public async Task<IActionResult> DeleteDocument(Guid id)
+    public Task<IActionResult> DeleteDocument(Guid id)
     {
         _organizationManager.DeleteDocumentById(id);
-        return NoContent();
+        return Task.FromResult<IActionResult>(NoContent());
     }
 
     #region Rekruting
@@ -135,16 +122,25 @@ public class OrganizationsController : Controller
             return result;
         }
 
-        var newQuestionGroup = new QuestionGroup
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null)
         {
-            Name = dto.QuestionGroupName,
-            Percentage = dto.QuestionGroupPercentage,
-            isLotingGroup = true,
-            RecruitmentId = dto.RecruitmentId,
-            isExtraQuestions = false
-        };
+            return Unauthorized();
+        }
 
-        await _questionGroupManager.AddAsync(newQuestionGroup);
+        var tenantId = user.TenantId;
+        var newQuestionGroupName = dto.QuestionGroupName;
+        var newQuestionGroupPercentage = dto.QuestionGroupPercentage;
+        var newQuestionGroupRecruitmentId = dto.RecruitmentId;
+        var newQuestionGroup = await _questionGroupManager.AddAsync(qg =>
+        {
+            qg.Name = newQuestionGroupName;
+            qg.Percentage = newQuestionGroupPercentage;
+            qg.RecruitmentId = newQuestionGroupRecruitmentId;
+            qg.isLotingGroup = true;
+            qg.isExtraQuestions = false;
+            qg.TenantId = tenantId;
+        });
 
         foreach (var questionOption in dto.DefaultQuestions)
         {
@@ -156,7 +152,7 @@ public class OrganizationsController : Controller
             {
                 Option = option,
                 Question = question,
-                QuestionGroup = questionGroup,
+                QuestionGroup = questionGroup
             };
             await _questionManager.AddNewUsedQuestion(newUsedQuestion);
         }
@@ -179,25 +175,22 @@ public class OrganizationsController : Controller
 
         var ExtraQuestions = _questionManager.GetExtraQuestionFromRecruitmentId(dto.RecruitmentId);
 
-        var newQuestion = new Question();
-        newQuestion.QuestionText = dto.ExtraQuestions.First().QuestionText;
-
-        foreach (var options in dto.ExtraQuestions.First().OptionIds)
-        {
-            var newOption = new Option()
-            {
-                OptionId = new Guid(),
-                OptionText = options.Text,
-            };
-            newQuestion.Options.Add(newOption);
-            newQuestion.QuestionGroup = ExtraQuestions;
-        }
-
         await _questionGroupManager.ChangeAsync(ExtraQuestions);
 
-        var question = await _questionManager.AddAsync(newQuestion);
+        var addedQuestion = await _questionManager.AddAsync(q =>
+        {
+            q.QuestionText = dto.ExtraQuestions.First().QuestionText;
+            q.QuestionGroup = ExtraQuestions;
 
-        return Ok(question.QuestionId);
+            foreach (var optDto in dto.ExtraQuestions.First().OptionIds)
+                q.Options.Add(new Option
+                {
+                    OptionId = Guid.NewGuid(),
+                    OptionText = optDto.Text
+                });
+        });
+
+        return Ok(addedQuestion.QuestionId);
     }
 
     [HttpPost("DeleteExtraQuestion/{questionId}")]
@@ -270,8 +263,8 @@ public class OrganizationsController : Controller
             if (defaultQuestion.isLotingGroup)
             {
                 var amount = recruitment.SizeOfRecruitment * (defaultQuestion.Percentage / 100.0);
-                var codes = _recruitmentManager.GenerateCodes((int)amount, defaultQuestion);
-                foreach (var code in codes) await _codeManager.AddAsync(code);
+                var succeeded = await _recruitmentManager.GenerateCodes((int)amount, defaultQuestion);
+                if (succeeded == false) return BadRequest();
             }
 
         await _recruitmentManager.ChangeAsync(recruitment);

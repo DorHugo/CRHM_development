@@ -133,21 +133,30 @@ public class RegisterModel : PageModel
 
                 if (Input.UserType == "Organization")
                 {
-                    var organization = new OrganizationClass
+                    var organization = await _organizationManager.AddAsync(o =>
                     {
-                        Name = Input.OrganizationName,
-                        ContactPersoon = user,
-                        TenantId = user.TenantId,
-                        IsActive = false,
-                        OrganizationUsers = new List<OrganizationUser>
-                            { new() { User = user, TenantId = user.TenantId } }
-                    };
+                        o.Name = Input.OrganizationName;
+                        o.ContactPersoon = user;
+                        o.TenantId = user.TenantId;
+                        o.IsActive = false;
+                        o.OrganizationUsers = new List<OrganizationUser>
+                        {
+                            new()
+                            {
+                                User = user,
+                                TenantId = user.TenantId
+                            }
+                        };
+                    });
 
                     user.Organization = new OrganizationUser
                         { Organization = organization, User = user, TenantId = user.TenantId };
-                    await _organizationManager.AddAsync(organization);
                     await _userManager.UpdateAsync(user);
-                    await _tenantManager.AddAsync(new Tenant(Input.OrganizationName, Input.OrganizationName));
+                    await _tenantManager.AddAsync(t =>
+                    {
+                        t.Id = organization.Name;
+                        t.Name = organization.Name;
+                    });
                 }
 
                 var userId = await _userManager.GetUserIdAsync(user);

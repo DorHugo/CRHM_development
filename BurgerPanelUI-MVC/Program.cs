@@ -1,7 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using BurgerPanelBL;
-using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelBL.ProvinciesInCijfersApi;
@@ -11,7 +10,6 @@ using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
 using BurgerPanelDomain;
-using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Middleware;
 using BurgerPanelUI_MVC.Services;
@@ -25,7 +23,7 @@ Env.Load("/etc/burgerpanel/.env");
 
 
 var builder = WebApplication.CreateBuilder(args);
-
+/*
 // === Secret Manager ophalen ===
 var smtpSettingsJson = await SecretManagerService.GetSecretAsync("smtp-settings");
 var smtpSettings = JsonSerializer.Deserialize<SmtpSettings>(smtpSettingsJson);
@@ -54,12 +52,12 @@ var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING"
 
 builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
     options.UseNpgsql(connectionString));
-/*
+*/
 var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
                        throw new InvalidOperationException(
                            "Connection string 'BurgerPanelDbContextConnection' not found.");
 builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
-    optionsbuilder.UseSqlite(connectionString));*/
+    optionsbuilder.UseSqlite(connectionString));
 
 
 // === Services en dependencies ===
@@ -116,8 +114,8 @@ builder.Services.AddHttpClient("Gemini", client =>
 // === Dependency Injection ===
 builder.Services.AddScoped<TenantContext>();
 builder.Services.AddScoped<UserManager>();
-builder.Services.AddScoped<OptionRepository>();
-builder.Services.AddScoped<QuestionGroupRepository>();
+builder.Services.AddScoped<IOptionRepository, OptionRepository>();
+builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
 builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
@@ -133,9 +131,8 @@ builder.Services.AddScoped<IFacilitationManager, FacilitationManager>();
 builder.Services.AddScoped<IFaciliationRepository, FacilitationRepository>();
 builder.Services.AddScoped<IOrganizationManager, OrganizationManager>();
 builder.Services.AddScoped<IOrganizationRepository, OrganizationRepository>();
-builder.Services.AddScoped(typeof(IManager<Option>), typeof(BaseManager<Option, OptionRepository>));
-builder.Services.AddScoped(typeof(IManager<QuestionGroup>),
-    typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
+builder.Services.AddScoped<IOptionManager, OptionManager>();
+builder.Services.AddScoped<IQuestionGroupManager, QuestionGroupManager>();
 builder.Services.AddScoped<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>();
 builder.Services.AddScoped<ProvincieInCijfersManager>();
 builder.Services.AddScoped<ITenantRepository, TenantRepository>();

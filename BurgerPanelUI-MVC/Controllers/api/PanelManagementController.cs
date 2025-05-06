@@ -1,6 +1,5 @@
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.Panel;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -57,16 +56,16 @@ public class PanelManagementController : Controller
             return resultValidation;
         }
 
-        var facilitation = new Facilitation
+        var facilitation = await _facilitationManager.AddAsync(async f =>
         {
-            Organization = await _organizationManager.GetByIdAsync(organizationGuid),
-            Panel = _panelManager.GetByName(dto.PanelName),
-            Date = dto.Date,
-            Duration = dto.Duration,
-            Meeting = dto.MeetingType
-        };
+            f.Organization = await _organizationManager.GetByIdAsync(organizationGuid);
+            f.Panel = _panelManager.GetByName(dto.PanelName);
+            f.Date = dto.Date;
+            f.Duration = dto.Duration;
+            f.Meeting = dto.MeetingType;
+        });
 
-        await _facilitationManager.AddAsync(facilitation);
+
         return CreatedAtAction(nameof(AddFacilitation), new { id = facilitation.FacilitationId }, facilitation);
     }
 

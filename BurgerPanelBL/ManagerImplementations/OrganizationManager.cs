@@ -3,21 +3,23 @@ using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
-using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.User;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
 public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationRepository>, IOrganizationManager
 {
-    public OrganizationManager(IOrganizationRepository repository) : base(repository)
+    private readonly IPanelManager _panelManager;
+
+    public OrganizationManager(IOrganizationRepository repository, IPanelManager panelManager) : base(repository)
     {
+        _panelManager = panelManager;
     }
 
 
     public Task<OrganizationClass?> GetOrganizationWithContactPerson(Guid id)
     {
-        return Repository.ReadOrganizationThatIsNotActiveWithContactPerson(id);
+        return Repository.ReadOrganizationThatIsNotActiveWithContactPersonAsync(id);
     }
 
     public Task<IEnumerable<OrganizationClass>> GetAllOrganizationsWithContactPerson()
@@ -25,15 +27,20 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
         return Repository.ReadOrganizationsThatAreNotActiveWithContactPerson();
     }
 
-    public OrganizationClass GetFirstOrganization()
+    public Document AddDocumentToPanel(string title, byte[] data, string? fileType, Guid panelId, DateTime createdAt,
+        Visibility visibility)
     {
-        var result = Repository.ReadFirstOrganization();
-        return result ?? throw new Exception("Organization not found");
-    }
-
-    public void AddDocumentToPanel(Document document, PanelClass panel)
-    {
-        Repository.CreateDocumentToPanel(document, panel);
+        var document = new Document
+        {
+            Title = title,
+            Data = data,
+            FileType = fileType,
+            PanelId = panelId,
+            CreatedAt = createdAt,
+            Visibility = visibility,
+            Panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult()
+        };
+        return Repository.CreateDocumentToPanel(document).GetAwaiter().GetResult();
     }
 
     public void DeleteDocumentById(Guid documentId)
@@ -43,7 +50,7 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
 
     public Task<List<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId)
     {
-        return Repository.GetOrganizationFromTenantAndUser(tenantId, userId);
+        return Repository.ReadOrganizationFromTenantAndUserAsync(tenantId, userId);
     }
 
     public OrganizationClass GetOrganizationFromUser(UserClass user)
@@ -51,9 +58,9 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
         return Repository.ReadOrganizationFromUser(user);
     }
 
-    public IEnumerable<Document> GetAllDocuments()
+    public Task<int> GetAmountOfDocuments()
     {
-        return Repository.ReadAllDocuments()?.ToList() ?? new List<Document>();
+        return Repository.ReadAmountOfDocuments();
     }
 
     public Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId)
