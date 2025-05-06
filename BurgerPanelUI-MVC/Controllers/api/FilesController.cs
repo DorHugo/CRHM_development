@@ -6,13 +6,13 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 
-[Route("[controller]")]
+[Route("{tenant}/[controller]")]
 public class FilesController : Controller
 {
     private readonly CloudStorageService _cloudStorageService;
     private readonly DocumentProcessor _documentProcessor;
     private readonly IOrganizationManager _organizationManager;
-    
+
     public FilesController(CloudStorageService cloudStorageService, DocumentProcessor documentProcessor,
         IOrganizationManager organizationManager)
     {

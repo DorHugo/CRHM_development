@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BurgerPanelUI_MVC.Controllers;
 
 [Authorize]
-[Route("[controller]")]
+[Route("{tenant}/[controller]")]
 public class OrganizationController : Controller
 {
     private readonly IFacilitationManager _facilitationManager;
@@ -32,14 +32,14 @@ public class OrganizationController : Controller
     }
 
     [Authorize(Roles = "Admin")]
-    [HttpGet]
+    [HttpGet("Pending")]
     public async Task<IActionResult> Pending()
     {
         var organizations = await _organizationManager.GetAllOrganizationsWithContactPerson();
         return View(organizations.ToList());
     }
 
-    [HttpPost]
+    [HttpPost("Approve/{id}")]
     [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Approve(Guid id)
@@ -54,6 +54,7 @@ public class OrganizationController : Controller
         return RedirectToAction(nameof(Pending));
     }
 
+    [Route("RekrutingDashboard")]
     [Authorize(Roles = "Organisatie,Admin")]
     public async Task<ViewResult> RekrutingDashboard()
     {

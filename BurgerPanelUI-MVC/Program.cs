@@ -57,6 +57,13 @@ var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING"
 builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
     options.UseNpgsql(connectionString));
 
+/*var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
+                       throw new InvalidOperationException(
+                           "Connection string 'BurgerPanelDbContextConnection' not found.");
+builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
+    optionsbuilder.UseSqlite(connectionString));*/
+
+
 // === Services en dependencies ===
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
@@ -193,9 +200,9 @@ if (!app.Environment.IsDevelopment())
 // app.UseHttpsRedirection(); // Tijdelijk uitgeschakeld
 
 app.UseStaticFiles();
-app.UseRouting();
 app.UseSession();
 app.UseMiddleware<TenantMiddleware>();
+app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -206,6 +213,8 @@ app.MapGet("/", context =>
     context.Response.Redirect("/home/index");
     return Task.CompletedTask;
 });
+
+app.MapControllers();
 
 // === Routing ===
 app.MapControllerRoute(
@@ -218,6 +227,7 @@ app.MapControllerRoute(
     "{tenant}/{controller=Home}/{action=Index}/{id?}");
 
 app.MapRazorPages();
+//app.Run();
 
 public partial class Program
 {
