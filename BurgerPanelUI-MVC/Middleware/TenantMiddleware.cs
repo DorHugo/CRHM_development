@@ -126,7 +126,7 @@ public class TenantMiddleware : IMiddleware
             }
             else
             {
-                var tenants = await _tenantManager.GetAllAsync();
+                var tenants = await _tenantManager.GetAllAsyncc();
                 var match = tenants.Any(t => path.StartsWith($"/" + t.Id, StringComparison.OrdinalIgnoreCase));
                 if (match)
                 {
