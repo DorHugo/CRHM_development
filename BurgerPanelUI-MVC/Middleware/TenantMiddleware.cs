@@ -1,4 +1,4 @@
-﻿using BurgerPanelBL.ManagerInterfaces;
+﻿﻿using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain;
 
 namespace BurgerPanelUI_MVC.Middleware;
@@ -108,7 +108,7 @@ public class TenantMiddleware : IMiddleware
         // Set TenantContext
         _tenantContext.Tenant = await _tenantManager.FindByTenantIdAsync(tenantId);
 
-        // If path contains the tenant prefix, strip it
+        // Strip tenant prefix for Identity URLs
         if (pathSegments.Length > 0 && pathSegments[0].Equals(tenantId, StringComparison.OrdinalIgnoreCase) &&
             pathSegments.Contains("Identity"))
         {
@@ -116,6 +116,7 @@ public class TenantMiddleware : IMiddleware
             context.Request.Path = new PathString(string.IsNullOrEmpty(newPath) ? "/" : newPath);
             _logger.LogInformation($"Stripped tenant prefix for Identity, new Path: {context.Request.Path}");
         }
+        // Redirect GET requests if they don't include tenant
         else if (context.Request.Method != HttpMethods.Post &&
                  !path.StartsWith($"/{tenantId}", StringComparison.OrdinalIgnoreCase))
         {
@@ -125,31 +126,22 @@ public class TenantMiddleware : IMiddleware
             }
             else
             {
-                var redirectPath = string.Empty;
-var containsATenant = false;
+                await foreach (var currentTenant in _tenantManager.GetAllAsync())
+                {
+                    if (path.StartsWith($"/{currentTenant.Id}", StringComparison.OrdinalIgnoreCase))
+                    {
+                        await next(context);
+                        return;
+                    }
+                }
 
-await foreach (var currentTenant in _tenantManager.GetAllAsync())
-{
-    if (path.StartsWith($"/{currentTenant.Id}", StringComparison.OrdinalIgnoreCase))
-    {
-        containsATenant = true;
-        break;
-    }
-}
-
-if (containsATenant)
-    await next(context);
-
-
-                else
-                    redirectPath = "/" + tenantId + path;
-
-                // Redirect non-POST to include tenant
+                var redirectPath = "/" + tenantId + path;
                 _logger.LogInformation($"Redirecting GET to include tenant: {redirectPath}");
                 context.Response.Redirect(redirectPath);
                 return;
             }
         }
+        // Redirect POST if tenant prefix is missing (and not Identity)
         else if (context.Request.Method == HttpMethods.Post &&
                  !path.StartsWith($"/{tenantId}", StringComparison.OrdinalIgnoreCase) &&
                  !pathSegments.Contains("Identity"))
