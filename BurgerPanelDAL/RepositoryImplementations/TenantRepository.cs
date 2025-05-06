@@ -17,8 +17,8 @@ public class TenantRepository : BaseRepository<Tenant>, ITenantRepository
         return _dbSet.SingleOrDefaultAsync(Tenant => Tenant.Id == id);
     }
 
-    public Task<List<Tenant>> GetAllAsync()
+    public IQueryable<Tenant> ReadAllAsync()
 {
-    return _dbSet.ToListAsync();
+    return _dbSet.AsQueryable();
 }
 }
