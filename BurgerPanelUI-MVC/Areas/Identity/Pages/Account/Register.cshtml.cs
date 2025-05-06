@@ -70,7 +70,7 @@ public class RegisterModel : PageModel
         ReturnUrl = returnUrl;
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
         ExistingTenantIds = new List<string>();
-        var tenants = await _tenantManager.GetAllAsync();
+        var tenants = await _tenantManager.GetAllAsyncc();
 
         ExistingTenantIds = tenants.Select(t => t.Id).ToList();
 
@@ -86,7 +86,7 @@ public class RegisterModel : PageModel
         returnUrl ??= Url.Content("~/");
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
         ExistingTenantIds = new List<string>();
-        var tenantsEnumerator = await _tenantManager.GetAllAsync();
+        var tenantsEnumerator = await _tenantManager.GetAllAsyncc();
 
         ExistingTenantIds = tenantsEnumerator.Select(t => t.Id).ToList();
 
