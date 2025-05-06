@@ -5,32 +5,21 @@ Layout = "_Layout";
 }
 <partial name="_Navbar"/>
 <div class="container py-5">
-    <div class="row g-4 mb-4 text-center">
-        <div class="col-md-3">
-            <div class="stat-card">
-                <div class="stat-number count" data-count="@Model.AantalAdviezen">0</div>
-                <div class="stat-label">Verslagen ingediend</div>
-            </div>
+    <div class="d-flex justify-content-center gap-4 mb-4 text-center flex-wrap">
+        <div class="stat-card">
+            <div class="stat-number count" data-count="@Model.ActievePanels">0</div>
+            <div class="stat-label">Actieve panels</div>
         </div>
-        <div class="col-md-3">
-            <div class="stat-card">
-                <div class="stat-number count" data-count="@Model.ActievePanels">0</div>
-                <div class="stat-label">Actieve panels</div>
-            </div>
+        <div class="stat-card">
+            <div class="stat-number count" data-count="85">0</div>
+            <div class="stat-label">Voelt zich gehoord</div>
         </div>
-        <div class="col-md-3">
-            <div class="stat-card">
-                <div class="stat-number count" data-count="85">0</div>
-                <div class="stat-label">Voelt zich gehoord</div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="stat-card">
-                <div class="stat-number">@Model.LaatsteFacilitation.Date.ToShortDateString()</div>
-                <div class="stat-label">Volgende sessie: @Model.LaatsteFacilitation.Panel.Topic</div>
-            </div>
+        <div class="stat-card">
+            <div class="stat-number">@Model.LaatsteFacilitation.Date.ToShortDateString()</div>
+            <div class="stat-label">Volgende sessie: @Model.LaatsteFacilitation.Panel.Topic</div>
         </div>
     </div>
+
 
     <div class="alert alert-success custom-alert mx-auto" role="alert">
         <i class="bi bi-people-fill me-2"></i>

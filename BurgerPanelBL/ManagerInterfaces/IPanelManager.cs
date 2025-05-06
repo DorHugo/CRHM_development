@@ -20,5 +20,9 @@ public interface IPanelManager : IManager<PanelClass>
     void SendMailsTooPanelParticipants(PanelClass panel, string subject, string body);
 
     IEnumerable<Document> GetDocumentsFromPanel(Guid PanelId);
+    IEnumerable<Recommendation> GetRecommendations();
     Document GetProjectPaginaDocumentFromPanelId(Guid PanelId);
+    void DeleteRecommendation(Guid recommendationId);
+    IEnumerable<Recommendation> GetRecommendationsForPanel(Guid PanelId);
+    PanelClass AddRecommendationToPanel(Recommendation recommendation, PanelClass panelPanel);
 }

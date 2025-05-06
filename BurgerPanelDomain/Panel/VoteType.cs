@@ -2,5 +2,7 @@
 
 public enum VoteType
 {
-    //TODO fill in this class   
+    Akoord,
+    NietAkkoord,
+    Onthouden
 }

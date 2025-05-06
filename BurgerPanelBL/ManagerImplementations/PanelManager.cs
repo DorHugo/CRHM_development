@@ -23,12 +23,30 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return Repository.ReadByName(test);
     }
 
+    public IEnumerable<Recommendation> GetRecommendations()
+    {
+        return Repository.ReadRecommendations();
+    }
+
     public PanelClass AddUserToPanel(PanelParticipant panelParticipant, PanelClass panelPanel)
     {
         Repository.AddNewPanelParticipant(panelParticipant);
         panelPanel.Participants.Add(panelParticipant);
         Repository.UpdateAsync(panelPanel);
         return panelPanel;
+    }
+
+    public PanelClass AddRecommendationToPanel(Recommendation recommendation, PanelClass panelPanel)
+    {
+        Repository.AddNewPanelRecommendation(recommendation);
+        panelPanel.Recommendations.Add(recommendation);
+        Repository.UpdateAsync(panelPanel);
+        return panelPanel;
+    }
+
+    public void DeleteRecommendation(Guid recommendationId)
+    {
+        Repository.RemoveRecommendation(recommendationId);
     }
 
     public IEnumerable<PanelClass> GetPanelsFromOrganizationId(Guid organizationId)
@@ -82,5 +100,10 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     public Document GetProjectPaginaDocumentFromPanelId(Guid PanelId)
     {
         return Repository.ReadProjectPaginaDocumentFromPanelId(PanelId);
+    }
+
+    public IEnumerable<Recommendation> GetRecommendationsForPanel(Guid PanelId)
+    {
+       return Repository.ReadRecommendationsFromPanel(PanelId);
     }
 }

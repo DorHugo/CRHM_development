@@ -52,5 +52,31 @@ public class PanelManagementController : Controller
         _facilitationManager.DeleteFacilitationById(id);
         return NoContent(); 
     }
+    
+    [HttpPost("AddRecommendation/{panelId}")]
+    public async Task<IActionResult> AddRecommendation(String panelId, RecommendationDto dto)
+    {
+        if (!Guid.TryParse(panelId, out Guid panelGuid))
+        {
+            return BadRequest("Ongeldige panelId.");
+        }
+        var recommendation = new Recommendation()
+        {
+            PanelId = panelGuid,
+            Panel = _panelManager.GetByName(dto.PanelName),
+            Title = dto.Title,
+            Description = dto.Description,
+            DueDate = dto.DueDate
+        };
 
+        _panelManager.AddRecommendationToPanel(recommendation,_panelManager.GetByName(dto.PanelName));
+        return CreatedAtAction(nameof(AddRecommendation), new { id = recommendation.RecommendationId }, recommendation);
+    }
+    
+    [HttpDelete("DeleteRecommendation/{id}")]
+    public async Task<IActionResult> DeleteRecommendation(Guid id)
+    {
+        _panelManager.DeleteRecommendation(id);
+        return NoContent(); 
+    }
 }

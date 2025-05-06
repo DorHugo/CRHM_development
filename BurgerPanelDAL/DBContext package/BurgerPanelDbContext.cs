@@ -29,6 +29,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
     public DbSet<Document> Documents { get; set; }
     public DbSet<PanelClass> Panels { get; set; }
     public DbSet<PanelParticipant> PanelParticipants { get; set; }
+    public DbSet<Recommendation> Recommendations { get; set; }
 
     public DbSet<Option> Options { get; set; }
     public DbSet<Facilitation> Facilitations { get; set; }

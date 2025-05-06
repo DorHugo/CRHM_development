@@ -1,9 +1,11 @@
+using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Xunit.Sdk;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -13,14 +15,16 @@ public class PanelManagementController : Controller
 {
     private readonly IFacilitationManager _facilitationManager;
     private readonly IOrganizationManager _organizationManager;
+    private readonly UserManager _userManager;
     private readonly IPanelManager _panelManager;
 
 
-    public PanelManagementController(IFacilitationManager facilitationManager, IOrganizationManager organizationManager, IPanelManager panelManager)
+    public PanelManagementController(IFacilitationManager facilitationManager, IOrganizationManager organizationManager, IPanelManager panelManager, UserManager userManager)
     {
         _facilitationManager = facilitationManager;
         _organizationManager = organizationManager;
         _panelManager = panelManager;
+        _userManager = userManager;
     }
     
     [Route("Index")]
@@ -39,6 +43,26 @@ public class PanelManagementController : Controller
         
         return View(facilitations);
     }
-
-
+    
+    [Route("RecommendationPage")]  
+    public  async Task<ViewResult> RecommendationPage()
+    {
+        ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
+        var aanbevelingen = _panelManager.GetRecommendations().ToList();
+        return View(aanbevelingen);
+    }
+    
+    [Route("Details/{recId}")]  
+    public ViewResult Details(Guid recId)
+    {
+        var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
+        return View(recommendation);
+    }
+    
+    [Route("Voting/{recId}")]  
+    public ViewResult Voting(Guid recId)
+    {
+        var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
+        return View(recommendation);
+    }
 }

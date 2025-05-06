@@ -10,6 +10,8 @@ public interface IPanelRepository : IRepository<PanelClass>
     PanelClass ReadByName(string test);
     void AddNewPanelParticipant(PanelParticipant panelParticipant);
     IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId);
+    IEnumerable<Recommendation> ReadRecommendations();
+    void RemoveRecommendation(Guid recommendationId);
     PanelClass ReadPanelFromPanelLidByUser(UserClass? user);
     Enquete? ReadEnqueteFromPanelId(Guid panelId);
     Enquete? ReadEnqueteById(Guid enqueteId);
@@ -19,4 +21,6 @@ public interface IPanelRepository : IRepository<PanelClass>
 
     IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId);
     Document ReadProjectPaginaDocumentFromPanelId(Guid panelId);
+    IEnumerable<Recommendation> ReadRecommendationsFromPanel(Guid PanelId);
+    void AddNewPanelRecommendation(Recommendation recommendation);
 }

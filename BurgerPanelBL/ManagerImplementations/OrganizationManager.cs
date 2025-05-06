@@ -43,9 +43,9 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
         Repository.UpdateDocument(document);
     }
 
-    public IEnumerable<Document> GetAllDocuments()
+    public IEnumerable<Document> GetAllDocumentsFromPanel()
     {
-        return Repository.ReadAllDocuments()?.ToList() ?? new List<Document>();
+        return Repository.ReadAllDocumentsFromPanel()?.ToList() ?? new List<Document>();
     }
     
     public Document GetDocumentById(Guid documentId)
