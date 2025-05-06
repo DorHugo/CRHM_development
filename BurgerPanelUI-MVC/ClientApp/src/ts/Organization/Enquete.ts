@@ -64,19 +64,21 @@ addExtraQuestion.addEventListener("click", async (e) => {
     const extraQuestionsList = document.getElementById("ExtraQuestionsList") as HTMLDivElement;
 
     const questionElement = document.createElement('div');
-    questionElement.className = 'card mb-3';
-    questionElement.id = `${body}`;
+    questionElement.className = 'col-md-6 mb-4';
     questionElement.innerHTML = `
-    <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="card-title mb-0">${questionText}</h5>
-            <button class="btn btn-sm btn-outline-danger delete-question" id="${body}">
-                <i class="bi bi-trash"></i> Delete
-            </button>
-        </div>
-        <div class="options-container" id="options-${body}">
-        </div>
-    </div>
+                            <div class="card h-100" id="${body}">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5 class="card-title mb-0 text-break">${questionText}</h5>
+                                        <button class="btn btn-sm btn-outline-danger delete-question" id="${body}" type="button">
+                                            <i class="bi bi-trash"></i> Delete
+                                        </button>
+                                    </div>
+                                    <div class="options-container" id="options-${body}">
+                                     
+                                    </div>
+                                </div>
+                            </div>
 `;
 
     extraQuestionsList.appendChild(questionElement);
@@ -87,10 +89,8 @@ addExtraQuestion.addEventListener("click", async (e) => {
         const optionElement = document.createElement('div');
         optionElement.className = 'form-check mb-2';
         optionElement.innerHTML = `
-        <input class="form-check-input" type="radio" name="question-${body}">
-        <label class="form-check-label" for="${body}">
-            ${option.text}
-        </label>
+            <input class="form-check-input" type="radio" name="question-${body}">
+            <label class="form-check-label text-break" for="@option.OptionId">${option.text}</label> 
     `;
         optionsContainer.appendChild(optionElement);
     });
@@ -136,14 +136,14 @@ loadQuestions.addEventListener('click', async (e) => {
         questionStatContainer.insertAdjacentHTML("beforeend", `
         <h3>${item.questionText}</h3>
         <div class="poll-answers">
-                    <div class="poll-answer mb-3" id="${item.questionText}">
+                    <div class="poll-answer mb-3" id="${item.questionId}">
                         <small class="text-muted">${item.totalAnswers} stemmen</small>
                     </div>
             </div>
         `)
 
         item.options.forEach((option) => {
-            let options = document.getElementById(`${item.questionText}`) as HTMLDivElement;
+            let options = document.getElementById(`${item.questionId}`) as HTMLDivElement;
             let percentage = (option.amountChosen/item.totalAnswers)*100
             
             options.insertAdjacentHTML("beforebegin", `
@@ -166,6 +166,7 @@ loadQuestions.addEventListener('click', async (e) => {
 })
 
 export interface QuestionStats {
+    questionId?: string;
     questionText?: string;
     totalAnswers: number;
     options: OptionStats[];

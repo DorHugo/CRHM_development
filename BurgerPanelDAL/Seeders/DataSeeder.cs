@@ -262,6 +262,61 @@ public class DataSeeder
         _context.Documents.AddRange(documents);
         _context.SaveChanges();
         #endregion
+
+        #region Enquete
+        
+        
+        var enquete = new Enquete()
+        {
+            Published = false,
+        };
+
+        var question1 = new Question
+        {
+            Enquete = enquete,
+            QuestionText = "Hoe vond u het verloop van de burgerpanel?",
+        };
+        var question2 = new Question
+        {
+            Enquete = enquete,
+            QuestionText = "Hoe was de ervaring met bijeenkomsten online?",
+        };
+        var question3 = new Question
+        {
+            Enquete = enquete,
+            QuestionText = "Hoe was de ervaring met bijeenkomsten in persoon?",
+        };
+
+        #region options
+        question1.Options.Add(new Option("Zeer tevreden",1));
+        question1.Options.Add(new Option("tevreden",2));
+        question1.Options.Add(new Option("Neutraal",3));
+        question1.Options.Add(new Option("Ontevreden",4));
+        question1.Options.Add(new Option("Zeer Ontevreden",5));
+        
+        question2.Options.Add(new Option("Zeer tevreden",1));
+        question2.Options.Add(new Option("tevreden",2));
+        question2.Options.Add(new Option("Neutraal",3));
+        question2.Options.Add(new Option("Ontevreden",4));
+        question2.Options.Add(new Option("Zeer Ontevreden",5));
+        
+        question3.Options.Add(new Option("Zeer tevreden",1));
+        question3.Options.Add(new Option("tevreden",2));
+        question3.Options.Add(new Option("Neutraal",3));
+        question3.Options.Add(new Option("Ontevreden",4));
+        question3.Options.Add(new Option("Zeer Ontevreden",5));
+        #endregion
+        
+        enquete.Questions.Add(question1);
+        enquete.Questions.Add(question2);
+        enquete.Questions.Add(question3);
+
+        _context.Enquetes.Add(enquete);
+        panel.Enquete = enquete;
+        _context.Panels.Update(panel);
+        _context.SaveChanges();
+        
+        #endregion
         
         
         

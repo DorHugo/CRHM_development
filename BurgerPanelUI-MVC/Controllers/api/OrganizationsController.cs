@@ -465,7 +465,8 @@ public class OrganizationsController : Controller
         {
             var questionStat = new QuestionStatsDto
             {
-                QuestionText = q.QuestionText
+                QuestionText = q.QuestionText,
+                QuestionId = q.QuestionId
             };
             foreach (var o in q.Options)
             {

@@ -2,6 +2,7 @@
 
 public class QuestionStatsDto
 {
+    public Guid QuestionId { get; set; }
     public string? QuestionText { get; set; }
     public int TotalAnswers { get; set; }
     public List<OptionStatsDto> Options { get; set; } = new();
