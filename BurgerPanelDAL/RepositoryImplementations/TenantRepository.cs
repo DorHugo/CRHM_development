@@ -18,6 +18,6 @@ public class TenantRepository : BaseRepository<Tenant>, ITenantRepository
     }
 
     public List<Tenant> GetAll(){
-        return _dbSet.toList();
+        return _dbSet.ToList();
     }
 }
