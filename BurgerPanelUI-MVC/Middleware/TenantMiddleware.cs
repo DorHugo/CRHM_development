@@ -126,17 +126,21 @@ public class TenantMiddleware : IMiddleware
             else
             {
                 var redirectPath = string.Empty;
-                var containsATenant = false;
-                var allTenants = _tenantManager.GetAllAsync().GetAsyncEnumerator();
-                while (allTenants.MoveNextAsync().GetAwaiter().GetResult())
-                {
-                    var currentTenant = allTenants.Current;
-                    if (path.StartsWith($"/{currentTenant.Id}", StringComparison.OrdinalIgnoreCase))
-                        containsATenant = true;
-                }
+var containsATenant = false;
 
-                if (containsATenant)
-                    await next(context);
+await foreach (var currentTenant in _tenantManager.GetAllAsync())
+{
+    if (path.StartsWith($"/{currentTenant.Id}", StringComparison.OrdinalIgnoreCase))
+    {
+        containsATenant = true;
+        break;
+    }
+}
+
+if (containsATenant)
+    await next(context);
+
+
                 else
                     redirectPath = "/" + tenantId + path;
 
