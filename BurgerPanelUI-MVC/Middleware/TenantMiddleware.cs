@@ -25,7 +25,7 @@ public class TenantMiddleware : IMiddleware
 
         // Skip static resources
         if (path.StartsWith("/dist/") || path.StartsWith("/lib/") ||
-            path.StartsWith("/css/") || path.StartsWith("/js/"))
+            path.StartsWith("/css/") || path.StartsWith("/js/") || path.StartsWith("/health"))
         {
             await next(context);
             return;
