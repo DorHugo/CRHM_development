@@ -227,7 +227,7 @@ app.MapControllerRoute(
     "{tenant}/{controller=Home}/{action=Index}/{id?}");
 
 app.MapRazorPages();
-//app.Run();
+app.Run();
 
 public partial class Program
 {
