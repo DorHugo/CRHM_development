@@ -14,11 +14,11 @@ public class TenantRepository : BaseRepository<Tenant>, ITenantRepository
 
     public Task<Tenant?> FindByTenantIdAsync(string id)
     {
-        return _dbSet.SingleOrDefaultAsync(Tenant => Tenant.Id == id);
+          return _context.Tenants.SingleOrDefaultAsync(t => t.Id == id);
     }
 
     public IQueryable<Tenant> ReadAllAsync()
 {
-    return _dbSet.AsQueryable();
+    return context.Tenant.AsQueryable();
 }
 }
