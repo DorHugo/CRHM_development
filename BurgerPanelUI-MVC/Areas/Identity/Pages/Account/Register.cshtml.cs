@@ -88,7 +88,7 @@ public class RegisterModel : PageModel
         ExistingTenantIds = new List<string>();
         var tenantsEnumerator = await _tenantManager.GetAllAsync();
 
-        ExistingTenantIds = tenants.Select(t => t.Id).ToList();
+        ExistingTenantIds = tenantsEnumerator.Select(t => t.Id).ToList();
 
         var currentTenantId = HttpContext.Session.GetString("CurrentTenantId") ?? "Default";
         _logger.LogInformation($"Registering user with tenant ID: {currentTenantId}");
