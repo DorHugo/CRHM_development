@@ -28,6 +28,7 @@ export default defineConfig({
                 ProjectPagina:resolve(__dirname, 'src/ts/Organization/ProjectPagina.ts'),
                 Enquete:resolve(__dirname, 'src/ts/Organization/Enquete.ts'),
                 EnquetePanelLid:resolve(__dirname, 'src/ts/PanelLid.ts'),
+                Navbar:resolve(__dirname, 'src/ts/Organization/Navbar.ts'),
 
             },
             output: {

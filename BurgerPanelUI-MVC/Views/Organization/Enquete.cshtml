@@ -4,6 +4,7 @@
     ViewBag.Title = "Enquête maken";
     Layout = "_Layout";
 }
+<partial name="_Navbar"/>
 <input type="hidden" value="@Model.EnqueteId" id="EnqueteId"/>
 <h2>Enquete</h2>
 @if (!Model.Published)
