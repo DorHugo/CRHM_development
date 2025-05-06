@@ -1,4 +1,5 @@
-﻿using BurgerPanelDAL.DBContext_package;
+﻿using System.Collections;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.ContentManagement;
@@ -23,18 +24,24 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         return _context.Recommendations;
     }
     
-    public void AddNewPanelParticipant(PanelParticipant panelParticipant)
+    public void CreateNewPanelParticipant(PanelParticipant panelParticipant)
     {
           _context.PanelParticipants.Add(panelParticipant);
           _context.SaveChanges();
           
     }
     
-    public void AddNewPanelRecommendation(Recommendation recommendation)
+    public void CreateNewPanelRecommendation(Recommendation recommendation)
     {
         _context.Recommendations.Add(recommendation);
         _context.SaveChanges();
           
+    }
+
+    public void CreateVote(Vote vote)
+    {
+        _context.Votes.Add(vote);
+        _context.SaveChanges();
     }
 
     public void RemoveRecommendation(Guid recommendationId)
@@ -46,6 +53,11 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     public IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId)
     {
         return _context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToList();
+    }
+
+    public IEnumerable<Vote> ReadVotesForRecommendation(Recommendation recommendation)
+    {
+        return _context.Votes.Where(v => v.RecommendationId == recommendation.RecommendationId);
     }
 
     public IEnumerable<Recommendation> ReadRecommendationsFromPanel(Guid panelId)
@@ -62,5 +74,11 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     public Document ReadProjectPaginaDocumentFromPanelId(Guid panelId)
     {
         return _context.Documents.Where(p => p.PanelId == panelId && p.Title=="ProjectPagina").SingleOrDefault();
+    }
+
+    public async Task<bool> UpdateRecommendation(Recommendation recommendation)
+    {
+        _context.Recommendations.Update(recommendation);
+        return await _context.SaveChangesAsync() > 0;
     }
 }

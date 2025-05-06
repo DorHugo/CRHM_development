@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 
 namespace BurgerPanelUI_MVC.Models.Dto;

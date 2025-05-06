@@ -25,7 +25,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
 
     public PanelClass AddUserToPanel(PanelParticipant panelParticipant, PanelClass panelPanel)
     {
-        Repository.AddNewPanelParticipant(panelParticipant);
+        Repository.CreateNewPanelParticipant(panelParticipant);
          panelPanel.Participants.Add(panelParticipant);
          Repository.UpdateAsync(panelPanel);
          return panelPanel;
@@ -33,10 +33,18 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
 
     public PanelClass AddRecommendationToPanel(Recommendation recommendation, PanelClass panelPanel)
     {
-        Repository.AddNewPanelRecommendation(recommendation);
+        Repository.CreateNewPanelRecommendation(recommendation);
         panelPanel.Recommendations.Add(recommendation);
         Repository.UpdateAsync(panelPanel);
         return panelPanel;
+    }
+
+    public Recommendation AddVoteToRecommendation(Vote vote, Recommendation recommendation)
+    {
+        Repository.CreateVote(vote);
+        recommendation.Votes.Add(vote);
+        Repository.UpdateRecommendation(recommendation);
+        return recommendation;
     }
 
     public void DeleteRecommendation(Guid recommendationId)
@@ -63,6 +71,11 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     public IEnumerable<Recommendation> GetRecommendationsForPanel(Guid PanelId)
     {
        return Repository.ReadRecommendationsFromPanel(PanelId);
+    }
+
+    public IEnumerable<Vote> GetVotesForRecommendation(Recommendation recommendation)
+    {
+        return Repository.ReadVotesForRecommendation(recommendation);
     }
 }
 

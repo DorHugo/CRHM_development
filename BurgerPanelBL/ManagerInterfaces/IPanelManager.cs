@@ -15,5 +15,7 @@ public interface IPanelManager : IManager<PanelClass>
     Document GetProjectPaginaDocumentFromPanelId(Guid PanelId);
     void DeleteRecommendation(Guid recommendationId);
     IEnumerable<Recommendation> GetRecommendationsForPanel(Guid PanelId);
+    Recommendation AddVoteToRecommendation(Vote vote, Recommendation recommendation);
+    IEnumerable<Vote> GetVotesForRecommendation(Recommendation recommendation);
     PanelClass AddRecommendationToPanel(Recommendation recommendation, PanelClass panelPanel);
 }

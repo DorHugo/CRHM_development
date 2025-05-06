@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     const recommendationForm = document.getElementById("addRecommendationForm") as HTMLFormElement;
+    const voteForm = document.getElementById("voteForm") as HTMLFormElement;
+    
 
     recommendationForm?.addEventListener("submit", async function (e: SubmitEvent) {
         e.preventDefault();
@@ -74,5 +76,92 @@ document.addEventListener("DOMContentLoaded", () => {
                 alert("Netwerkfout of server niet bereikbaar.");
             }
         });
+    });
+    document.querySelectorAll<HTMLButtonElement>("#btnBekijk").forEach(button => {
+        button.addEventListener("click", async () => {
+            const recId = button.getAttribute("data-id");
+            if (!recId) {
+                alert("Recommendation ID ontbreekt!");
+                return;
+            }
+
+            try {
+                const response = await fetch(`/PanelManagement/Details/${recId}`, {
+                    method: "GET"
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP-fout: ${response.status}`);
+                }
+
+                const html = await response.text();
+                const modalBody = document.querySelector("#detailsModalBody");
+                if (modalBody) {
+                    modalBody.innerHTML = html;
+                    try {
+                        const modal = new bootstrap.Modal(document.getElementById('detailsModal')!);
+                        modal.show();
+                    } catch (modalError) {
+                        if (!(modalError instanceof ReferenceError)) {
+                            throw modalError;
+                        }
+                        console.warn("Bootstrap is niet geladen; modal niet getoond.");
+                    }
+                }
+
+            } catch (error) {
+                console.error("Netwerkfout of server niet bereikbaar:", error);
+                alert("Netwerkfout of server niet bereikbaar.");
+            }
+        });
+    });
+    document.querySelectorAll<HTMLButtonElement>("#btnVote").forEach(button => {
+        button.addEventListener("click", () => {
+            const recId = button.getAttribute("data-id");
+            if (!recId) {
+                alert("Recommendation ID ontbreekt!");
+                return;
+            }
+            window.location.href = `/PanelManagement/Voting/${recId}`;
+        });
+    });
+
+    voteForm?.addEventListener("submit", async function (e: SubmitEvent) {
+        e.preventDefault();
+
+        const formData = new FormData(voteForm);
+        const recId = formData.get("RecommendationId")?.toString();
+        const voted = formData.get("Voted")?.toString(); 
+
+        if (!recId || !voted) {
+            alert("Maak een keuze voordat je stemt.");
+            return;
+        }
+        
+        const dto = {
+            Voted: voted 
+        };
+
+        try {
+            const response = await fetch(`/api/PanelManagement/AddVote/${recId}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(dto)
+            });
+
+            if (response.ok) {
+                alert("Je stem is succesvol geregistreerd.");
+                window.location.href = "/PanelManagement/RecommendationPage";
+            } else {
+                const errorText = await response.text();
+                alert("Stemmen mislukt: " + errorText);
+            }
+        } catch (error) {
+            console.error("Netwerkfout of server niet bereikbaar:", error);
+            alert("Netwerkfout of server niet bereikbaar.");
+        }
+
     });
 });

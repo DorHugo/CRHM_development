@@ -44,24 +44,44 @@ public class PanelManagementController : Controller
         return View(facilitations);
     }
     
-    [Route("RecommendationPage")]  
-    public  async Task<ViewResult> RecommendationPage()
+    [Route("RecommendationPage")]
+    public async Task<ViewResult> RecommendationPage()
     {
         ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
         var aanbevelingen = _panelManager.GetRecommendations().ToList();
+
+        var voteCounts = new Dictionary<Guid, int>();
+
+        foreach (var aanbeveling in aanbevelingen)
+        {
+            var votes = _panelManager.GetVotesForRecommendation(aanbeveling);
+            voteCounts[aanbeveling.RecommendationId] = votes.Count();
+        }
+
+        ViewBag.VoteCounts = voteCounts;
+
         return View(aanbevelingen);
     }
+
+
+
     
     [Route("Details/{recId}")]  
     public ViewResult Details(Guid recId)
     {
+        ViewBag.Panels = _panelManager.GetAllAsync().ToListAsync();
+        var voteCounts = new Dictionary<Guid, int>();
+        if (voteCounts == null) throw new ArgumentNullException(nameof(voteCounts));
         var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
+        var votes = _panelManager.GetVotesForRecommendation(recommendation ?? throw new InvalidOperationException());
+        voteCounts[recommendation.RecommendationId] = votes.Count();
         return View(recommendation);
     }
     
     [Route("Voting/{recId}")]  
     public ViewResult Voting(Guid recId)
     {
+        ViewBag.Panels = _panelManager.GetAllAsync().ToListAsync();
         var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
         return View(recommendation);
     }

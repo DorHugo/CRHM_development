@@ -218,4 +218,15 @@ footer.footer.expanded {
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 
+.btn-outline-success,
+.btn-outline-danger {
+  transition: all 0.2s ease;
+}
+
+.btn-outline-success:hover,
+.btn-outline-danger:hover {
+  font-weight: 500;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
 

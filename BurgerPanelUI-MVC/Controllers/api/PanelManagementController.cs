@@ -1,7 +1,9 @@
+using System.Security.Claims;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
+using Xunit.Sdk;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 
@@ -74,5 +76,28 @@ public class PanelManagementController : Controller
     {
         _panelManager.DeleteRecommendation(id);
         return NoContent(); 
+    }
+    
+    [HttpPost("AddVote/{recId}")]
+    public async Task<IActionResult> AddVote(String recId, VoteDto dto)
+    {
+        if (!Guid.TryParse(recId, out Guid recGuid))
+        {
+            return BadRequest("Ongeldige OrganizationId.");
+        }
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (userIdClaim == null)
+        {
+            return Unauthorized(); 
+        }
+        var vote = new Vote
+        {
+            Voted = dto.Voted,
+            RecommendationId = recGuid,
+            UserId = Guid.Parse(userIdClaim)
+        };
+        var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recGuid);
+        _panelManager.AddVoteToRecommendation(vote,recommendation ?? throw new InvalidOperationException());
+        return CreatedAtAction(nameof(AddVote), new { id = vote.VoteId }, vote);
     }
 }

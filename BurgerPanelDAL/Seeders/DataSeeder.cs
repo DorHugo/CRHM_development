@@ -1,4 +1,5 @@
-﻿using BurgerPanelDAL.DBContext_package;
+﻿using System.Collections;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
@@ -202,7 +203,12 @@ public class DataSeeder
         _context.SaveChanges();
         #endregion
         
+        #region Aanbevelingen
         
+        Recommendation recommendation = new Recommendation("Nieuw Jeugdbeleid", "Dit gaat over een aanpassing van het beleid binnen de organisatie",DateTime.Now.AddDays(5),new List<Vote>(), panel, panel.PanelId);
+        _context.Recommendations.Add(recommendation);
+        _context.SaveChanges();
+        #endregion
         
         _context.ChangeTracker.Clear();
     }
