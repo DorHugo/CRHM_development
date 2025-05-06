@@ -70,7 +70,7 @@ public class RegisterModel : PageModel
         ReturnUrl = returnUrl;
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
         ExistingTenantIds = new List<string>();
-        var tenants = _tenantManager.GetAllAsync().GetAsyncEnumerator();
+        var tenants = _tenantManager.GetAllAsync();
         while (tenants.MoveNextAsync().GetAwaiter().GetResult()) ExistingTenantIds.Add(tenants.Current.Id);
 
         CurrentTenantId = HttpContext.Session.GetString("CurrentTenantId") ?? "Default";
@@ -84,7 +84,8 @@ public class RegisterModel : PageModel
         returnUrl ??= Url.Content("~/");
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
         ExistingTenantIds = new List<string>();
-        var tenantsEnumerator = _tenantManager.GetAllAsync().GetAsyncEnumerator();
+        var tenantsEnumerator = _tenantManager.GetAllAsync();
+
         while (tenantsEnumerator.MoveNextAsync().GetAwaiter().GetResult())
             ExistingTenantIds.Add(tenantsEnumerator.Current.Id);
 
