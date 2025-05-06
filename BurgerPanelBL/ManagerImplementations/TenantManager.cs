@@ -2,6 +2,7 @@
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain;
+using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
