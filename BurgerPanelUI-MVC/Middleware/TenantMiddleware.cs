@@ -1,4 +1,4 @@
-﻿﻿using BurgerPanelBL.ManagerInterfaces;
+﻿using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain;
 
 namespace BurgerPanelUI_MVC.Middleware;
@@ -126,7 +126,7 @@ public class TenantMiddleware : IMiddleware
             }
             else
             {
-                await foreach (var currentTenant in _tenantManager.GetAllAsync())
+                foreach (var currentTenant in _tenantManager.GetAll())
                 {
                     if (path.StartsWith($"/{currentTenant.Id}", StringComparison.OrdinalIgnoreCase))
                     {

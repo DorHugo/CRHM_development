@@ -6,4 +6,6 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 public interface ITenantRepository : IRepository<Tenant>
 {
     public Task<Tenant?> FindByTenantIdAsync(string id);
+    public List<Tenant> GetAll();
+
 }
