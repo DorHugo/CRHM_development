@@ -126,7 +126,8 @@ public class TenantMiddleware : IMiddleware
             }
             else
             {
-                foreach (var currentTenant in _tenantManager.GetAll())
+                var tenats = await _tenantManager.GetAllAsync();
+                foreach (var currentTenant in tenats)
                 {
                     if (path.StartsWith($"/{currentTenant.Id}", StringComparison.OrdinalIgnoreCase))
                     {

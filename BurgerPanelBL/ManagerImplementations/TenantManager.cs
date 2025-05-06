@@ -16,7 +16,8 @@ public class TenantManager : BaseManager<Tenant, ITenantRepository>, ITenantMana
         return Repository.FindByTenantIdAsync(id);
     }
 
-    public List<Tenant> GetAll(){
-        return Repository.GetAll();
-    }
+    public Task<List<Tenant>> GetAllAsync()
+{
+    return Repository.GetAllAsync();
+}
 }
