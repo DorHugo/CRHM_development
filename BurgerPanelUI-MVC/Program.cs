@@ -23,7 +23,7 @@ Env.Load("/etc/burgerpanel/.env");
 
 
 var builder = WebApplication.CreateBuilder(args);
-/*
+
 // === Secret Manager ophalen ===
 var smtpSettingsJson = await SecretManagerService.GetSecretAsync("smtp-settings");
 var smtpSettings = JsonSerializer.Deserialize<SmtpSettings>(smtpSettingsJson);
@@ -52,12 +52,13 @@ var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING"
 
 builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
     options.UseNpgsql(connectionString));
-*/
+
+/*
 var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
                        throw new InvalidOperationException(
                            "Connection string 'BurgerPanelDbContextConnection' not found.");
 builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
-    optionsbuilder.UseSqlite(connectionString));
+    optionsbuilder.UseSqlite(connectionString));*/
 
 
 // === Services en dependencies ===
