@@ -1,6 +1,6 @@
-import {LotingDto} from "../Loting/Index";
 import {Modal} from "bootstrap";
 import {RecruitmentViewModel} from "./QuestionGroup";
+import {LotingDto} from "../Interfaces/IRecruitment";
 
 export interface CodesViewModel {
     code: string;

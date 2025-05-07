@@ -8,9 +8,4 @@ import '../scss/site.scss';
 import '../scss/TimeLine.scss'
 
 
-
-
-
-
-
 console.log('The \'site\' bundle has been loaded!');
