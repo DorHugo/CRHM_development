@@ -19,4 +19,5 @@ public interface IOrganizationManager : IManager<OrganizationClass>
     void DeleteDocumentById(Guid documentId);
     Task<List<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId);
     OrganizationClass GetOrganizationFromUser(UserClass user);
+    void ChangeDocument(Document document);
 }

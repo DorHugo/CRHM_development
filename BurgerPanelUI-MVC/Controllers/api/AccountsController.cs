@@ -131,11 +131,14 @@ public class AccountsController : Controller
             $"{dto.Code}t&");
         if (!result.Succeeded) return BadRequest(result.Errors);
 
-        Dictionary<string, string> answers = new Dictionary<string, string>();
-        dto.ExtraQuestionsAntwoorden.ForEach(answer => answers.Add(answer.QuestionId, answer.OptionId));
-        _recruitmentManager.AddAnswersTooExtraQuestion(
-            await _userManager.FindByNameAsync($"{dto.Voornaam}_{dto.Achternaam}") ??
-            throw new Exception("Something went wrong with saving the answers"), answers);
+        dto.ExtraQuestionsAntwoorden.ForEach(answer => _questionManager.AddNewUsedQuestion(new UsedQuestion()
+        {
+            Option = _optionManager.GetByIdAsync(answer.OptionId).GetAwaiter().GetResult(),
+            Question = _questionManager.GetByIdAsync(answer.QuestionId).GetAwaiter().GetResult(),
+            User = _userManager.GetUserById(user.Id),
+            QuestionGroup = _questionManager.GetExtraQuestionFromRecruitmentId(dto.RecruitmentId)
+        }));
+       
 
         return Ok();
     }

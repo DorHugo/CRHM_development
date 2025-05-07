@@ -30,4 +30,9 @@ public class CodeManager : BaseManager<Code, ICodeRepository>, ICodeManager
     {
         return Repository.ReadCodeByStringCode(code);
     }
+
+    public IEnumerable<Code> GetCodesFromQuestionGroup(Guid questionGroupId)
+    {
+        return Repository.ReadCodesFromQuestionGroup(questionGroupId);
+    }
 }

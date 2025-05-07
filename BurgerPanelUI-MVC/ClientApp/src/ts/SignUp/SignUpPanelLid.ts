@@ -20,6 +20,7 @@ interface gegevens {
     Achternaam: string;
     Email: string;
     Geboortedatum: string;
+    RecruitmentId:string;
     Code:string;
     ExtraQuestionsAntwoorden:postExtraQuestions[]
 }
@@ -28,7 +29,6 @@ form.addEventListener("submit", async (e) => {
     e.preventDefault();
     
     if(ja.checked){
-        //TODO : POST INTERGEREN VOOR EXTRA QUESTIONS
         for (let i = 0; i < amountExtraQuestions; i++) {
             const radioButtons = document.querySelectorAll(`input[type="radio"][name="SelectedOptions-${i}"]`) as NodeListOf<HTMLInputElement>;
             const QuesiotnId = document.getElementById(`${i}`) as HTMLInputElement;
@@ -39,8 +39,6 @@ form.addEventListener("submit", async (e) => {
                         OptionId:radio.value,
                         QuestionId:id
                     })
-                    console.log(radio.value)
-                    console.log(id)
                 }
             });       
         }
@@ -52,6 +50,7 @@ form.addEventListener("submit", async (e) => {
         Email: email.value,
         Geboortedatum: geboorteDatum.value,
         Code:code.value,
+        RecruitmentId:rekruitmentId.value,
         ExtraQuestionsAntwoorden:extraQuestionAnswer
     }
     const response = await fetch(`/api/Accounts/AanmakenUser`, {

@@ -58,8 +58,15 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
         return Repository.ReadOrganizationFromUser(user);
     }
 
+    public void ChangeDocument(Document document)
     public Task<int> GetAmountOfDocuments()
     {
+        Repository.UpdateDocument(document);
+    }
+
+    public IEnumerable<Document> GetAllDocumentsFromPanel()
+    {
+        return Repository.ReadAllDocumentsFromPanel()?.ToList() ?? new List<Document>();
         return Repository.ReadAmountOfDocuments();
     }
 

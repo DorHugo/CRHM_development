@@ -40,6 +40,7 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
             .Where(doc => doc.Panel.TenantId.Equals(tenantId)).ToListAsync();
     }
 
+    public IEnumerable<Document> ReadAllDocumentsFromPanel()
     public async Task<Document> CreateDocumentToPanel(Document document)
     {
         var result = await _context.Documents.AddAsync(document);
@@ -67,5 +68,11 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
     public OrganizationClass ReadOrganizationFromUser(UserClass user)
     {
         return _context.Organizations.SingleOrDefault(OrgUser => OrgUser.OrganizationUsers.Any(a => a.User == user));
+    }
+
+    public void UpdateDocument(Document document)
+    {
+        _context.Documents.Update(document);
+        _context.SaveChanges();
     }
 }
