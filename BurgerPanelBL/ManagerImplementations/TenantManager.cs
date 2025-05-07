@@ -2,6 +2,7 @@
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain;
+using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
@@ -16,7 +17,8 @@ public class TenantManager : BaseManager<Tenant, ITenantRepository>, ITenantMana
         return Repository.FindByTenantIdAsync(id);
     }
 
-    public List<Tenant> GetAll(){
-        return Repository.GetAll();
-    }
+ public Task<List<Tenant>> GetAllAsyncc()
+{
+    return Repository.ReadAllAsyncc().ToListAsync();
+}
 }

@@ -126,13 +126,12 @@ public class TenantMiddleware : IMiddleware
             }
             else
             {
-                foreach (var currentTenant in _tenantManager.GetAll())
+                var tenants = await _tenantManager.GetAllAsyncc();
+                var match = tenants.Any(t => path.StartsWith($"/" + t.Id, StringComparison.OrdinalIgnoreCase));
+                if (match)
                 {
-                    if (path.StartsWith($"/{currentTenant.Id}", StringComparison.OrdinalIgnoreCase))
-                    {
-                        await next(context);
-                        return;
-                    }
+                await next(context);
+                return;
                 }
 
                 var redirectPath = "/" + tenantId + path;

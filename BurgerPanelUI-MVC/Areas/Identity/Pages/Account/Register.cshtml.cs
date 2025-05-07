@@ -70,8 +70,10 @@ public class RegisterModel : PageModel
         ReturnUrl = returnUrl;
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
         ExistingTenantIds = new List<string>();
-        var tenants = _tenantManager.GetAllAsync().GetAsyncEnumerator();
-        while (tenants.MoveNextAsync().GetAwaiter().GetResult()) ExistingTenantIds.Add(tenants.Current.Id);
+        var tenants = await _tenantManager.GetAllAsyncc();
+
+        ExistingTenantIds = tenants.Select(t => t.Id).ToList();
+
 
         CurrentTenantId = HttpContext.Session.GetString("CurrentTenantId") ?? "Default";
     }
@@ -84,9 +86,9 @@ public class RegisterModel : PageModel
         returnUrl ??= Url.Content("~/");
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
         ExistingTenantIds = new List<string>();
-        var tenantsEnumerator = _tenantManager.GetAllAsync().GetAsyncEnumerator();
-        while (tenantsEnumerator.MoveNextAsync().GetAwaiter().GetResult())
-            ExistingTenantIds.Add(tenantsEnumerator.Current.Id);
+        var tenantsEnumerator = await _tenantManager.GetAllAsyncc();
+
+        ExistingTenantIds = tenantsEnumerator.Select(t => t.Id).ToList();
 
         var currentTenantId = HttpContext.Session.GetString("CurrentTenantId") ?? "Default";
         _logger.LogInformation($"Registering user with tenant ID: {currentTenantId}");
