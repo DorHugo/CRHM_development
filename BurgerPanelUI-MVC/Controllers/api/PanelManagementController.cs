@@ -1,5 +1,6 @@
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.Panel;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -42,13 +43,11 @@ public class PanelManagementController : Controller
     }
 
     [HttpPost("AddFacilitation/{organizationId}")]
-    public async Task<IActionResult> AddFacilitation(Guid organizationId, FacilitationDto dto)
     [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> AddFacilitation(String organizationId, FacilitationDto dto)
     {
         var panel = _panelManager.GetByName(dto.PanelName);
 
-        var facilitation = new Facilitation
         if (!Guid.TryParse(organizationId, out Guid organizationGuid))
         {
             return BadRequest("Ongeldige OrganizationId.");
@@ -62,20 +61,12 @@ public class PanelManagementController : Controller
 
         var facilitation = await _facilitationManager.AddAsync(async f =>
         {
-            Organization =  await _organizationManager.GetByIdAsync(organizationId),
-            Panel = panel,
-            Date = dto.Date,
-            Duration = dto.Duration,
-            Meeting = dto.MeetingType
-        };
-            f.Organization = await _organizationManager.GetByIdAsync(organizationGuid);
-            f.Panel = _panelManager.GetByName(dto.PanelName);
+            f.Organization =  await _organizationManager.GetByIdAsync(organizationGuid);
+            f.Panel = panel;
             f.Date = dto.Date;
             f.Duration = dto.Duration;
             f.Meeting = dto.MeetingType;
         });
-
-        await _facilitationManager.AddAsync(facilitation);
         
         _panelManager.SendMailsTooPanelParticipants(
             panel,

@@ -22,7 +22,12 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     {
         return await _dbSet.CountAsync();
     }
-
+    
+    public IEnumerable<Document> ReadAllDocumentsFromPanel(Guid panelId)
+    {
+        return _dbSet.Include(p => p.CurrentPhase).ThenInclude(p => p.Documents).SingleOrDefault(p => p.PanelId.Equals(panelId)).CurrentPhase.Documents;
+    }
+    
     public async Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId)
     {
         return await _context.Panels.Where(p => p.TenantId == tenantId).ToListAsync();

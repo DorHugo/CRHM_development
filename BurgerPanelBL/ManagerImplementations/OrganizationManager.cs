@@ -59,15 +59,17 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
     }
 
     public void ChangeDocument(Document document)
-    public Task<int> GetAmountOfDocuments()
     {
         Repository.UpdateDocument(document);
     }
-
-    public IEnumerable<Document> GetAllDocumentsFromPanel()
+    public Task<int> GetAmountOfDocuments()
     {
-        return Repository.ReadAllDocumentsFromPanel()?.ToList() ?? new List<Document>();
         return Repository.ReadAmountOfDocuments();
+    }
+
+    public IEnumerable<Document> GetAllDocumentsFromPanel(string tenantId)
+    {
+        return Repository.ReadDocumentsForTenant(tenantId).GetAwaiter().GetResult().ToList();
     }
 
     public Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId)

@@ -17,6 +17,22 @@
       "PackagePath": "staticwebassets\\dist\\Dashboard.entry.js.map"
     },
     {
+      "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Enquete.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Enquete.entry.js"
+    },
+    {
+      "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Enquete.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Enquete.entry.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\EnquetePanelLid.entry.js",
+      "PackagePath": "staticwebassets\\dist\\EnquetePanelLid.entry.js"
+    },
+    {
+      "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\EnquetePanelLid.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\EnquetePanelLid.entry.js.map"
+    },
+    {
       "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js",
       "PackagePath": "staticwebassets\\dist\\Facilitation.entry.js"
     },
@@ -39,6 +55,30 @@
     {
       "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\Loting.entry.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Navbar.entry.js"
+    },
+    {
+      "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Navbar.entry.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js",
+      "PackagePath": "staticwebassets\\dist\\ProjectPagina.entry.js"
+    },
+    {
+      "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\ProjectPagina.entry.js.map"
+    },
+    {
+      "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Recommendation.entry.js"
+    },
+    {
+      "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Recommendation.entry.js.map"
     },
     {
       "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js",
@@ -79,14 +119,6 @@
     {
       "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js.map",
       "PackagePath": "staticwebassets\\dist\\assets\\bootstrap.esm-B0YAJBZY.js.map"
-    },
-    {
-      "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-DwOKKX6j.js",
-      "PackagePath": "staticwebassets\\dist\\assets\\bootstrap.esm-DwOKKX6j.js"
-    },
-    {
-      "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-DwOKKX6j.js.map",
-      "PackagePath": "staticwebassets\\dist\\assets\\bootstrap.esm-DwOKKX6j.js.map"
     },
     {
       "Id": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",

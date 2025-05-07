@@ -92,10 +92,6 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudHNcU2lnblVwUGFuZWxMaWQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/Files/Upload.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlsZXNcVXBsb2FkLmNzaHRtbA==
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -112,6 +108,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JnYW5pemF0aW9uXERhc2hib2FyZC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/Organization/Enquete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JnYW5pemF0aW9uXEVucXVldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/Organization/Loting.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JnYW5pemF0aW9uXExvdGluZy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -120,8 +120,16 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JnYW5pemF0aW9uXE1haWxzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/Organization/MyPanels.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JnYW5pemF0aW9uXE15UGFuZWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/Organization/Pending.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JnYW5pemF0aW9uXFBlbmRpbmcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/Organization/ProjectPagina.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JnYW5pemF0aW9uXFByb2plY3RQYWdpbmEuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/Organization/RecruitmentOverZicht.cshtml]
@@ -140,8 +148,28 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JnYW5pemF0aW9uXFZlcnNsYWdlbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/PanelLid/Enquete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxMaWRcRW5xdWV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/PanelLid/ProjectPagina.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxMaWRcUHJvamVjdFBhZ2luYS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/PanelManagement/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxNYW5hZ2VtZW50XERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/PanelManagement/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxNYW5hZ2VtZW50XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/PanelManagement/RecommendationPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxNYW5hZ2VtZW50XFJlY29tbWVuZGF0aW9uUGFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/PanelManagement/Voting.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxNYW5hZ2VtZW50XFZvdGluZy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/Shared/Error.cshtml]
@@ -154,6 +182,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/Shared/_LoginPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Mb2dpblBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/Shared/_Navbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9OYXZiYXIuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/ftlbv/RiderProjects/developmentTest/BurgerPanelUI-MVC/Views/Shared/_ValidationScriptsPartial.cshtml]

@@ -20,7 +20,7 @@ public interface IPanelRepository : IRepository<PanelClass>
     void CreateEnquete(Enquete enquete);
     void UpdateEnquete(Enquete enquete);
     PanelClass ReadPanelFromEnquete(Guid enqueteEnqueteId);
-
+    IEnumerable<Document> ReadAllDocumentsFromPanel(Guid panelId);
     IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId);
     Document ReadProjectPaginaDocumentFromPanelId(Guid panelId);
     IEnumerable<Recommendation> ReadRecommendationsFromPanel(Guid PanelId);

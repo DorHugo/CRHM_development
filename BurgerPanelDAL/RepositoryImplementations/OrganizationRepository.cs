@@ -40,7 +40,7 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
             .Where(doc => doc.Panel.TenantId.Equals(tenantId)).ToListAsync();
     }
 
-    public IEnumerable<Document> ReadAllDocumentsFromPanel()
+    
     public async Task<Document> CreateDocumentToPanel(Document document)
     {
         var result = await _context.Documents.AddAsync(document);

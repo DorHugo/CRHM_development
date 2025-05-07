@@ -1,5 +1,6 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
@@ -13,15 +14,17 @@ public class AccountsController : Controller
     private readonly ICodeManager _codeManager;
     private readonly IQuestionManager _questionManager;
     private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IOptionManager _optionManager;
     private readonly UserManager _userManager;
 
     public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager,
-        IQuestionManager questionManager, ICodeManager codeManager)
+        IQuestionManager questionManager, ICodeManager codeManager, IOptionManager optionManager)
     {
         _recruitmentManager = recruitmentManager;
         _userManager = userManager;
         _questionManager = questionManager;
         _codeManager = codeManager;
+        _optionManager = optionManager;
     }
 
     [HttpPost("LoginWithCode/{code}")]
@@ -135,7 +138,7 @@ public class AccountsController : Controller
         {
             Option = _optionManager.GetByIdAsync(answer.OptionId).GetAwaiter().GetResult(),
             Question = _questionManager.GetByIdAsync(answer.QuestionId).GetAwaiter().GetResult(),
-            User = _userManager.GetUserById(user.Id),
+            User = _userManager.GetUserAsync(User).GetAwaiter().GetResult(),
             QuestionGroup = _questionManager.GetExtraQuestionFromRecruitmentId(dto.RecruitmentId)
         }));
        
