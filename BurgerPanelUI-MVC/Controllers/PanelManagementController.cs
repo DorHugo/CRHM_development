@@ -2,6 +2,7 @@ using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.User;
+using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -63,7 +64,22 @@ public class PanelManagementController : Controller
         return View(aanbevelingen);
     }
 
-
+    [Route("Settings/{recId}")]  
+    public ViewResult Settings(Guid recId)
+    {
+        var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
+        if (recommendation != null)
+        {
+            var model = new RecommendationSettingsViewModel
+            {
+                RecommendationId = recommendation.RecommendationId,
+                Visibility = recommendation.Visibility,
+                DueDate = recommendation.DueDate,
+            };
+            return View(model);
+        }
+        throw new Exception("Recommendation not found");
+    }
 
     
     [Route("Details/{recId}")]  

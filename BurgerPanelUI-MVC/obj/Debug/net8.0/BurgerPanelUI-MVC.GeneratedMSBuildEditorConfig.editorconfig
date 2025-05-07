@@ -150,6 +150,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxNYW5hZ2VtZW50XFJlY29tbWVuZGF0aW9uUGFnZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/localDataKdg/development IP/BurgerPanelUI-MVC/Views/PanelManagement/Settings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxNYW5hZ2VtZW50XFNldHRpbmdzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/localDataKdg/development IP/BurgerPanelUI-MVC/Views/PanelManagement/Voting.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxNYW5hZ2VtZW50XFZvdGluZy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 

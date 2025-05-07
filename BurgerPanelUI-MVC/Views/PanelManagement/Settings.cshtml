@@ -1,0 +1,45 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model BurgerPanelUI_MVC.Models.RecommendationSettingsViewModel
+
+@{
+ViewData["Title"] = "Aanbeveling Instellingen";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4"><i class="bi bi-gear-fill me-2"></i>Instellingen aanpassen</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Sluiten"></button>
+    </div>
+    }
+
+    <form id="settingsForm">
+        <input type="hidden" name="RecommendationId" value="@Model.RecommendationId" />
+
+        <div class="mb-3">
+            <label for="visibility" class="form-label">Zichtbaarheid</label>
+            <select class="form-select" id="visibility" name="Visibility" required>
+                <option value="Public">Openbaar</option>
+                <option value="PanelMember">Panellid</option>
+                <option value="Organization">Organisatie</option>
+                <option value="Admin">Admin</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="dueDate" class="form-label">Deadline</label>
+            <input type="date" class="form-control" id="dueDate" name="DueDate" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btnUpdateSettings">
+            <i class="bi bi-save"></i> Instellingen opslaan
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/dist/Recommendation.entry.js" type="module"></script>
+}

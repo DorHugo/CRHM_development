@@ -1,8 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
     const recommendationForm = document.getElementById("addRecommendationForm") as HTMLFormElement;
     const voteForm = document.getElementById("voteForm") as HTMLFormElement;
+    const settingsForm = document.getElementById("settingsForm") as HTMLFormElement;
     
-
     recommendationForm?.addEventListener("submit", async function (e: SubmitEvent) {
         e.preventDefault();
 
@@ -164,4 +164,57 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
     });
+
+    document.querySelectorAll<HTMLButtonElement>("#btnSettings").forEach(button => {
+        button.addEventListener("click", () => {
+            const recId = button.getAttribute("data-id");
+            if (!recId) {
+                alert("Recommendation ID ontbreekt!");
+                return;
+            }
+            window.location.href = `/PanelManagement/Settings/${recId}`;
+        });
+    });
+
+    settingsForm?.addEventListener("submit", async function (e: SubmitEvent) {
+        e.preventDefault();
+
+        const formData = new FormData(settingsForm);
+        const recommendationId = formData.get("RecommendationId")?.toString();
+        const visibility = formData.get("Visibility")?.toString();
+        const dueDate = formData.get("DueDate")?.toString();
+
+        if (!recommendationId || !visibility || !dueDate) {
+            alert("Alle velden zijn verplicht.");
+            return;
+        }
+
+        const dto = {
+            RecommendationId: recommendationId,
+            Visibility: visibility,
+            DueDate: dueDate
+        };
+
+        try {
+            const response = await fetch("api/PanelManagement/UpdateSettings", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(dto)
+            });
+
+            if (response.ok) {
+                alert("Instellingen succesvol opgeslagen.");
+                window.location.href = `/PanelManagement/RecommendationPage`;
+            } else {
+                const errorText = await response.text();
+                alert("Opslaan mislukt: " + errorText);
+            }
+        } catch (error) {
+            console.error("Netwerkfout of server niet bereikbaar:", error);
+            alert("Netwerkfout of server niet bereikbaar.");
+        }
+    });
+
 });

@@ -50,7 +50,13 @@ ViewData["Title"] = "Aanbevelingenbeheer";
                         </button>
 
                         <button class="btn btn-sm btn-outline-success d-flex align-items-center gap-1 px-2"
-                                data-id="@item.RecommendationId" id="btnVote"><i class="bi bi-hand-index"></i> Stem
+                                data-id="@item.RecommendationId" id="btnVote">
+                            <i class="bi bi-hand-index"></i> Stem
+                        </button>
+
+                        <button class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 px-2"
+                                data-id="@item.RecommendationId" id="btnSettings">
+                            <i class="bi bi-gear"></i> Instellingen
                         </button>
                     </div>
                 </td>

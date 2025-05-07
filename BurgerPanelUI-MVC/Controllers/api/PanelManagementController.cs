@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
+using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Xunit.Sdk;
@@ -99,5 +100,22 @@ public class PanelManagementController : Controller
         var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recGuid);
         _panelManager.AddVoteToRecommendation(vote,recommendation ?? throw new InvalidOperationException());
         return CreatedAtAction(nameof(AddVote), new { id = vote.VoteId }, vote);
+    }
+    
+    [HttpPost]
+    public IActionResult UpdateSettings(RecommendationSettingsViewModel model)
+    {
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == model.RecommendationId);
+
+        if (recommendation == null) return NotFound();
+
+        recommendation.Visibility = model.Visibility;
+        recommendation.DueDate = model.DueDate;
+
+        _panelManager.UpdateRecommendation(recommendation);
+
+        TempData["SuccessMessage"] = "Instellingen succesvol opgeslagen.";
+        return RedirectToAction("RecommendationPage", new { id = model.RecommendationId });
     }
 }
