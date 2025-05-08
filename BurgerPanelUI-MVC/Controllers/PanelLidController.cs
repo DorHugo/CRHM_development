@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BurgerPanelUI_MVC.Controllers;
 
 [Authorize]
-[Route("[controller]/")]
+[Route("{tenant}/[controller]/")]
 public class PanelLidController : Controller
 {
     private readonly ILogger<PanelLidController> _logger;
@@ -17,12 +17,13 @@ public class PanelLidController : Controller
     private readonly IPanelManager _panelManager;
     private readonly DocumentProcessor _documentProcessor;
 
-    public PanelLidController(UserManager userManager, IOrganizationManager organizationManager, IPanelManager panelManager, DocumentProcessor documentProcessor)
+    public PanelLidController(UserManager userManager, IOrganizationManager organizationManager, IPanelManager panelManager, DocumentProcessor documentProcessor, ILogger<PanelLidController> logger)
     {
         _userManager = userManager;
         _organizationManager = organizationManager;
         _panelManager = panelManager;
         _documentProcessor = documentProcessor;
+        _logger = logger;
     }
 
     [Route("Enquete")]

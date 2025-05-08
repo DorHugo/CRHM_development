@@ -19,8 +19,8 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
 
     public Recruitment ReadRecruitmentWithPanel(Guid id = default)
     {
-        return _context.Recruitments.Include(r => r.Panel).SingleOrDefault(r => r.RecruitmentId == id) ??
-               _context.Recruitments.Include(r => r.Panel).First();
+        return _context.Recruitments.Include(r => r.Panel).Include(r => r.DefaultQuestions).SingleOrDefault(r => r.RecruitmentId == id) ??
+               _context.Recruitments.Include(r => r.Panel).Include(r => r.DefaultQuestions).First();
     }
 
     public Recruitment? ReadExtraQuestionFromRecruitmentId(Guid result)

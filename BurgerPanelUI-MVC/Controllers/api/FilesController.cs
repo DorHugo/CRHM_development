@@ -51,11 +51,6 @@ public class FilesController : Controller
         return Ok(new { response });
     }
 
-    public IActionResult Upload()
-    {
-        return View("Upload");
-    }
-
     [HttpGet("GetFile")]
     [Authorize(Roles = "Organisatie,Admin")]
     public Task<IActionResult> GetFile(Guid id)

@@ -254,19 +254,6 @@ public class OrganizationsController : Controller
                 if (succeeded == false) return BadRequest();
             }
 
-        foreach (var defaultQuestion in recruitment.DefaultQuestions)
-        {
-            if (defaultQuestion.isLotingGroup)
-            {
-                var amount = recruitment.SizeOfRecruitment * (defaultQuestion.Percentage / 100.0);
-                var codes = await _recruitmentManager.GenerateCodes((int)amount, defaultQuestion);
-                if (!codes)
-                {
-                    return BadRequest();
-                }
-            }
-        }
-
         await _recruitmentManager.ChangeAsync(recruitment);
         return Ok();
     }
@@ -354,9 +341,10 @@ public class OrganizationsController : Controller
             if (amountParticipating < amountForThatgroup)
                 questionGroupIds.Add(questionGroup.QuestionGroupId.ToString());
         }
-
-        if (!questionGroupIds.IsNullOrEmpty())
-            return BadRequest(questionGroupIds);
+        
+        //TODO wanneer finale oplevering dit uitcommenten
+        /*if (!questionGroupIds.IsNullOrEmpty())
+            return BadRequest(questionGroupIds);*/
 
         foreach (var codes in questiongroups)
         {

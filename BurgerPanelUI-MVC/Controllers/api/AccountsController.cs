@@ -44,20 +44,22 @@ public class AccountsController : Controller
                     Message = "Ongeldige toegangscode"
                 });
 
+            var tenant = HttpContext.GetRouteValue("tenant")?.ToString();
+
             return Json(new
             {
-                RedirectUrl = Url.Action("SignUpPanelLid", new { code })
+                RedirectUrl = Url.Action("SignUpPanelLid", "Accounts", new { tenant, code })
             });
         }
         catch (Exception ex)
         {
-            //IGNORE
+            // ignored
         }
 
-        var redirectUrl = Url.Action("SignUpPanelLid", "Accounts", new { code = code }, Request.Scheme);
-        return Ok(new { redirectUrl = redirectUrl });
+        var tenantValue = HttpContext.GetRouteValue("tenant")?.ToString();
+        var redirectUrl = Url.Action("SignUpPanelLid", "Accounts", new { tenant = tenantValue, code }, Request.Scheme);
+        return Ok(new { redirectUrl });
     }
-
     [HttpGet("SignUpPanelLid")]
     public async Task<ViewResult> SignUpPanelLid(string code)
     {
@@ -74,12 +76,6 @@ public class AccountsController : Controller
             PanelTopic = g.Panel.Topic,
         };
         return View(login);
-    }
-
-    [HttpGet("/LoginWithCode/")]
-    public ViewResult LoginWithCode()
-    {
-        return View();
     }
 
     [HttpGet("GetExtraQuestions/{recruitmentId}")]

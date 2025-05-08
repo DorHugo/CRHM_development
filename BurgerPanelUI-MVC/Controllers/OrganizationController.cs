@@ -262,7 +262,7 @@ public class OrganizationController : Controller
     {
         var totalAdviezen = await _organizationManager.GetAmountOfDocuments();
         var actievePanels = await _panelManager.GetAmountOfPanels();
-        var laatsteFacilitation = await _facilitationManager.GetAllAsync().LastAsync();
+        var laatsteFacilitation = (await _facilitationManager.GetFacilitationsWithPanels()).Last();
 
         var model = new DashboardViewModel
         {
@@ -307,6 +307,7 @@ public class OrganizationController : Controller
     }
 
     [Route("PublishEnquete/{EnqueteId}")]
+    [HttpPost]
     public RedirectToActionResult PublishEnquete(Guid EnqueteId)
     {
         var enquete = _panelManager.GetEnqueteById(EnqueteId);
