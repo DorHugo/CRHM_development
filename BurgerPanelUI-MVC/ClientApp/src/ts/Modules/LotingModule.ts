@@ -28,11 +28,12 @@ export async function setupLotingPage():Promise<void> {
     await loadInLotingGroupDetails(lotingGroups[0])
     
     //Select vullen met de loting Groups
+    let LotingGroups = document.getElementById("LotingGroups") as HTMLSelectElement;
     lotingGroups.forEach(lotingGroup => {
         fillSelectWithOptions({
             text: lotingGroup.name,
             value: lotingGroup.lotingId,
-        })
+        },LotingGroups)
     })
     
 }
@@ -98,7 +99,6 @@ export async function startFinalLoting(){
     
 }
 
-export async function fillSelectWithOptions(option:SelectOption):Promise<void> {
-    let LotingGroups = document.getElementById("LotingGroups") as HTMLSelectElement;
-    LotingGroups.insertAdjacentHTML("beforeend", `<option value="${option.value}">${option.text}</option>`)
+export async function fillSelectWithOptions(option:SelectOption,selectElement:HTMLSelectElement):Promise<void> {
+    selectElement.insertAdjacentHTML("beforeend", `<option value="${option.value}">${option.text}</option>`)
 }

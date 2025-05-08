@@ -147,12 +147,12 @@ public class OrganizationsController : Controller
             QuestionGroupName = b.QuestionGroup.Name,
             DefaultQuestions = new[]
             {
-                new QuestionInfo()
+                new QuestionDto()
                 {
                     QuestionText = b.Question.QuestionText,
                     OptionIds = new[]
                     {
-                        new OptionsInfo()
+                        new OptionsDto()
                         {
                             Text = b.Question.Options.First().OptionText,
                         }
@@ -201,12 +201,15 @@ public class OrganizationsController : Controller
 
     #region Codes
 
-    [HttpPost("GetNextTenCodes/{questionGroupId}")]
-    public async Task<ActionResult> GetNextTenCodes(Guid questionGroupId, [FromBody] int currentPosition)
+    [HttpGet("GetNextOrPreviousTenCodes/{questionGroupId}/{currentPosition}")]
+    public async Task<ActionResult> GetNextTenCodes(Guid questionGroupId,int currentPosition)
     {
         var codes = _questionManager.GetNextTenCodesFromQuestionGroupId(questionGroupId, currentPosition);
-
-        return Ok(codes.Select(c => c.Value));
+        return Ok(codes.Select(c => new CodesDto()
+        {
+            Code = c.Value,
+            Used = c.SignedUp
+        }));
     }
     
     [HttpGet("DownloadCSVCodes/{questionGroupId}")]
@@ -396,7 +399,7 @@ public class OrganizationsController : Controller
     }
 
     [HttpPost("AddQuestion/{questionGroupId}")]
-    public async Task<IActionResult> AddQuestion(Guid questionGroupId, [FromBody] QuestionInfo dto)
+    public async Task<IActionResult> AddQuestion(Guid questionGroupId, [FromBody] QuestionDto dto)
     {
         var newQuestion = new Question()
         {
@@ -411,7 +414,7 @@ public class OrganizationsController : Controller
 
     #region Enquete
     [HttpPost("AddEnqueteQuestion/{EnqueteId}")]
-    public async Task<ActionResult<Guid>> AddEnqueteQuestion(Guid EnqueteId,[FromBody] QuestionInfo dto)
+    public async Task<ActionResult<Guid>> AddEnqueteQuestion(Guid EnqueteId,[FromBody] QuestionDto dto)
     {
         if (!ModelState.IsValid)
             return BadRequest();

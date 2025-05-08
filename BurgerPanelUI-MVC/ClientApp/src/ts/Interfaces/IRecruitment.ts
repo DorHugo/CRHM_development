@@ -31,3 +31,8 @@ export interface SelectOption {
     value: string;
     text: string;
 }
+
+export interface CodesDto {
+    code: string;
+    used: boolean;
+}

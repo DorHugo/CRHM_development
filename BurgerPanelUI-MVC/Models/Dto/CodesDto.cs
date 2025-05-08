@@ -1,7 +1,7 @@
 ﻿namespace BurgerPanelUI_MVC.Models;
 
-public class CodesViewModel
+public class CodesDto
 {
     public string Code { get; set; }
-    public byte[] QrCode { get; set; }
+    public bool Used { get; set; }
 }

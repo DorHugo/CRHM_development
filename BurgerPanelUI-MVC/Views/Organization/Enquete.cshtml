@@ -26,7 +26,7 @@
         </button>
     </div>
     <div class="container-fluid" style="max-width: 80%;">
-    <div class="row" id="ExtraQuestionsList" >
+    <div class="row" id="questionList" >
 
         @if (!Model.Questions.IsNullOrEmpty())
         {
@@ -136,7 +136,7 @@ else
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button>
-                <button type="button" class="btn btn-success" id="addExtraQuestion" data-bs-dismiss="modal">
+                <button type="button" class="btn btn-success" id="addQuestion" data-bs-dismiss="modal">
                     <i class="bi bi-check"></i> Opslaan
                 </button>
             </div>
