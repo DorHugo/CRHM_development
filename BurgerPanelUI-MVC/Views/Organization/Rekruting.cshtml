@@ -69,7 +69,7 @@
                         }
                     </div>
                     <div class="text-end mt-3">
-                        <input type="submit" name="submit" value="Groep toevoegen" class="btn btn-info">
+                        <input type="button" id="addQuestionGroup" name="submit" value="Groep toevoegen" class="btn btn-info">
                     </div>
                     <section id="QuestionGroups" class="mb-4">
                             @if (Model.DefaultQuestionGroups != null)
@@ -98,33 +98,7 @@
             <h2 class="h5 mb-0">Extra vragen bij het aanloggen</h2>
         </div>
         <div class="card-body">
-            <div id="newQuestionTemplate">
-                <h5 class="mb-3 text-primary">Nieuwe vraag</h5>
-                
-                <div class="mb-3">
-                    <label for="questionInput" class="form-label small fw-bold">Vraag:</label>
-                    <input type="text" id="questionInput" class="form-control" placeholder="Typ vraag...">
-                </div>
-                
-                <div class="mb-3">
-                    <label class="form-label small fw-bold">Opties:</label>
-                    <div id="optionsContainer" class="mb-2">
-                            
-                    </div>
-                    <div class="input-group">
-                        <input type="text" id="optionInput" class="form-control" placeholder="Nieuwe optie">
-                        <button id="addOptionBtn" class="btn btn-primary" type="button">
-                            <i class="bi bi-plus"></i> Toevoegen
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="d-flex justify-content-end gap-2">
-                    <button class="btn btn-success" id="addExtraQuestion" type="button">
-                        <i class="bi bi-check"></i> Opslaan
-                    </button>
-                </div>
-                <div id="ExtraQuestionsList">
+                <div id="questionList">
                     @if (Model.ExtraQuestions != null)
                     {
                         foreach (var Question in Model.ExtraQuestions)
@@ -158,7 +132,9 @@
     <div class="text-end">
         <button id="SubmitRecruitment" class="btn btn-primary btn-lg">Submit Recruitment</button>
     </div>
-</div>
+<button type="button" class="btn btn-primary mb-4" data-bs-toggle="modal" data-bs-target="#extraQuestionModal">
+    <i class="bi bi-plus-circle"></i> Voeg nieuwe vraag toe
+</button>
 
 <div class="modal fade" id="loadingModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
     <div class="modal-dialog modal-dialog-centered">
@@ -197,3 +173,42 @@
     <script src="~/dist/RekruteringIndex.entry.js" type="module"></script>
     <script src="~/dist/RekruteringQuestionGroup.entry.js" type="module"></script>
 }
+<div class="modal fade" id="extraQuestionModal" tabindex="-1" aria-labelledby="extraQuestionModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title" id="extraQuestionModalLabel">Extra vragen bij het aanloggen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="newQuestionTemplate">
+                    <h5 class="mb-3 text-primary">Nieuwe vraag</h5>
+
+                    <div class="mb-3">
+                        <label for="questionInput" class="form-label small fw-bold">Vraag:</label>
+                        <input type="text" id="questionInput" class="form-control" placeholder="Typ vraag...">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Opties:</label>
+                        <div id="optionsContainer" class="mb-2">
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="optionInput" class="form-control" placeholder="Nieuwe optie">
+                            <button id="addOptionBtn" class="btn btn-primary" type="button">
+                                <i class="bi bi-plus"></i> Toevoegen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button>
+                <button type="button" class="btn btn-success" id="addQuestion" data-bs-dismiss="modal">
+                    <i class="bi bi-check"></i> Opslaan
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -17,7 +17,7 @@ export default defineConfig({
                 site: resolve(__dirname, 'src/ts/site.ts'),
                 validation: resolve(__dirname, 'src/ts/validation.ts'),
                 RekruteringIndex: resolve(__dirname, 'src/ts/Organization/Index.ts'),
-                RekruteringQuestionGroup:resolve(__dirname, 'src/ts/Organization/QuestionGroup.ts'),
+                RekruteringQuestionGroup:resolve(__dirname, 'src/ts/Entrypoints/Recruitment/Recruitment'),
                 LoginWithCode:resolve(__dirname, 'src/ts/SignUp/LoginWithCode.ts'),
                 SignUpPanelLid:resolve(__dirname, 'src/ts/SignUp/SignUpPanelLid.ts'),
                 Loting:resolve(__dirname, 'src/ts/Entrypoints/Recruitment/Loting.ts'),

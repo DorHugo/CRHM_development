@@ -27,7 +27,8 @@ addOptionBtn.addEventListener("click", async (e) => {
 addQuestion.addEventListener("click", async (e) => {
     e.preventDefault();
     
-    await submitQuestion(questionInput.value,`/api/Organizations/AddEnqueteQuestion/${EnqueteId.value}`,questionList)
+    await submitQuestion(questionInput.value,`/api/Organizations/AddEnqueteQuestion/${EnqueteId.value}`,
+        questionList,optionsContainer,`/api/Organizations/DeleteEnqueteQuestion`)
     optionInput.value = "";
     questionInput.value = "";
 })

@@ -7,11 +7,19 @@
         },
         body: JSON.stringify(body),
     });
+    if(!post.ok){
+        console.log("error status :"+post.statusText);
+        console.log("Check if url wrong"+post.url);
+    }
 }
 export async function PostRequest(url:string){
     let post = await fetch(`${url}`, {
         method: "POST",
     });
+    if(!post.ok){
+        console.log("error status :"+post.statusText);
+        console.log("Check if url wrong"+post.url);
+    }
 }
 
 export async function PostRequestWithBodyAndReturnBody(url:string,body:any){
@@ -20,11 +28,9 @@ export async function PostRequestWithBodyAndReturnBody(url:string,body:any){
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
     });
-    
     if(!post.ok){
-       console.log(post.statusText);
-        console.log(""+post.status);
-
+       console.log("error status :"+post.statusText);
+       console.log("Check if url wrong"+post.url);
     }
     return await post.json();
 }
@@ -42,9 +48,11 @@ export async function PostRequestIfErrorReturn(url:string):Promise<any>{
 
 export async function GetRequest(url:string){
     let response = await fetch(`${url}`);
-    if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+    if(!response.ok){
+        console.log("error status :"+response.status);
+        console.log("Check if url wrong"+response.url);
     }
+    
     return await response.json();
 }
 
@@ -55,4 +63,8 @@ export async function DeleteRequest(url:string){
             "Content-Type": "application/json",
         },
     });
+    if(!response.ok){
+        console.log("error status :"+response.status);
+        console.log("Check if url wrong"+response.url);
+    }
 }

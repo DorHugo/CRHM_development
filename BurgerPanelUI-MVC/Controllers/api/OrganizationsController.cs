@@ -78,19 +78,18 @@ public class OrganizationsController : Controller
         return Ok(newQuestionGroup.QuestionGroupId);
     }
 
-    [HttpPost("AddExtraQuestion")]
-    public async Task<ActionResult<Guid>> AddExtraQuestions([FromBody] RecruitmentViewModel dto)
+    [HttpPost("AddExtraQuestion/{RecruitmentId}")]
+    public async Task<ActionResult<Guid>> AddExtraQuestions(Guid RecruitmentId,[FromBody] QuestionDto dto)
     {
         if (!ModelState.IsValid)
             return BadRequest();
 
-        var ExtraQuestions = _questionManager.GetExtraQuestionFromRecruitmentId(dto.RecruitmentId);
-
-
+        var ExtraQuestions = _questionManager.GetExtraQuestionFromRecruitmentId(RecruitmentId);
+        
         var newQuestion = new Question();
-        newQuestion.QuestionText = dto.ExtraQuestions.First().QuestionText;
+        newQuestion.QuestionText = dto.QuestionText;
 
-        foreach (var options in dto.ExtraQuestions.First().OptionIds)
+        foreach (var options in dto.OptionIds)
         {
             var newOption = new Option()
             {
@@ -108,7 +107,7 @@ public class OrganizationsController : Controller
         return Ok(question.QuestionId);
     }
 
-    [HttpPost("DeleteExtraQuestion/{questionId}")]
+    [HttpDelete("DeleteExtraQuestion/{questionId}")]
     public async Task<ActionResult> DeleteExtraQuestion(string questionId)
     {
         if (!Guid.TryParse(questionId, out Guid questionGuid))

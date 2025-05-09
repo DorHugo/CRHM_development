@@ -13,7 +13,7 @@ export async function addOptionToList(text: string,optionsContainer: HTMLDivElem
     
     //option toevoegen aan de list
     optionsList.push({text: text});
-    console.log(optionsList);
+
     //option element aanmaken
     let optionElement = document.createElement('div');
     optionElement.className = 'd-flex align-items-center mb-2';
@@ -41,7 +41,7 @@ export async function deleteOptionToList(optionElement: HTMLDivElement): Promise
     });
 }
 
-export async function submitQuestion(questionText:string,url:string,element:HTMLElement):Promise<boolean>{
+export async function submitQuestion(questionText:string,url:string,element:HTMLElement,optionsContainer: HTMLDivElement,deleteUrl:string):Promise<boolean>{
     //zien dat er meer dan 1 optie is
     if (optionsList.length <= 1)
         return false;
@@ -54,12 +54,14 @@ export async function submitQuestion(questionText:string,url:string,element:HTML
     
     let questionId:string = await PostRequestWithBodyAndReturnBody(`${url}`,newQuestion)
     const questionElement = document.createElement('div');
-
+    questionElement.id=`${questionId}`;
+    
     await showQuestion(questionText,questionId,element,questionElement);
     await showOptions(questionId);
-    await deleteQuestion(questionElement);
+    await deleteQuestion(questionElement,deleteUrl);
     
     optionsList = [];
+    optionsContainer.innerHTML = ""
     
     return true;
 }
@@ -97,9 +99,9 @@ export async function showOptions(questionId:string):Promise<void>{
     });
 }
 
-export async function deleteQuestion(questionElement:HTMLElement):Promise<void>{
+export async function deleteQuestion(questionElement:HTMLElement,deleteUrl:string):Promise<void>{
     questionElement.querySelector('.delete-question')?.addEventListener('click', async function () {
-        await DeleteRequest(`/api/Organizations/DeleteEnqueteQuestion/${questionElement.id}`)
+        await DeleteRequest(`${deleteUrl}/${questionElement.id}`)
         questionElement.remove();
     });
 }
