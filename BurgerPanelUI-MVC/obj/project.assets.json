@@ -16215,11 +16215,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
+      "projectUniqueName": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
       "projectName": "BurgerPanelUI-MVC",
-      "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
+      "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
       "packagesPath": "C:\\Users\\ftlbv\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\obj\\",
+      "outputPath": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelUI-MVC\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -16241,14 +16241,14 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelBL\\BurgerPanelBL.csproj": {
-              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelBL\\BurgerPanelBL.csproj"
+            "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelBL\\BurgerPanelBL.csproj": {
+              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelBL\\BurgerPanelBL.csproj"
             },
-            "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
-              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
+            "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
+              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
             },
-            "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
-              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
+            "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
+              "projectPath": "C:\\Users\\ftlbv\\RiderProjects\\developmentTest\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
             }
           }
         }
@@ -16263,7 +16263,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "9.0.100"
+      "SdkAnalysisLevel": "9.0.200"
     },
     "frameworks": {
       "net8.0": {
@@ -16365,7 +16365,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.102/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.203/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

@@ -68,6 +68,7 @@
         <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
         <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
         <_ContentIncludedByDefault Remove="Views\SignUpPanelLid\SignUpPanelLid.cshtml" />
+        <_ContentIncludedByDefault Remove="wwwroot\lib\jquery.min.js" />
     </ItemGroup>
 
     <ItemGroup>

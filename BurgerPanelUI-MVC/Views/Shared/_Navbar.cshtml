@@ -1,0 +1,33 @@
+﻿<div id="sidebar" class="sidebar">
+    <ul class="nav flex-column">
+        <li class="nav-item"><strong>Fase 1 - planningsgroep samenstellen</strong></li>
+        <li class="nav-item"><a class="nav-link" href="#">Stuurgroep</a></li>
+    </ul>
+    <ul class="nav flex-column">
+        <li class="nav-item"><strong>Fase 2 - Rekrutering van Deelnemers</strong></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="RekrutingDashboard">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="RecruitmentOverZicht">Rekrutering</a></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="Codes">Codes en URL's</a></li>
+    </ul>
+    <ul class="nav flex-column">
+        <li class="nav-item"><strong>Fase 3 - Informatie Project</strong></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="ProjectPagina">Project pagina</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Posts</a></li>
+        <li class="nav-item"><a class="nav-link" asp-controller="Organization" asp-action="Verslagen">Verslagen</a></li>
+    </ul>
+    <ul class="nav flex-column">
+        <li class="nav-item"><strong>Fase 4 - Faciliteren van bijeenkomst</strong></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="PanelManagement" asp-action="Index">Tijdlijn</a></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="PanelManagement" asp-action="RecommendationPage">Voting</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Resultaten</a></li>
+    </ul>
+    <ul class="nav flex-column">
+        <li class="nav-item"><strong>Fase 5 - Reflecteren en Evalueren</strong></li>
+        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="Enquete">Enquete</a></li>
+    </ul>
+</div>
+
+<button id="toggleSidebarBtn" class="btn btn-outline-secondary toggle-sidebar-btn">☰</button>
+
+<script src="~/dist/Navbar.entry.js" type="module"></script>
+

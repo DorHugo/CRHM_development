@@ -3,6 +3,7 @@ using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Xunit.Sdk;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -12,11 +13,10 @@ public class PanelManagementController : Controller
 {
     private readonly IFacilitationManager _facilitationManager;
     private readonly IOrganizationManager _organizationManager;
-    private readonly IPanelManager _panelManager;
     private readonly UserManager _userManager;
-
-    public PanelManagementController(IFacilitationManager facilitationManager, IOrganizationManager organizationManager,
-        IPanelManager panelManager, UserManager userManager)
+    private readonly IPanelManager _panelManager;
+    
+    public PanelManagementController(IFacilitationManager facilitationManager, IOrganizationManager organizationManager, IPanelManager panelManager, UserManager userManager)
     {
         _facilitationManager = facilitationManager;
         _organizationManager = organizationManager;
@@ -33,7 +33,7 @@ public class PanelManagementController : Controller
         if (organization.FirstOrDefault() == null) return View(new List<Facilitation>());
 
         ViewBag.OrganizationId = organization.First().OrganizationId;
-        ViewBag.Panels = _panelManager.GetPanelsFromOrganizationId(organization.First().OrganizationId);
+        ViewBag.Panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.First().OrganizationId);
         var facilitations = new List<Facilitation>();
 
         await foreach (var facilitation in _facilitationManager.GetAllAsync())
@@ -44,5 +44,27 @@ public class PanelManagementController : Controller
         }
 
         return View(facilitations);
+    }
+    
+    [Route("RecommendationPage")]  
+    public  async Task<ViewResult> RecommendationPage()
+    {
+        ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
+        var aanbevelingen = _panelManager.GetRecommendations().ToList();
+        return View(aanbevelingen);
+    }
+    
+    [Route("Details/{recId}")]  
+    public ViewResult Details(Guid recId)
+    {
+        var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
+        return View(recommendation);
+    }
+    
+    [Route("Voting/{recId}")]  
+    public ViewResult Voting(Guid recId)
+    {
+        var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
+        return View(recommendation);
     }
 }

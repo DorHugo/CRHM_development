@@ -46,14 +46,9 @@ public class FilesController : Controller
         //TODO implement method too handle large files
         using var memoryStream = new MemoryStream();
         await file.CopyToAsync(memoryStream);
-        var response = await _documentProcessor.ProcessDocument(memoryStream.ToArray(), fileType);
+        var response = await _documentProcessor.ProcessDocument(memoryStream.ToArray(), fileType,true);
         //var url = _cloudStorageService.UploadFileToBucket(memoryStream);
         return Ok(new { response });
-    }
-
-    public IActionResult Upload()
-    {
-        return View("Upload");
     }
 
     [HttpGet("GetFile")]

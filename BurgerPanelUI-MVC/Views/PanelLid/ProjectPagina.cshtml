@@ -1,0 +1,202 @@
+﻿@model BurgerPanelUI_MVC.Models.ProjectPaginaViewModel
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center order-1" id="EditTitleArea">
+                    <h2 class="mb-0 me-3" id="TitleTekst"><strong>@Model.Title</strong></h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-4">
+    <div class="col">
+    <div class="card">
+    <div class="card-body">
+    <p class="card-text" id="BodyTekst">@Html.Raw(Model.Description)</p>
+    <textarea id="SaveBodyTekst" style="width: 100%; min-height: 200px; resize: none;" hidden></textarea>
+    </div>
+        </div>
+        </div>
+        </div>
+    </div>
+
+<div class="container-fluid py-5">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="horizontal-timeline">
+                <ul class="list-inline items">
+                    <li class="list-inline-item items-list">
+                        <div class="px-4">
+                            <div class="event-date badge bg-info p-2 fs-6">Vorige Fasen</div>
+                            <h5 class="pt-2">Stuurgroepen</h5>
+                            <p class="text-muted">It will be as simple as occidental in fact it will be Occidental Cambridge friend</p>
+                            <div>
+                                <a href="#" data-mdb-ripple-init class="btn btn-primary btn-sm">Read more</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-inline-item items-list">
+                        <div class="px-4">
+                            <div class="event-date badge bg-success p-2 fs-6">Huidige Fasen</div>
+                            <h5 class="pt-2">Recruitment</h5>
+                            <p class="text-muted">Everyone realizes why a new common language one could refuse translators.</p>
+                            <div>
+                                <a href="#" data-mdb-ripple-init class="btn btn-primary btn-sm">Read more</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-inline-item items-list">
+                        <div class="px-4">
+                            <div class="event-date badge bg-danger p-2 fs-6">Volgende Fasen</div>
+                            <h5 class="pt-2">Bijeenkomstens</h5>
+                            <p class="text-muted">If several languages coalesce the grammar of the resulting simple and regular</p>
+                            <div>
+                                <a href="#" data-mdb-ripple-init class="btn btn-primary btn-sm">Read more</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Verslagen</h5>
+                    @if (Model.Documents is null)
+                    {
+                        <p class="text-muted">Geen Verslagen</p>
+                    }
+                    else
+                    {
+                        <div class="d-flex flex-column gap-3">
+                            @foreach (var doc in Model.Documents.Take(3))
+                            {
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title fw-bold mb-2">@doc.Title</h6>
+                                            <p class="card-text text-muted small text-truncate mb-0">@(doc.Content.Length > 100 ? doc.Content.Substring(0, 100)+"..." : doc.Content)</p>
+                                        </div>
+                                    </div>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="card-footer bg-transparent border-top-0 d-flex justify-content-center gap-2">
+                    @if (Model.Documents is null || Model.Documents.Count() > 3)
+                    {
+                        <button class="btn btn-sm btn-outline-secondary text-nowrap" data-bs-toggle="modal" data-bs-target="#documentsModal">
+                            Meer Verslagen
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Aanbevelingen</h5>
+                    @if (Model.Documents is not null)
+                    {
+                        <p class="text-muted">Geen Verslagen</p>
+                    }
+                    else
+                    {
+                        <div class="d-flex flex-column gap-3">
+                            @foreach (var doc in Model.Documents.Take(3))
+                            {
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6 class="card-title fw-bold mb-2">@doc.Title</h6>
+                                        <p class="card-text text-muted small text-truncate mb-0">@(doc.Content.Length > 100 ? doc.Content.Substring(0, 100)+"..." : doc.Content)</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <div class="card-footer bg-transparent border-top-0 d-flex justify-content-center gap-2">
+                        @if (Model.Documents is null || Model.Documents.Count() > 3)
+                        {
+                            <button class="btn btn-sm btn-outline-secondary text-nowrap" data-bs-toggle="modal" data-bs-target="#aanbevelingenModal">
+                                Meer Aanbevelingen
+                            </button>
+                        }
+                   </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<div class="modal fade" id="documentsModal" tabindex="-1" aria-labelledby="documentsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header text-center"> 
+                <h5 class="modal-title w-100" id="documentsModalLabel">Alle Documenten</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                @if (Model.Documents is not null)
+                {
+                    <div class="d-flex flex-column gap-3 mx-auto" style="max-width: 800px;"> 
+                        @foreach (var doc in Model.Documents)
+                        {
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h6 class="card-title fw-bold mb-2">@doc.Title</h6>
+                                    <p class="card-text text-muted small mb-0"> @(doc.Content.Length > 100 ? doc.Content.Substring(0, 100)+"..." : doc.Content)</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="aanbevelingenModal" tabindex="-1" aria-labelledby="aanbevelingenModalLabal" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header text-center"> 
+                <h5 class="modal-title w-100" id="aanbevelingenModalLabal">Alle Documenten</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                @if (Model.Documents is not null)
+                {
+                    <div class="d-flex flex-column gap-3 mx-auto" style="max-width: 800px;"> 
+                        @foreach (var doc in Model.Documents)
+                        {
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h6 class="card-title fw-bold mb-2">@doc.Title</h6>
+                                    <p class="card-text text-muted small mb-0"> @(doc.Content.Length > 100 ? doc.Content.Substring(0, 100)+"..." : doc.Content)</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
+    </div>
+</div>

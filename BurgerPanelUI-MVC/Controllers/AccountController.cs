@@ -4,8 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
-[Route("/SignUpWithPanelLid")]
-[Authorize]
+[Route("{tenant}/[controller]")]
 public class AccountController : Controller
 {
     private UserManager _userManager;
@@ -16,6 +15,10 @@ public class AccountController : Controller
 
     }
     
-
+    [HttpGet("LoginWithCode")]
+    public ViewResult LoginWithCode()
+    {
+        return View("../Accounts/LoginWithCode");
+    }
     
 }

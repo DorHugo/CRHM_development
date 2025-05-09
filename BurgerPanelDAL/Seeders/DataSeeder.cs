@@ -126,6 +126,7 @@ public class DataSeeder
         {
             Questions = defaultQuestions,
             Codes = new List<Code>(),
+            Name = "DefaultQuestions",
             isLotingGroup = false,
             isExtraQuestions = false,
             TenantId = tenantId
@@ -190,11 +191,45 @@ public class DataSeeder
 
         #endregion
 
-        #region Recruitments
-
+        #region Recruitments Test
         Recruitment recruitment1 = new Recruitment()
         {
             Panel = panel,
+            Gemeente = "Antwerpen",
+            SizeOfRecruitment = 10
+        };
+        #region QuestionGroup+usedQuestions
+
+        QuestionGroup questionGroup = new QuestionGroup()
+        {
+            Recruitment = recruitment1,
+            Name = "Test Groep 1",
+            isLotingGroup = true,
+            isExtraQuestions = false,
+            Percentage = 50
+        };
+        UsedQuestion used1 = new UsedQuestion()
+        {
+            Option = defaultQuestion1.Options.FirstOrDefault(),
+            Question = defaultQuestion1,
+            QuestionGroup = questionGroup
+
+        };
+        UsedQuestion used2 = new UsedQuestion()
+        {
+            Option = defaultQuestion2.Options.FirstOrDefault(),
+            Question = defaultQuestion2,
+            QuestionGroup = questionGroup
+
+        };
+        
+        QuestionGroup questionGroup2 = new QuestionGroup()
+        {
+            Recruitment = recruitment1,
+            Name = "Test Groep 2",
+            isLotingGroup = true,
+            isExtraQuestions = false,
+            Percentage = 50
         };
         var ExtraQuestions = new QuestionGroup()
         {
@@ -205,8 +240,33 @@ public class DataSeeder
             TenantId = tenantId
         };
         recruitment1.ExtraQuestions = ExtraQuestions;
+        UsedQuestion used3 = new UsedQuestion()
+        {
+            Option = defaultQuestion1.Options.FirstOrDefault(),
+            Question = defaultQuestion1,
+            QuestionGroup = questionGroup2
+
+        };
+        UsedQuestion used4 = new UsedQuestion()
+        {
+            Option = defaultQuestion4.Options.FirstOrDefault(),
+            Question = defaultQuestion4,
+            QuestionGroup = questionGroup2
+
+        };
+        #endregion
+
+        
+        recruitment1.DefaultQuestions.Add(questionGroup);
+        recruitment1.DefaultQuestions.Add(questionGroup2);
         recruitment1.Draws.Add(draw);
         _context.Recruitments.Add(recruitment1);
+        _context.QuestionGroups.Add(questionGroup);
+        _context.QuestionGroups.Add(questionGroup2);
+        _context.UsedQuestions.Add(used1);
+        _context.UsedQuestions.Add(used2);
+        _context.UsedQuestions.Add(used3);
+        _context.UsedQuestions.Add(used4);
         _context.SaveChanges();
 
         #endregion
@@ -243,6 +303,65 @@ public class DataSeeder
         _context.SaveChanges();
 
         #endregion
+
+        #region Enquete
+        
+        
+        var enquete = new Enquete()
+        {
+            Published = false,
+        };
+
+        var question1 = new Question
+        {
+            Enquete = enquete,
+            QuestionText = "Hoe vond u het verloop van de burgerpanel?",
+        };
+        var question2 = new Question
+        {
+            Enquete = enquete,
+            QuestionText = "Hoe was de ervaring met bijeenkomsten online?",
+        };
+        var question3 = new Question
+        {
+            Enquete = enquete,
+            QuestionText = "Hoe was de ervaring met bijeenkomsten in persoon?",
+        };
+
+        #region options
+        question1.Options.Add(new Option("Zeer tevreden",1));
+        question1.Options.Add(new Option("tevreden",2));
+        question1.Options.Add(new Option("Neutraal",3));
+        question1.Options.Add(new Option("Ontevreden",4));
+        question1.Options.Add(new Option("Zeer Ontevreden",5));
+        
+        question2.Options.Add(new Option("Zeer tevreden",1));
+        question2.Options.Add(new Option("tevreden",2));
+        question2.Options.Add(new Option("Neutraal",3));
+        question2.Options.Add(new Option("Ontevreden",4));
+        question2.Options.Add(new Option("Zeer Ontevreden",5));
+        
+        question3.Options.Add(new Option("Zeer tevreden",1));
+        question3.Options.Add(new Option("tevreden",2));
+        question3.Options.Add(new Option("Neutraal",3));
+        question3.Options.Add(new Option("Ontevreden",4));
+        question3.Options.Add(new Option("Zeer Ontevreden",5));
+        #endregion
+        
+        enquete.Questions.Add(question1);
+        enquete.Questions.Add(question2);
+        enquete.Questions.Add(question3);
+
+        _context.Enquetes.Add(enquete);
+        panel.Enquete = enquete;
+        _context.Panels.Update(panel);
+        _context.SaveChanges();
+        
+        #endregion
+        
+        
+        
+        
 
         _context.ChangeTracker.Clear();
     }

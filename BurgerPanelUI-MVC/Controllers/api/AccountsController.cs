@@ -1,5 +1,6 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
@@ -13,15 +14,17 @@ public class AccountsController : Controller
     private readonly ICodeManager _codeManager;
     private readonly IQuestionManager _questionManager;
     private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IOptionManager _optionManager;
     private readonly UserManager _userManager;
 
     public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager,
-        IQuestionManager questionManager, ICodeManager codeManager)
+        IQuestionManager questionManager, ICodeManager codeManager, IOptionManager optionManager)
     {
         _recruitmentManager = recruitmentManager;
         _userManager = userManager;
         _questionManager = questionManager;
         _codeManager = codeManager;
+        _optionManager = optionManager;
     }
 
     [HttpPost("LoginWithCode/{code}")]
@@ -41,20 +44,22 @@ public class AccountsController : Controller
                     Message = "Ongeldige toegangscode"
                 });
 
+            var tenant = HttpContext.GetRouteValue("tenant")?.ToString();
+
             return Json(new
             {
-                RedirectUrl = Url.Action("SignUpPanelLid", new { code })
+                RedirectUrl = Url.Action("SignUpPanelLid", "Accounts", new { tenant, code })
             });
         }
         catch (Exception ex)
         {
-            //IGNORE
+            // ignored
         }
 
-        var redirectUrl = Url.Action("SignUpPanelLid", "Accounts", new { code = code }, Request.Scheme);
-        return Ok(new { redirectUrl = redirectUrl });
+        var tenantValue = HttpContext.GetRouteValue("tenant")?.ToString();
+        var redirectUrl = Url.Action("SignUpPanelLid", "Accounts", new { tenant = tenantValue, code }, Request.Scheme);
+        return Ok(new { redirectUrl });
     }
-
     [HttpGet("SignUpPanelLid")]
     public async Task<ViewResult> SignUpPanelLid(string code)
     {
@@ -71,12 +76,6 @@ public class AccountsController : Controller
             PanelTopic = g.Panel.Topic,
         };
         return View(login);
-    }
-
-    [HttpGet("/LoginWithCode/")]
-    public ViewResult LoginWithCode()
-    {
-        return View();
     }
 
     [HttpGet("GetExtraQuestions/{recruitmentId}")]
@@ -131,11 +130,14 @@ public class AccountsController : Controller
             $"{dto.Code}t&");
         if (!result.Succeeded) return BadRequest(result.Errors);
 
-        Dictionary<string, string> answers = new Dictionary<string, string>();
-        dto.ExtraQuestionsAntwoorden.ForEach(answer => answers.Add(answer.QuestionId, answer.OptionId));
-        _recruitmentManager.AddAnswersTooExtraQuestion(
-            await _userManager.FindByNameAsync($"{dto.Voornaam}_{dto.Achternaam}") ??
-            throw new Exception("Something went wrong with saving the answers"), answers);
+        dto.ExtraQuestionsAntwoorden.ForEach(answer => _questionManager.AddNewUsedQuestion(new UsedQuestion()
+        {
+            Option = _optionManager.GetByIdAsync(answer.OptionId).GetAwaiter().GetResult(),
+            Question = _questionManager.GetByIdAsync(answer.QuestionId).GetAwaiter().GetResult(),
+            User = _userManager.GetUserAsync(User).GetAwaiter().GetResult(),
+            QuestionGroup = _questionManager.GetExtraQuestionFromRecruitmentId(dto.RecruitmentId)
+        }));
+       
 
         return Ok();
     }

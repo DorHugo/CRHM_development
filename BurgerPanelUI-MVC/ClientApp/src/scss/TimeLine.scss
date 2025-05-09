@@ -1,0 +1,48 @@
+﻿.horizontal-timeline {
+  width: 100%;
+  overflow-x: auto; /* Voor het geval de timeline breder is dan het scherm */
+}
+
+.horizontal-timeline .items {
+  border-top: 3px solid #e9ecef;
+  display: flex;
+  justify-content: center; /* Centreert de items horizontaal */
+  position: relative;
+  padding-bottom: 20px;
+  margin: 0 auto;
+  width: fit-content; /* Past de breedte aan aan de inhoud */
+  min-width: 100%; /* Zorgt ervoor dat de lijn de volledige breedte beslaat */
+}
+
+.horizontal-timeline .items .items-list {
+  position: relative;
+  text-align: center;
+  padding-top: 70px;
+  width: 300px; /* Vaste breedte voor elk item */
+  flex-shrink: 0; /* Voorkomt dat items krimpen */
+}
+
+/* Verticale stippellijn boven elk item */
+.horizontal-timeline .items .items-list:before {
+  content: "";
+  position: absolute;
+  height: 36px;
+  border-right: 2px dashed #dee2e6;
+  top: 0;
+  left: 50%; /* Centreert de stippellijn boven het item */
+  transform: translateX(-50%);
+}
+
+/* Stijl voor de datum badges */
+.horizontal-timeline .items .items-list .event-date {
+  min-width: 100px;
+  padding: 8px 12px;
+  display: inline-block;
+}
+
+@media (min-width: 1140px) {
+  .horizontal-timeline .items .items-list .event-date {
+    font-size: 1rem;
+    padding: 10px 16px;
+  }
+}
