@@ -393,7 +393,6 @@ C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/Syst
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Composition.Runtime.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Composition.TypedParts.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Configuration.ConfigurationManager.dll
-C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Formats.Asn1.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Memory.Data.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Reflection.MetadataLoadContext.dll
@@ -4737,7 +4736,6 @@ C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Syst
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Composition.TypedParts.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Diagnostics.EventLog.dll
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Formats.Asn1.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Memory.Data.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Reflection.MetadataLoadContext.dll
@@ -5999,3 +5997,10 @@ C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\
 C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Stores.dll
 C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Logging.Abstractions.dll
 C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Formats.Asn1.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.FileProviders.Embedded.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Core.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Stores.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Formats.Asn1.dll
