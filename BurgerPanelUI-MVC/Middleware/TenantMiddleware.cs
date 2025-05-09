@@ -25,7 +25,7 @@ public class TenantMiddleware : IMiddleware
         _logger.LogDebug($">>> RAW PATH: '{path}'");
 
         // Skip health check endpoint early
-        if (path.TrimEnd('/').Equals("/health", StringComparison.OrdinalIgnoreCase))
+        if (path.TrimEnd('/').Equals("/_health", StringComparison.OrdinalIgnoreCase))
         {
             _logger.LogDebug(">>> Skipping /health!");
             await next(context);

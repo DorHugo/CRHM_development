@@ -202,7 +202,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 // === Extra endpoints ===
-app.MapGet("/health", () => Results.Ok("Healthy"));
+app.MapGet("/_health", () => Results.Ok("Healthy"));
 app.MapGet("/", context =>
 {
     context.Response.Redirect("/home/index");
