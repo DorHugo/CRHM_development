@@ -7,6 +7,19 @@
 ViewData["Title"] = "Facilitations Beheer";
 }
 
+<div class="mb-4 overflow-auto">
+    <div class="d-flex flex-row align-items-center gap-3 px-2 py-3 border rounded timeline-bar">
+        @foreach (var facilitation in Model.OrderBy(f => f.Date))
+        {
+        <div class="text-center">
+            <div class="badge bg-primary p-2">@facilitation.Date.ToString("dd-MM")</div>
+            <small class="d-block">@facilitation.Panel?.Topic</small>
+        </div>
+        }
+    </div>
+</div>
+
+
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>Facilitations Overzicht</h2>

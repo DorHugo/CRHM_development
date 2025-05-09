@@ -223,6 +223,16 @@ footer.footer.expanded {
   transition: all 0.2s ease;
 }
 
+.timeline-bar {
+  white-space: nowrap;
+  overflow-x: auto;
+  background-color: #f8f9fa;
+}
+.timeline-bar > div {
+  min-width: 80px;
+}
+
+
 .btn-outline-success:hover,
 .btn-outline-danger:hover {
   font-weight: 500;
