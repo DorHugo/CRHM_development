@@ -25,7 +25,7 @@ export default defineConfig({
                 Facilitation:resolve(__dirname, 'src/ts/PanelManagement/Facilitation.ts'),
                 Verslag:resolve(__dirname, 'src/ts/PanelManagement/Verslag.ts'),
                 Dashboard:resolve(__dirname, 'src/ts/Organization/Dashboard.ts'),
-                ProjectPagina:resolve(__dirname, 'src/ts/Organization/ProjectPagina.ts'),
+                ProjectPagina:resolve(__dirname, 'src/ts/Entrypoints/InformationProject/ProjectPagina.ts'),
                 Enquete:resolve(__dirname, 'src/ts/Entrypoints/Reflection/Enquete.ts'),
                 EnquetePanelLid:resolve(__dirname, 'src/ts/PanelLid.ts'),
                 Navbar:resolve(__dirname, 'src/ts/Organization/Navbar.ts'),

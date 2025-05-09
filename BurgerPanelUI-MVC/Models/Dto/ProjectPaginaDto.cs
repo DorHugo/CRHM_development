@@ -2,7 +2,7 @@
 
 namespace BurgerPanelUI_MVC.Models;
 
-public class ProjectPaginaViewModel
+public class ProjectPaginaDto
 {
     public Guid PanelId { get; set; }
     public string? Title { get; set; }

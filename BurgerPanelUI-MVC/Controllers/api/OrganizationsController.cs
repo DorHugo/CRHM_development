@@ -490,8 +490,8 @@ public class OrganizationsController : Controller
 
     
 
-    [HttpPut("UpdateProjectPagine")]
-    public async Task<IActionResult> UpdateProjectPagine([FromBody]ProjectPaginaViewModel projectPagina)
+    [HttpPost("UpdateProjectPagine")]
+    public async Task<IActionResult> UpdateProjectPagine([FromBody]ProjectPaginaDto projectPagina)
     {
         var document = _panelManager.GetProjectPaginaDocumentFromPanelId(projectPagina.PanelId);
         document.Data = Encoding.UTF8.GetBytes($"{projectPagina.Title}\n{projectPagina.Description}");

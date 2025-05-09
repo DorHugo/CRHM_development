@@ -1,4 +1,4 @@
-import{G as u}from"./assets/RestApi-BUq8fp6z.js";import{f as y}from"./assets/LotingModule-BLxDjMqx.js";import{M as w}from"./assets/bootstrap.esm-B0YAJBZY.js";async function c(e,s,o){let i=await u(`/api/Organizations/GetNextOrPreviousTenCodes/${e.value}/${s}`);o.innerHTML="",i.forEach(l=>{o.insertAdjacentHTML("beforeend",`
+import{G as u}from"./assets/RestApi-D1JOAQCg.js";import{f as y}from"./assets/LotingModule-D0_5UWJ0.js";import{M as w}from"./assets/bootstrap.esm-B0YAJBZY.js";import"./assets/IdModules-CbmCjpdC.js";async function c(e,s,o){let i=await u(`/api/Organizations/GetNextOrPreviousTenCodes/${e.value}/${s}`);o.innerHTML="",i.forEach(l=>{o.insertAdjacentHTML("beforeend",`
             <div class="mb-2 p-2 bg-light rounded d-flex align-items-center">
                 <span class="badge bg-primary me-2">Code</span>
                 <span class="font-monospace">${l.code}</span>

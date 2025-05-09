@@ -266,7 +266,7 @@ public class OrganizationController : Controller
 
             var documents = _panelManager.GetDocumentsFromPanel(panel.PanelId);
             
-            return View(new ProjectPaginaViewModel
+            return View(new ProjectPaginaDto
             {
                 PanelId = panel.PanelId,
                 Documents = documents.Select(d => new DocumentViewModel
@@ -283,7 +283,7 @@ public class OrganizationController : Controller
         var description = string.Join('\n', lines.Skip(1)); 
         var documentss = _panelManager.GetDocumentsFromPanel(panel.PanelId);
 
-        return View(new ProjectPaginaViewModel
+        return View(new ProjectPaginaDto
         {
             PanelId = panel.PanelId,
             Title = title,
