@@ -1,11 +1,10 @@
-using System.Security.Principal;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
-using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.User;
+using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
@@ -15,29 +14,50 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
     {
     }
 
-    public OrganizationClass? ReadFirstOrganization()
+
+    public async Task<List<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId)
     {
-        return _context.Organizations
-            .FirstOrDefault();
+        return await _dbSet.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User).Where(tenant =>
+                tenant.TenantId == tenantId && tenant.OrganizationUsers.Any(ou => ou.User.Id.Equals(userId.ToString())))
+            .ToListAsync();
     }
 
-    public void CreateDocumentToPanel(Document document, PanelClass panel)
+    public async Task<OrganizationClass?> ReadOrganizationThatIsNotActiveWithContactPersonAsync(Guid id)
     {
-        document.PanelId = panel.PanelId;
-        _context.Documents.Add(document);
-        _context.SaveChanges();
+        return await _dbSet.Include(o => o.ContactPersoon).IgnoreQueryFilters().AsNoTracking()
+            .SingleOrDefaultAsync(o => o.OrganizationId == id && !o.IsActive);
     }
 
-    public IEnumerable<Document> ReadAllDocuments()
+    public async Task<IEnumerable<OrganizationClass>> ReadOrganizationsThatAreNotActiveWithContactPerson()
     {
-        return _context.Documents.ToList();
+        return await _dbSet.Include(o => o.ContactPersoon).Where(o => !o.IsActive).IgnoreQueryFilters().AsNoTracking()
+            .ToListAsync();
     }
+
+    public async Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId)
+    {
+        return await _context.Documents.Include(document => document.Panel)
+            .Where(doc => doc.Panel.TenantId.Equals(tenantId)).ToListAsync();
+    }
+
     
+    public async Task<Document> CreateDocumentToPanel(Document document)
+    {
+        var result = await _context.Documents.AddAsync(document);
+        await _context.SaveChangesAsync();
+        return result.Entity;
+    }
+
+    public Task<int> ReadAmountOfDocuments()
+    {
+        return _context.Documents.CountAsync();
+    }
+
     public Document ReadDocumentById(Guid documentId)
     {
         return _context.Documents.Find(documentId)!;
     }
-    
+
     public void RemoveDocumentById(Guid documentId)
     {
         _context.Documents
@@ -47,6 +67,12 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
 
     public OrganizationClass ReadOrganizationFromUser(UserClass user)
     {
-        return _context.Organizations.SingleOrDefault(OrgUser => OrgUser.OrganizationUsers.Any(a => a.User==user));
+        return _context.Organizations.SingleOrDefault(OrgUser => OrgUser.OrganizationUsers.Any(a => a.User == user));
+    }
+
+    public void UpdateDocument(Document document)
+    {
+        _context.Documents.Update(document);
+        _context.SaveChanges();
     }
 }

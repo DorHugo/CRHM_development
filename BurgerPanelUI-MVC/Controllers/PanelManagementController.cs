@@ -1,44 +1,70 @@
+using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
-using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Xunit.Sdk;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
 [Authorize]
-[Route("[controller]")]
+[Route("{tenant}/[controller]")]
 public class PanelManagementController : Controller
 {
     private readonly IFacilitationManager _facilitationManager;
     private readonly IOrganizationManager _organizationManager;
+    private readonly UserManager _userManager;
     private readonly IPanelManager _panelManager;
-
-
-    public PanelManagementController(IFacilitationManager facilitationManager, IOrganizationManager organizationManager, IPanelManager panelManager)
+    
+    public PanelManagementController(IFacilitationManager facilitationManager, IOrganizationManager organizationManager, IPanelManager panelManager, UserManager userManager)
     {
         _facilitationManager = facilitationManager;
         _organizationManager = organizationManager;
         _panelManager = panelManager;
+        _userManager = userManager;
     }
-    
-    [Route("Index")]
+
     public async Task<ViewResult> Index()
     {
-        ViewBag.OrganizationId = _organizationManager.GetFirstOrganization().OrganizationId;
-        ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null) return View(new List<Facilitation>());
+
+        var organization = await _organizationManager.GetOrganizationFromTenant(user.TenantId, Guid.Parse(user.Id));
+        if (organization.FirstOrDefault() == null) return View(new List<Facilitation>());
+
+        ViewBag.OrganizationId = organization.First().OrganizationId;
+        ViewBag.Panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.First().OrganizationId);
         var facilitations = new List<Facilitation>();
 
         await foreach (var facilitation in _facilitationManager.GetAllAsync())
         {
             facilitation.Organization = await _organizationManager.GetByIdAsync(facilitation.OrganizationId);
-            facilitation.Panel = await _panelManager.GetByIdAsync(facilitation.PanelId); 
+            facilitation.Panel = await _panelManager.GetByIdAsync(facilitation.PanelId);
             facilitations.Add(facilitation);
         }
-        
+
         return View(facilitations);
     }
-
-
+    
+    [Route("RecommendationPage")]  
+    public  async Task<ViewResult> RecommendationPage()
+    {
+        ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
+        var aanbevelingen = _panelManager.GetRecommendations().ToList();
+        return View(aanbevelingen);
+    }
+    
+    [Route("Details/{recId}")]  
+    public ViewResult Details(Guid recId)
+    {
+        var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
+        return View(recommendation);
+    }
+    
+    [Route("Voting/{recId}")]  
+    public ViewResult Voting(Guid recId)
+    {
+        var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
+        return View(recommendation);
+    }
 }

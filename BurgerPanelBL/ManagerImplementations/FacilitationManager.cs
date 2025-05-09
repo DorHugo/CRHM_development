@@ -20,4 +20,9 @@ public class FacilitationManager : BaseManager<Facilitation, IFaciliationReposit
     {
         _faciliationRepository.RemoveFacilitationById(facilitationId);
     }
+
+    public Task<List<Facilitation>> GetFacilitationsWithPanels()
+    {
+        return Repository.ReadFacilitationsWithPanels();
+    }
 }

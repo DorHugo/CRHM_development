@@ -1,9 +1,33 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿
+using System.ComponentModel.DataAnnotations;
 
 namespace BurgerPanelDomain.Panel;
 
-[NotMapped]
+
 public class Recommendation
 {
-    //TODO fill in this class
+    public Recommendation(string title, string description, DateTime dueDate, IEnumerable<Vote> votes, PanelClass panel, Guid panelId)
+    {
+        RecommendationId = Guid.NewGuid();
+        Title = title;
+        Description = description;
+        DueDate = dueDate;
+        Votes = votes;
+        Panel = panel;
+        PanelId = panelId;
+    }
+
+    public Recommendation()
+    {
+    }
+    
+    [Key] [Required] public Guid RecommendationId { get; set; }
+    public string Title { get; set; }
+    public string Description { get; set; }
+    public DateTime DueDate { get; set; }
+    public IEnumerable<Vote> Votes { get; set; }
+    [Required]
+    public PanelClass Panel { get; set; }
+    [Required]
+    public Guid PanelId { get; set; }
 }

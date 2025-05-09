@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "wnfKXQSGPjkk3Y1y14jK3Z1lCf2qVZq3pvaUKclbw4c=",
+  "Hash": "MEL0upxhF9fIPlwR3mfFz2gsAYqpv8o3ZTk1JMTYkpY=",
   "Source": "BurgerPanelUI-MVC",
   "BasePath": "_content/BurgerPanelUI-MVC",
   "Mode": "Default",
@@ -10,7 +10,7 @@
     {
       "Name": "BurgerPanelUI-MVC\\wwwroot",
       "Source": "BurgerPanelUI-MVC",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "Pattern": "**"
     }
@@ -1277,10 +1277,10 @@
       "OriginalItemSpec": "C:\\Users\\ftlbv\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.13\\staticwebassets\\V5\\lib\\jquery\\LICENSE.txt"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/assets/bootstrap.esm-B0YAJBZY#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -1291,17 +1291,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "xaowxcheg6",
-      "Integrity": "97v70bOtY9ObXRirUciKNq6UZ7ZXcUGV2QY47u/zPDI=",
+      "Fingerprint": "5acf5nfbkf",
+      "Integrity": "7Xx+szvhlKsmu0XtSlTTfd6t6ha1F1R0FJlQYgh4Bog=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js.map",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/assets/bootstrap.esm-B0YAJBZY.js#[.{fingerprint}]?.map",
       "AssetKind": "All",
@@ -1319,10 +1319,52 @@
       "OriginalItemSpec": "wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js.map"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-DwOKKX6j.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/assets/bootstrap.esm-DwOKKX6j#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "6ku8pe6puj",
+      "Integrity": "SmLLUVTFinCLybztPiC2XgurbRPsq7KTA3sQXk9B1ck=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\bootstrap.esm-DwOKKX6j.js"
+    },
+    {
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-DwOKKX6j.js.map",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/assets/bootstrap.esm-DwOKKX6j.js#[.{fingerprint}]?.map",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "7z5lnl180q",
+      "Integrity": "gwzFzvxYMCcqgKzRI82tXP7Li81m928joXk3gSwmDX4=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\bootstrap.esm-DwOKKX6j.js.map"
+    },
+    {
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/bootstrap-icons#[.{fingerprint}]?.woff",
       "AssetKind": "All",
@@ -1333,17 +1375,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "lssqqxhxcq",
-      "Integrity": "ux3pibg5cPb05U3hzZdMXLpVtzWC2l4bIlptDt8ClIM=",
+      "Fingerprint": "vfwqt0uepo",
+      "Integrity": "RTxhZhi89znUKgnbL3gR6SKSk4Ve6L0d+po2dR6Ibo8=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\bootstrap-icons.woff"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff2",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff2",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/bootstrap-icons#[.{fingerprint}]?.woff2",
       "AssetKind": "All",
@@ -1354,17 +1396,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "xeyugjpn2t",
-      "Integrity": "R2rfQrQDJQmPz6izarPnaRhrtPbOaiSXU+LhqcIr+Z4=",
+      "Fingerprint": "je7oootmpx",
+      "Integrity": "ewNDha9gIKEq8/flgJSUaEhSL+GCj4Ki9VyzeGsQMeI=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\bootstrap-icons.woff2"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/Codes.entry#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -1375,17 +1417,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "t1rsmi5w94",
-      "Integrity": "8SV0jH3mzMxhZjTjBqbhhMY4gugQZT+bP0tBOBhO70U=",
+      "Fingerprint": "flc6torts3",
+      "Integrity": "QxKHR7fe/Qpt8V1yTo8pcGgD7Kx+LIuX3/eZIDt/n3M=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\Codes.entry.js"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js.map",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/Codes.entry.js#[.{fingerprint}]?.map",
       "AssetKind": "All",
@@ -1396,17 +1438,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "hm7uvcw0nc",
-      "Integrity": "506nQNPzhsaPwQdyWYpEwIzO0gHI0GTG+oogA026jys=",
+      "Fingerprint": "7c63awffb7",
+      "Integrity": "KUMKNGK0r9Pw95wHzs33qjZRXqIxl+z4krM2KKoOvUk=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\Codes.entry.js.map"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/Dashboard.entry#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -1424,10 +1466,10 @@
       "OriginalItemSpec": "wwwroot\\dist\\Dashboard.entry.js"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js.map",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/Dashboard.entry.js#[.{fingerprint}]?.map",
       "AssetKind": "All",
@@ -1445,10 +1487,94 @@
       "OriginalItemSpec": "wwwroot\\dist\\Dashboard.entry.js.map"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Enquete.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/Enquete.entry#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "dv1s6o3yvj",
+      "Integrity": "ec75kGyFQAhpAXSmJfjDWd14DxNhtlaehwr3OoGxH5A=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\Enquete.entry.js"
+    },
+    {
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Enquete.entry.js.map",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/Enquete.entry.js#[.{fingerprint}]?.map",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "lj0byy47bd",
+      "Integrity": "f/5nsPBqLIDOmMwwTqspdyXM/+gWp5EZEirKuEF+MMA=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\Enquete.entry.js.map"
+    },
+    {
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\EnquetePanelLid.entry.js",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/EnquetePanelLid.entry#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "91wbf8722n",
+      "Integrity": "7fWRAxsfKUwRXa4zrx/DUPRi23A9Ga9/HfP4YtxFjwA=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\EnquetePanelLid.entry.js"
+    },
+    {
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\EnquetePanelLid.entry.js.map",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/EnquetePanelLid.entry.js#[.{fingerprint}]?.map",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "0rcnv3fz90",
+      "Integrity": "TLtYuAVmy7JLeHn+UxwfTCrB47ydA1dVxi0zMAw/oJs=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\EnquetePanelLid.entry.js.map"
+    },
+    {
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/Facilitation.entry#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -1466,10 +1592,10 @@
       "OriginalItemSpec": "wwwroot\\dist\\Facilitation.entry.js"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js.map",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/Facilitation.entry.js#[.{fingerprint}]?.map",
       "AssetKind": "All",
@@ -1487,10 +1613,10 @@
       "OriginalItemSpec": "wwwroot\\dist\\Facilitation.entry.js.map"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/index.entry#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -1508,10 +1634,10 @@
       "OriginalItemSpec": "wwwroot\\dist\\index.entry.js"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js.map",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/index.entry.js#[.{fingerprint}]?.map",
       "AssetKind": "All",
@@ -1529,10 +1655,10 @@
       "OriginalItemSpec": "wwwroot\\dist\\index.entry.js.map"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/LoginWithCode.entry#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -1550,10 +1676,10 @@
       "OriginalItemSpec": "wwwroot\\dist\\LoginWithCode.entry.js"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js.map",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/LoginWithCode.entry.js#[.{fingerprint}]?.map",
       "AssetKind": "All",
@@ -1571,10 +1697,10 @@
       "OriginalItemSpec": "wwwroot\\dist\\LoginWithCode.entry.js.map"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/Loting.entry#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -1585,17 +1711,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "l7ncgew3u0",
-      "Integrity": "fzcNIyck69bVXnHMsuPhgC6VIFZ8GllMZGDxEQ+WGGs=",
+      "Fingerprint": "ldtodawur7",
+      "Integrity": "R0BS5qoxX4znldepzSQosxV6v9awJqjKUOXF9O9Z918=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\Loting.entry.js"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js.map",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/Loting.entry.js#[.{fingerprint}]?.map",
       "AssetKind": "All",
@@ -1606,17 +1732,143 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "fwz85wcqh0",
-      "Integrity": "QbMMXBU2yw/1odYAxr2VjpWCwkxdWVXA5BifAngZIpw=",
+      "Fingerprint": "62gcedrf86",
+      "Integrity": "Tm7W0XfpYKBTr0RSmQGOUi7CCnM5A6SKjSav9w2tQko=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\Loting.entry.js.map"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/Navbar.entry#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "jl52i8hlgm",
+      "Integrity": "KbWYkpdGRgCPXTRcAqO/Msdx3eTLHOUwVDSYtJyyE54=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\Navbar.entry.js"
+    },
+    {
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js.map",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/Navbar.entry.js#[.{fingerprint}]?.map",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "v1lmojlz9r",
+      "Integrity": "7ZcK1+fGE+HQeQsSRsVc0TvZgF1yRPNu55KpaoHaeXM=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\Navbar.entry.js.map"
+    },
+    {
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/ProjectPagina.entry#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "xjb24i2gai",
+      "Integrity": "/dI7eUuHKxh5fbH7xxKO6QMXwUjOrtSB6waAQ1N2uDw=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\ProjectPagina.entry.js"
+    },
+    {
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js.map",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/ProjectPagina.entry.js#[.{fingerprint}]?.map",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "5wjp9d4jho",
+      "Integrity": "9S1PO22xiydYTh3IZVyfvGoY3FvFwu6QY/IkYq5n6g8=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\ProjectPagina.entry.js.map"
+    },
+    {
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/Recommendation.entry#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "vw4kqcybap",
+      "Integrity": "3z8zx7JdQZNWdh4pfvLCKtNXrFouupE5Vy1PJfSdrLg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\Recommendation.entry.js"
+    },
+    {
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js.map",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/Recommendation.entry.js#[.{fingerprint}]?.map",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "osvz6d8001",
+      "Integrity": "uCUq/o1zRNh9uNlLkOjlyiWb4XI+UkaTDzTr/HaucLw=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\Recommendation.entry.js.map"
+    },
+    {
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/RekruteringIndex.entry#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -1627,17 +1879,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "kjqpv5bm8c",
-      "Integrity": "YMqG+DfJzsK+GzoV194KTiyqcq+BdEu7AX4293aHnZg=",
+      "Fingerprint": "bb9u3h0tab",
+      "Integrity": "WW7V+ARMKef94SmkoZAXUxj59h5w9oqcWUDYnidu1nA=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\RekruteringIndex.entry.js"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js.map",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/RekruteringIndex.entry.js#[.{fingerprint}]?.map",
       "AssetKind": "All",
@@ -1655,10 +1907,10 @@
       "OriginalItemSpec": "wwwroot\\dist\\RekruteringIndex.entry.js.map"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/RekruteringQuestionGroup.entry#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -1669,17 +1921,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "0aqpg9zlfa",
-      "Integrity": "SJW9YyGfIlssLDZk+5qOrW2007R51FUKTnnpKmXiwE4=",
+      "Fingerprint": "j4sybctgp0",
+      "Integrity": "4y0k2kaUtaJvPPaFnjdZWLDDrdgpgW/Z9Fer8zx7BbI=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\RekruteringQuestionGroup.entry.js"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/RekruteringQuestionGroup.entry.js#[.{fingerprint}]?.map",
       "AssetKind": "All",
@@ -1690,17 +1942,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "1ey5dcqbtj",
-      "Integrity": "p4VhI6lMi9P+CNWY+ODcrvGf4kYxgxRrCJMCJOyGJTM=",
+      "Fingerprint": "v02x06tuv7",
+      "Integrity": "gU/Nrz9g5/zYxt3cp90+8n8qRxCZAykCYeGVmY5CbV4=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/SignUpPanelLid.entry#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -1711,17 +1963,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "5lqj75ytuv",
-      "Integrity": "p/eBbwzHUYXbRwWzjvv3Z7Muo6NTM7rWmhG6u/zfhC8=",
+      "Fingerprint": "l18s3do5x0",
+      "Integrity": "R/Gywo1eGynrg/jA0F62MU/2JcAoX+JAG4nPUowbREg=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\SignUpPanelLid.entry.js"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js.map",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/SignUpPanelLid.entry.js#[.{fingerprint}]?.map",
       "AssetKind": "All",
@@ -1732,17 +1984,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "nvio3hm3sj",
-      "Integrity": "baOe99y+lFrDsC1AdUnUaNClGuxeO1NRQIfCSDwQS08=",
+      "Fingerprint": "57nru9zjn3",
+      "Integrity": "MUB1jUp/pA1LlkCdPPoavmv3mBIXOlLF7N4nd+afJHE=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\SignUpPanelLid.entry.js.map"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.css",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.css",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/site#[.{fingerprint}]?.css",
       "AssetKind": "All",
@@ -1753,17 +2005,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "50seeb3bs6",
-      "Integrity": "RU+k78EGglw7oMigwVSeQczrv3UzBGTXwgWezY4dtU4=",
+      "Fingerprint": "6x5pu0npsu",
+      "Integrity": "xod6h3hTb0estGK32pWwtXc3OX9yb6ORPVsoEMGafCE=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\site.css"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/site.entry#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -1774,17 +2026,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "pjum1t5k1k",
-      "Integrity": "2zaYa8VHQPvoWr0sxAS6Hj222jyyF+iiJn39Hoktb+g=",
+      "Fingerprint": "tb4pezr55r",
+      "Integrity": "KQzsg+4em8IY4EhCNv9L1rBC8sX3D+uTsHr187DDWfE=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\site.entry.js"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js.map",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/site.entry.js#[.{fingerprint}]?.map",
       "AssetKind": "All",
@@ -1795,17 +2047,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "ybxmsp2qw8",
-      "Integrity": "PpLIcjIoU/Z6z95eooNGZjwp29XexzTL5u7nVnzvA6g=",
+      "Fingerprint": "51k98m5n1c",
+      "Integrity": "qf2BIEPvgEEYWhL5bVV1m5MkU0jv8glslNUrbR0yME8=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\site.entry.js.map"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/validation.entry#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -1823,10 +2075,10 @@
       "OriginalItemSpec": "wwwroot\\dist\\validation.entry.js"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js.map",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/validation.entry.js#[.{fingerprint}]?.map",
       "AssetKind": "All",
@@ -1844,10 +2096,10 @@
       "OriginalItemSpec": "wwwroot\\dist\\validation.entry.js.map"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/Verslag.entry#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -1858,17 +2110,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "fy7s8cj7t2",
-      "Integrity": "uUAI2+OaEmyP0xy9fzCSUu23gqnIQo0+seDBh8jkucs=",
+      "Fingerprint": "8ksmyp9ghv",
+      "Integrity": "GDA64oFDI1BtEYAzyVI3/DhO6ZqOVH/c9bx16Vhu0Zg=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\Verslag.entry.js"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js.map",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dist/Verslag.entry.js#[.{fingerprint}]?.map",
       "AssetKind": "All",
@@ -1879,17 +2131,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "2tdzz9b11l",
-      "Integrity": "pueiTFGYhuZvbu+4YA71jqxaSGbKihIhWqcj5mPMQjY=",
+      "Fingerprint": "mrh1gyhqxi",
+      "Integrity": "zoev4K+STRnHCCcU43+YnOMpgP8TIQw4ZS2/4Pp3abM=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\Verslag.entry.js.map"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy1.pdf",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy1.pdf",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dummy1#[.{fingerprint}]?.pdf",
       "AssetKind": "All",
@@ -1907,10 +2159,10 @@
       "OriginalItemSpec": "wwwroot\\dummy1.pdf"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy2.pdf",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy2.pdf",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dummy2#[.{fingerprint}]?.pdf",
       "AssetKind": "All",
@@ -1928,10 +2180,10 @@
       "OriginalItemSpec": "wwwroot\\dummy2.pdf"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy3.pdf",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy3.pdf",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dummy3#[.{fingerprint}]?.pdf",
       "AssetKind": "All",
@@ -1949,10 +2201,10 @@
       "OriginalItemSpec": "wwwroot\\dummy3.pdf"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy4.pdf",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy4.pdf",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dummy4#[.{fingerprint}]?.pdf",
       "AssetKind": "All",
@@ -1963,17 +2215,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "eim0cm8ns8",
-      "Integrity": "9lVaZWpLSO42vSRh86Vdg3xK1EqfxJo7pn7a8fj3CEc=",
+      "Fingerprint": "zycyetzq14",
+      "Integrity": "K4j2VB214LIelRELK4wRVanybLjy//5ab432PsLkSmc=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dummy4.pdf"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy5.pdf",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy5.pdf",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "dummy5#[.{fingerprint}]?.pdf",
       "AssetKind": "All",
@@ -1991,10 +2243,10 @@
       "OriginalItemSpec": "wwwroot\\dummy5.pdf"
     },
     {
-      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\favicon.ico",
+      "Identity": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\favicon.ico",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
       "RelativePath": "favicon#[.{fingerprint}]?.ico",
       "AssetKind": "All",
@@ -2014,8 +2266,8 @@
   ],
   "Endpoints": [
     {
-      "Route": "dist/assets/bootstrap.esm-B0YAJBZY.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js",
+      "Route": "dist/assets/bootstrap.esm-B0YAJBZY.5acf5nfbkf.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2024,7 +2276,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "81773"
+          "Value": "81779"
         },
         {
           "Name": "Content-Type",
@@ -2032,11 +2284,56 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"97v70bOtY9ObXRirUciKNq6UZ7ZXcUGV2QY47u/zPDI=\""
+          "Value": "\"7Xx+szvhlKsmu0XtSlTTfd6t6ha1F1R0FJlQYgh4Bog=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:16:01 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "5acf5nfbkf"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/assets/bootstrap.esm-B0YAJBZY.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-7Xx+szvhlKsmu0XtSlTTfd6t6ha1F1R0FJlQYgh4Bog="
+        }
+      ]
+    },
+    {
+      "Route": "dist/assets/bootstrap.esm-B0YAJBZY.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "81779"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"7Xx+szvhlKsmu0XtSlTTfd6t6ha1F1R0FJlQYgh4Bog=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:16:01 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2046,13 +2343,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-97v70bOtY9ObXRirUciKNq6UZ7ZXcUGV2QY47u/zPDI="
+          "Value": "sha256-7Xx+szvhlKsmu0XtSlTTfd6t6ha1F1R0FJlQYgh4Bog="
         }
       ]
     },
     {
       "Route": "dist/assets/bootstrap.esm-B0YAJBZY.js.lq1t7lcwef.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2073,7 +2370,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:16:01 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2097,7 +2394,7 @@
     },
     {
       "Route": "dist/assets/bootstrap.esm-B0YAJBZY.js.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2118,7 +2415,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:16:01 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2133,8 +2430,8 @@
       ]
     },
     {
-      "Route": "dist/assets/bootstrap.esm-B0YAJBZY.xaowxcheg6.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-B0YAJBZY.js",
+      "Route": "dist/assets/bootstrap.esm-DwOKKX6j.6ku8pe6puj.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-DwOKKX6j.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2143,7 +2440,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "81773"
+          "Value": "81795"
         },
         {
           "Name": "Content-Type",
@@ -2151,11 +2448,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"97v70bOtY9ObXRirUciKNq6UZ7ZXcUGV2QY47u/zPDI=\""
+          "Value": "\"SmLLUVTFinCLybztPiC2XgurbRPsq7KTA3sQXk9B1ck=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2165,21 +2462,21 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "xaowxcheg6"
+          "Value": "6ku8pe6puj"
         },
         {
           "Name": "label",
-          "Value": "dist/assets/bootstrap.esm-B0YAJBZY.js"
+          "Value": "dist/assets/bootstrap.esm-DwOKKX6j.js"
         },
         {
           "Name": "integrity",
-          "Value": "sha256-97v70bOtY9ObXRirUciKNq6UZ7ZXcUGV2QY47u/zPDI="
+          "Value": "sha256-SmLLUVTFinCLybztPiC2XgurbRPsq7KTA3sQXk9B1ck="
         }
       ]
     },
     {
-      "Route": "dist/bootstrap-icons.lssqqxhxcq.woff",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",
+      "Route": "dist/assets/bootstrap.esm-DwOKKX6j.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-DwOKKX6j.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2188,64 +2485,19 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "176032"
+          "Value": "81795"
         },
         {
           "Name": "Content-Type",
-          "Value": "application/font-woff"
+          "Value": "text/javascript"
         },
         {
           "Name": "ETag",
-          "Value": "\"ux3pibg5cPb05U3hzZdMXLpVtzWC2l4bIlptDt8ClIM=\""
+          "Value": "\"SmLLUVTFinCLybztPiC2XgurbRPsq7KTA3sQXk9B1ck=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "lssqqxhxcq"
-        },
-        {
-          "Name": "label",
-          "Value": "dist/bootstrap-icons.woff"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-ux3pibg5cPb05U3hzZdMXLpVtzWC2l4bIlptDt8ClIM="
-        }
-      ]
-    },
-    {
-      "Route": "dist/bootstrap-icons.woff",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "176032"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "application/font-woff"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"ux3pibg5cPb05U3hzZdMXLpVtzWC2l4bIlptDt8ClIM=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2255,13 +2507,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-ux3pibg5cPb05U3hzZdMXLpVtzWC2l4bIlptDt8ClIM="
+          "Value": "sha256-SmLLUVTFinCLybztPiC2XgurbRPsq7KTA3sQXk9B1ck="
         }
       ]
     },
     {
-      "Route": "dist/bootstrap-icons.woff2",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff2",
+      "Route": "dist/assets/bootstrap.esm-DwOKKX6j.js.7z5lnl180q.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-DwOKKX6j.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2270,7 +2522,89 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "130396"
+          "Value": "331705"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"gwzFzvxYMCcqgKzRI82tXP7Li81m928joXk3gSwmDX4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "7z5lnl180q"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/assets/bootstrap.esm-DwOKKX6j.js.map"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-gwzFzvxYMCcqgKzRI82tXP7Li81m928joXk3gSwmDX4="
+        }
+      ]
+    },
+    {
+      "Route": "dist/assets/bootstrap.esm-DwOKKX6j.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-DwOKKX6j.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "331705"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"gwzFzvxYMCcqgKzRI82tXP7Li81m928joXk3gSwmDX4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-gwzFzvxYMCcqgKzRI82tXP7Li81m928joXk3gSwmDX4="
+        }
+      ]
+    },
+    {
+      "Route": "dist/bootstrap-icons.je7oootmpx.woff2",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff2",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "130480"
         },
         {
           "Name": "Content-Type",
@@ -2278,11 +2612,138 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"R2rfQrQDJQmPz6izarPnaRhrtPbOaiSXU+LhqcIr+Z4=\""
+          "Value": "\"ewNDha9gIKEq8/flgJSUaEhSL+GCj4Ki9VyzeGsQMeI=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "je7oootmpx"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/bootstrap-icons.woff2"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ewNDha9gIKEq8/flgJSUaEhSL+GCj4Ki9VyzeGsQMeI="
+        }
+      ]
+    },
+    {
+      "Route": "dist/bootstrap-icons.vfwqt0uepo.woff",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "176180"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/font-woff"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"RTxhZhi89znUKgnbL3gR6SKSk4Ve6L0d+po2dR6Ibo8=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "vfwqt0uepo"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/bootstrap-icons.woff"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-RTxhZhi89znUKgnbL3gR6SKSk4Ve6L0d+po2dR6Ibo8="
+        }
+      ]
+    },
+    {
+      "Route": "dist/bootstrap-icons.woff",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "176180"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/font-woff"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"RTxhZhi89znUKgnbL3gR6SKSk4Ve6L0d+po2dR6Ibo8=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-RTxhZhi89znUKgnbL3gR6SKSk4Ve6L0d+po2dR6Ibo8="
+        }
+      ]
+    },
+    {
+      "Route": "dist/bootstrap-icons.woff2",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff2",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "130480"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "font/woff2"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ewNDha9gIKEq8/flgJSUaEhSL+GCj4Ki9VyzeGsQMeI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2292,13 +2753,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-R2rfQrQDJQmPz6izarPnaRhrtPbOaiSXU+LhqcIr+Z4="
+          "Value": "sha256-ewNDha9gIKEq8/flgJSUaEhSL+GCj4Ki9VyzeGsQMeI="
         }
       ]
     },
     {
-      "Route": "dist/bootstrap-icons.xeyugjpn2t.woff2",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff2",
+      "Route": "dist/Codes.entry.flc6torts3.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2307,52 +2768,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "130396"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "font/woff2"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"R2rfQrQDJQmPz6izarPnaRhrtPbOaiSXU+LhqcIr+Z4=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "xeyugjpn2t"
-        },
-        {
-          "Name": "label",
-          "Value": "dist/bootstrap-icons.woff2"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-R2rfQrQDJQmPz6izarPnaRhrtPbOaiSXU+LhqcIr+Z4="
-        }
-      ]
-    },
-    {
-      "Route": "dist/Codes.entry.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "2354"
+          "Value": "3566"
         },
         {
           "Name": "Content-Type",
@@ -2360,48 +2776,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"8SV0jH3mzMxhZjTjBqbhhMY4gugQZT+bP0tBOBhO70U=\""
+          "Value": "\"QxKHR7fe/Qpt8V1yTo8pcGgD7Kx+LIuX3/eZIDt/n3M=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-8SV0jH3mzMxhZjTjBqbhhMY4gugQZT+bP0tBOBhO70U="
-        }
-      ]
-    },
-    {
-      "Route": "dist/Codes.entry.js.hm7uvcw0nc.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js.map",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "6289"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/plain"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"506nQNPzhsaPwQdyWYpEwIzO0gHI0GTG+oogA026jys=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2411,89 +2790,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "hm7uvcw0nc"
-        },
-        {
-          "Name": "label",
-          "Value": "dist/Codes.entry.js.map"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-506nQNPzhsaPwQdyWYpEwIzO0gHI0GTG+oogA026jys="
-        }
-      ]
-    },
-    {
-      "Route": "dist/Codes.entry.js.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js.map",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "6289"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/plain"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"506nQNPzhsaPwQdyWYpEwIzO0gHI0GTG+oogA026jys=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-506nQNPzhsaPwQdyWYpEwIzO0gHI0GTG+oogA026jys="
-        }
-      ]
-    },
-    {
-      "Route": "dist/Codes.entry.t1rsmi5w94.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "2354"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/javascript"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"8SV0jH3mzMxhZjTjBqbhhMY4gugQZT+bP0tBOBhO70U=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "t1rsmi5w94"
+          "Value": "flc6torts3"
         },
         {
           "Name": "label",
@@ -2501,13 +2798,132 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-8SV0jH3mzMxhZjTjBqbhhMY4gugQZT+bP0tBOBhO70U="
+          "Value": "sha256-QxKHR7fe/Qpt8V1yTo8pcGgD7Kx+LIuX3/eZIDt/n3M="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Codes.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "3566"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"QxKHR7fe/Qpt8V1yTo8pcGgD7Kx+LIuX3/eZIDt/n3M=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-QxKHR7fe/Qpt8V1yTo8pcGgD7Kx+LIuX3/eZIDt/n3M="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Codes.entry.js.7c63awffb7.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8853"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"KUMKNGK0r9Pw95wHzs33qjZRXqIxl+z4krM2KKoOvUk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "7c63awffb7"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/Codes.entry.js.map"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-KUMKNGK0r9Pw95wHzs33qjZRXqIxl+z4krM2KKoOvUk="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Codes.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8853"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"KUMKNGK0r9Pw95wHzs33qjZRXqIxl+z4krM2KKoOvUk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-KUMKNGK0r9Pw95wHzs33qjZRXqIxl+z4krM2KKoOvUk="
         }
       ]
     },
     {
       "Route": "dist/Dashboard.entry.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2528,7 +2944,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2544,7 +2960,7 @@
     },
     {
       "Route": "dist/Dashboard.entry.js.clawqw2ogp.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2565,7 +2981,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2589,7 +3005,7 @@
     },
     {
       "Route": "dist/Dashboard.entry.js.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2610,7 +3026,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2626,7 +3042,7 @@
     },
     {
       "Route": "dist/Dashboard.entry.jyk1jr83o6.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2647,7 +3063,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2670,8 +3086,336 @@
       ]
     },
     {
+      "Route": "dist/Enquete.entry.dv1s6o3yvj.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Enquete.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4447"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ec75kGyFQAhpAXSmJfjDWd14DxNhtlaehwr3OoGxH5A=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "dv1s6o3yvj"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/Enquete.entry.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ec75kGyFQAhpAXSmJfjDWd14DxNhtlaehwr3OoGxH5A="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Enquete.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Enquete.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4447"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ec75kGyFQAhpAXSmJfjDWd14DxNhtlaehwr3OoGxH5A=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ec75kGyFQAhpAXSmJfjDWd14DxNhtlaehwr3OoGxH5A="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Enquete.entry.js.lj0byy47bd.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Enquete.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "10563"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"f/5nsPBqLIDOmMwwTqspdyXM/+gWp5EZEirKuEF+MMA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "lj0byy47bd"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/Enquete.entry.js.map"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-f/5nsPBqLIDOmMwwTqspdyXM/+gWp5EZEirKuEF+MMA="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Enquete.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Enquete.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "10563"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"f/5nsPBqLIDOmMwwTqspdyXM/+gWp5EZEirKuEF+MMA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-f/5nsPBqLIDOmMwwTqspdyXM/+gWp5EZEirKuEF+MMA="
+        }
+      ]
+    },
+    {
+      "Route": "dist/EnquetePanelLid.entry.91wbf8722n.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\EnquetePanelLid.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "432"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"7fWRAxsfKUwRXa4zrx/DUPRi23A9Ga9/HfP4YtxFjwA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "91wbf8722n"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/EnquetePanelLid.entry.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-7fWRAxsfKUwRXa4zrx/DUPRi23A9Ga9/HfP4YtxFjwA="
+        }
+      ]
+    },
+    {
+      "Route": "dist/EnquetePanelLid.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\EnquetePanelLid.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "432"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"7fWRAxsfKUwRXa4zrx/DUPRi23A9Ga9/HfP4YtxFjwA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-7fWRAxsfKUwRXa4zrx/DUPRi23A9Ga9/HfP4YtxFjwA="
+        }
+      ]
+    },
+    {
+      "Route": "dist/EnquetePanelLid.entry.js.0rcnv3fz90.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\EnquetePanelLid.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1549"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"TLtYuAVmy7JLeHn+UxwfTCrB47ydA1dVxi0zMAw/oJs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "0rcnv3fz90"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/EnquetePanelLid.entry.js.map"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-TLtYuAVmy7JLeHn+UxwfTCrB47ydA1dVxi0zMAw/oJs="
+        }
+      ]
+    },
+    {
+      "Route": "dist/EnquetePanelLid.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\EnquetePanelLid.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1549"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"TLtYuAVmy7JLeHn+UxwfTCrB47ydA1dVxi0zMAw/oJs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-TLtYuAVmy7JLeHn+UxwfTCrB47ydA1dVxi0zMAw/oJs="
+        }
+      ]
+    },
+    {
       "Route": "dist/Facilitation.entry.9tn6hys2x9.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2692,7 +3436,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2716,7 +3460,7 @@
     },
     {
       "Route": "dist/Facilitation.entry.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2737,7 +3481,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2753,7 +3497,7 @@
     },
     {
       "Route": "dist/Facilitation.entry.js.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2774,7 +3518,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2790,7 +3534,7 @@
     },
     {
       "Route": "dist/Facilitation.entry.js.xyxcgxirj9.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2811,7 +3555,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2835,7 +3579,7 @@
     },
     {
       "Route": "dist/index.entry.5kmiea7236.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2856,7 +3600,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2880,7 +3624,7 @@
     },
     {
       "Route": "dist/index.entry.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2901,7 +3645,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2917,7 +3661,7 @@
     },
     {
       "Route": "dist/index.entry.js.c9cbaanmd9.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2938,7 +3682,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2962,7 +3706,7 @@
     },
     {
       "Route": "dist/index.entry.js.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2983,7 +3727,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2999,7 +3743,7 @@
     },
     {
       "Route": "dist/LoginWithCode.entry.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3020,7 +3764,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3036,7 +3780,7 @@
     },
     {
       "Route": "dist/LoginWithCode.entry.js.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3057,7 +3801,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3073,7 +3817,7 @@
     },
     {
       "Route": "dist/LoginWithCode.entry.js.ofpqgvp3nh.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3094,7 +3838,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3118,7 +3862,7 @@
     },
     {
       "Route": "dist/LoginWithCode.entry.nce7kf6jjw.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\LoginWithCode.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3139,7 +3883,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3163,7 +3907,7 @@
     },
     {
       "Route": "dist/Loting.entry.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3172,7 +3916,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1993"
+          "Value": "3104"
         },
         {
           "Name": "Content-Type",
@@ -3180,11 +3924,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"fzcNIyck69bVXnHMsuPhgC6VIFZ8GllMZGDxEQ+WGGs=\""
+          "Value": "\"R0BS5qoxX4znldepzSQosxV6v9awJqjKUOXF9O9Z918=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3194,13 +3938,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-fzcNIyck69bVXnHMsuPhgC6VIFZ8GllMZGDxEQ+WGGs="
+          "Value": "sha256-R0BS5qoxX4znldepzSQosxV6v9awJqjKUOXF9O9Z918="
         }
       ]
     },
     {
-      "Route": "dist/Loting.entry.js.fwz85wcqh0.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js.map",
+      "Route": "dist/Loting.entry.js.62gcedrf86.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3209,7 +3953,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "6741"
+          "Value": "12079"
         },
         {
           "Name": "Content-Type",
@@ -3217,11 +3961,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"QbMMXBU2yw/1odYAxr2VjpWCwkxdWVXA5BifAngZIpw=\""
+          "Value": "\"Tm7W0XfpYKBTr0RSmQGOUi7CCnM5A6SKjSav9w2tQko=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3231,7 +3975,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "fwz85wcqh0"
+          "Value": "62gcedrf86"
         },
         {
           "Name": "label",
@@ -3239,13 +3983,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-QbMMXBU2yw/1odYAxr2VjpWCwkxdWVXA5BifAngZIpw="
+          "Value": "sha256-Tm7W0XfpYKBTr0RSmQGOUi7CCnM5A6SKjSav9w2tQko="
         }
       ]
     },
     {
       "Route": "dist/Loting.entry.js.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3254,7 +3998,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "6741"
+          "Value": "12079"
         },
         {
           "Name": "Content-Type",
@@ -3262,11 +4006,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"QbMMXBU2yw/1odYAxr2VjpWCwkxdWVXA5BifAngZIpw=\""
+          "Value": "\"Tm7W0XfpYKBTr0RSmQGOUi7CCnM5A6SKjSav9w2tQko=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3276,13 +4020,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-QbMMXBU2yw/1odYAxr2VjpWCwkxdWVXA5BifAngZIpw="
+          "Value": "sha256-Tm7W0XfpYKBTr0RSmQGOUi7CCnM5A6SKjSav9w2tQko="
         }
       ]
     },
     {
-      "Route": "dist/Loting.entry.l7ncgew3u0.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js",
+      "Route": "dist/Loting.entry.ldtodawur7.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3291,7 +4035,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1993"
+          "Value": "3104"
         },
         {
           "Name": "Content-Type",
@@ -3299,11 +4043,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"fzcNIyck69bVXnHMsuPhgC6VIFZ8GllMZGDxEQ+WGGs=\""
+          "Value": "\"R0BS5qoxX4znldepzSQosxV6v9awJqjKUOXF9O9Z918=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3313,7 +4057,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "l7ncgew3u0"
+          "Value": "ldtodawur7"
         },
         {
           "Name": "label",
@@ -3321,13 +4065,505 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-fzcNIyck69bVXnHMsuPhgC6VIFZ8GllMZGDxEQ+WGGs="
+          "Value": "sha256-R0BS5qoxX4znldepzSQosxV6v9awJqjKUOXF9O9Z918="
         }
       ]
     },
     {
-      "Route": "dist/RekruteringIndex.entry.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js",
+      "Route": "dist/Navbar.entry.jl52i8hlgm.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1256"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"KbWYkpdGRgCPXTRcAqO/Msdx3eTLHOUwVDSYtJyyE54=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "jl52i8hlgm"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/Navbar.entry.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-KbWYkpdGRgCPXTRcAqO/Msdx3eTLHOUwVDSYtJyyE54="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Navbar.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1256"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"KbWYkpdGRgCPXTRcAqO/Msdx3eTLHOUwVDSYtJyyE54=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-KbWYkpdGRgCPXTRcAqO/Msdx3eTLHOUwVDSYtJyyE54="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Navbar.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "3606"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"7ZcK1+fGE+HQeQsSRsVc0TvZgF1yRPNu55KpaoHaeXM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-7ZcK1+fGE+HQeQsSRsVc0TvZgF1yRPNu55KpaoHaeXM="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Navbar.entry.js.v1lmojlz9r.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "3606"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"7ZcK1+fGE+HQeQsSRsVc0TvZgF1yRPNu55KpaoHaeXM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "v1lmojlz9r"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/Navbar.entry.js.map"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-7ZcK1+fGE+HQeQsSRsVc0TvZgF1yRPNu55KpaoHaeXM="
+        }
+      ]
+    },
+    {
+      "Route": "dist/ProjectPagina.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2484"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"/dI7eUuHKxh5fbH7xxKO6QMXwUjOrtSB6waAQ1N2uDw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-/dI7eUuHKxh5fbH7xxKO6QMXwUjOrtSB6waAQ1N2uDw="
+        }
+      ]
+    },
+    {
+      "Route": "dist/ProjectPagina.entry.js.5wjp9d4jho.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8663"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9S1PO22xiydYTh3IZVyfvGoY3FvFwu6QY/IkYq5n6g8=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "5wjp9d4jho"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/ProjectPagina.entry.js.map"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-9S1PO22xiydYTh3IZVyfvGoY3FvFwu6QY/IkYq5n6g8="
+        }
+      ]
+    },
+    {
+      "Route": "dist/ProjectPagina.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8663"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9S1PO22xiydYTh3IZVyfvGoY3FvFwu6QY/IkYq5n6g8=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-9S1PO22xiydYTh3IZVyfvGoY3FvFwu6QY/IkYq5n6g8="
+        }
+      ]
+    },
+    {
+      "Route": "dist/ProjectPagina.entry.xjb24i2gai.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2484"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"/dI7eUuHKxh5fbH7xxKO6QMXwUjOrtSB6waAQ1N2uDw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xjb24i2gai"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/ProjectPagina.entry.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-/dI7eUuHKxh5fbH7xxKO6QMXwUjOrtSB6waAQ1N2uDw="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Recommendation.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1675"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"3z8zx7JdQZNWdh4pfvLCKtNXrFouupE5Vy1PJfSdrLg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-3z8zx7JdQZNWdh4pfvLCKtNXrFouupE5Vy1PJfSdrLg="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Recommendation.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4991"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"uCUq/o1zRNh9uNlLkOjlyiWb4XI+UkaTDzTr/HaucLw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-uCUq/o1zRNh9uNlLkOjlyiWb4XI+UkaTDzTr/HaucLw="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Recommendation.entry.js.osvz6d8001.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4991"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"uCUq/o1zRNh9uNlLkOjlyiWb4XI+UkaTDzTr/HaucLw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "osvz6d8001"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/Recommendation.entry.js.map"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-uCUq/o1zRNh9uNlLkOjlyiWb4XI+UkaTDzTr/HaucLw="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Recommendation.entry.vw4kqcybap.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1675"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"3z8zx7JdQZNWdh4pfvLCKtNXrFouupE5Vy1PJfSdrLg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "vw4kqcybap"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/Recommendation.entry.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-3z8zx7JdQZNWdh4pfvLCKtNXrFouupE5Vy1PJfSdrLg="
+        }
+      ]
+    },
+    {
+      "Route": "dist/RekruteringIndex.entry.bb9u3h0tab.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3344,11 +4580,56 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"YMqG+DfJzsK+GzoV194KTiyqcq+BdEu7AX4293aHnZg=\""
+          "Value": "\"WW7V+ARMKef94SmkoZAXUxj59h5w9oqcWUDYnidu1nA=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "bb9u3h0tab"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/RekruteringIndex.entry.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-WW7V+ARMKef94SmkoZAXUxj59h5w9oqcWUDYnidu1nA="
+        }
+      ]
+    },
+    {
+      "Route": "dist/RekruteringIndex.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "644"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"WW7V+ARMKef94SmkoZAXUxj59h5w9oqcWUDYnidu1nA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3358,13 +4639,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-YMqG+DfJzsK+GzoV194KTiyqcq+BdEu7AX4293aHnZg="
+          "Value": "sha256-WW7V+ARMKef94SmkoZAXUxj59h5w9oqcWUDYnidu1nA="
         }
       ]
     },
     {
       "Route": "dist/RekruteringIndex.entry.js.07kfzk6sik.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3385,7 +4666,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3409,7 +4690,7 @@
     },
     {
       "Route": "dist/RekruteringIndex.entry.js.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3430,7 +4711,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3445,53 +4726,8 @@
       ]
     },
     {
-      "Route": "dist/RekruteringIndex.entry.kjqpv5bm8c.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringIndex.entry.js",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "644"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/javascript"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"YMqG+DfJzsK+GzoV194KTiyqcq+BdEu7AX4293aHnZg=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "kjqpv5bm8c"
-        },
-        {
-          "Name": "label",
-          "Value": "dist/RekruteringIndex.entry.js"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-YMqG+DfJzsK+GzoV194KTiyqcq+BdEu7AX4293aHnZg="
-        }
-      ]
-    },
-    {
-      "Route": "dist/RekruteringQuestionGroup.entry.0aqpg9zlfa.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
+      "Route": "dist/RekruteringQuestionGroup.entry.j4sybctgp0.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3508,11 +4744,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"SJW9YyGfIlssLDZk+5qOrW2007R51FUKTnnpKmXiwE4=\""
+          "Value": "\"4y0k2kaUtaJvPPaFnjdZWLDDrdgpgW/Z9Fer8zx7BbI=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3522,7 +4758,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "0aqpg9zlfa"
+          "Value": "j4sybctgp0"
         },
         {
           "Name": "label",
@@ -3530,13 +4766,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-SJW9YyGfIlssLDZk+5qOrW2007R51FUKTnnpKmXiwE4="
+          "Value": "sha256-4y0k2kaUtaJvPPaFnjdZWLDDrdgpgW/Z9Fer8zx7BbI="
         }
       ]
     },
     {
       "Route": "dist/RekruteringQuestionGroup.entry.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3553,11 +4789,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"SJW9YyGfIlssLDZk+5qOrW2007R51FUKTnnpKmXiwE4=\""
+          "Value": "\"4y0k2kaUtaJvPPaFnjdZWLDDrdgpgW/Z9Fer8zx7BbI=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3567,13 +4803,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-SJW9YyGfIlssLDZk+5qOrW2007R51FUKTnnpKmXiwE4="
+          "Value": "sha256-4y0k2kaUtaJvPPaFnjdZWLDDrdgpgW/Z9Fer8zx7BbI="
         }
       ]
     },
     {
-      "Route": "dist/RekruteringQuestionGroup.entry.js.1ey5dcqbtj.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map",
+      "Route": "dist/RekruteringQuestionGroup.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3582,7 +4818,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "18801"
+          "Value": "18769"
         },
         {
           "Name": "Content-Type",
@@ -3590,11 +4826,48 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"p4VhI6lMi9P+CNWY+ODcrvGf4kYxgxRrCJMCJOyGJTM=\""
+          "Value": "\"gU/Nrz9g5/zYxt3cp90+8n8qRxCZAykCYeGVmY5CbV4=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-gU/Nrz9g5/zYxt3cp90+8n8qRxCZAykCYeGVmY5CbV4="
+        }
+      ]
+    },
+    {
+      "Route": "dist/RekruteringQuestionGroup.entry.js.v02x06tuv7.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "18769"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"gU/Nrz9g5/zYxt3cp90+8n8qRxCZAykCYeGVmY5CbV4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3604,7 +4877,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "1ey5dcqbtj"
+          "Value": "v02x06tuv7"
         },
         {
           "Name": "label",
@@ -3612,95 +4885,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-p4VhI6lMi9P+CNWY+ODcrvGf4kYxgxRrCJMCJOyGJTM="
-        }
-      ]
-    },
-    {
-      "Route": "dist/RekruteringQuestionGroup.entry.js.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "18801"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/plain"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"p4VhI6lMi9P+CNWY+ODcrvGf4kYxgxRrCJMCJOyGJTM=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-p4VhI6lMi9P+CNWY+ODcrvGf4kYxgxRrCJMCJOyGJTM="
-        }
-      ]
-    },
-    {
-      "Route": "dist/SignUpPanelLid.entry.5lqj75ytuv.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "2100"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/javascript"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"p/eBbwzHUYXbRwWzjvv3Z7Muo6NTM7rWmhG6u/zfhC8=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "5lqj75ytuv"
-        },
-        {
-          "Name": "label",
-          "Value": "dist/SignUpPanelLid.entry.js"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-p/eBbwzHUYXbRwWzjvv3Z7Muo6NTM7rWmhG6u/zfhC8="
+          "Value": "sha256-gU/Nrz9g5/zYxt3cp90+8n8qRxCZAykCYeGVmY5CbV4="
         }
       ]
     },
     {
       "Route": "dist/SignUpPanelLid.entry.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3709,7 +4900,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "2100"
+          "Value": "2084"
         },
         {
           "Name": "Content-Type",
@@ -3717,11 +4908,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"p/eBbwzHUYXbRwWzjvv3Z7Muo6NTM7rWmhG6u/zfhC8=\""
+          "Value": "\"R/Gywo1eGynrg/jA0F62MU/2JcAoX+JAG4nPUowbREg=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3731,13 +4922,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-p/eBbwzHUYXbRwWzjvv3Z7Muo6NTM7rWmhG6u/zfhC8="
+          "Value": "sha256-R/Gywo1eGynrg/jA0F62MU/2JcAoX+JAG4nPUowbREg="
         }
       ]
     },
     {
-      "Route": "dist/SignUpPanelLid.entry.js.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js.map",
+      "Route": "dist/SignUpPanelLid.entry.js.57nru9zjn3.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3746,7 +4937,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "6793"
+          "Value": "6692"
         },
         {
           "Name": "Content-Type",
@@ -3754,48 +4945,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"baOe99y+lFrDsC1AdUnUaNClGuxeO1NRQIfCSDwQS08=\""
+          "Value": "\"MUB1jUp/pA1LlkCdPPoavmv3mBIXOlLF7N4nd+afJHE=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-baOe99y+lFrDsC1AdUnUaNClGuxeO1NRQIfCSDwQS08="
-        }
-      ]
-    },
-    {
-      "Route": "dist/SignUpPanelLid.entry.js.nvio3hm3sj.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js.map",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "6793"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/plain"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"baOe99y+lFrDsC1AdUnUaNClGuxeO1NRQIfCSDwQS08=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3805,7 +4959,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "nvio3hm3sj"
+          "Value": "57nru9zjn3"
         },
         {
           "Name": "label",
@@ -3813,13 +4967,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-baOe99y+lFrDsC1AdUnUaNClGuxeO1NRQIfCSDwQS08="
+          "Value": "sha256-MUB1jUp/pA1LlkCdPPoavmv3mBIXOlLF7N4nd+afJHE="
         }
       ]
     },
     {
-      "Route": "dist/site.50seeb3bs6.css",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.css",
+      "Route": "dist/SignUpPanelLid.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3828,19 +4982,56 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "314769"
+          "Value": "6692"
         },
         {
           "Name": "Content-Type",
-          "Value": "text/css"
+          "Value": "text/plain"
         },
         {
           "Name": "ETag",
-          "Value": "\"RU+k78EGglw7oMigwVSeQczrv3UzBGTXwgWezY4dtU4=\""
+          "Value": "\"MUB1jUp/pA1LlkCdPPoavmv3mBIXOlLF7N4nd+afJHE=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-MUB1jUp/pA1LlkCdPPoavmv3mBIXOlLF7N4nd+afJHE="
+        }
+      ]
+    },
+    {
+      "Route": "dist/SignUpPanelLid.entry.l18s3do5x0.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\SignUpPanelLid.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2084"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"R/Gywo1eGynrg/jA0F62MU/2JcAoX+JAG4nPUowbREg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3850,7 +5041,52 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "50seeb3bs6"
+          "Value": "l18s3do5x0"
+        },
+        {
+          "Name": "label",
+          "Value": "dist/SignUpPanelLid.entry.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-R/Gywo1eGynrg/jA0F62MU/2JcAoX+JAG4nPUowbREg="
+        }
+      ]
+    },
+    {
+      "Route": "dist/site.6x5pu0npsu.css",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "315835"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"xod6h3hTb0estGK32pWwtXc3OX9yb6ORPVsoEMGafCE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "6x5pu0npsu"
         },
         {
           "Name": "label",
@@ -3858,13 +5094,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-RU+k78EGglw7oMigwVSeQczrv3UzBGTXwgWezY4dtU4="
+          "Value": "sha256-xod6h3hTb0estGK32pWwtXc3OX9yb6ORPVsoEMGafCE="
         }
       ]
     },
     {
       "Route": "dist/site.css",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.css",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.css",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3873,7 +5109,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "314769"
+          "Value": "315835"
         },
         {
           "Name": "Content-Type",
@@ -3881,11 +5117,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"RU+k78EGglw7oMigwVSeQczrv3UzBGTXwgWezY4dtU4=\""
+          "Value": "\"xod6h3hTb0estGK32pWwtXc3OX9yb6ORPVsoEMGafCE=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3895,13 +5131,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-RU+k78EGglw7oMigwVSeQczrv3UzBGTXwgWezY4dtU4="
+          "Value": "sha256-xod6h3hTb0estGK32pWwtXc3OX9yb6ORPVsoEMGafCE="
         }
       ]
     },
     {
       "Route": "dist/site.entry.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3910,7 +5146,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "683"
+          "Value": "133"
         },
         {
           "Name": "Content-Type",
@@ -3918,11 +5154,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"2zaYa8VHQPvoWr0sxAS6Hj222jyyF+iiJn39Hoktb+g=\""
+          "Value": "\"KQzsg+4em8IY4EhCNv9L1rBC8sX3D+uTsHr187DDWfE=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3932,13 +5168,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-2zaYa8VHQPvoWr0sxAS6Hj222jyyF+iiJn39Hoktb+g="
+          "Value": "sha256-KQzsg+4em8IY4EhCNv9L1rBC8sX3D+uTsHr187DDWfE="
         }
       ]
     },
     {
-      "Route": "dist/site.entry.js.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js.map",
+      "Route": "dist/site.entry.js.51k98m5n1c.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -3947,7 +5183,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1858"
+          "Value": "457"
         },
         {
           "Name": "Content-Type",
@@ -3955,48 +5191,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"PpLIcjIoU/Z6z95eooNGZjwp29XexzTL5u7nVnzvA6g=\""
+          "Value": "\"qf2BIEPvgEEYWhL5bVV1m5MkU0jv8glslNUrbR0yME8=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-PpLIcjIoU/Z6z95eooNGZjwp29XexzTL5u7nVnzvA6g="
-        }
-      ]
-    },
-    {
-      "Route": "dist/site.entry.js.ybxmsp2qw8.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js.map",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "1858"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/plain"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"PpLIcjIoU/Z6z95eooNGZjwp29XexzTL5u7nVnzvA6g=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4006,7 +5205,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "ybxmsp2qw8"
+          "Value": "51k98m5n1c"
         },
         {
           "Name": "label",
@@ -4014,13 +5213,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-PpLIcjIoU/Z6z95eooNGZjwp29XexzTL5u7nVnzvA6g="
+          "Value": "sha256-qf2BIEPvgEEYWhL5bVV1m5MkU0jv8glslNUrbR0yME8="
         }
       ]
     },
     {
-      "Route": "dist/site.entry.pjum1t5k1k.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js",
+      "Route": "dist/site.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4029,7 +5228,44 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "683"
+          "Value": "457"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"qf2BIEPvgEEYWhL5bVV1m5MkU0jv8glslNUrbR0yME8=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-qf2BIEPvgEEYWhL5bVV1m5MkU0jv8glslNUrbR0yME8="
+        }
+      ]
+    },
+    {
+      "Route": "dist/site.entry.tb4pezr55r.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "133"
         },
         {
           "Name": "Content-Type",
@@ -4037,11 +5273,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"2zaYa8VHQPvoWr0sxAS6Hj222jyyF+iiJn39Hoktb+g=\""
+          "Value": "\"KQzsg+4em8IY4EhCNv9L1rBC8sX3D+uTsHr187DDWfE=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4051,7 +5287,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "pjum1t5k1k"
+          "Value": "tb4pezr55r"
         },
         {
           "Name": "label",
@@ -4059,13 +5295,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-2zaYa8VHQPvoWr0sxAS6Hj222jyyF+iiJn39Hoktb+g="
+          "Value": "sha256-KQzsg+4em8IY4EhCNv9L1rBC8sX3D+uTsHr187DDWfE="
         }
       ]
     },
     {
       "Route": "dist/validation.entry.2atod4tnvo.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4086,7 +5322,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4110,7 +5346,7 @@
     },
     {
       "Route": "dist/validation.entry.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4131,7 +5367,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4147,7 +5383,7 @@
     },
     {
       "Route": "dist/validation.entry.js.2kohxshcdh.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4168,7 +5404,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4192,7 +5428,7 @@
     },
     {
       "Route": "dist/validation.entry.js.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4213,7 +5449,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4228,8 +5464,8 @@
       ]
     },
     {
-      "Route": "dist/Verslag.entry.fy7s8cj7t2.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js",
+      "Route": "dist/Verslag.entry.8ksmyp9ghv.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4238,7 +5474,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "2043"
+          "Value": "2175"
         },
         {
           "Name": "Content-Type",
@@ -4246,11 +5482,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"uUAI2+OaEmyP0xy9fzCSUu23gqnIQo0+seDBh8jkucs=\""
+          "Value": "\"GDA64oFDI1BtEYAzyVI3/DhO6ZqOVH/c9bx16Vhu0Zg=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4260,7 +5496,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "fy7s8cj7t2"
+          "Value": "8ksmyp9ghv"
         },
         {
           "Name": "label",
@@ -4268,13 +5504,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-uUAI2+OaEmyP0xy9fzCSUu23gqnIQo0+seDBh8jkucs="
+          "Value": "sha256-GDA64oFDI1BtEYAzyVI3/DhO6ZqOVH/c9bx16Vhu0Zg="
         }
       ]
     },
     {
       "Route": "dist/Verslag.entry.js",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4283,7 +5519,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "2043"
+          "Value": "2175"
         },
         {
           "Name": "Content-Type",
@@ -4291,11 +5527,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"uUAI2+OaEmyP0xy9fzCSUu23gqnIQo0+seDBh8jkucs=\""
+          "Value": "\"GDA64oFDI1BtEYAzyVI3/DhO6ZqOVH/c9bx16Vhu0Zg=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4305,13 +5541,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-uUAI2+OaEmyP0xy9fzCSUu23gqnIQo0+seDBh8jkucs="
+          "Value": "sha256-GDA64oFDI1BtEYAzyVI3/DhO6ZqOVH/c9bx16Vhu0Zg="
         }
       ]
     },
     {
-      "Route": "dist/Verslag.entry.js.2tdzz9b11l.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js.map",
+      "Route": "dist/Verslag.entry.js.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js.map",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4320,7 +5556,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "6585"
+          "Value": "7300"
         },
         {
           "Name": "Content-Type",
@@ -4328,11 +5564,48 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"pueiTFGYhuZvbu+4YA71jqxaSGbKihIhWqcj5mPMQjY=\""
+          "Value": "\"zoev4K+STRnHCCcU43+YnOMpgP8TIQw4ZS2/4Pp3abM=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-zoev4K+STRnHCCcU43+YnOMpgP8TIQw4ZS2/4Pp3abM="
+        }
+      ]
+    },
+    {
+      "Route": "dist/Verslag.entry.js.mrh1gyhqxi.map",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js.map",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "7300"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/plain"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"zoev4K+STRnHCCcU43+YnOMpgP8TIQw4ZS2/4Pp3abM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:15:10 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4342,7 +5615,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "2tdzz9b11l"
+          "Value": "mrh1gyhqxi"
         },
         {
           "Name": "label",
@@ -4350,50 +5623,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-pueiTFGYhuZvbu+4YA71jqxaSGbKihIhWqcj5mPMQjY="
-        }
-      ]
-    },
-    {
-      "Route": "dist/Verslag.entry.js.map",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js.map",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "6585"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/plain"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"pueiTFGYhuZvbu+4YA71jqxaSGbKihIhWqcj5mPMQjY=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 25 Apr 2025 12:51:29 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-pueiTFGYhuZvbu+4YA71jqxaSGbKihIhWqcj5mPMQjY="
+          "Value": "sha256-zoev4K+STRnHCCcU43+YnOMpgP8TIQw4ZS2/4Pp3abM="
         }
       ]
     },
     {
       "Route": "dummy1.ny4pfc8i6z.pdf",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy1.pdf",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy1.pdf",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4414,7 +5650,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 22 Apr 2025 07:10:55 GMT"
+          "Value": "Fri, 09 May 2025 13:13:32 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4438,7 +5674,7 @@
     },
     {
       "Route": "dummy1.pdf",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy1.pdf",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy1.pdf",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4459,7 +5695,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 22 Apr 2025 07:10:55 GMT"
+          "Value": "Fri, 09 May 2025 13:13:32 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4475,7 +5711,7 @@
     },
     {
       "Route": "dummy2.hr1tze2n6t.pdf",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy2.pdf",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy2.pdf",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4496,7 +5732,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 22 Apr 2025 07:10:55 GMT"
+          "Value": "Fri, 09 May 2025 13:13:32 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4520,7 +5756,7 @@
     },
     {
       "Route": "dummy2.pdf",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy2.pdf",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy2.pdf",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4541,7 +5777,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 22 Apr 2025 07:10:55 GMT"
+          "Value": "Fri, 09 May 2025 13:13:32 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4557,7 +5793,7 @@
     },
     {
       "Route": "dummy3.62rizumjmi.pdf",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy3.pdf",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy3.pdf",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4578,7 +5814,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 22 Apr 2025 07:10:55 GMT"
+          "Value": "Fri, 09 May 2025 13:13:32 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4602,7 +5838,7 @@
     },
     {
       "Route": "dummy3.pdf",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy3.pdf",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy3.pdf",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4623,7 +5859,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 22 Apr 2025 07:10:55 GMT"
+          "Value": "Fri, 09 May 2025 13:13:32 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4638,53 +5874,8 @@
       ]
     },
     {
-      "Route": "dummy4.eim0cm8ns8.pdf",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy4.pdf",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "976"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "application/pdf"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"9lVaZWpLSO42vSRh86Vdg3xK1EqfxJo7pn7a8fj3CEc=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Tue, 22 Apr 2025 07:10:55 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "eim0cm8ns8"
-        },
-        {
-          "Name": "label",
-          "Value": "dummy4.pdf"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-9lVaZWpLSO42vSRh86Vdg3xK1EqfxJo7pn7a8fj3CEc="
-        }
-      ]
-    },
-    {
       "Route": "dummy4.pdf",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy4.pdf",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy4.pdf",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4693,7 +5884,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "976"
+          "Value": "47146"
         },
         {
           "Name": "Content-Type",
@@ -4701,11 +5892,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"9lVaZWpLSO42vSRh86Vdg3xK1EqfxJo7pn7a8fj3CEc=\""
+          "Value": "\"K4j2VB214LIelRELK4wRVanybLjy//5ab432PsLkSmc=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 22 Apr 2025 07:10:55 GMT"
+          "Value": "Fri, 09 May 2025 13:13:45 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4715,13 +5906,58 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-9lVaZWpLSO42vSRh86Vdg3xK1EqfxJo7pn7a8fj3CEc="
+          "Value": "sha256-K4j2VB214LIelRELK4wRVanybLjy//5ab432PsLkSmc="
+        }
+      ]
+    },
+    {
+      "Route": "dummy4.zycyetzq14.pdf",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy4.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "47146"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"K4j2VB214LIelRELK4wRVanybLjy//5ab432PsLkSmc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 May 2025 13:13:45 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "zycyetzq14"
+        },
+        {
+          "Name": "label",
+          "Value": "dummy4.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-K4j2VB214LIelRELK4wRVanybLjy//5ab432PsLkSmc="
         }
       ]
     },
     {
       "Route": "dummy5.4dol5z7jld.pdf",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy5.pdf",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy5.pdf",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4742,7 +5978,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 22 Apr 2025 07:10:55 GMT"
+          "Value": "Fri, 09 May 2025 13:13:32 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4766,7 +6002,7 @@
     },
     {
       "Route": "dummy5.pdf",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\dummy5.pdf",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\dummy5.pdf",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4787,7 +6023,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 22 Apr 2025 07:10:55 GMT"
+          "Value": "Fri, 09 May 2025 13:13:32 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4803,7 +6039,7 @@
     },
     {
       "Route": "favicon.61n19gt1b8.ico",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\favicon.ico",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\favicon.ico",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4824,7 +6060,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 22 Apr 2025 07:10:55 GMT"
+          "Value": "Fri, 09 May 2025 13:13:32 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4848,7 +6084,7 @@
     },
     {
       "Route": "favicon.ico",
-      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\development\\BurgerPanelUI-MVC\\wwwroot\\favicon.ico",
+      "AssetFile": "C:\\Users\\ftlbv\\RiderProjects\\developmentMergeTest\\BurgerPanelUI-MVC\\wwwroot\\favicon.ico",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4869,7 +6105,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 22 Apr 2025 07:10:55 GMT"
+          "Value": "Fri, 09 May 2025 13:13:32 GMT"
         },
         {
           "Name": "Cache-Control",

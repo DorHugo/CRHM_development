@@ -1,18 +1,20 @@
-using System.Security.Principal;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
-using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.User;
 
 namespace BurgerPanelDAL.RepositoryInterfaces;
 
 public interface IOrganizationRepository : IRepository<OrganizationClass>
 {
-    OrganizationClass? ReadFirstOrganization();
-    void CreateDocumentToPanel(Document document, PanelClass panel);
-    IEnumerable<Document> ReadAllDocuments();
+    Task<List<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId);
+    Task<OrganizationClass?> ReadOrganizationThatIsNotActiveWithContactPersonAsync(Guid id);
+    Task<IEnumerable<OrganizationClass>> ReadOrganizationsThatAreNotActiveWithContactPerson();
+    Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId);
+    Task<Document> CreateDocumentToPanel(Document document);
+    Task<int> ReadAmountOfDocuments();
     Document ReadDocumentById(Guid documentId);
     void RemoveDocumentById(Guid documentId);
     OrganizationClass ReadOrganizationFromUser(UserClass user);
+    void UpdateDocument(Document document);
 }

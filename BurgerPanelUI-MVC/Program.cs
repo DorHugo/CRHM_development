@@ -1,47 +1,69 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using BurgerPanelBL;
-using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelBL.ProvinciesInCijfersApi;
+using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
-using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
-using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain;
 using BurgerPanelDomain.User;
+using BurgerPanelUI_MVC.Middleware;
 using BurgerPanelUI_MVC.Services;
+using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
-using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Caching.Memory;
+
+Env.Load("/etc/burgerpanel/.env");
+
 
 var builder = WebApplication.CreateBuilder(args);
+/*
+// === Secret Manager ophalen ===
+var smtpSettingsJson = await SecretManagerService.GetSecretAsync("smtp-settings");
+var smtpSettings = JsonSerializer.Deserialize<SmtpSettings>(smtpSettingsJson);
 
-// Add services to the container.
+builder.Services.Configure<SmtpSettings>(options =>
+{
+    options.Host = smtpSettings.Host;
+    options.Port = smtpSettings.Port;
+    options.Username = smtpSettings.Username;
+    options.Password = smtpSettings.Password;
+    options.From = smtpSettings.From;
+});
+
+var provincieApiKey = await SecretManagerService.GetSecretAsync("provincie-api-key");
+builder.Configuration["ApiKeyProvinciesInCijfers"] = provincieApiKey;
+
+var geminiApiKey = await SecretManagerService.GetSecretAsync("gemini-api-key");
+builder.Configuration["GEMINI_API_KEY"] = geminiApiKey;
+
+var ollamaBaseUrl = await SecretManagerService.GetSecretAsync("ollama-base-url");
+builder.Configuration["Ollama:BaseUrl"] = ollamaBaseUrl;
+
+// === PostgreSQL connectie via environment ===
+var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING")
+                       ?? throw new InvalidOperationException("DB_CONNECTION_STRING not found.");
+
+builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
+    options.UseNpgsql(connectionString));*/
+
+var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
+                       throw new InvalidOperationException(
+                           "Connection string 'BurgerPanelDbContextConnection' not found.");
+builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
+    optionsbuilder.UseSqlite(connectionString));
+
+
+// === Services en dependencies ===
 builder.Services.AddControllersWithViews();
-builder.Services.AddHttpContextAccessor();
-
-// Check whether to connect with Google database or use local one
-if (builder.Configuration.GetValue<bool>("UsePostgres"))
-{
-    var connectionString = builder.Configuration.GetConnectionString("PostgresConnection") ??
-                           throw new Exception("No or wrong connection string");
-    builder.Services.AddDbContext<BurgerPanelDbContext>(options => options.UseNpgsql(connectionString));
-}
-else
-{
-    var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
-                           throw new InvalidOperationException(
-                               "Connection string 'BurgerPanelDbContextConnection' not found.");
-    builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
-        optionsbuilder.UseSqlite(connectionString));
-}
-
 builder.Services.AddRazorPages();
+builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddIdentity<UserClass, Roles>(options =>
     {
@@ -49,7 +71,9 @@ builder.Services.AddIdentity<UserClass, Roles>(options =>
         options.User.RequireUniqueEmail = false;
     })
     .AddEntityFrameworkStores<BurgerPanelDbContext>()
-    .AddDefaultTokenProviders();
+    .AddDefaultTokenProviders()
+    .AddUserStore<ApplicationUserStore>()
+    .AddSignInManager<MultiTenantSigninManager>();
 
 builder.Services.AddStackExchangeRedisCache(options =>
 {
@@ -57,7 +81,14 @@ builder.Services.AddStackExchangeRedisCache(options =>
     options.InstanceName = "BurgerPanel:";
 });
 
-builder.Services.AddHttpClient<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>((provider, client) => 
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
+builder.Services.AddHttpClient<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>((provider, client) =>
 {
     var config = provider.GetRequiredService<IConfiguration>();
     client.BaseAddress = new Uri("https://provincies.incijfers.be/");
@@ -67,17 +98,24 @@ builder.Services.AddHttpClient<IProvincieInCijfersApiClient, ProvincieInCijfersA
 builder.Services.AddTransient<IEmailSender, MailSender>();
 builder.Services.AddSingleton<CloudStorageService>();
 builder.Services.AddScoped<DocumentProcessor>();
-builder.Services.AddHttpClient("Ollama", client => {
+
+builder.Services.AddHttpClient("Ollama", client =>
+{
     client.BaseAddress = new Uri(builder.Configuration["Ollama:BaseUrl"]);
     client.Timeout = TimeSpan.FromSeconds(builder.Configuration.GetValue<double>("Ollama:Timeout"));
 });
 
-builder.Services.AddHttpClient("Gemini", client => {
+builder.Services.AddHttpClient("Gemini", client =>
+{
     client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
-    client.Timeout = TimeSpan.FromSeconds(90) ;
-});builder.Services.AddScoped<UserManager>();
-builder.Services.AddScoped<OptionRepository>();
-builder.Services.AddScoped<QuestionGroupRepository>();
+    client.Timeout = TimeSpan.FromSeconds(builder.Configuration.GetValue<double>("Gemini:Timeout", 90));
+});
+
+// === Dependency Injection ===
+builder.Services.AddScoped<TenantContext>();
+builder.Services.AddScoped<UserManager>();
+builder.Services.AddScoped<IOptionRepository, OptionRepository>();
+builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
 builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentManager, RecruitmentManager>();
@@ -93,18 +131,25 @@ builder.Services.AddScoped<IFacilitationManager, FacilitationManager>();
 builder.Services.AddScoped<IFaciliationRepository, FacilitationRepository>();
 builder.Services.AddScoped<IOrganizationManager, OrganizationManager>();
 builder.Services.AddScoped<IOrganizationRepository, OrganizationRepository>();
-builder.Services.AddScoped(typeof(IManager<Option>), typeof(BaseManager<Option, OptionRepository>));
-builder.Services.AddScoped(typeof(IManager<QuestionGroup>), typeof(BaseManager<QuestionGroup, QuestionGroupRepository>));
+builder.Services.AddScoped<IOptionManager, OptionManager>();
+builder.Services.AddScoped<IQuestionGroupManager, QuestionGroupManager>();
 builder.Services.AddScoped<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>();
 builder.Services.AddScoped<ProvincieInCijfersManager>();
+builder.Services.AddScoped<ITenantRepository, TenantRepository>();
+builder.Services.AddScoped<ITenantManager, TenantManager>();
+
+builder.Services
+    .AddTenantContext()
+    .AddScoped<TenantMiddleware>();
+
+TenantContextAccessorExtensions.AddTenantContext(builder.Services);
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
-        options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
         options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });
-
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -113,50 +158,69 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.HttpOnly = true;
     options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
     options.LoginPath = "/Identity/Account/Login";
-    // ReturnUrlParameter requires
-    //using Microsoft.AspNetCore.Authentication.Cookies;
     options.ReturnUrlParameter = CookieAuthenticationDefaults.ReturnUrlParameter;
     options.SlidingExpiration = true;
 });
 
-
 var app = builder.Build();
 
+// === Seeding ===
 using (var scope = app.Services.CreateScope())
 {
-    var appDbContext = scope.ServiceProvider.GetService<BurgerPanelDbContext>();
+    var dbContext = scope.ServiceProvider.GetService<BurgerPanelDbContext>();
     var userManager = scope.ServiceProvider.GetService<UserManager<UserClass>>();
     var roleManager = scope.ServiceProvider.GetService<RoleManager<Roles>>();
+    var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
     const bool dropDatabase = true;
 
     if (dropDatabase)
-        appDbContext.Database.EnsureDeleted();
+        dbContext?.Database.EnsureDeleted();
 
-    var isDbCreated = appDbContext.Database.EnsureCreated(); // Code First-trigger
-    if (isDbCreated)
+    if (dbContext?.Database.EnsureCreated() == true)
     {
         var userSeeder = new UserSeeder(userManager, roleManager);
-        await userSeeder.SeedAsync();
-        var dataSeeder = new DataSeeder(appDbContext);
-        dataSeeder.Seed();
+        await userSeeder.SeedAsync(config);
+        var dataSeeder = new DataSeeder(dbContext);
+        dataSeeder.Seed(config);
     }
 }
 
-// Configure the HTTP request pipeline.
+// === Middleware pipeline ===
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection(); // Tijdelijk uitgeschakeld
+
 app.UseStaticFiles();
+app.UseSession();
+app.UseMiddleware<TenantMiddleware>();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
+
+// === Extra endpoints ===
+app.MapGet("/_health", () => Results.Ok("Healthy"));
+app.MapGet("/", context =>
+{
+    context.Response.Redirect("/home/index");
+    return Task.CompletedTask;
+});
+
+app.MapControllers();
+
+// === Routing ===
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    "{controller=Home}/{action=Index}/{id?}");
+
+// Special route for when the tenant is in the URL path
+app.MapControllerRoute(
+    "tenant",
+    "{tenant}/{controller=Home}/{action=Index}/{id?}");
+
 app.MapRazorPages();
 app.Run();
 

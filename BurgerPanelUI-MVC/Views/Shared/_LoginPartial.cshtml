@@ -1,7 +1,7 @@
 @using BurgerPanelBL
 @using BurgerPanelDomain.User
 @using Microsoft.AspNetCore.Identity
-@inject SignInManager<UserClass> SignInManager
+@inject MultiTenantSigninManager SignInManager
 @inject UserManager UserManager
 
 <ul class="navbar-nav">
@@ -9,7 +9,7 @@
     {
         if (User.IsInRole("Organisatie")){
         <li class="nav-item">
-            <a id="manage" class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index"
+            <a id="manage" class="nav-link text-dark" asp-controller="Organization" asp-action="MyPanels"
                title="Manage">My Panels</a>
         </li>
     }
@@ -24,10 +24,10 @@
     else
     {
         <li class="nav-item">
-            <a class="nav-link text-dark" id="register" asp-area="Identity" asp-page="/Account/Register">Register</a>
+            <a class="btn btn-link px-3 me-2" id="register" asp-area="Identity" asp-page="/Account/Register">Register</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link text-dark" id="login" asp-area="Identity" asp-page="/Account/Login">Login</a>
+            <a class="btn btn-primary me-3" id="login" asp-area="Identity" asp-page="/Account/Login">Login</a>
         </li>
     }
 </ul>

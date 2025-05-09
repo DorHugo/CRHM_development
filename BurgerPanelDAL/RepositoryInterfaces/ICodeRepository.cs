@@ -9,4 +9,5 @@ public interface ICodeRepository : IRepository<Code>
     int ReadTotalAmountLogedIn(string questiongroupid);
     int ReadTotalAmountParticapating(string questiongroupid);
     Task<Code?> ReadCodeByStringCode(string code);
+    IEnumerable<Code> ReadCodesFromQuestionGroup(Guid questionGroupId);
 }

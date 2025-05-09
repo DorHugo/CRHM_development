@@ -3,7 +3,7 @@ using BurgerPanelDomain.Organization;
 
 namespace BurgerPanelDomain.Panel;
 
-public class Facilitation
+public class Facilitation : ITenanted
 {
     [Key] [Required]
     public Guid FacilitationId { get; set; }
@@ -44,4 +44,6 @@ public class Facilitation
         Fysiek,
         Online
     }
+
+    public string TenantId { get; set; }
 }
