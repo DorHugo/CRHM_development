@@ -22,10 +22,19 @@ public class TenantMiddleware : IMiddleware
     public async Task InvokeAsync(HttpContext context, RequestDelegate next)
     {
         var path = context.Request.Path.Value ?? string.Empty;
+        _logger.LogDebug($">>> RAW PATH: '{path}'");
 
+        // Skip health check endpoint early
+        if (path.TrimEnd('/').Equals("/health", StringComparison.OrdinalIgnoreCase))
+        {
+            _logger.LogDebug(">>> Skipping /health!");
+            await next(context);
+            return;
+        }
+        
         // Skip static resources
         if (path.StartsWith("/dist/") || path.StartsWith("/lib/") ||
-            path.StartsWith("/css/") || path.StartsWith("/js/") || path.StartsWith("/health"))
+            path.StartsWith("/css/") || path.StartsWith("/js/"))
         {
             await next(context);
             return;
