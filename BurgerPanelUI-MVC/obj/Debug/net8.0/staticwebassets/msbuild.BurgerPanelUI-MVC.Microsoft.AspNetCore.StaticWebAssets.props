@@ -30,11 +30,47 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>zh3kfuebpr</Fingerprint>
-      <Integrity>SWrttC+7LWGhMhFR16hfRxrIM1g0EfR7hEUw0p1/OEY=</Integrity>
+      <Fingerprint>lq1t7lcwef</Fingerprint>
+      <Integrity>DUl+TTDmIl5nydsDZxjuxgGbJD8ZNFQIlXANo38Bm0U=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\assets\bootstrap.esm-B0YAJBZY.js.map'))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\assets\bootstrap.esm-DwOKKX6j.js'))">
+      <SourceType>Package</SourceType>
+      <SourceId>BurgerPanelUI-MVC</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/BurgerPanelUI-MVC</BasePath>
+      <RelativePath>dist/assets/bootstrap.esm-DwOKKX6j.js</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <Fingerprint>6ku8pe6puj</Fingerprint>
+      <Integrity>SmLLUVTFinCLybztPiC2XgurbRPsq7KTA3sQXk9B1ck=</Integrity>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\assets\bootstrap.esm-DwOKKX6j.js'))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\assets\bootstrap.esm-DwOKKX6j.js.map'))">
+      <SourceType>Package</SourceType>
+      <SourceId>BurgerPanelUI-MVC</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/BurgerPanelUI-MVC</BasePath>
+      <RelativePath>dist/assets/bootstrap.esm-DwOKKX6j.js.map</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <Fingerprint>7z5lnl180q</Fingerprint>
+      <Integrity>gwzFzvxYMCcqgKzRI82tXP7Li81m928joXk3gSwmDX4=</Integrity>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\assets\bootstrap.esm-DwOKKX6j.js.map'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\bootstrap-icons.woff'))">
       <SourceType>Package</SourceType>
@@ -120,8 +156,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>jyk1jr83o6</Fingerprint>
-      <Integrity>pWD1YrlNZZX8VApY4w4ZoMq/NTplc2JpLlMFZzyu9p0=</Integrity>
+      <Fingerprint>qk8x4tqx9d</Fingerprint>
+      <Integrity>Vl4ilz7IkumIrwu78EK1WMsfXdA8g8ypnG6VZGeOd4A=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\Dashboard.entry.js'))</OriginalItemSpec>
@@ -156,8 +192,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>9tn6hys2x9</Fingerprint>
-      <Integrity>84h2QYqeBy7ybHJiYvZpxVdqx0INlgqJNmUvYiJ7vzA=</Integrity>
+      <Fingerprint>0y691ahstn</Fingerprint>
+      <Integrity>aKTyjNdBuHxMMA6JfGW37ICFDAB5H6z39p3KRRM4Ho4=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\Facilitation.entry.js'))</OriginalItemSpec>
@@ -192,8 +228,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>5kmiea7236</Fingerprint>
-      <Integrity>tWhP97K+bUtjIkT07eWy/thtAjJ74990XzVC7zKaDFk=</Integrity>
+      <Fingerprint>ywet1dlq7t</Fingerprint>
+      <Integrity>wrXy9bOmYXkEVKjje26W2pHUuPkWtkvz+2GeIq+ufvQ=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\index.entry.js'))</OriginalItemSpec>
@@ -228,8 +264,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>nce7kf6jjw</Fingerprint>
-      <Integrity>mWsuiJHwlgfOM19N/KMXS5Z9yWge8ocMZ6WqIRipUAk=</Integrity>
+      <Fingerprint>qyjsnrtsq9</Fingerprint>
+      <Integrity>EueiFGAH30pH05rzH7tIRKyMsbaDRfsYV4gF485S4lA=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\LoginWithCode.entry.js'))</OriginalItemSpec>
@@ -462,8 +498,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>2atod4tnvo</Fingerprint>
-      <Integrity>OveEvHnqJnZs1FeDyguURObRw0G1a1iK8EqvadcMc5U=</Integrity>
+      <Fingerprint>xcebhti2w1</Fingerprint>
+      <Integrity>cQJg3BoPBLtd503LF2GMM201QushBGyDEM3huGgwhII=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\validation.entry.js'))</OriginalItemSpec>
@@ -498,8 +534,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>0dwfc531a2</Fingerprint>
-      <Integrity>lIGxPYuhxjJTYaM2EjaFNZwI3RIkb/ZdUxYOXbUHiPE=</Integrity>
+      <Fingerprint>4a9abzim2p</Fingerprint>
+      <Integrity>hLtLCt6SY0Hb1SB3Z/K7uIY8z3QiJeMkCpV7ORM+R6s=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\Verslag.entry.js'))</OriginalItemSpec>
@@ -516,8 +552,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>2tdzz9b11l</Fingerprint>
-      <Integrity>pueiTFGYhuZvbu+4YA71jqxaSGbKihIhWqcj5mPMQjY=</Integrity>
+      <Fingerprint>mrh1gyhqxi</Fingerprint>
+      <Integrity>zoev4K+STRnHCCcU43+YnOMpgP8TIQw4ZS2/4Pp3abM=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\dist\Verslag.entry.js.map'))</OriginalItemSpec>

@@ -1,12 +1,12 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelDomain.Panel;
-using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelBL.ManagerInterfaces;
 
 public interface IPanelManager : IManager<PanelClass>
 {
+    Task<int> GetAmountOfPanels();
     PanelClass GetByName(string test);
     PanelClass AddUserToPanel(PanelParticipant panelParticipant, PanelClass panelPanel);
-    IEnumerable<PanelClass> GetPanelsFromOrganizationId(Guid organizationId);
+    IEnumerable<PanelClass> GetPanelsFromOrganizationIdWithCodes(Guid organizationId);
 }

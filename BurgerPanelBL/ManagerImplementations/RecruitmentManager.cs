@@ -9,49 +9,67 @@ namespace BurgerPanelBL.ManagerImplementations;
 
 public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepository>, IRecruitmentManager
 {
+    private readonly ICodeManager _codeManager;
     private readonly IEmailSender _emailSender;
-    private readonly IQuestionManager _questionManager;
     private readonly IOptionRepository _optionRepository;
+    private readonly IQuestionManager _questionManager;
 
-    public RecruitmentManager(IRecruitmentRepository repository, IEmailSender emailSender, IQuestionManager questionManager, IOptionRepository optionRepository) :
+    public RecruitmentManager(IRecruitmentRepository repository, IEmailSender emailSender,
+        IQuestionManager questionManager, IOptionRepository optionRepository, ICodeManager codeManager) :
         base(repository)
     {
         _emailSender = emailSender;
         _questionManager = questionManager;
         _optionRepository = optionRepository;
+        _codeManager = codeManager;
     }
 
-    public List<Code> GenerateCodes(int? amount, QuestionGroup group)
+    public async Task<bool> GenerateCodes(int? amount, QuestionGroup group)
     {
-        List<Code> codes = [];
-        var uniqueCodes = new HashSet<string>();
-
-        for (var i = 0; i < amount; i++)
+        try
         {
-            string code;
-            do
+            List<Code> codes = [];
+            var uniqueCodes = new HashSet<string>();
+
+            for (var i = 0; i < amount; i++)
             {
-                code =
-                    $"{Guid.NewGuid().ToString("N").Substring(0, 8).ToUpper()}";
-            } while (!uniqueCodes.Add(code));
+                string code;
+                do
+                {
+                    code =
+                        $"{Guid.NewGuid().ToString("N").Substring(0, 8).ToUpper()}";
+                } while (!uniqueCodes.Add(code));
 
-            codes.Add(new Code(group, code));
+                codes.Add(new Code(group, code));
+                await _codeManager.AddAsync(c =>
+                {
+                    c.Group = group;
+                    c.Value = code;
+                    c.SignedUp = false;
+                    c.Participating = false;
+                    c.GroupId = group.QuestionGroupId;
+                });
+            }
+
+            return true;
         }
-
-        return codes;
+        catch (Exception)
+        {
+            return false;
+        }
     }
 
     public Recruitment? GetRecruitmentWithPanel(Guid userId)
     {
         return Repository.ReadRecruitmentWithPanel(userId);
     }
-    
-    public void SendMailsTooSelectedParticipants(Recruitment recruitment, string subject,string body)
+
+    public void SendMailsTooSelectedParticipants(Recruitment recruitment, string subject, string body)
     {
         foreach (var participant in recruitment.Panel.Participants)
             if (participant.User.Email != null)
                 _emailSender.SendEmailAsync(participant.User.Email,
-                    subject,body);
+                    subject, body);
     }
 
     public Recruitment GetRecruitment()
@@ -77,8 +95,13 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
             {
                 var questionIdString = questionAndAnswer.Key;
                 var answerIdString = questionAndAnswer.Value;
-                var question = await _questionManager.GetByIdAsync(Guid.TryParse(questionIdString, out Guid questionId) ? questionId : Guid.Empty)!;
-                question.Choices.Add(Guid.TryParse(user.Id, out Guid userId) ? userId : Guid.Empty, await _optionRepository.ReadByIdAsync(Guid.TryParse(answerIdString, out Guid answerId) ? answerId : Guid.Empty)!);
+                var question = await _questionManager.GetByIdAsync(Guid.TryParse(questionIdString, out var questionId)
+                    ? questionId
+                    : Guid.Empty)!;
+                question.Choices.Add(Guid.TryParse(user.Id, out var userId) ? userId : Guid.Empty,
+                    await _optionRepository.ReadByIdAsync(Guid.TryParse(answerIdString, out var answerId)
+                        ? answerId
+                        : Guid.Empty)!);
                 await _questionManager.ChangeAsync(question);
             }
         }
@@ -100,24 +123,25 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         int totalCurrentSize = 0;
         foreach (var questiongroup in questiongroups)
         {
-            totalCurrentSize+= questiongroup.Codes.Where(c => c.Participating).Count();
+            totalCurrentSize += questiongroup.Codes.Where(c => c.Participating).Count();
         }
+
         return Task.FromResult(totalCurrentSize);
     }
 
-    public Recruitment? GetRecruitmentFromPanelId(Guid panelId)
+    public Recruitment? GetRecruitmentFromPanelIdWithCodes(Guid panelId)
     {
-        return Repository.ReadRecruitmentFromPanelId(panelId);
+        return Repository.ReadRecruitmentFromPanelIdWithCodes(panelId);
     }
 
     public Recruitment GetRecruitmentWithPanelAndParticipants(Guid recruitmentId)
     {
         return Repository.ReadRecruitmentWithPanelAndParticipants(recruitmentId);
     }
-    
+
 
     public Recruitment GetPanelFromRecruitmentId(Guid recruitmentGuid)
     {
-         return Repository.ReadPanelFromRecruitmentId(recruitmentGuid);
+        return Repository.ReadPanelFromRecruitmentId(recruitmentGuid);
     }
 }
