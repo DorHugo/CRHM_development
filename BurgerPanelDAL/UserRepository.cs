@@ -24,4 +24,9 @@ public class UserRepository(BurgerPanelDbContext context)
     {
         return context.Roles.Where(r => r.Name == panellid).SingleOrDefaultAsync();
     }
+    
+    public UserClass? ReadUserById(string userId)
+    {
+        return context.Users.SingleOrDefault(u => u.Id == userId);
+    }
 }

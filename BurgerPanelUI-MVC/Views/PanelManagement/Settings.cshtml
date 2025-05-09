@@ -10,10 +10,10 @@ ViewData["Title"] = "Aanbeveling Instellingen";
 
     @if (TempData["SuccessMessage"] != null)
     {
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        @TempData["SuccessMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Sluiten"></button>
-    </div>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Sluiten"></button>
+        </div>
     }
 
     <form id="settingsForm">
@@ -34,11 +34,35 @@ ViewData["Title"] = "Aanbeveling Instellingen";
             <input type="date" class="form-control" id="dueDate" name="DueDate" required />
         </div>
 
-        <button type="submit" class="btn btn-primary" id="btnUpdateSettings">
-            <i class="bi bi-save"></i> Instellingen opslaan
-        </button>
+        <div class="d-flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-primary" id="btnUpdateSettings">
+                <i class="bi bi-save"></i> Instellingen opslaan
+            </button>
+            <button type="button" id="btnViewVotes" class="btn btn-secondary" data-rec-id="@Model.RecommendationId">
+                <i class="bi bi-eye"></i> Bekijk stemmen
+            </button>
+        </div>
     </form>
 </div>
+
+<div class="modal fade" id="votesModal" tabindex="-1" aria-labelledby="votesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="votesModalLabel">Stemmen voor aanbeveling</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
+            </div>
+            <div class="modal-body" id="votesModalBody">
+                <p>Laden...</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 
 @section Scripts {
     <script src="~/dist/Recommendation.entry.js" type="module"></script>

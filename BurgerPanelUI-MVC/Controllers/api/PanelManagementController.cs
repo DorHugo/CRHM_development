@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelUI_MVC.Models;
@@ -16,12 +17,14 @@ public class PanelManagementController : Controller
     private readonly IFacilitationManager _facilitationManager;
     private readonly IOrganizationManager _organizationManager;
     private readonly IPanelManager _panelManager;
+    private readonly UserManager _userManager;
 
-    public PanelManagementController(IFacilitationManager facilitationManager, IOrganizationManager organizationManager, IPanelManager panelManager)
+    public PanelManagementController(IFacilitationManager facilitationManager, IOrganizationManager organizationManager, IPanelManager panelManager, UserManager userManager)
     {
         _facilitationManager = facilitationManager;
         _organizationManager = organizationManager;
         _panelManager = panelManager;
+        _userManager = userManager;
     }
 
     [HttpPost("AddFacilitation/{organizationId}")]
@@ -102,7 +105,7 @@ public class PanelManagementController : Controller
         return CreatedAtAction(nameof(AddVote), new { id = vote.VoteId }, vote);
     }
     
-    [HttpPost]
+    [HttpPost("UpdateSettings")]
     public IActionResult UpdateSettings(RecommendationSettingsViewModel model)
     {
         var recommendation = _panelManager.GetRecommendations()
@@ -118,4 +121,27 @@ public class PanelManagementController : Controller
         TempData["SuccessMessage"] = "Instellingen succesvol opgeslagen.";
         return RedirectToAction("RecommendationPage", new { id = model.RecommendationId });
     }
+
+    [HttpGet("GetVotes/{recId}")]
+    public async Task<IActionResult> GetVotes(string recId)
+    {
+        if (!Guid.TryParse(recId, out Guid recGuid))
+        {
+            return BadRequest("Ongeldige RecommendationId.");
+        }
+
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == recGuid) ?? throw new InvalidOperationException();
+
+        var votes = _panelManager.GetVotesForRecommendation(recommendation).ToList();
+
+        var voteDisplayList = votes.Select(vote => new VoteDisplayViewModel
+        {
+            UserName = _userManager.GetUserById(vote.UserId.ToString())?.UserName ?? "Onbekend",
+            Voted = vote.Voted.ToString(),
+        }).ToList();
+
+        return PartialView("_VoteListPartial", voteDisplayList);
+    }
+
 }

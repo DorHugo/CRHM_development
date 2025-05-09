@@ -117,4 +117,9 @@ public class UserManager : UserManager<UserClass>
     {
         return _userRepository.ReadRoleByNameAsync(panellid);
     }
+    
+    public UserClass? GetUserById(string userId)
+    {
+        return _userRepository.ReadUserById(userId);
+    }
 }

@@ -1,7 +1,12 @@
+import * as bootstrap from "bootstrap";
+
+
 document.addEventListener("DOMContentLoaded", () => {
     const recommendationForm = document.getElementById("addRecommendationForm") as HTMLFormElement;
     const voteForm = document.getElementById("voteForm") as HTMLFormElement;
     const settingsForm = document.getElementById("settingsForm") as HTMLFormElement;
+    const btnViewVotes = document.getElementById("btnViewVotes");
+    const btnSaveSettings = document.getElementById("btnUpdateSettings");
     
     recommendationForm?.addEventListener("submit", async function (e: SubmitEvent) {
         e.preventDefault();
@@ -176,9 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    settingsForm?.addEventListener("submit", async function (e: SubmitEvent) {
-        e.preventDefault();
-
+    btnSaveSettings?.addEventListener("click", async () => {
         const formData = new FormData(settingsForm);
         const recommendationId = formData.get("RecommendationId")?.toString();
         const visibility = formData.get("Visibility")?.toString();
@@ -196,7 +199,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         try {
-            const response = await fetch("api/PanelManagement/UpdateSettings", {
+            const response = await fetch("/api/PanelManagement/UpdateSettings", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -216,5 +219,34 @@ document.addEventListener("DOMContentLoaded", () => {
             alert("Netwerkfout of server niet bereikbaar.");
         }
     });
+    btnViewVotes?.addEventListener("click", () => {
+        const recId = btnViewVotes.getAttribute("data-rec-id");
+        if (!recId) return;
 
+        const modalElement = document.getElementById('votesModal') as HTMLElement;
+        const modalBody = document.getElementById('votesModalBody') as HTMLElement;
+
+        if (!modalElement || !modalBody) {
+            console.error("Modal-elementen niet gevonden.");
+            return;
+        }
+
+        modalBody.innerHTML = "<p>Laden...</p>";
+
+        fetch(`/api/PanelManagement/GetVotes/${recId}`)
+            .then(response => {
+                if (!response.ok) throw new Error("Fout bij ophalen van stemmen.");
+                return response.text();
+            })
+            .then(html => {
+                modalBody.innerHTML = html;
+
+                const modal = new bootstrap.Modal(modalElement);
+                modal.show();
+            })
+            .catch(error => {
+                console.error("Fout bij ophalen van stemmen:", error);
+                modalBody.innerHTML = `<div class="alert alert-danger">${error.message}</div>`;
+            });
+    });
 });

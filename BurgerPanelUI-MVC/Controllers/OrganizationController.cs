@@ -17,7 +17,7 @@ public class OrganizationController : Controller
     private readonly IOrganizationManager _organizationManager;
     private readonly IPanelManager _panelManager;
     private readonly IFacilitationManager _facilitationManager;
-    private readonly UserManager _userManger;
+    private readonly UserManager _userManager;
     private readonly IQuestionManager _questionManager;
     private readonly DocumentProcessor _DocumentProcessor;
 
@@ -28,7 +28,7 @@ public class OrganizationController : Controller
         _organizationManager = organizationManager;
         _panelManager = panelManager;
         _facilitationManager = facilitationManager;
-        _userManger = userManger;
+        _userManager = userManger;
         _questionManager = questionManager;
         _DocumentProcessor = documentProcessor;
     }
@@ -36,7 +36,7 @@ public class OrganizationController : Controller
 
     public async Task<ViewResult> RekrutingDashboard()
     {
-        var user = await _userManger.GetUserAsync(User);
+        var user = await _userManager.GetUserAsync(User);
         var organization = _organizationManager.GetOrganizationFromUser(user);
         var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
         
@@ -132,7 +132,7 @@ public class OrganizationController : Controller
     [Route("RecruitmentOverZicht")]
     public ViewResult RecruitmentOverZicht()
     {
-        var user = _userManger.GetUserAsync(User).Result;
+        var user = _userManager.GetUserAsync(User).Result;
         var organization = _organizationManager.GetOrganizationFromUser(user);
         var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
         
@@ -151,7 +151,7 @@ public class OrganizationController : Controller
     [Route("Codes")]
     public ViewResult Codes()
     {
-        var user = _userManger.GetUserAsync(User).Result;
+        var user = _userManager.GetUserAsync(User).Result;
         var organization = _organizationManager.GetOrganizationFromUser(user);
         var panels = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId);
         
@@ -204,7 +204,7 @@ public class OrganizationController : Controller
     [Route("ProjectPagina")]
     public ViewResult ProjectPagina()
     {
-        var user = _userManger.GetUserAsync(User).Result;
+        var user = _userManager.GetUserAsync(User).Result;
         var organization = _organizationManager.GetOrganizationFromUser(user);
         var panel = _panelManager.GetPanelsFromOrganizationId(organization.OrganizationId).SingleOrDefault(c => c.Topic=="Mobiliteit");
         var projectPagina = _panelManager.GetProjectPaginaDocumentFromPanelId(panel.PanelId);
