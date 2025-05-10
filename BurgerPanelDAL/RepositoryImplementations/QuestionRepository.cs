@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using BurgerPanelDAL.DBContext_package;
+﻿using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Recruitment;
@@ -50,11 +49,10 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
     {
         _context.UsedQuestions.Add(newUsedQuestion);
         _context.SaveChanges();
-        _context.ChangeTracker.Clear();
         return Task.CompletedTask;
     }
 
-    public IEnumerable<Code> ReadNextTenCodesFromQuestionGroupId(Guid questionGroupId,int currentPosition)
+    public IEnumerable<Code> ReadNextTenCodesFromQuestionGroupId(Guid questionGroupId, int currentPosition)
     {
         return _context.Codes
             .Where(q => q.GroupId == questionGroupId)

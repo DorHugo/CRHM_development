@@ -7,6 +7,8 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 
 public interface IPanelRepository : IRepository<PanelClass>
 {
+    Task<int> GetAmountOfPanelsAsync();
+    Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId);
     PanelClass ReadByName(string test);
     void AddNewPanelParticipant(PanelParticipant panelParticipant);
     IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId);
@@ -18,7 +20,7 @@ public interface IPanelRepository : IRepository<PanelClass>
     void CreateEnquete(Enquete enquete);
     void UpdateEnquete(Enquete enquete);
     PanelClass ReadPanelFromEnquete(Guid enqueteEnqueteId);
-
+    IEnumerable<Document> ReadAllDocumentsFromPanel(Guid panelId);
     IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId);
     Document ReadProjectPaginaDocumentFromPanelId(Guid panelId);
     IEnumerable<Recommendation> ReadRecommendationsFromPanel(Guid PanelId);

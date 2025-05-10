@@ -1,7 +1,6 @@
-﻿using BurgerPanelDAL.DBContext_package;
-using BurgerPanelDomain.Organization;
-using BurgerPanelDomain.User;
+﻿using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 
 namespace BurgerPanelDAL.Seeders;
 
@@ -14,9 +13,9 @@ public class UserSeeder
     {
         _userManager = userManager;
         _roleManager = roleManager;
-   }
+    }
 
-    public async Task SeedAsync()
+    public async Task SeedAsync(IConfiguration config)
     {
         #region RoleSeeding
 
@@ -35,13 +34,14 @@ public class UserSeeder
         var organisatieRole = new OrganisatieRole();
         result = await _roleManager.CreateAsync(organisatieRole);
         if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
-        
-        
+
         #endregion
-        
+
         //User seeding
 
         #region UserSeeding
+
+        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException("TenantId is null");
 
         var panelLid = new UserClass
         {
@@ -50,6 +50,17 @@ public class UserSeeder
             EmailConfirmed = true,
             PersonalCode = "123456",
             Roles = organisatieRole,
+            TenantId = tenantId
+        };
+
+        var superAdmin = new UserClass
+        {
+            UserName = "burgerpanelplatforminfo@gmail.com",
+            Email = "burgerpanelplatforminfo@gmail.com",
+            EmailConfirmed = true,
+            Roles = adminRole,
+            TenantId = tenantId,
+            Role = Role.Admin
         };
 
         result = await _userManager.CreateAsync(panelLid, "Test_123!");
@@ -63,7 +74,18 @@ public class UserSeeder
         {
             throw new Exception(result.Errors.First().Description);
         }
-        
+
+        result = await _userManager.CreateAsync(superAdmin, "Test_123!");
+        if (result.Succeeded)
+        {
+            result = await _userManager.AddToRoleAsync(superAdmin, "Admin");
+            if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
+        }
+        else
+        {
+            throw new Exception(result.Errors.First().Description);
+        }
+
         #endregion
     }
 }

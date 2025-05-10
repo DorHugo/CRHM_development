@@ -4,6 +4,7 @@ using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
+using Microsoft.EntityFrameworkCore;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.EntityFrameworkCore;
@@ -15,6 +16,21 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 {
     public PanelRepository(BurgerPanelDbContext context) : base(context)
     {
+    }
+
+    public async Task<int> GetAmountOfPanelsAsync()
+    {
+        return await _dbSet.CountAsync();
+    }
+    
+    public IEnumerable<Document> ReadAllDocumentsFromPanel(Guid panelId)
+    {
+        return _dbSet.Include(p => p.CurrentPhase).ThenInclude(p => p.Documents).SingleOrDefault(p => p.PanelId.Equals(panelId)).CurrentPhase.Documents;
+    }
+    
+    public async Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId)
+    {
+        return await _context.Panels.Where(p => p.TenantId == tenantId).ToListAsync();
     }
 
     public PanelClass ReadByName(string test)
@@ -29,6 +45,8 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     
     public void AddNewPanelParticipant(PanelParticipant panelParticipant)
     {
+        _context.PanelParticipants.Add(panelParticipant);
+        _context.SaveChanges();
           _context.PanelParticipants.Add(panelParticipant);
           _context.SaveChanges();
           

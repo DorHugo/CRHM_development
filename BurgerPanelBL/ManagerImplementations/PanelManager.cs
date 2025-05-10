@@ -18,9 +18,19 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         _emailSender = emailSender;
     }
 
+    public Task<int> GetAmountOfPanels()
+    {
+        return Repository.GetAmountOfPanelsAsync();
+    }
+
     public PanelClass GetByName(string test)
     {
         return Repository.ReadByName(test);
+    }
+
+    public Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId)
+    {
+        return Repository.GetPanelsForTenantAsync(tenantId);
     }
 
     public IEnumerable<Recommendation> GetRecommendations()
@@ -34,6 +44,9 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         panelPanel.Participants.Add(panelParticipant);
         Repository.UpdateAsync(panelPanel);
         return panelPanel;
+        panelPanel.Participants.Add(panelParticipant);
+        Repository.UpdateAsync(panelPanel);
+        return panelPanel;
     }
 
     public PanelClass AddRecommendationToPanel(Recommendation recommendation, PanelClass panelPanel)
@@ -44,6 +57,10 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return panelPanel;
     }
 
+    public IEnumerable<PanelClass> GetPanelsFromOrganizationIdWithCodes(Guid organizationId)
+    {
+        return Repository.ReadPanelsFromOrganizationId(organizationId);
+    }
     public void DeleteRecommendation(Guid recommendationId)
     {
         Repository.RemoveRecommendation(recommendationId);
@@ -53,7 +70,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     {
         return Repository.ReadPanelsFromOrganizationId(organizationId);
     }
-
+    
     public PanelClass GetPanelFromPanelLidByUser(UserClass? user)
     {
         return Repository.ReadPanelFromPanelLidByUser(user);
@@ -71,7 +88,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
 
     public void AddEnquete(Enquete enquete)
     {
-         Repository.CreateEnquete(enquete);
+        Repository.CreateEnquete(enquete);
     }
 
     public void ChangeEnquete(Enquete enquete)
@@ -104,6 +121,6 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
 
     public IEnumerable<Recommendation> GetRecommendationsForPanel(Guid PanelId)
     {
-       return Repository.ReadRecommendationsFromPanel(PanelId);
+        return Repository.ReadRecommendationsFromPanel(PanelId);
     }
 }

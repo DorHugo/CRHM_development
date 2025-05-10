@@ -2,6 +2,7 @@ using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Panel;
+using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
@@ -17,5 +18,9 @@ public class FacilitationRepository : BaseRepository<Facilitation>, IFaciliation
             .Remove(_context.Facilitations.Find(facilitationId)!);
         _context.SaveChanges();
     }
-    
+
+    public async Task<List<Facilitation>> ReadFacilitationsWithPanels()
+    {
+        return await _dbSet.Include(f => f.Panel).ToListAsync();
+    }
 }

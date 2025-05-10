@@ -2,11 +2,14 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Reflection.Metadata;
 using BurgerPanelDomain.Organization;
+using BurgerPanelDomain.User;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelDomain.Panel;
 
-public class PanelClass
+public class PanelClass : ITenanted
 {
     public PanelClass(Guid panelId, string topic, OrganizationClass organization, List<PanelParticipant> participants,
         List<Phase> phases, List<Recommendation> recommendations, Phase currentPhase)
@@ -63,4 +66,6 @@ public class PanelClass
     {
         if (CurrentPhase != null) CurrentPhase = Phases.ElementAt(Phases.IndexOf(CurrentPhase) + 1);
     }
+
+    public string TenantId { get; set; }
 }

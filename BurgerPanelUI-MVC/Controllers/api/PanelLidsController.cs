@@ -8,13 +8,13 @@ using Microsoft.AspNetCore.Mvc;
 namespace BurgerPanelUI_MVC.Controllers.api;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("{tenant}/api/[controller]")]
 public class PanelLidsController : Controller
 {
     private readonly IQuestionManager _questionManager;
-    private readonly IManager<Option> _optionManager;
+    private readonly IOptionManager _optionManager;
 
-    public PanelLidsController(IQuestionManager questionManager, IManager<Option> optionManager)
+    public PanelLidsController(IQuestionManager questionManager, IOptionManager optionManager)
     {
         _questionManager = questionManager;
         _optionManager = optionManager;

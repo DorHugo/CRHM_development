@@ -3,7 +3,7 @@ using BurgerPanelDomain.User;
 
 namespace BurgerPanelDomain.Organization;
 
-public class OrganizationUser
+public class OrganizationUser : ITenanted
 {
     public OrganizationUser(OrganizationClass organization, UserClass user)
     {
@@ -17,5 +17,6 @@ public class OrganizationUser
 
     public OrganizationClass Organization { get; set; }
     public UserClass User { get; set; }
-    
+
+    public string TenantId { get; set; }
 }

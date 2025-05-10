@@ -1,13 +1,11 @@
 ﻿using BurgerPanelBL;
-using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
 [Authorize]
-[Route("[controller]")]
+[Route("{tenant}/[controller]")]
 public class AccountController : Controller
 {
     private readonly UserManager _userManager;
@@ -15,7 +13,7 @@ public class AccountController : Controller
     private readonly ICodeManager _codeManager;
     private readonly IQuestionManager _questionManager;
 
-    public AccountController(UserManager userManager, IRecruitmentManager recruitmentManager, ICodeManager codeManager, IQuestionManager questionManager)
+    public AccountController(UserManager userManager)
     {
         _userManager = userManager;
         _recruitmentManager = recruitmentManager;
@@ -63,6 +61,6 @@ public class AccountController : Controller
         };
         return View(login);
     }
-
+    
     
 }

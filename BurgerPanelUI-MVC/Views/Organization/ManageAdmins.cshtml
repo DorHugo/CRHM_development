@@ -1,0 +1,134 @@
+﻿@model BurgerPanelUI_MVC.Models.AdminManagementViewModel
+
+@{
+    ViewBag.Title = "Create Admins";
+    Layout = "_Layout";
+}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="mb-4">@ViewData["Title"]</h2>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">Existing Admin Users</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @if (Model.AdminUsers.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center">No admin users found.</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                @foreach (var admin in Model.AdminUsers)
+                                {
+                                    <tr>
+                                        <td>@admin.UserName @admin.Id</td>
+                                        <td>@admin.Email</td>
+                                        <td>
+                                            <form asp-action="DeleteAdmin" asp-route-id="@admin.Id" method="post"
+                                                  onsubmit="return confirm('Are you sure you want to delete this admin user?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    <i class="bi bi-trash"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Admin -->
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="card-title mb-0">Create New Admin</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="CreateAdmin" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="NewAdminModel.FirstName" class="form-label"></label>
+                            <input asp-for="NewAdminModel.FirstName" class="form-control" />
+                            <span asp-validation-for="NewAdminModel.FirstName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NewAdminModel.LastName" class="form-label"></label>
+                            <input asp-for="NewAdminModel.LastName" class="form-control" />
+                            <span asp-validation-for="NewAdminModel.LastName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NewAdminModel.Email" class="form-label"></label>
+                            <input asp-for="NewAdminModel.Email" class="form-control" />
+                            <span asp-validation-for="NewAdminModel.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NewAdminModel.Password" class="form-label"></label>
+                            <input asp-for="NewAdminModel.Password" class="form-control" />
+                            <span asp-validation-for="NewAdminModel.Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NewAdminModel.ConfirmPassword" class="form-label"></label>
+                            <input asp-for="NewAdminModel.ConfirmPassword" class="form-control" />
+                            <span asp-validation-for="NewAdminModel.ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-person-plus"></i> Create Admin
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
