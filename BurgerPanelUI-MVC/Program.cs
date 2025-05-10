@@ -18,6 +18,9 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
+using StackExchange.Redis;
+using Microsoft.AspNetCore.DataProtection;
+
 
 Env.Load("/etc/burgerpanel/.env");
 
@@ -75,18 +78,32 @@ builder.Services.AddIdentity<UserClass, Roles>(options =>
     .AddUserStore<ApplicationUserStore>()
     .AddSignInManager<MultiTenantSigninManager>();
 
+var redisConn = Environment.GetEnvironmentVariable("ConnectionStrings__Redis")
+    ?? throw new InvalidOperationException("Redis connection string not found.");
+var redis = ConnectionMultiplexer.Connect(redisConn);
+
+
+builder.Services.AddDataProtection()
+    .PersistKeysToStackExchangeRedis(redis, "BurgerPanel-DataProtection-Keys")
+    .SetApplicationName("BurgerPanel");
+
+
 builder.Services.AddStackExchangeRedisCache(options =>
 {
-    options.Configuration = builder.Configuration.GetConnectionString("Redis");
+    options.Configuration = redisConn;
     options.InstanceName = "BurgerPanel:";
 });
+
 
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(30);
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 });
+
 
 builder.Services.AddHttpClient<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>((provider, client) =>
 {
