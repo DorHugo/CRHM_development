@@ -33,13 +33,13 @@
                             <tr>
                                 <td class="w-25 ps-4 fw-semibold text-truncate">@panel.Panel.Topic</td>
                                 <td class="w-25 text-center">
-                                    <span class="badge rounded-pill bg-@(panel.Recruitments is null ? "warning" : panel.Recruitments.DefaultQuestions.All(q => !q.Codes.Any()) ? "success" : "secondary") text-white d-inline-flex align-items-center justify-content-center" style="min-width: 110px;">
+                                    <span class="badge rounded-pill bg-@(panel.Recruitments is null ? "warning" : panel.Recruitments.DefaultQuestionsGroups.All(q => !q.Codes.Any()) ? "success" : "secondary") text-white d-inline-flex align-items-center justify-content-center" style="min-width: 110px;">
                                         @if (panel.Recruitments is null)
                                         {
                                             <i class="fas fa-clock me-1"></i>
                                             <span>Not Started</span>
                                         }
-                                        else if(panel.Recruitments.DefaultQuestions.All(q => !q.Codes.Any()))
+                                        else if(panel.Recruitments.DefaultQuestionsGroups.All(q => !q.Codes.Any()))
                                         {
                                             <i class="fas fa-edit me-1"></i>
                                             <span>In Progress</span>
@@ -52,8 +52,8 @@
                                     </span>
                                 </td>
                                 <td class="w-25 text-center">
-                                    <span class="badge rounded-pill bg-@(panel.Recruitments is null || panel.Recruitments.DefaultQuestions.All(q => !q.Codes.Any())? "secondary" : "info") text-white d-inline-flex align-items-center justify-content-center" style="min-width: 110px;">
-                                        @if (panel.Recruitments is null || panel.Recruitments.DefaultQuestions.All(q => !q.Codes.Any()))
+                                    <span class="badge rounded-pill bg-@(panel.Recruitments is null || panel.Recruitments.DefaultQuestionsGroups.All(q => !q.Codes.Any())? "secondary" : "info") text-white d-inline-flex align-items-center justify-content-center" style="min-width: 110px;">
+                                        @if (panel.Recruitments is null || panel.Recruitments.DefaultQuestionsGroups.All(q => !q.Codes.Any()))
                                         {
                                             <i class="fas fa-pause me-1"></i>
                                             <span>Pending</span>
@@ -75,7 +75,7 @@
                                                 Start recruitment
                                             </a>
                                         }
-                                        else if (panel.Recruitments.DefaultQuestions.All(q => !q.Codes.Any()))
+                                        else if (panel.Recruitments.DefaultQuestionsGroups.All(q => !q.Codes.Any()))
                                         {
                                             <a asp-controller="Organization" asp-action="Rekruting" asp-route-id="@panel.Panel.PanelId" 
                                                class="btn btn-sm btn-success rounded-pill px-3">

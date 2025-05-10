@@ -133,7 +133,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
 
         builder.Entity<QuestionGroup>()
             .HasOne(qg => qg.Recruitment)
-            .WithMany(qg => qg.DefaultQuestions)
+            .WithMany(qg => qg.DefaultQuestionsGroups)
             .HasForeignKey(r => r.RecruitmentId);
 
         builder.Entity<UsedQuestion>()
@@ -181,7 +181,7 @@ public class BurgerPanelDbContext : IdentityDbContext<UserClass>
 
         builder.Entity<QuestionGroup>()
             .HasOne(qg => qg.Recruitment)
-            .WithMany(r => r.DefaultQuestions)
+            .WithMany(r => r.DefaultQuestionsGroups)
             .HasForeignKey(qg => qg.RecruitmentId);
         
         builder.Entity<Code>()

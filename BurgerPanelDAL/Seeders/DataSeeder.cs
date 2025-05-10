@@ -227,8 +227,8 @@ public class DataSeeder
         #endregion
 
         
-        recruitment1.DefaultQuestions.Add(questionGroup);
-        recruitment1.DefaultQuestions.Add(questionGroup2);
+        recruitment1.DefaultQuestionsGroups.Add(questionGroup);
+        recruitment1.DefaultQuestionsGroups.Add(questionGroup2);
         recruitment1.Draws.Add(draw);
         _context.Recruitments.Add(recruitment1);
         _context.QuestionGroups.Add(questionGroup);

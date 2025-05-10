@@ -89,7 +89,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         }
     }
 
-    public Task<Recruitment> GetRecruitmentFromCode(string code)
+    public Task<Recruitment?> GetRecruitmentFromCode(string code)
     {
         return Repository.ReadRecruitmentFromCode(code);
     }

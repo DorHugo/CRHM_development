@@ -67,4 +67,16 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
     {
         return _context.UsedQuestions.Count(o => o.Option.OptionId == optionId);
     }
+
+    public string? ReadGeslachtFromQuestinGroup(QuestionGroup questionGroup)
+    {
+        return _context.UsedQuestions
+            .Include(q => q.QuestionGroup)
+            .Include(q => q.Question)
+            .Include(o => o.Option)
+            .FirstOrDefault(q => q.QuestionGroup == questionGroup && q.Question.QuestionText.ToLower().Equals("geslacht"))
+            ?.Option.OptionText;
+         
+
+    }
 }

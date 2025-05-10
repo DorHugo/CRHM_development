@@ -34,6 +34,7 @@ questionGroupSelect.addEventListener("change", async (e) => {
     InfoButton.disabled = false;
     next.disabled = false;
     prev.disabled = true;
+    DownloadButton.disabled = false;
 })
 
 InfoButton.addEventListener("click", async (e) => {

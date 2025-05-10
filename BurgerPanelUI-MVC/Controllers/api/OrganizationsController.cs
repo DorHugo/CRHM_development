@@ -171,7 +171,7 @@ public class OrganizationsController : Controller
         recruitment.SizeOfRecruitment = dto.SizeOfRecruitment * 10;
         recruitment.Gemeente = dto.Gemeente;
 
-        foreach (var defaultQuestion in recruitment.DefaultQuestions)
+        foreach (var defaultQuestion in recruitment.DefaultQuestionsGroups)
         {
             if (defaultQuestion.isLotingGroup)
             {

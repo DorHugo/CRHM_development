@@ -15,8 +15,8 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     {
         return _context.Recruitments
             .Include(r => r.Panel)
-            .Include(q => q.DefaultQuestions)
-            .Where(a => a.RecruitmentId == userId).FirstOrDefault();
+            .Include(q => q.DefaultQuestionsGroups)
+            .FirstOrDefault(a => a.RecruitmentId == userId);
     }
     
 
@@ -34,23 +34,17 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
             .FirstOrDefault(q => q.RecruitmentId == result);
     }
 
-    public Task<Recruitment> ReadRecruitmentFromCode(string code)
+    public Task<Recruitment?> ReadRecruitmentFromCode(string code)
     {
         return _context.Recruitments
-            .AsSplitQuery()
-            .Include(r => r.ExtraQuestions)
-            .ThenInclude(eq => eq.Questions)
-            .ThenInclude(q => q.Options)
             .Include(r => r.Panel)
-            .Include(r => r.DefaultQuestions)
+            .Include(r => r.DefaultQuestionsGroups)
             .ThenInclude(qg => qg.Codes)
-            .Where(r => r.DefaultQuestions
+            .Where(r => r.DefaultQuestionsGroups
                 .SelectMany(qg => qg.Codes)
                 .Any(c => c.Value == code)
             )
-            .AsNoTracking()
-            .OrderBy(r => r.RecruitmentId)
-            .FirstOrDefaultAsync();
+            .SingleOrDefaultAsync();
     }
     
     public IEnumerable<QuestionGroup> ReadQuestionGroupsByRecruitmentId(Guid recruitmentId)
@@ -63,7 +57,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
 
     public Recruitment? ReadRecruitmentFromPanelId(Guid panelId)
     {
-        var recruitment = _context.Recruitments.Include(r => r.DefaultQuestions)
+        var recruitment = _context.Recruitments.Include(r => r.DefaultQuestionsGroups)
             .ThenInclude(c => c.Codes)
             .Include(r => r.ExtraQuestions)
             .ThenInclude(q => q.Questions)
@@ -72,7 +66,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
             .SingleOrDefault(p => p.Panel.PanelId == panelId);
         
         if(recruitment != null)
-            recruitment.DefaultQuestions = recruitment.DefaultQuestions.Where(r => r.isLotingGroup).ToList();
+            recruitment.DefaultQuestionsGroups = recruitment.DefaultQuestionsGroups.Where(r => r.isLotingGroup).ToList();
         
         return recruitment;
     }

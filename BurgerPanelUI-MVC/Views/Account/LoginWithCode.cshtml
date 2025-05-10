@@ -8,17 +8,13 @@
         <p>Voordat je je kunt aanmelden voor dit burgerpanel, moet je eerst je persoonlijke code invoeren.</p>
         <p>Je vindt deze code in de brief of e-mail die je van ons hebt ontvangen.</p>
 
-        <form id="SignUpForm">
+        <form asp-action="LoginWithCode">
             <div class="mb-3 text-start">
-                <label for="codeId" class="form-label" ><strong>Code</strong></label>
-                <input type="text" id="codeId" name="code" class="form-control" required/>
+                <label for="code" class="form-label" ><strong>Code</strong></label>
+                <input type="text" name="code" id="code" class="form-control" required/>
             </div>
             <div asp-validation-summary="All" class="text-danger text-start"></div>
             <input type="submit" class="btn btn-outline-info btn-lg" value="Verzenden">
         </form>
     </div>
 </article>
-@section Scripts
-{
-    <script src="~/dist/LoginWithCode.entry.js" type="module"></script>
-}

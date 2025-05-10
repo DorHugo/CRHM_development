@@ -29,62 +29,7 @@ public class AccountsController : Controller
         _codeManager = codeManager;
         _optionManager = optionManager;
     }
-
-    [HttpPost("LoginWithCode/{code}")]
-    public async Task<IActionResult> LoginWithCode(string code)
-    {
-        try
-        {
-            var recruitment = _recruitmentManager.GetRecruitmentFromCode(code);
-            var codeResult = await _codeManager.GetCodeByCodeString(code);
-
-            if (codeResult is { SignedUp: true }) return Forbid();
-
-            if (recruitment == null)
-                return NotFound(new
-                {
-                    Type = "InvalidCode",
-                    Message = "Ongeldige toegangscode"
-                });
-
-            return Json(new
-            {
-                RedirectUrl = Url.Action("SignUpPanelLid", new { code })
-            });
-        }
-        catch (Exception ex)
-        {
-            //IGNORE
-        }
-
-        var redirectUrl = Url.Action("SignUpPanelLid", "Accounts", new { code = code }, Request.Scheme);
-        return Ok(new { redirectUrl = redirectUrl });
-    }
-
-    [HttpGet("SignUpPanelLid")]
-    public async Task<ViewResult> SignUpPanelLid(string code)
-    {
-        //TODO : ZORGEN DAT JE HET GESLACHT KAN MEEGEVEN VAN HUN QUESTION GROUP
-
-        var g =  await _recruitmentManager.GetRecruitmentFromCode(code);
-        if (g == null) return View();
-
-        var login = new LogInDto()
-        {
-            Code = code,
-            recruitmentId = g.RecruitmentId.ToString(),
-            Gemeente = g.Gemeente,
-            PanelTopic = g.Panel.Topic,
-        };
-        return View(login);
-    }
-
-    [HttpGet("/LoginWithCode/")]
-    public ViewResult LoginWithCode()
-    {
-        return View();
-    }
-
+    
     [HttpGet("GetExtraQuestions/{recruitmentId}")]
     public Task<IActionResult> GetExtraQuestions(string recruitmentId)
     {

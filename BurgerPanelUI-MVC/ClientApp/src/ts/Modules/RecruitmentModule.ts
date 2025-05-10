@@ -2,8 +2,8 @@
 import {GetRecruitmentId} from "./IdModules";
 import {PostRequestWithBody, PostRequestWithBodyAndReturnBody} from "./RestApi";
 import {showQuestionGroupInfo} from "./CodesModule";
-import {RecruitmentViewModel} from "../Organization/QuestionGroup";
 import {deleteQuestion} from "./Questions";
+import {Modal} from "bootstrap";
 
 export async function updateGemeenteEnGroteRecruitment(gemeente:string,grote:number) {
     let gemeenteEnGrote: RecruitmentDto = {
@@ -85,6 +85,22 @@ export async function resetQuestionGroup(NaamQuestionGroup:HTMLInputElement,Perc
     radios.forEach(radio => radio.checked = false);
     NaamQuestionGroup.value = "";
     PercentageQuestionGroup.value = "";
+}
+
+export async function startRecruitment(gemeente:string,grote:number) {
+    const loadingScreen = document.getElementById("loadingModal") as HTMLElement;
+    const loadingModal = new Modal(loadingScreen);
+    loadingModal.show()
+
+    let recruitmentDto: RecruitmentDto = {
+        gemeente: gemeente,
+        sizeOfRecruitment: grote,
+        recruitmentId: GetRecruitmentId()
+    }
+
+    await PostRequestWithBody(`/api/Organizations/finishRekruitment`, recruitmentDto)
+
+    window.location.href = (`../Codes`)
 }
 
 export async function deleteQuestionGroup(){

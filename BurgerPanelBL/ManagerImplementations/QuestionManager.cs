@@ -87,4 +87,9 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuest
     {
         return Repository.ReadAmountOptionChosenInEnqueteFromOptionId(OptionId);
     }
+
+    public string? GetGeslachtFromQuestinGroup(QuestionGroup questionGroup)
+    {
+        return Repository.ReadGeslachtFromQuestinGroup(questionGroup);
+    }
 }
