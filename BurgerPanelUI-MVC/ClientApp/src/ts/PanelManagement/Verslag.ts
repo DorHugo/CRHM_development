@@ -56,11 +56,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
         }
+        
+        console.log(formData);
 
         try {
             const tenantPath = tenantId ? `/${tenantId}` : '';
             const response = await fetch(`${tenantPath}/api/Organizations/AddDocument/${panelId}`, {
                 method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
                 body: formData
             });
 
@@ -68,6 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 location.reload();
             } else {
                 const errorText = await response.text();
+                console.log(errorText);
                 alert("Er ging iets mis bij het toevoegen: " + errorText);
             }
         } catch (error) {
