@@ -26,9 +26,6 @@ public class AccountsController : Controller
     }
     
 
-
-    
-
     [HttpGet("qrcode/{qrCode}")]
     public IActionResult GetQrcode(string qrCode)
     {

@@ -102,7 +102,7 @@ public class AccountController : Controller
         }));
        
 
-        return Ok();
+        return RedirectToAction("Index","Home");
     }
     
     

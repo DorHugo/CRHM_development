@@ -1,4 +1,4 @@
-﻿import {QuestionInfo} from "./Organization/QuestionGroup";
+﻿import {QuestionDto} from "./Interfaces/IRecruitment";
 
 let submit = document.getElementById("submit") as HTMLButtonElement;
 
@@ -7,9 +7,9 @@ submit.addEventListener("click",async (e) => {
 
     const radioButtons = document.querySelectorAll('input[type="radio"]:checked') as NodeListOf<HTMLInputElement>;
 
-    let newQuetions: QuestionInfo[] = [];
+    let newQuetions: QuestionDto[] = [];
     radioButtons.forEach(radioButton => {
-        let newQuestion: QuestionInfo = {
+        let newQuestion: QuestionDto = {
             questionId: radioButton.name,
             optionIds: [{
                 optionIds: radioButton.id
