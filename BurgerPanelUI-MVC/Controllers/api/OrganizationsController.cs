@@ -517,4 +517,21 @@ public class OrganizationsController : Controller
 
         return Ok();
     }
+
+    [HttpPost("changePercentageQuestionGroup/{questionGroupId}/{Percentage}")]
+    public async Task<IActionResult> ChangePercentageQuestionGroup(Guid questionGroupId, int percentage)
+    {
+        var questionGroup = await _questionGroupManager.GetByIdAsync(questionGroupId);
+        questionGroup.Percentage = percentage;
+        await _questionGroupManager.ChangeAsync(questionGroup);
+        return Ok();
+    }
+    
+    [HttpPost("deleteQuestionGroup/{questionGroupId}")]
+    public async Task<IActionResult> DeleteQuestionGroup(Guid questionGroupId)
+    {
+        var questionGroup = await _questionGroupManager.GetByIdAsync(questionGroupId);
+        await _questionGroupManager.RemoveAsync(questionGroup);
+        return Ok();
+    }
 }

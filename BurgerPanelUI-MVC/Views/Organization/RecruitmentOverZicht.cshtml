@@ -10,26 +10,26 @@
         <h2 class="mb-0">Recruitments</h2>
     </div>
     
-    <div class="table-responsive rounded-3 border shadow-sm">
-        <table class="table table-hover mb-0">
-            <thead class="table-light">
+    <div class="table-responsive rounded shadow-sm">
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead class="table-light text-center">
                 <tr>
-                    <th scope="col" class="ps-4">Panel</th>
-                    <th scope="col" class="text-center"># Standaard Vragen</th>
-                    <th scope="col" class="text-center"># Extra Vragen</th>
-                    <th scope="col">Status</th>
-                    <th scope="col" class="pe-4">Actie</th>
+                    <th>Panel</th>
+                    <th># Standaard Vragen</th>
+                    <th># Extra Vragen</th>
+                    <th>Status</th>
+                    <th>Actie</th>
                 </tr>
             </thead>
-            <tbody class="border-top-0">
+            <tbody class="text-center" id="BodyTable">
                 @foreach (var recruitment in Model)
                 {
                     var isFinished = recruitment.DefaultQuestionsGroups.Any(q => q.Codes.Any());
                     
                     <tr class="@(isFinished ? "table-light" : "")">
-                        <td class="ps-4 fw-semibold">@(recruitment.Panel?.Topic)</td>
-                        <td class="text-center">@recruitment.DefaultQuestionsGroups.Count</td>
-                        <td class="text-center">
+                        <td>@(recruitment.Panel?.Topic)</td>
+                        <td>@recruitment.DefaultQuestionsGroups.Count</td>
+                        <td>
                             @(recruitment.ExtraQuestions?.Questions.Count ?? 0)
                         </td>
                         <td>
@@ -46,7 +46,7 @@
                                 </span>
                             }
                         </td>
-                        <td class="pe-4">
+                        <td>
                             <a href="@Url.Action("Rekruting", new { id = recruitment.Panel?.PanelId })" 
                                class="btn btn-sm @(isFinished ? "btn-outline-secondary" : "btn-primary")">
                                 <i class="bi bi-arrow-right"></i> Bekijk

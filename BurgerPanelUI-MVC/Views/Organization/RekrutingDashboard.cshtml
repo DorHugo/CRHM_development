@@ -12,27 +12,25 @@
 
     @if (Model.Any())
     {
-        <div class="card shadow-sm">
             <div class="card-header bg-white border-bottom">
                 <h5 class="mb-0">Active Panels</h5>
             </div>
-            <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light">
+            <div class="table-responsive rounded shadow-sm">
+                <table class="table table-bordered table-hover align-middle mb-0">
+                    <thead class="table-light text-center">
                         <tr>
-                            <th class="w-25 ps-4">Panel</th>
-                            <th class="w-25 text-center">Recruitment</th>
-                            <th class="w-25 text-center">Selection</th>
-                            <th class="w-25 text-center">Actions</th>
+                            <th>Panel</th>
+                            <th>Recruitment</th>
+                            <th>Selection</th>
+                            <th>Actions</th>
                         </tr>
                         </thead>
-                        <tbody>
+                    <tbody class="text-center">
                         @foreach (var panel in Model)
                         {
                             <tr>
-                                <td class="w-25 ps-4 fw-semibold text-truncate">@panel.Panel.Topic</td>
-                                <td class="w-25 text-center">
+                                <td>@panel.Panel.Topic</td>
+                                <td>
                                     <span class="badge rounded-pill bg-@(panel.Recruitments is null ? "warning" : panel.Recruitments.DefaultQuestionsGroups.All(q => !q.Codes.Any()) ? "success" : "secondary") text-white d-inline-flex align-items-center justify-content-center" style="min-width: 110px;">
                                         @if (panel.Recruitments is null)
                                         {
@@ -51,7 +49,7 @@
                                         }
                                     </span>
                                 </td>
-                                <td class="w-25 text-center">
+                                <td>
                                     <span class="badge rounded-pill bg-@(panel.Recruitments is null || panel.Recruitments.DefaultQuestionsGroups.All(q => !q.Codes.Any())? "secondary" : "info") text-white d-inline-flex align-items-center justify-content-center" style="min-width: 110px;">
                                         @if (panel.Recruitments is null || panel.Recruitments.DefaultQuestionsGroups.All(q => !q.Codes.Any()))
                                         {
@@ -65,7 +63,7 @@
                                         }
                                     </span>
                                 </td>
-                                <td class="w-25 text-center">
+                                <td>
                                     <div class="d-flex justify-content-center gap-2">
                                         @if (panel.Recruitments is null)
                                         {
@@ -98,8 +96,6 @@
                         </tbody>
                     </table>
                 </div>
-            </div>
-        </div>
     }
     else
     {

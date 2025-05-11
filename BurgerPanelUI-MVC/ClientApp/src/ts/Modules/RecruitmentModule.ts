@@ -1,21 +1,21 @@
 ﻿import {QuestionDto, RecruitmentDto} from "../Interfaces/IRecruitment";
 import {GetRecruitmentId} from "./IdModules";
-import {PostRequestWithBody, PostRequestWithBodyAndReturnBody} from "./RestApi";
+import {PostRequest, PostRequestWithBody, PostRequestWithBodyAndReturnBody} from "./RestApi";
 import {showQuestionGroupInfo} from "./CodesModule";
 import {deleteQuestion} from "./Questions";
 import {Modal} from "bootstrap";
 
-export async function updateGemeenteEnGroteRecruitment(gemeente:string,grote:number) {
+export async function updateGemeenteEnGroteRecruitment(gemeente:string,grote:number,tenantId:string) {
     let gemeenteEnGrote: RecruitmentDto = {
         recruitmentId:GetRecruitmentId(),
         gemeente: gemeente,
         sizeOfRecruitment: grote,
     };
     
-    await PostRequestWithBody(`/api/Organizations/UpdateGemeenteEnSizeOfRecruitment`,gemeenteEnGrote)
+    await PostRequestWithBody(`/${tenantId}/api/Organizations/UpdateGemeenteEnSizeOfRecruitment`,gemeenteEnGrote)
 }
 
-export async function addQuestionGroup(name:string,percentage:number,divElement:HTMLElement) {
+export async function addQuestionGroup(name:string,percentage:number,grote:number,divElement:HTMLElement):Promise<string> {
     let newQuestionGroup: RecruitmentDto = {
         recruitmentId:GetRecruitmentId(),
         questionGroupName:name,
@@ -32,6 +32,23 @@ export async function addQuestionGroup(name:string,percentage:number,divElement:
     element.addEventListener('click', async (e) => {
         await showQuestionGroupInfo(questionGroupID)
     })
+    
+    let percentageInput = document.getElementById(`GroupsPercentage-${questionGroupID}`) as HTMLInputElement;
+    const PercentageFromTotal = document.getElementById(`totalPercentage-${questionGroupID}`) as HTMLLabelElement
+    percentageInput.addEventListener('change', async (e) => {
+        await changePercentageQuestionGroup(questionGroupID,percentageInput.value)
+        PercentageFromTotal.textContent = `(${berekenPercentageWaarde(grote,Number(percentageInput.value))})`
+    })
+    
+    const deleteButton = document.getElementById(`delete-${questionGroupID}`) as HTMLButtonElement;
+    deleteButton.addEventListener("click", async (e) => {
+        await deleteQuestionGroup(questionGroupID)
+    })
+    return questionGroupID
+    
+}
+export function berekenPercentageWaarde(cijfer: number, percentage: number): number {
+    return Math.round((percentage / 100) * cijfer);
 }
 
 export async function fillDefaultQuestions(newQuestionGroup:RecruitmentDto) {
@@ -50,15 +67,19 @@ export async function fillDefaultQuestions(newQuestionGroup:RecruitmentDto) {
 
 export async function showNewQuestionGroup(newQuestionGroup:RecruitmentDto,questionGroupId:string,divElement:HTMLElement) {
     divElement.insertAdjacentHTML("beforebegin", `
-     <div class="d-flex align-items-center border rounded p-2 gap-3 mt-3">
-        <a id="${questionGroupId}" 
-           class="fw-bold flex-grow-1 text-decoration-none text-dark question-group-link">${newQuestionGroup.questionGroupName}</a>
-        <label for="GroupsPercentage" class="mb-0 small">Percentage:</label>
-        <input type="number" id="GroupsPercentage" value="${newQuestionGroup.questionGroupPercentage}" class="form-control form-control-sm text-center" style="width: 70px;">
-    </div>`)
+    <div class="d-flex align-items-center border rounded p-2 gap-3 mt-3">
+   <a id="${questionGroupId}" 
+       class="fw-bold flex-grow-1 link-primary question-group-link">
+        ${newQuestionGroup.questionGroupName}
+    </a>
+    <label for="GroupsPercentage" class="mb-0 small">Percentage:</label>
+    <input type="number" id="GroupsPercentage-${questionGroupId}" value="${newQuestionGroup.questionGroupPercentage}" class="form-control form-control-sm text-center" style="width: 70px;">
+    <label for="GroupsPercentage" id="totalPercentage-${questionGroupId}" class="mb-0 small"></label>
+    <button id="delete-${questionGroupId}" class="btn btn-sm btn-danger">Delete</button>
+</div>`)
 }
 
-export async function addQuestionGroupInfoToExisting(){
+export function addQuestionGroupInfoToExisting(){
     let questionGroups = document.querySelectorAll('.question-group-link');
     
     questionGroups.forEach(element => {
@@ -68,7 +89,7 @@ export async function addQuestionGroupInfoToExisting(){
     })
 }
 
-export async function addDeleteButtonToExisting(url:string){
+export function addDeleteButtonToExisting(url:string){
     let buttons = document.querySelectorAll('.delete-question') as NodeListOf<HTMLElement>;
     console.log(buttons)
     buttons.forEach(element => {
@@ -103,6 +124,38 @@ export async function startRecruitment(gemeente:string,grote:number) {
     window.location.href = (`../Codes`)
 }
 
-export async function deleteQuestionGroup(){
-    //TODO
+export async function changePercentageQuestionGroup(questionGroupId:string,percentage:string) {
+    await PostRequest(`/api/Organizations/changePercentageQuestionGroup/${questionGroupId}/${percentage}`)
+    
+}
+export function addPercentageChangeTOexisting(listForPercentage: NodeListOf<HTMLInputElement>,grote:number) {
+
+    listForPercentage.forEach((element: HTMLInputElement) => {
+        element.addEventListener("change", async (e) => {
+            const PercentageFromTotal = document.getElementById(`totalPercentage-${element.id}`) as HTMLLabelElement
+            await changePercentageQuestionGroup(element.id,element.value)
+            PercentageFromTotal.textContent = `(${berekenPercentageWaarde(grote,Number(element.value))})`
+        })
+    })
+}
+
+export async function deleteQuestionGroup(questionGroupId:string){
+    await PostRequest(`/api/Organizations/deleteQuestionGroup/${questionGroupId}`)
+    
+}
+
+export function addDeleteQuestionGroup(listForDelete:NodeListOf<HTMLButtonElement>){
+    listForDelete.forEach((element: HTMLButtonElement) => {
+        element.addEventListener("click", async (e) => {
+            const questionGroupId = element.id.replace('delete-', '')
+
+            await deleteQuestionGroup(questionGroupId);
+
+            const questionGroupDiv = element.closest(".d-flex");
+
+            if (questionGroupDiv) {
+                questionGroupDiv.remove();
+            }
+        })
+    })
 }

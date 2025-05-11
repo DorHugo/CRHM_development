@@ -123,4 +123,22 @@ public class PanelManagementController : Controller
         _panelManager.DeleteRecommendation(id);
         return NoContent(); 
     }
+    
+    [HttpPost("addPanel/{OrganizationId}")]
+    public async Task<IActionResult> AddPanel(Guid organizationId,[FromBody]string topic)
+    {
+        var user = await _userManager.GetUserAsync(User);
+
+        await _panelManager.AddAsync(p =>
+        {
+            p.Topic = topic;
+            p.Organization = _organizationManager.GetByIdAsync(organizationId).GetAwaiter().GetResult();
+            p.TenantId = user.TenantId;
+            p.Participants = new List<PanelParticipant>();
+            p.Phases = new List<Phase>();
+        });
+        
+        return Created(); 
+    }
+    
 }

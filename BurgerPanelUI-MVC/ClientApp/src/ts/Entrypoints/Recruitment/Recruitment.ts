@@ -1,11 +1,19 @@
 ﻿import {
     addDeleteButtonToExisting,
-    addQuestionGroup, addQuestionGroupInfoToExisting,
-    resetQuestionGroup, startRecruitment,
+    addDeleteQuestionGroup,
+    addPercentageChangeTOexisting,
+    addQuestionGroup,
+    addQuestionGroupInfoToExisting,
+    berekenPercentageWaarde,
+    changePercentageQuestionGroup,
+    deleteQuestionGroup,
+    resetQuestionGroup,
+    startRecruitment,
     updateGemeenteEnGroteRecruitment
 } from "../../Modules/RecruitmentModule";
 import {addOptionToList, submitQuestion} from "../../Modules/Questions";
 import {GetRecruitmentId} from "../../Modules/IdModules";
+import {CheckIfGemeenteExist} from "../../Modules/ProvincieInvoiceStadAntwerpen";
 const TenantId = document.getElementById("TenantId") as HTMLInputElement;
 
 const Gemeente = document.getElementById("Gemeente") as HTMLInputElement;
@@ -14,7 +22,8 @@ const GemeenteEnSize = document.getElementById("GemeenteEnSize") as HTMLInputEle
 
 GemeenteEnSize.addEventListener("click", async (e) => {
     e.preventDefault();
-    await updateGemeenteEnGroteRecruitment(Gemeente.value,Number(AantalDeelnemers.value));
+    await updateGemeenteEnGroteRecruitment(Gemeente.value,Number(AantalDeelnemers.value),TenantId.value);
+    await CheckIfGemeenteExist(Gemeente.value,TenantId.value);
 })
 
 const PercentageQuestionGroup = document.getElementById("PercentageQuestionGroup") as HTMLInputElement;
@@ -25,8 +34,10 @@ const QuestionGroups = document.getElementById("QuestionGroups") as HTMLElement;
 addQuestionGroupButton.addEventListener("click", async (e) => {
     e.preventDefault();
     
-    await addQuestionGroup(NaamQuestionGroup.value,Number(PercentageQuestionGroup.value),QuestionGroups)
+    let id:string = await addQuestionGroup(NaamQuestionGroup.value,Number(PercentageQuestionGroup.value),Number(AantalDeelnemers.value),QuestionGroups)
     await resetQuestionGroup(NaamQuestionGroup,PercentageQuestionGroup)
+    const PercentageFromTotal = document.getElementById(`totalPercentage-${id}`) as HTMLLabelElement
+    PercentageFromTotal.textContent = `(${berekenPercentageWaarde(Number(AantalDeelnemers.value),Number(PercentageQuestionGroup.value))})`
 })
 
 //options
@@ -51,6 +62,7 @@ addQuestion.addEventListener("click", async (e) => {
 
     await submitQuestion(questionInput.value,`/${TenantId.value}/api/Organizations/AddExtraQuestion/${GetRecruitmentId()}`,
         questionList,optionsContainer,`/${TenantId.value}/api/Organizations/DeleteExtraQuestion`)
+
     optionInput.value = "";
     questionInput.value = "";
 })
@@ -60,5 +72,25 @@ const SubmitRecruitment = document.getElementById("SubmitRecruitment") as HTMLBu
 SubmitRecruitment.addEventListener("click", async (e) => {
     await startRecruitment(Gemeente.value,Number(AantalDeelnemers.value));
 })
+
+const listForPercentage = document.querySelectorAll(".percentageGroups") as NodeListOf<HTMLInputElement>;
+addPercentageChangeTOexisting(listForPercentage,Number(AantalDeelnemers.value))
+
+const listOfDelete = document.querySelectorAll(".deleteQuestionGroup") as NodeListOf<HTMLButtonElement>;
+
+addDeleteQuestionGroup(listOfDelete)
+
 addDeleteButtonToExisting(`/${TenantId.value}/api/Organizations/DeleteExtraQuestion`)
 addQuestionGroupInfoToExisting()
+
+
+
+
+
+
+
+
+
+
+
+

@@ -161,12 +161,6 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
             .WithMany()
             .HasForeignKey("RoleId");
 
-
-        builder.Entity<QuestionGroup>()
-            .HasOne(qg => qg.Recruitment)
-            .WithMany(qg => qg.DefaultQuestionsGroups)
-            .HasForeignKey(r => r.RecruitmentId);
-
         builder.Entity<UsedQuestion>()
             .Property<Guid>("QuestionId");
 
@@ -185,7 +179,8 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
             .HasOne(uq => uq.QuestionGroup)
             .WithMany()
             .IsRequired(false)
-            .HasForeignKey("QuestionGroupId");
+            .HasForeignKey("QuestionGroupId")
+            .OnDelete(DeleteBehavior.Cascade);
 
         builder.Entity<UsedQuestion>()
             .HasOne(uq => uq.Option)
@@ -214,7 +209,8 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
         builder.Entity<QuestionGroup>()
             .HasOne(qg => qg.Recruitment)
             .WithMany(r => r.DefaultQuestionsGroups)
-            .HasForeignKey(qg => qg.RecruitmentId);
+            .HasForeignKey(qg => qg.RecruitmentId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         builder.Entity<Code>()
             .HasKey(c => c.Value);

@@ -1,17 +1,17 @@
-﻿export async function PostRequestWithBody(url:string,body:any) {
-    let post = await fetch(`${url}`, {
-        method: "POST",
-        headers: {
-            'Content-Type': 'application/json', 
-            'Accept': 'application/json'        
-        },
-        body: JSON.stringify(body),
-    });
-    if(!post.ok){
-        console.log("error status :"+post.statusText);
-        console.log("Check if url wrong"+post.url);
+﻿    export async function PostRequestWithBody(url:string,body:any) {
+        let post = await fetch(`${url}`, {
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json', 
+                'Accept': 'application/json'        
+            },
+            body: JSON.stringify(body),
+        });
+        if(!post.ok){
+            console.log("error status :"+post.statusText);
+            console.log("Check if url wrong"+post.url);
+        }
     }
-}
 export async function PostRequest(url:string){
     let post = await fetch(`${url}`, {
         method: "POST",

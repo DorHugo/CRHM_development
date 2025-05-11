@@ -19,12 +19,27 @@
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label for="Gemeente" class="form-label">Gemeente</label>
-                    <input type="text" id="Gemeente" name="Gemeente" class="form-control" value="@(Model.Gemeente ?? " ")" required>
+                    <div class="form-floating mb-3">
+
+                    <input type="text"
+                           class="form-control"
+                           id="Gemeente"
+                           name="Gemeente"
+                           value="@(Model.Gemeente ?? " ")"
+                           placeholder="Gemeente" required/>
+                    <label for="Gemeente">Gemeente</label>
+                    </div>
                 </div>
                 <div class="col-md-6">
-                    <label for="AantalDeelnemers" class="form-label">Aantal Deelnemers</label>
-                    <input type="number" id="AantalDeelnemers" name="AantalDeelnemers" class="form-control" value="@(Model.SizeOfRecruitment is null ? " " : Model.SizeOfRecruitment)" required>
+                    <div class="form-floating mb-3">
+                        <input type="text"
+                               class="form-control"
+                               id="AantalDeelnemers"
+                               name="AantalDeelnemers"
+                               value="@((Model.SizeOfRecruitment is null ? " " : Model.SizeOfRecruitment))"
+                               placeholder="AantalDeelnemers" required/>
+                        <label for="AantalDeelnemers">Aantal Deelnemers</label>
+                    </div>
                 </div>
             </div>
             <div class="text-end">
@@ -42,11 +57,24 @@
             <div class="border-bottom pb-3 mb-4">
                 <div class="row g-3">
                     <div class="col-md-8">
-                        <input type="text" class="form-control" placeholder="Naam van de deelgroep" id="NaamQuestionGroup" required>
+                        <div class="form-floating mb-3">
+                            <input type="text"
+                                   class="form-control"
+                                   id="NaamQuestionGroup"
+                                   name="NaamQuestionGroup"
+                                   placeholder="NaamQuestionGroup" required/>
+                            <label for="NaamQuestionGroup">Naam van de deelgroep</label>
+                        </div>
                     </div>
                     <div class="col-md-4">
-                        <input type="number" class="form-control" placeholder="Percentage voor deze groep" id="PercentageQuestionGroup" required>
-                        <span id="percentageError" class="text-danger d-none">Percentage moet lager dan of gelijk aan 100 zijn</span>
+                        <div class="form-floating mb-3">
+                            <input type="number"
+                                   class="form-control"
+                                   id="PercentageQuestionGroup"
+                                   name="PercentageQuestionGroup"
+                                   placeholder="Percentage voor deze groep" required/>
+                            <label for="PercentageQuestionGroup">Percentage voor deze groep</label>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -87,11 +115,13 @@
                                 {
                                     <div class="d-flex align-items-center border rounded p-2 gap-3 mt-3">
                                         <a id="@questionGroup.QuestionGroupId" 
-                                           class="fw-bold flex-grow-1 text-decoration-none text-dark question-group-link">
+                                           class="fw-bold flex-grow-1 link-primary question-group-link">
                                             @questionGroup.QuestionGroupName
-                                        </a>                
-                                        <label for="GroupsPercentage" class="mb-0 small">Percentage:</label>
-                                        <input type="number" id="GroupsPercentage" value="@questionGroup.QuestionGroupPercentage" class="form-control form-control-sm text-center" style="width: 70px;">
+                                        </a>
+                                        <label for="@questionGroup.QuestionGroupId" class="mb-0 small">Percentage:</label>
+                                        <input type="number" id="@questionGroup.QuestionGroupId" value="@questionGroup.QuestionGroupPercentage" class="form-control form-control-sm text-center percentageGroups" style="width: 70px;">
+                                        <label for="" id="totalPercentage-@questionGroup.QuestionGroupId" class="mb-0 small">(@((questionGroup.QuestionGroupPercentage/100)*Model.SizeOfRecruitment))</label>
+                                        <button id="@questionGroup.QuestionGroupId" type="button" class="btn btn-sm btn-danger deleteQuestionGroup">Delete</button>
                                     </div>
                                 }
                             }
