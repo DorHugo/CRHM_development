@@ -37,6 +37,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
         var codeClass = _context.Codes.SingleOrDefault(q => q.Value == code);
         return _context.Recruitments
             .Include(r => r.Panel)
+            .Include(eq => eq.ExtraQuestions).ThenInclude(q => q.Questions).ThenInclude(o => o.Options)
             .Include(r => r.DefaultQuestionsGroups.Where(q => q.Codes.Contains(codeClass)))
             .ThenInclude(qg => qg.Codes)
             .Where(r => r.DefaultQuestionsGroups

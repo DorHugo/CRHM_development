@@ -27,12 +27,13 @@ public class OrganizationController : Controller
     private readonly RoleManager<Roles> _roleManager;
     private readonly ILogger _logger;
     private readonly IEmailSender _emailSender;
+    private readonly IQuestionGroupManager _questionGroupManager;
 
     public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager,
         DocumentProcessor documentProcessor,
         IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManager,
         IQuestionManager questionManager, RoleManager<Roles> roleManager,
-        LoggerFactory loggerFactory, IEmailSender emailSender)
+        LoggerFactory loggerFactory, IEmailSender emailSender, IQuestionGroupManager questionGroupManager)
     {
         _recruitmentManager = recruitmentManager;
         _organizationManager = organizationManager;
@@ -43,6 +44,7 @@ public class OrganizationController : Controller
         _documentProcessor = documentProcessor;
         _roleManager = roleManager;
         _emailSender = emailSender;
+        _questionGroupManager = questionGroupManager;
         _logger = new Logger<OrganizationController>(loggerFactory);
     }
 
@@ -233,17 +235,19 @@ public class OrganizationController : Controller
         if (recruitment == null)
         {
             var newRecruitment = await _recruitmentManager.AddAsync(r => { r.Panel = panel; });
-
-            var extraQuestionGroup = new QuestionGroup
+            
+            var extraQuestionGroup = await _questionGroupManager.AddAsync(r =>
             {
-                RecruitmentId = newRecruitment.RecruitmentId,
-                Name = "Extra Questions",
-                isLotingGroup = false,
-                isExtraQuestions = true
-            };
-
+                r.RecruitmentId = newRecruitment.RecruitmentId;
+                r.Name = "Extra Questions";
+                r.isLotingGroup = false;
+                r.isExtraQuestions = true;
+                r.TenantId = user.TenantId;
+            });
+            
             newRecruitment.ExtraQuestions = extraQuestionGroup;
 
+            await _recruitmentManager.ChangeAsync(newRecruitment);
             return View(new RecruitmentViewModel()
             {
                 RecruitmentId = newRecruitment.RecruitmentId,
