@@ -5,6 +5,7 @@ import {
     setTextBold, setTextSlant,
     setTextUnderLined
 } from "../../Modules/ProjectPaginaModule";
+import {Modal} from "bootstrap";
 
 let EditTitleButton = document.getElementById("EditTitleButton") as HTMLButtonElement;
 let TitleTekst = document.getElementById("TitleTekst") as HTMLElement;
@@ -110,9 +111,16 @@ document.querySelectorAll('.card.clickable').forEach(card => {
             const urlTemplate = modalDownloadButton.dataset.downloadUrlTemplate;
             if (urlTemplate) {
                 modalDownloadButton.href = urlTemplate.replace('__DOCUMENT_ID_PLACEHOLDER__', id.toString());
-                modalDownloadButton.style.display = ''; // Zorg dat de knop zichtbaar is
+                modalDownloadButton.style.display = ''; 
             }
         }
+        modalDownloadButton.addEventListener("", async () => {
+            const urlTemplate = modalDownloadButton.dataset.downloadUrlTemplate;
+            if (urlTemplate) {
+                modalDownloadButton.href = urlTemplate.replace(id.toString(),'__DOCUMENT_ID_PLACEHOLDER__');
+                modalDownloadButton.style.display = '';
+            }
+        })
     })
 });
 

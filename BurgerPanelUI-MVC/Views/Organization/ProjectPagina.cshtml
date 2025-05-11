@@ -1,7 +1,7 @@
 ﻿@inject TenantContext TenantContext
 @using BurgerPanelDomain
 @using Microsoft.IdentityModel.Tokens
-@model BurgerPanelUI_MVC.Models.ProjectPaginaDto
+@model BurgerPanelUI_MVC.Models.Dto.ProjectPaginaDto
 @{
     ViewBag.Title = "title";
     Layout = "_Layout";
@@ -136,19 +136,34 @@
         <div class="card text-center">
             <div class="card-body">
                 <h5 class="card-title">Aanbevelingen</h5>
-                @if (Model.Documents is not null)
+                @if (Model.Aanbevelingen is not null)
                 {
                     <p class="text-muted">Geen Verslagen</p>
                 }
                 else
                 {
-                    <div class="d-flex flex-column gap-3">
-                        @foreach (var doc in Model.Documents.Take(3))
+                   <div class="document-list">
+                        @foreach (var aanbeveling in Model.Aanbevelingen.Take(3))
                         {
-                            <div class="card">
+                            <div class="card clickable"
+                                 data-bs-toggle="modal"
+                                 data-bs-target="#documentDetailModal"
+                                 data-votes="@aanbeveling.Votes"
+                                 data-aanbeveling-title="@aanbeveling.Title"
+                                 data-aanbeveling-releasedate="@aanbeveling.DueDate"
+                                 data-aanbeveling-content="@aanbeveling.Description">
+
                                 <div class="card-body">
-                                    <h6 class="card-title fw-bold mb-2">@doc.Title</h6>
-                                    <p class="card-text text-muted small text-truncate mb-0">@(doc.Content.Length > 100 ? doc.Content.Substring(0, 100) + "..." : doc.Content)</p>
+                                    <div class="card-header-custom">
+                                        <h6 class="card-title-custom">@aanbeveling.Title</h6>    <!-- TWEEDE = rechts -->
+                                        <span class="card-date">@aanbeveling.DueDate</span> <!-- EERST = links -->
+                                    </div>
+                                    <p class="card-content-text">
+                                        @aanbeveling.Description
+                                    </p>
+                                    <div class="card-footer-custom">
+                                        <span class="visibility-pill pill-default">@aanbeveling.Votes</span>
+                                    </div>
                                 </div>
                             </div>
                         }
@@ -291,7 +306,7 @@
             <input type="hidden" id="ViewDocumentId" value=""/>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
-                <a id="modalDownloadVerslag" class="btn btn-success"
+                <a id="modalDownloadVerslag" class="btn btn-success" data-bs-dismiss="modal"
                    data-download-url-template="@Url.Action("GetFile", "Files", new { id = "__DOCUMENT_ID_PLACEHOLDER__", tenant = TenantContext.Tenant?.Id })"> Download Verslag
                 </a>
                 </div>

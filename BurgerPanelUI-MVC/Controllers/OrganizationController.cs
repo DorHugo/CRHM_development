@@ -6,6 +6,7 @@ using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
+using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -408,13 +409,13 @@ public class OrganizationController : Controller
 
         if (enquete is null)
         {
-            var Enquete = new Enquete
+            var newEnquete = new Enquete
             {
                 Published = false
             };
-            panels.Enquete = Enquete;
+            panels.Enquete = newEnquete;
             _panelManager.ChangeAsync(panels);
-            _panelManager.AddEnquete(Enquete);
+            _panelManager.AddEnquete(newEnquete);
         }
 
         return View(panels.Enquete);
@@ -461,6 +462,7 @@ public class OrganizationController : Controller
                 panel.PanelId, DateTime.UtcNow, Visibility.Prive);
 
             var documents = _panelManager.GetDocumentsFromPanel(panel.PanelId);
+            var aanbevelingen = _panelManager.GetRecommendations().ToList();
             
             return View(new ProjectPaginaDto
             {
@@ -472,6 +474,13 @@ public class OrganizationController : Controller
                     Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult(),
                     Visibility = d.Visibility.ToString(),
                     ReleaseDate = d.CreatedAt.ToShortDateString()
+                }),
+                Aanbevelingen = aanbevelingen.Select(a => new AanbevelingViewModel()
+                {
+                    Title = a.Title,
+                    Description = a.Description,
+                    DueDate = a.DueDate.ToShortDateString(),
+                    Votes = a.Votes.Count()
                 })
             });
         }
@@ -482,6 +491,7 @@ public class OrganizationController : Controller
         var title = lines[0];
         var description = string.Join('\n', lines.Skip(1));
         var documentss = _panelManager.GetDocumentsFromPanel(panel.PanelId);
+        var aanbevelingenn = _panelManager.GetRecommendations().ToList();
 
         return View(new ProjectPaginaDto
         {
@@ -494,6 +504,13 @@ public class OrganizationController : Controller
                 Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult(),
                 Visibility = d.Visibility.ToString(),
                 ReleaseDate = d.CreatedAt.ToShortDateString()
+            }),
+            Aanbevelingen = aanbevelingenn.Select(a => new AanbevelingViewModel()
+            {
+                Title = a.Title,
+                Description = a.Description,
+                DueDate = a.DueDate.ToShortDateString(),
+                Votes = a.Votes.Count()
             })
         });
     }

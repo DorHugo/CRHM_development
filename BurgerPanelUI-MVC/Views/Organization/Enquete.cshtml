@@ -61,7 +61,7 @@
     </div>
 
     <form asp-action="PublishEnquete" asp-controller="Organization" method="post"
-          asp-route-tenant="@Context.GetRouteValue("tenant")"
+          asp-route-tenant="@ViewContext.RouteData.Values["tenant"]"
           asp-route-EnqueteId="@Model.EnqueteId">
         <button type="submit" class="btn btn-primary mb-4">
             Publish enquete

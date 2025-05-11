@@ -1,6 +1,7 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelUI_MVC.Models;
+using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
