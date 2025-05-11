@@ -85,6 +85,36 @@ TextSlant.addEventListener("click", async () => {
     await setTextSlant(SaveBodyTekst)
 })
 
+document.querySelectorAll('.card.clickable').forEach(card => {
+    card.addEventListener('click', (e) => {
+        const target = e.currentTarget as HTMLElement;
+
+        const id: string = target.dataset.id!;
+        const title = target.dataset.docTitle;
+        const releaseDate = target.dataset.docReleasedate;
+        const visibility = target.dataset.docVisibility;
+        const content = target.dataset.docContent;
+
+        const ViewDocumentVisibilityText = document.getElementById("ViewDocumentVisibilityText") as HTMLElement
+        const ViewDocumentTitle = document.getElementById("ViewDocumentTitle") as HTMLElement
+        const ViewDocumentReleaseDateHeader = document.getElementById("ViewDocumentReleaseDateHeader") as HTMLElement
+        const ViewDocumentBody = document.getElementById("ViewDocumentBody") as HTMLElement
+
+        ViewDocumentTitle.textContent = title + "";
+        ViewDocumentBody.textContent = content + "";
+        ViewDocumentReleaseDateHeader.textContent = releaseDate + "";
+        ViewDocumentVisibilityText.textContent = visibility + "";
+
+        const modalDownloadButton = document.getElementById("modalDownloadVerslag") as HTMLAnchorElement; // Het is een <a> tag nu
+        if (modalDownloadButton) {
+            const urlTemplate = modalDownloadButton.dataset.downloadUrlTemplate;
+            if (urlTemplate) {
+                modalDownloadButton.href = urlTemplate.replace('__DOCUMENT_ID_PLACEHOLDER__', id.toString());
+                modalDownloadButton.style.display = ''; // Zorg dat de knop zichtbaar is
+            }
+        }
+    })
+});
 
 
 

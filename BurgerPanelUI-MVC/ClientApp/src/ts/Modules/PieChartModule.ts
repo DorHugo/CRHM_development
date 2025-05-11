@@ -17,9 +17,9 @@ export async function addPiechart(dataSet:number[],labels:string[],title:string)
                 datasets: [{
                     data: dataSet, // 
                     backgroundColor: [
-                        '#36A2EB',
                         '#2ECC71',
-                        '#FF3333'
+                        '#FF3333',
+                        '#36A2EB'
                     ],
                     borderWidth: 1
                 }]

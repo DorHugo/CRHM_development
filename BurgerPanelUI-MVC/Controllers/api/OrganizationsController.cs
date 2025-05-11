@@ -298,17 +298,19 @@ public class OrganizationsController : Controller
         var csv = new StringBuilder();
         var questions = "";
         var options = "";
+        var loginWithCodeLink = _userManager.GetUrlForView("Account/SignUpPanelLid");
+        var downLoadQrCodeLink = _userManager.GetUrlForView("Account/QrCode");
         foreach (var question in usedQuestions)
         {
             questions += "," + question.Question.QuestionText;
             options += "," + question.Option.OptionText;
         }
 
-        csv.AppendLine("Code,Used" + questions);
+        csv.AppendLine("Code,Used,Login_URL,DownloadQrCode_URL" + questions);
 
         foreach (var code in codes)
         {
-            csv.AppendLine($"{code.Value},{code.SignedUp}" + options);
+            csv.AppendLine($"{code.Value},{code.SignedUp},{loginWithCodeLink}/{code.Value},{downLoadQrCodeLink}/{code.Value}" + options);
         }
 
         var buffer = Encoding.UTF8.GetBytes(csv.ToString());

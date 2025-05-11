@@ -467,8 +467,11 @@ public class OrganizationController : Controller
                 PanelId = panel.PanelId,
                 Documents = documents.Select(d => new DocumentViewModel
                 {
+                    DocumentId = d.DocumentId.ToString(),
                     Title = d.Title,
-                    Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult()
+                    Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult(),
+                    Visibility = d.Visibility.ToString(),
+                    ReleaseDate = d.CreatedAt.ToShortDateString()
                 })
             });
         }
@@ -488,7 +491,9 @@ public class OrganizationController : Controller
             Documents = documentss.Select(d => new DocumentViewModel
             {
                 Title = d.Title,
-                Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult()
+                Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult(),
+                Visibility = d.Visibility.ToString(),
+                ReleaseDate = d.CreatedAt.ToShortDateString()
             })
         });
     }

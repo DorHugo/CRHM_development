@@ -24,14 +24,4 @@ public class AccountsController : Controller
         _codeManager = codeManager;
         _optionManager = optionManager;
     }
-    
-
-    [HttpGet("qrcode/{qrCode}")]
-    public IActionResult GetQrcode(string qrCode)
-    {
-        var qrCodeBytes = _userManager.GenerateQrCode(qrCode);
-
-        return File(qrCodeBytes, "image/png");
-    }
-    
 }

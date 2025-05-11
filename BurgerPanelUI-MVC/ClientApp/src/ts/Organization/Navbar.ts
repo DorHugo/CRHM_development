@@ -1,58 +1,32 @@
-﻿document.addEventListener("DOMContentLoaded", () => {
-    const toggleSideBtn = document.getElementById("toggleSidebarBtn");
-    const sidebar = document.getElementById("sidebar");
-    const mainContent = document.getElementById("mainContent");
-    const footer = document.getElementById("footer");
-    const navbarToggleBtn = document.getElementById("toggleNavbarBtn");
+﻿// sidebar.ts
+// Blijft hetzelfde - geen wijzigingen nodig voor deze aanpassingen.
+// Dit is alleen nodig voor geavanceerdere interacties.
 
-    // Initial state
-    if (window.innerWidth < 768) {
-        sidebar?.classList.add("hidden");
-        toggleSideBtn?.classList.remove("moved"); // Start zonder 'moved' class op mobiel
-    } else {
-        sidebar?.classList.add("show");
-        toggleSideBtn?.classList.add("moved"); // Start met 'moved' class op desktop
+document.addEventListener('DOMContentLoaded', () => {
+    const sidebarElement = document.getElementById('appSidebar');
+
+    if (sidebarElement) {
+        // Luister naar Bootstrap events als je specifieke dingen wilt doen
+        // wanneer de offcanvas wordt getoond of verborgen.
+        sidebarElement.addEventListener('show.bs.offcanvas', () => {
+            console.log('Sidebar (links) wordt geopend');
+            // Voeg hier eventueel custom logica toe
+        });
+
+        sidebarElement.addEventListener('shown.bs.offcanvas', () => {
+            console.log('Sidebar (links) is volledig geopend');
+        });
+
+        sidebarElement.addEventListener('hide.bs.offcanvas', () => {
+            console.log('Sidebar (links) wordt gesloten');
+            // Voeg hier eventueel custom logica toe
+        });
+
+        sidebarElement.addEventListener('hidden.bs.offcanvas', () => {
+            console.log('Sidebar (links) is volledig gesloten');
+        });
     }
 
-    toggleSideBtn?.addEventListener("click", () => {
-        const isShowing = sidebar?.classList.contains("show");
-
-        sidebar?.classList.toggle("show");
-        sidebar?.classList.toggle("hidden");
-        mainContent?.classList.toggle("expanded");
-
-        // Logica omgedraaid: voeg 'moved' class toe wanneer sidebar zichtbaar wordt
-        if (isShowing) {
-            toggleSideBtn.classList.remove("moved");
-        } else {
-            toggleSideBtn.classList.add("moved");
-        }
-
-        if (window.innerWidth >= 768) {
-            footer?.classList.toggle("expanded");
-        }
-    });
-
-    // Rest van je code blijft hetzelfde
-    navbarToggleBtn?.addEventListener("click", () => {
-        if (window.innerWidth < 768) {
-            setTimeout(() => {
-                toggleSideBtn?.classList.toggle("pushed-down");
-            }, 20);
-        }
-    });
-
-    window.addEventListener('resize', () => {
-        if (window.innerWidth >= 768) {
-            sidebar?.classList.remove("hidden");
-            sidebar?.classList.add("show");
-            toggleSideBtn?.classList.add("moved"); // Zorg dat button verplaatst is op desktop
-            toggleSideBtn?.classList.remove("pushed-down");
-        } else {
-            if (!sidebar?.classList.contains("show")) {
-                sidebar?.classList.add("hidden");
-                toggleSideBtn?.classList.remove("moved");
-            }
-        }
-    });
+    // De toggle knop wordt afgehandeld door Bootstrap's data-bs-* attributen.
+    // Geen extra JS nodig voor de knop zelf.
 });

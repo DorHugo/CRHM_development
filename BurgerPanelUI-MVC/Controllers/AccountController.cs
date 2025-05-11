@@ -35,21 +35,24 @@ public class AccountController : Controller
         return View();
     }
     
+
+    
     [Route("SignUpPanelLid")]
+    [Route("SignUpPanelLid/{code}")]
     public IActionResult SignUpPanelLid(string code)
     {
         var codeResult =  _codeManager.GetCodeByCodeString(code).GetAwaiter().GetResult();
 
         if (codeResult is null) 
-            return NotFound();
+            return RedirectToAction("LoginWithCode");
             
         if (codeResult.SignedUp) 
-            return Forbid();
+            return RedirectToAction("LoginWithCode");
 
         var recruitment = _recruitmentManager.GetRecruitmentFromCode(code).GetAwaiter().GetResult();
         
         if (recruitment == null)
-            return NotFound();
+            return RedirectToAction("LoginWithCode");
 
         var geslacht = _questionManager.GetGeslachtFromQuestinGroup(recruitment.DefaultQuestionsGroups.Single(q => q.isLotingGroup));
 
@@ -102,8 +105,22 @@ public class AccountController : Controller
         }));
        
 
-        return RedirectToAction("Index","Home");
+        return RedirectToAction("Privacy","Home");
     }
     
+    [Route("QrCode/{qrCode}")]
+    public ViewResult QrCode(string qrCode)
+    {
+        return View("QrCode",qrCode);
+    }
+
+    [Route("DownloadQrCode/{qrCode}")]
+    public IActionResult DownloadQrCode(string qrCode)
+    {
+        var qrCodeBytes = _userManager.GenerateQrCode(qrCode);
+
+        return File(qrCodeBytes, "image/png", $"{qrCode}.png");
+    }
+
     
 }
