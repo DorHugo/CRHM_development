@@ -8,6 +8,7 @@ using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 
@@ -151,29 +152,32 @@ public class OrganizationsController : Controller
     }
 
 
-    [HttpPost("AddExtraQuestion")]
+    [HttpPost("AddExtraQuestion/{recruitmentId}")]
     [Authorize(Roles = ("Organisatie"))]
-    public async Task<ActionResult<Guid>> AddExtraQuestions([FromBody] RecruitmentViewModel dto)
+    public async Task<ActionResult<Guid>> AddExtraQuestions(Guid recruitmentId,[FromBody] QuestionDto dto)
     {
         if (!ModelState.IsValid)
             return BadRequest();
 
-        var result = await ValidateTenant(dto.RecruitmentId);
+        var result = await ValidateTenant(recruitmentId);
         if (result != null)
         {
             return result;
         }
 
-        var ExtraQuestions = _questionManager.GetExtraQuestionFromRecruitmentId(dto.RecruitmentId);
+        var ExtraQuestions = _questionManager.GetExtraQuestionFromRecruitmentId(recruitmentId);
 
         await _questionGroupManager.ChangeAsync(ExtraQuestions);
 
+        if(dto.QuestionText is null || dto.OptionIds is null)
+            return BadRequest();
+        
         var addedQuestion = await _questionManager.AddAsync(q =>
         {
-            q.QuestionText = dto.ExtraQuestions.First().QuestionText;
+            q.QuestionText = dto.QuestionText;
             q.QuestionGroup = ExtraQuestions;
 
-            foreach (var optDto in dto.ExtraQuestions.First().OptionIds)
+            foreach (var optDto in dto.OptionIds)
                 q.Options.Add(new Option
                 {
                     OptionId = Guid.NewGuid(),
@@ -249,16 +253,16 @@ public class OrganizationsController : Controller
         recruitment.SizeOfRecruitment = dto.SizeOfRecruitment * 10;
         recruitment.Gemeente = dto.Gemeente;
 
-        foreach (var defaultQuestion in recruitment.DefaultQuestions)
+        foreach (var defaultQuestion in recruitment.DefaultQuestionsGroups){
             if (defaultQuestion.isLotingGroup)
             {
                 var amount = recruitment.SizeOfRecruitment * (defaultQuestion.Percentage / 100.0);
                 var succeeded = await _recruitmentManager.GenerateCodes((int)amount, defaultQuestion);
                 if (succeeded == false) return BadRequest();
             }
-        }
+    }
 
-        await _recruitmentManager.ChangeAsync(recruitment);
+    await _recruitmentManager.ChangeAsync(recruitment);
         return Ok();
     }
 
@@ -415,63 +419,7 @@ public class OrganizationsController : Controller
     }
 
     #endregion
-
-    [HttpPost("AddDocument/{panelId}")]
-    public async Task<IActionResult> AddDocument(Guid panelId, DocumentDto dto)
-    {
-        if (dto.PdfFile.Length == 0)
-            return BadRequest("PDF-bestand ontbreekt of is leeg.");
-
-        using var memoryStream = new MemoryStream();
-        await dto.PdfFile.CopyToAsync(memoryStream);
-
-        var fileType = string.Empty;
-
-        switch (dto.PdfFile.ContentType)
-        {
-            case "application/pdf":
-                fileType = ".pdf";
-                break;
-            case "application/.docx":
-                fileType = ".docx";
-                break;
-            case "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
-                fileType = ".docx";
-                break;
-            case "text/plain":
-                fileType = ".txt";
-                break;
-        }
-
-        var document = new Document
-        {
-            DocumentId = Guid.NewGuid(),
-            Title = dto.Title,
-            Data = memoryStream.ToArray(),
-            FileType = fileType,
-            PanelId = panelId,
-            CreatedAt = dto.CreatedAt,
-            Visibility = dto.Visibility,
-            Panel = await _panelManager.GetByIdAsync(panelId)
-        };
-
-        _organizationManager.AddDocumentToPanel(document, document.Panel);
-        var panel = await _panelManager.GetByIdAsync(panelId);
-        if(document.Visibility is Visibility.PanelLeden or Visibility.Publiek)
-            _panelManager.SendMailsTooPanelParticipants(
-                panel,
-                "Nieuwe verslag is upgeload voor BurgerPanel "+panel.Topic,
-                $"Er is een nieuwe verslag upgeload, ga naar de project pagina {_userManager.GetUrlForView("PanelLid/ProjectPagina")}" +
-                $"of ga naar verslag pagina {_userManager.GetUrlForView("PanelLid/ProjectPagina/Verslag")}");
-        return CreatedAtAction(nameof(AddDocument), new { id = document.DocumentId }, document);
-    }
-
-    [HttpDelete("DeleteDocument/{id}")]
-    public async Task<IActionResult> DeleteDocument(Guid id)
-    {
-        _organizationManager.DeleteDocumentById(id);
-        return NoContent();
-    }
+    
 
     [HttpPost("AddQuestion/{questionGroupId}")]
     public async Task<IActionResult> AddQuestion(Guid questionGroupId, [FromBody] QuestionDto dto)
@@ -569,5 +517,4 @@ public class OrganizationsController : Controller
 
         return Ok();
     }
-    #endregion
 }

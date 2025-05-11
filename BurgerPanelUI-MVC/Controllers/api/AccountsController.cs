@@ -12,48 +12,19 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 public class AccountsController : Controller
 {
     private readonly ICodeManager _codeManager;
-    private readonly IRecruitmentManager _recruitmentManager;
     private readonly IQuestionManager _questionManager;
-    private readonly IRecruitmentManager _recruitmentManager;
     private readonly IOptionManager _optionManager;
     private readonly UserManager _userManager;
-    private readonly IManager<Option> _optionManager;
 
-    public AccountsController(IRecruitmentManager recruitmentManager, UserManager userManager,
+    public AccountsController(UserManager userManager,
         IQuestionManager questionManager, ICodeManager codeManager, IOptionManager optionManager)
     {
-        _recruitmentManager = recruitmentManager;
         _userManager = userManager;
         _questionManager = questionManager;
         _codeManager = codeManager;
         _optionManager = optionManager;
     }
     
-    [HttpGet("GetExtraQuestions/{recruitmentId}")]
-    public Task<IActionResult> GetExtraQuestions(string recruitmentId)
-    {
-        if (!Guid.TryParse(recruitmentId, out Guid guid))
-        {
-            return Task.FromResult<IActionResult>(BadRequest());
-        }
-
-        var extraQuestion = _questionManager.GetExtraQuestionFromRecruitmentId(guid);
-        if (extraQuestion == null)
-        {
-            return Task.FromResult<IActionResult>(NoContent());
-        }
-
-        return Task.FromResult<IActionResult>(Ok(extraQuestion.Questions.Select(dq => new ExtraQuestionDto
-        {
-            Text = dq.QuestionText,
-            Id = dq.QuestionId.ToString(),
-            Options = dq.Options.Select(o => new ExtraOptionsDto()
-            {
-                Id = o.OptionId.ToString(),
-                Text = o.OptionText,
-            }).ToList()
-        })));
-    }
 
 
     [HttpPost("AanmakenUser")]
@@ -93,12 +64,12 @@ public class AccountsController : Controller
         return Ok();
     }
 
-    [HttpGet("qrcode/{QrCode}")]
-    public async Task<IActionResult> GetQrcode(string QrCode)
+    [HttpGet("qrcode/{qrCode}")]
+    public IActionResult GetQrcode(string qrCode)
     {
-        var qrCode = _userManager.GenerateQrCode(QrCode);
+        var qrCodeBytes = _userManager.GenerateQrCode(qrCode);
 
-        return File(qrCode, "image/png");
+        return File(qrCodeBytes, "image/png");
     }
     
 }

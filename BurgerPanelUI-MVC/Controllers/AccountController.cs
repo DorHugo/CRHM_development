@@ -1,4 +1,5 @@
-﻿using BurgerPanelBL;
+﻿using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,14 +9,12 @@ namespace BurgerPanelUI_MVC.Controllers;
 [Route("{tenant}/[controller]")]
 public class AccountController : Controller
 {
-    private readonly UserManager _userManager;
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly ICodeManager _codeManager;
     private readonly IQuestionManager _questionManager;
 
-    public AccountController(UserManager userManager)
+    public AccountController(IRecruitmentManager recruitmentManager, ICodeManager codeManager, IQuestionManager questionManager)
     {
-        _userManager = userManager;
         _recruitmentManager = recruitmentManager;
         _codeManager = codeManager;
         _questionManager = questionManager;
@@ -27,37 +26,33 @@ public class AccountController : Controller
         return View();
     }
     
-    [Route("LoginWithCode/{code}")]
-    public async Task<IActionResult> LoginWithCode(string code)
-    {
-  
-            var codeResult = await _codeManager.GetCodeByCodeString(code);
-
-            if (codeResult is null) 
-                return NotFound();
-            
-            if (codeResult.SignedUp) 
-                return Forbid();
-
-            return RedirectToAction("SignUpPanelLid",new {code = code});
-    }
-    
     [Route("SignUpPanelLid")]
-    public ViewResult SignUpPanelLid(string code)
+    public IActionResult SignUpPanelLid(string code)
     {
+        var codeResult =  _codeManager.GetCodeByCodeString(code).GetAwaiter().GetResult();
+
+        if (codeResult is null) 
+            return NotFound();
+            
+        if (codeResult.SignedUp) 
+            return Forbid();
 
         var recruitment = _recruitmentManager.GetRecruitmentFromCode(code).GetAwaiter().GetResult();
-        if (recruitment == null) return View();
+        
+        if (recruitment == null)
+            return NotFound();
 
-        var geslacht = _questionManager.GetGeslachtFromQuestinGroup(recruitment.DefaultQuestionsGroups.First());
+        var geslacht = _questionManager.GetGeslachtFromQuestinGroup(recruitment.DefaultQuestionsGroups.Single(q => q.isLotingGroup));
         
         var login = new LogInDto()
         {
             Code = code,
-            recruitmentId = recruitment.RecruitmentId.ToString(),
+            RecruitmentId = recruitment.RecruitmentId.ToString(),
             Gemeente = recruitment.Gemeente,
             PanelTopic = recruitment.Panel?.Topic,
-            geslacht = geslacht ?? "Geen Geslacht Gespecifieert"
+            Geslacht = geslacht ?? "Geen Geslacht Gespecifieert",
+            ExtraQuestions = recruitment.ExtraQuestions
+            
         };
         return View(login);
     }

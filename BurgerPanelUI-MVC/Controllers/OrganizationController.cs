@@ -1,8 +1,6 @@
 using System.Text;
 using BurgerPanelBL;
-using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
@@ -12,7 +10,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Diagnostics.Internal;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -23,11 +20,8 @@ public class OrganizationController : Controller
     private readonly IFacilitationManager _facilitationManager;
     private readonly IOrganizationManager _organizationManager;
     private readonly IPanelManager _panelManager;
-    private readonly IFacilitationManager _facilitationManager;
-    private readonly UserManager _userManger;
     private readonly IQuestionManager _questionManager;
     private readonly DocumentProcessor _documentProcessor;
-    private readonly IManager<QuestionGroup> _questionGroupManager;
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly UserManager _userManager;
     private readonly RoleManager<Roles> _roleManager;
@@ -37,7 +31,7 @@ public class OrganizationController : Controller
     public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager,
         DocumentProcessor documentProcessor,
         IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManager,
-        IQuestionManager questionManager, IQuestionGroupManager questionGroupManager, RoleManager<Roles> roleManager,
+        IQuestionManager questionManager, RoleManager<Roles> roleManager,
         LoggerFactory loggerFactory, IEmailSender emailSender)
     {
         _recruitmentManager = recruitmentManager;
@@ -47,7 +41,6 @@ public class OrganizationController : Controller
         _userManager = userManager;
         _questionManager = questionManager;
         _documentProcessor = documentProcessor;
-        _questionGroupManager = questionGroupManager;
         _roleManager = roleManager;
         _emailSender = emailSender;
         _logger = new Logger<OrganizationController>(loggerFactory);
@@ -72,7 +65,7 @@ public class OrganizationController : Controller
         organization.ContactPersoon.IsActive = true;
         organization.ContactPersoon.LockoutEnabled = false;
         await _organizationManager.ChangeAsync(organization);
-        var result = await _userManager.UpdateAsync(organization.ContactPersoon);
+        await _userManager.UpdateAsync(organization.ContactPersoon);
         return RedirectToAction(nameof(Pending));
     }
 
@@ -256,11 +249,11 @@ public class OrganizationController : Controller
                 RecruitmentId = newRecruitment.RecruitmentId,
                 Gemeente = newRecruitment.Gemeente,
                 SizeOfRecruitment = newRecruitment.SizeOfRecruitment,
-                DefaultQuestions = defaultQuestions.Questions.Select(dq => new QuestionInfo()
+                DefaultQuestions = defaultQuestions?.Questions.Select(dq => new QuestionDto()
                 {
                     QuestionId = dq.QuestionId,
                     QuestionText = dq.QuestionText,
-                    OptionIds = dq.Options.Select(o => new OptionsInfo()
+                    OptionIds = dq.Options.Select(o => new OptionsDto()
                     {
                         OptionIds = o.OptionId,
                         Text = o.OptionText
@@ -269,19 +262,19 @@ public class OrganizationController : Controller
             });
         }
 
-        var QuestionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
+        var questionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
         return View(new RecruitmentViewModel()
         {
             RecruitmentId = recruitment.RecruitmentId,
             Gemeente = recruitment.Gemeente,
             SizeOfRecruitment = recruitment.SizeOfRecruitment,
-            DefaultQuestionGroups = QuestionGroups.Select(dq => new QuestionGroupInfo()
+            DefaultQuestionGroups = questionGroups.Select(dq => new QuestionGroupInfo()
             {
                 QuestionGroupId = dq.QuestionGroupId,
                 QuestionGroupName = dq.Name,
                 QuestionGroupPercentage = dq.Percentage
             }),
-            DefaultQuestions = defaultQuestions.Questions.Select(dq => new QuestionDto()
+            DefaultQuestions = defaultQuestions?.Questions.Select(dq => new QuestionDto()
             {
                 QuestionId = dq.QuestionId,
                 QuestionText = dq.QuestionText,
@@ -322,7 +315,6 @@ public class OrganizationController : Controller
         }
 
         var organization = _organizationManager.GetOrganizationFromUser(user);
-        if (organization == null) return View(new List<Recruitment>());
 
         var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
 
@@ -348,7 +340,6 @@ public class OrganizationController : Controller
     {
         var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
         var organization = _organizationManager.GetOrganizationFromUser(user);
-        if (organization == null) return View(new List<Recruitment>());
 
         var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
 

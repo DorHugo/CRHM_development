@@ -6,6 +6,7 @@
 } from "../../Modules/RecruitmentModule";
 import {addOptionToList, submitQuestion} from "../../Modules/Questions";
 import {GetRecruitmentId} from "../../Modules/IdModules";
+const TenantId = document.getElementById("TenantId") as HTMLInputElement;
 
 const Gemeente = document.getElementById("Gemeente") as HTMLInputElement;
 const AantalDeelnemers = document.getElementById("AantalDeelnemers") as HTMLInputElement;
@@ -48,8 +49,8 @@ addOptionBtn.addEventListener("click", async (e) => {
 addQuestion.addEventListener("click", async (e) => {
     e.preventDefault();
 
-    await submitQuestion(questionInput.value,`/api/Organizations/AddExtraQuestion/${GetRecruitmentId()}`,
-        questionList,optionsContainer,`/api/Organizations/DeleteExtraQuestion`)
+    await submitQuestion(questionInput.value,`/${TenantId.value}/api/Organizations/AddExtraQuestion/${GetRecruitmentId()}`,
+        questionList,optionsContainer,`/${TenantId.value}/api/Organizations/DeleteExtraQuestion`)
     optionInput.value = "";
     questionInput.value = "";
 })
@@ -59,5 +60,5 @@ const SubmitRecruitment = document.getElementById("SubmitRecruitment") as HTMLBu
 SubmitRecruitment.addEventListener("click", async (e) => {
     await startRecruitment(Gemeente.value,Number(AantalDeelnemers.value));
 })
-addDeleteButtonToExisting(`/api/Organizations/DeleteExtraQuestion`)
+addDeleteButtonToExisting(`/${TenantId.value}/api/Organizations/DeleteExtraQuestion`)
 addQuestionGroupInfoToExisting()

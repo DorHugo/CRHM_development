@@ -1,3 +1,4 @@
+@using Microsoft.IdentityModel.Tokens
 @model BurgerPanelUI_MVC.Models.Dto.LogInDto
 @{
     ViewBag.Title = "Sign Up";
@@ -13,10 +14,10 @@
             <section class="mb-4">
                 <h2>Wil je deelnemen aan het burgerpanel?</h2>
                 <div class="ms-3">
-                    <span>
-                        We horen graag jouw mening!<br>
-                        Kies hieronder of je wilt meedoen:
-                    </span><br>
+                <span>
+                    We horen graag jouw mening!<br>
+                    Kies hieronder of je wilt meedoen:
+                </span><br>
                     <input type="radio" name="Ja/nee" id="ja"/> Ja<br>
                     <input type="radio" name="Ja/nee"/> Nee<br>
                 </div>
@@ -50,7 +51,7 @@
                     <div class="row">
                         <div class="col-sm">
                             <label for="geslacht">Geslacht</label>
-                            <input type="text" id="geslacht" class="form-control" readonly>
+                            <input type="text" id="geslacht" value="@Model.Geslacht" class="form-control" readonly>
                         </div>
                         <div class="col-sm">
                             <label for="gemeente">Gemeente</label>
@@ -63,17 +64,33 @@
         </div>
     </div>
 </form>
-<section>
-    <h2 id="ExtraQuestionsHeader"></h2>
-    <div class="container" id="ExtraQuestions">
-
-    </div>
-</section>
-<input type="hidden" value="@Model.recruitmentId" id="recruitmentId"/>
-<input type="hidden" value="@Model.Code" id="codeId"/>
-
-
-@section Scripts
+@if (Model.ExtraQuestions is not null && !Model.ExtraQuestions.Questions.IsNullOrEmpty())
 {
-    <script src="~/dist/SignUpPanelLid.entry.js" type="module"></script>
+    <section>
+        <h2 id="ExtraQuestionsHeader"></h2>
+        @foreach (var question in Model.ExtraQuestions.Questions)
+        {
+            <div class="card mb-3" id="@question.QuestionId">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title mb-0">@question.QuestionText</h5>
+                        <button class="btn btn-sm btn-outline-danger delete-question" id="@question.QuestionId"
+                                type="button">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </div>
+                    <div class="options-container" id="options-${body}">
+                            @foreach (var option in question.Options)
+                            {
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="@option.OptionId">
+                                    <label class="form-check-label" for="@option.OptionId">@option.OptionText</label>
+                                </div>
+                            }
+                        
+                    </div>
+                </div>
+            </div>
+        }
+    </section>
 }
