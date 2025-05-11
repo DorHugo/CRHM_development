@@ -12,7 +12,6 @@ public class AccountController : Controller
     public AccountController(UserManager userManager)
     {
         _userManager = userManager;
-
     }
     
     [HttpGet("LoginWithCode")]
