@@ -117,7 +117,7 @@ ViewData["Title"] = "Facilitations Beheer";
         </div>
     </div>
 </div>
-<input type="hidden" id="TenantId" value="@TenantContext.Tenant?.Id" />
+<input type="hidden" name="TenantId" value="@TenantContext.Tenant?.Id" />
 
 @section Scripts {
 <script src="~/dist/Facilitation.entry.js" type="module"></script>

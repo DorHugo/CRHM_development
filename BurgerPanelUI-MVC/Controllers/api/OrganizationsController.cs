@@ -57,7 +57,7 @@ public class OrganizationsController : Controller
     }
     
     [HttpPost("AddDocument/{panelId}")]
-    public async Task<IActionResult> AddDocument(Guid panelId, DocumentDto dto)
+    public async Task<IActionResult> AddDocument(Guid panelId, [FromForm] DocumentDto dto)
     {
         if (dto.PdfFile.Length == 0)
             return BadRequest("PDF-bestand ontbreekt of is leeg.");
@@ -82,6 +82,9 @@ public class OrganizationsController : Controller
                 fileType = ".txt";
                 break;
         }
+
+        dto.CreatedAt = DateTime.SpecifyKind(dto.CreatedAt, DateTimeKind.Utc);
+
 
         var document = _organizationManager.AddDocumentToPanel(dto.Title, memoryStream.ToArray(), fileType, panelId,
             dto.CreatedAt, dto.Visibility);

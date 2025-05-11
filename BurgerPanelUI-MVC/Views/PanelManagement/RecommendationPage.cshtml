@@ -111,7 +111,7 @@ ViewData["Title"] = "Aanbevelingenbeheer";
         </div>
     </div>
 </div>
-<input type="hidden" id="TenantId" value="@TenantContext.Tenant?.Id" />
+<input type="hidden" name="TenantId" value="@TenantContext.Tenant?.Id" />
 
 @section Scripts {
 <script src="~/dist/Recommendation.entry.js" type="module"></script>

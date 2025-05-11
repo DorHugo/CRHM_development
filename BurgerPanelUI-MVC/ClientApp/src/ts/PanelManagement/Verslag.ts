@@ -44,11 +44,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     verslagForm?.addEventListener("submit", async function (e: SubmitEvent) {
         e.preventDefault();
-
+    
         const formData = new FormData(verslagForm);
         const panelId = formData.get("PanelId") as string;
         const tenantId = formData.get("TenantId") as string;
-
+    
         const requiredFields = ["PanelId", "Title", "CreatedAt", "Visibility", "PdfFile"];
         for (const field of requiredFields) {
             if (!formData.get(field) || formData.get(field)?.toString().trim() === "") {
@@ -56,19 +56,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
         }
-        
-        console.log(formData);
-
+    
+        console.log("FormData inhoud:");
+        for (const pair of formData.entries()) {
+            console.log(`${pair[0]}:`, pair[1]);
+        }
+    
         try {
             const tenantPath = tenantId ? `/${tenantId}` : '';
             const response = await fetch(`${tenantPath}/api/Organizations/AddDocument/${panelId}`, {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: formData
+                body: formData 
             });
-
+    
             if (response.ok) {
                 location.reload();
             } else {
@@ -81,6 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
             alert("Netwerkfout of server niet bereikbaar.");
         }
     });
+    
 
     document.querySelectorAll("#btnRemove").forEach(button => {
         button.addEventListener("click", async () => {
