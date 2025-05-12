@@ -4,6 +4,7 @@ using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.ContentManagement;
+using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
@@ -50,6 +51,54 @@ public class OrganizationController : Controller
         _emailSender = emailSender;
         _logger = new Logger<OrganizationController>(loggerFactory);
     }
+
+    #region Organization user management
+
+    [HttpGet("ManageOrganizationUsers")]
+    [Authorize(Roles = "Organisatie")]
+    public async Task<IActionResult> ManageOrganizationUsers()
+    {
+        var users = await _userManager.GetUsersInRoleAsync("Organisatie");
+        var viewmodel = new UserManagementViewModel
+        {
+            Users = users,
+            NewUserModel = new NewUserModel()
+        };
+        return View(viewmodel);
+    }
+
+    [HttpPost("CreateOrganizationUser")]
+    [Authorize(Roles = "Organisatie")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateOrganizationUser(NewUserModel newUserModel)
+    {
+        if (ModelState.IsValid)
+        {
+            var organization = _organizationManager.GetOrganizationFromUser(
+                _userManager.GetUserAsync(User).GetAwaiter().GetResult() ?? throw new InvalidOperationException());
+            var newUser = new UserClass(newUserModel.FirstName + " " + newUserModel.LastName, Guid.NewGuid().ToString(),
+                Role.Organisatie, true, newUserModel.Email, String.Empty,
+                await _roleManager.FindByNameAsync("Organisatie") ?? new OrganisatieRole());
+            newUser.UserName = (newUser.UserName ?? string.Empty).Replace(" ", "");
+            newUser.TenantId = organization.TenantId;
+            newUser.EmailConfirmed = true;
+            var organizationUser = new OrganizationUser(organization, newUser);
+            newUser.Organization = organizationUser;
+            organization.OrganizationUsers.Add(organizationUser);
+            await _userManager.CreateAsync(newUser, newUserModel.Password);
+            await _userManager.AddToRoleAsync(newUser, "Organisatie");
+            await _organizationManager.ChangeAsync(organization);
+            TempData["SuccessMessage"] = "User created successfully!";
+            return RedirectToAction(nameof(ManageOrganizationUsers));
+        }
+
+        TempData["ErrorMessage"] = "Please correct the errors in the form";
+        return RedirectToAction(nameof(ManageOrganizationUsers));
+    }
+
+    #endregion
+
+    #region Admin
 
     [Authorize(Roles = "Admin")]
     [HttpGet("Pending")]
@@ -116,7 +165,8 @@ public class OrganizationController : Controller
             {
                 await _userManager.AddToRoleAsync(user, "Admin");
                 TempData["SuccessMessage"] = $"Admin user {model.Email} created successfully.";
-                await _emailSender.SendEmailAsync(user.Email, @"An Admin user has been created with your Email!", $"<!DOCTYPE html>\n<html lang=\"nl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Adminaccount Aangemaakt</title>\n  <style>\n    body {{\n      font-family: Arial, sans-serif;\n      background-color: #f4f4f4;\n      padding: 20px;\n      color: #333;\n    }}\n    .email-container {{\n      max-width: 600px;\n      margin: auto;\n      background-color: #ffffff;\n      padding: 30px;\n      border-radius: 8px;\n      box-shadow: 0 2px 6px rgba(0,0,0,0.1);\n    }}\n    .header {{\n      font-size: 20px;\n      font-weight: bold;\n      margin-bottom: 20px;\n    }}\n    details {{\n      margin-top: 20px;\n      background-color: #f9f9f9;\n      padding: 10px;\n      border: 1px solid #ccc;\n      border-radius: 6px;\n    }}\n    summary {{\n      cursor: pointer;\n      font-weight: bold;\n      color: #0066cc;\n    }}\n    .footer {{\n      margin-top: 30px;\n      font-size: 12px;\n      color: #888;\n    }}\n  </style>\n</head>\n<body>\n  <div class=\"email-container\">\n    <div class=\"header\">Bevestiging van aanmaak adminaccount</div>\n\n    <p>Geachte heer/mevrouw,</p>\n\n    <p>Wij informeren u hierbij dat er succesvol een <strong>adminaccount</strong> voor u is aangemaakt binnen ons systeem.</p>\n\n    <p><strong>Gebruikersnaam:</strong>   {user.Email}<br>\n <strong>Wachtwoord:</strong> {model.Password}<br>   <strong>Rol:</strong> Administrator</p>\n\n    <p>U kunt nu inloggen via onze beheeromgeving en beschikt over de bijbehorende beheermogelijkheden.</p>\n\n    <details>\n      <p><strong>Waar kan ik inloggen?</strong><br>\n      Ga naar <a href=\"https://beheer.example.com\">https://beheer.example.com</a> en gebruik uw gegevens om in te loggen.</p>\n\n      <p><strong>Wat als ik problemen ondervind?</strong><br>\n      Neem contact op met support via support@example.com.</p>\n    </details>\n\n    <p>Met vriendelijke groet,<br>\n    Het IT-team</p>\n\n    <div class=\"footer\">\n      Deze e-mail is automatisch gegenereerd. Antwoord hier niet op.\n    </div>\n  </div>\n</body>\n</html>\n");
+                await _emailSender.SendEmailAsync(user.Email, @"An Admin user has been created with your Email!",
+                    $"<!DOCTYPE html>\n<html lang=\"nl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Adminaccount Aangemaakt</title>\n  <style>\n    body {{\n      font-family: Arial, sans-serif;\n      background-color: #f4f4f4;\n      padding: 20px;\n      color: #333;\n    }}\n    .email-container {{\n      max-width: 600px;\n      margin: auto;\n      background-color: #ffffff;\n      padding: 30px;\n      border-radius: 8px;\n      box-shadow: 0 2px 6px rgba(0,0,0,0.1);\n    }}\n    .header {{\n      font-size: 20px;\n      font-weight: bold;\n      margin-bottom: 20px;\n    }}\n    details {{\n      margin-top: 20px;\n      background-color: #f9f9f9;\n      padding: 10px;\n      border: 1px solid #ccc;\n      border-radius: 6px;\n    }}\n    summary {{\n      cursor: pointer;\n      font-weight: bold;\n      color: #0066cc;\n    }}\n    .footer {{\n      margin-top: 30px;\n      font-size: 12px;\n      color: #888;\n    }}\n  </style>\n</head>\n<body>\n  <div class=\"email-container\">\n    <div class=\"header\">Bevestiging van aanmaak adminaccount</div>\n\n    <p>Geachte heer/mevrouw,</p>\n\n    <p>Wij informeren u hierbij dat er succesvol een <strong>adminaccount</strong> voor u is aangemaakt binnen ons systeem.</p>\n\n    <p><strong>Gebruikersnaam:</strong>   {user.Email}<br>\n <strong>Wachtwoord:</strong> {model.Password}<br>   <strong>Rol:</strong> Administrator</p>\n\n    <p>U kunt nu inloggen via onze beheeromgeving en beschikt over de bijbehorende beheermogelijkheden.</p>\n\n    <details>\n      <p><strong>Waar kan ik inloggen?</strong><br>\n      Ga naar <a href=\"https://beheer.example.com\">https://beheer.example.com</a> en gebruik uw gegevens om in te loggen.</p>\n\n      <p><strong>Wat als ik problemen ondervind?</strong><br>\n      Neem contact op met support via support@example.com.</p>\n    </details>\n\n    <p>Met vriendelijke groet,<br>\n    Het IT-team</p>\n\n    <div class=\"footer\">\n      Deze e-mail is automatisch gegenereerd. Antwoord hier niet op.\n    </div>\n  </div>\n</body>\n</html>\n");
                 return RedirectToAction(nameof(ManageAdmins));
             }
 
@@ -167,6 +217,7 @@ public class OrganizationController : Controller
         {
             return Unauthorized();
         }
+
         if (user.Id == currentUser.Id)
         {
             TempData["ErrorMessage"] = "You cannot delete your own admin account.";
@@ -188,6 +239,74 @@ public class OrganizationController : Controller
         return RedirectToAction(nameof(ManageAdmins));
     }
 
+    [HttpPost("Delete/{id}")]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Delete(string id)
+    {
+        try
+        {
+            var user = await _userManager.FindByIdAsync(id);
+            if (user == null)
+            {
+                TempData["ErrorMessage"] = "User not found.";
+                return RedirectToAction(nameof(ManageOrganizationUsers));
+            }
+
+            // Get current user
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser == null)
+            {
+                TempData["ErrorMessage"] = "Session expired. Please login again.";
+                return RedirectToAction(nameof(ManageOrganizationUsers));
+            }
+
+
+            // Prevent self-deletion
+            if (user.Id == currentUser.Id)
+            {
+                TempData["ErrorMessage"] = "You cannot delete your own account.";
+                return RedirectToAction(nameof(ManageOrganizationUsers));
+            }
+
+            var organization = _organizationManager.GetOrganizationFromUser(currentUser);
+
+            // Check if user is the last user of that organization
+            var organizationUsers = organization.OrganizationUsers;
+            if (organizationUsers.Count <= 1 && await _userManager.IsInRoleAsync(user, "Organisatie"))
+            {
+                TempData["ErrorMessage"] = "Cannot delete the last organization user.";
+                return RedirectToAction(nameof(ManageOrganizationUsers));
+            }
+
+            // Remove from organisatie role
+            if (await _userManager.IsInRoleAsync(user, "Organisatie"))
+            {
+                await _userManager.RemoveFromRoleAsync(user, "Organisatie");
+            }
+
+            // Delete user
+            var result = await _userManager.DeleteAsync(user);
+            if (result.Succeeded)
+            {
+                TempData["SuccessMessage"] = $"User {user.Email} deleted successfully.";
+            }
+            else
+            {
+                TempData["ErrorMessage"] =
+                    $"Failed to delete user {user.Email}. Errors: {string.Join(", ", result.Errors)}";
+            }
+        }
+        catch (Exception ex)
+        {
+            TempData["ErrorMessage"] = $"Error deleting user: {ex.Message}";
+        }
+
+        return RedirectToAction(nameof(ManageOrganizationUsers));
+    }
+
+    #endregion
+
     [Route("RekrutingDashboard")]
     [Authorize(Roles = "Organisatie,Admin")]
     public async Task<ViewResult> RekrutingDashboard()
@@ -197,6 +316,7 @@ public class OrganizationController : Controller
         {
             return View();
         }
+
         var organization = _organizationManager.GetOrganizationFromUser(user);
         var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
 
