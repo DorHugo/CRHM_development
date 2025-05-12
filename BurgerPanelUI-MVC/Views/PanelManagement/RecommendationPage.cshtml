@@ -3,6 +3,8 @@ ViewData["Title"] = "Aanbevelingenbeheer";
 }
 @using BurgerPanelDomain.Panel
 @model IEnumerable<Recommendation>
+@inject BurgerPanelDomain.TenantContext TenantContext
+
 <partial name="_Navbar"/>
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -109,6 +111,7 @@ ViewData["Title"] = "Aanbevelingenbeheer";
         </div>
     </div>
 </div>
+<input type="hidden" name="TenantId" value="@TenantContext.Tenant?.Id" />
 
 @section Scripts {
 <script src="~/dist/Recommendation.entry.js" type="module"></script>
