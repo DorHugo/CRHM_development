@@ -1,36 +1,31 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using BurgerPanelBL;
-using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerImplementations;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelBL.ProvinciesInCijfersApi;
 using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
-using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
 using BurgerPanelDomain;
-using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Middleware;
 using BurgerPanelUI_MVC.Services;
 using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
-using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
-using Microsoft.AspNetCore.DataProtection;
-
 
 Env.Load("/etc/burgerpanel/.env");
 
 
 var builder = WebApplication.CreateBuilder(args);
-/*
+
 // === Secret Manager ophalen ===
 var smtpSettingsJson = await SecretManagerService.GetSecretAsync("smtp-settings");
 var smtpSettings = JsonSerializer.Deserialize<SmtpSettings>(smtpSettingsJson);
@@ -59,13 +54,13 @@ var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING"
 
 builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
     options.UseNpgsql(connectionString));
-*/
+/*
 var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
                        throw new InvalidOperationException(
                            "Connection string 'BurgerPanelDbContextConnection' not found.");
 builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
     optionsbuilder.UseSqlite(connectionString));
-
+*/
 
 // === Services en dependencies ===
 builder.Services.AddControllersWithViews()
