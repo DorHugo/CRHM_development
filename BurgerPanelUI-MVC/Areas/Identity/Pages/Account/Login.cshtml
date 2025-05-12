@@ -7,19 +7,14 @@
 
 <!-- Outer wrapper for centering -->
 <div class="d-flex justify-content-center align-items-center min-vh-100">
-
-    <!-- Inner wrapper to control the width of the content -->
-    <!-- Pas col-xx-X klassen aan voor de gewenste breedte op verschillende schermformaten -->
+    
     <div class="col-11 col-sm-8 col-md-6 col-lg-5 col-xl-4">
 
-        <h1 class="text-center mb-4">@ViewData["Title"]</h1>
-        
-        <!-- Je kunt optioneel een card gebruiken voor een mooiere styling -->
         <div class="card shadow-sm">
             <div class="card-body p-4 p-md-5">
                 <section>
                     <form id="account" method="post">
-                        <h2 class="text-center h4 mb-3">Use a local account to log in.</h2>
+                        <h1 class="text-center mb-4">@ViewData["Title"]</h1>
                         <hr class="mb-4" />
                         <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
                         <div class="form-floating mb-3">

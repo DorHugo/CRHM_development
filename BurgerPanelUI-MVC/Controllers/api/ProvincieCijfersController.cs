@@ -22,7 +22,7 @@ public class ProvincieCijfersController: Controller
 
         var gemeente = gemeentes.FirstOrDefault(g => g.Name.Equals(gemeentNaam, StringComparison.OrdinalIgnoreCase));
             
-        return Ok(gemeente.ExternalCode);
+        return Ok();
     }
 
     [HttpGet("api/provinciesincijfers/{gemeenteCode}")]

@@ -903,8 +903,6 @@ C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.AspNetCore.Connections.Abstractions.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.AspNetCore.CookiePolicy.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.AspNetCore.Cors.dll
-C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.AspNetCore.DataProtection.Abstractions.dll
-C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.AspNetCore.DataProtection.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.AspNetCore.DataProtection.Extensions.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.AspNetCore.Diagnostics.Abstractions.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.AspNetCore.Diagnostics.dll
@@ -981,7 +979,6 @@ C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.Extensions.Diagnostics.HealthChecks.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.Extensions.Features.dll
-C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.Extensions.FileProviders.Abstractions.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.Extensions.FileProviders.Composite.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.Extensions.FileProviders.Physical.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.Extensions.FileSystemGlobbing.dll
@@ -991,7 +988,6 @@ C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.Extensions.Logging.TraceSource.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.Extensions.Options.ConfigurationExtensions.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.Extensions.Options.DataAnnotations.dll
-C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.Extensions.Options.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.Extensions.WebEncoders.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.JSInterop.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/Microsoft.Net.Http.Headers.dll
@@ -1022,7 +1018,6 @@ C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Data.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Diagnostics.Contracts.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Diagnostics.Debug.dll
-C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Diagnostics.DiagnosticSource.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Diagnostics.FileVersionInfo.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Diagnostics.Process.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Diagnostics.StackTrace.dll
@@ -1119,7 +1114,6 @@ C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Security.Cryptography.OpenSsl.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Security.Cryptography.Primitives.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Security.Cryptography.X509Certificates.dll
-C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Security.Cryptography.Xml.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Security.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Security.Principal.dll
 C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/bin/Debug/net8.0/refs/System.Security.Principal.Windows.dll
@@ -2492,8 +2486,6 @@ C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Connections.Abstractions.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.CookiePolicy.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cors.dll
-C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.DataProtection.Abstractions.dll
-C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.DataProtection.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.DataProtection.Extensions.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Diagnostics.Abstractions.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Diagnostics.dll
@@ -2570,7 +2562,6 @@ C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Diagnostics.HealthChecks.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Features.dll
-C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.FileProviders.Abstractions.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.FileProviders.Composite.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.FileProviders.Physical.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.FileSystemGlobbing.dll
@@ -2580,7 +2571,6 @@ C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Logging.TraceSource.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Options.ConfigurationExtensions.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Options.DataAnnotations.dll
-C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Options.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.WebEncoders.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.JSInterop.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Net.Http.Headers.dll
@@ -2611,7 +2601,6 @@ C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Data.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Diagnostics.Contracts.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Diagnostics.Debug.dll
-C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Diagnostics.DiagnosticSource.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Diagnostics.FileVersionInfo.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Diagnostics.Process.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Diagnostics.StackTrace.dll
@@ -2708,7 +2697,6 @@ C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Security.Cryptography.OpenSsl.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Security.Cryptography.Primitives.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Security.Cryptography.X509Certificates.dll
-C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Security.Cryptography.Xml.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Security.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Security.Principal.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Security.Principal.Windows.dll
@@ -5242,3 +5230,9 @@ C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Sprache.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.DataProtection.Abstractions.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.DataProtection.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Options.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Diagnostics.DiagnosticSource.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Security.Cryptography.Xml.dll

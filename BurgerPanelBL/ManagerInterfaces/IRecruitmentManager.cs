@@ -18,4 +18,5 @@ public interface IRecruitmentManager : IManager<Recruitment>
     Task<int> GetCurrentSizeOfRecruitment(Guid recruitmentGuid);
     Recruitment? GetRecruitmentFromPanelIdWithCodes(Guid panelId);
     Recruitment GetRecruitmentWithPanelAndParticipants(Guid recruitmentId);
+    Recruitment GetRecruitmentWithQuestionGroups(Guid recruitmentId);
 }

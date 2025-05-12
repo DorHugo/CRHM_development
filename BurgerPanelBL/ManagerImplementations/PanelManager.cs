@@ -104,8 +104,11 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     public async void SendMailsTooPanelParticipants(PanelClass panel, string subject, string body)
     {
         foreach (var person in panel.Participants)
+        {
+            body = body.Replace("[Naam]",person.User.UserName);
             await _emailSender.SendEmailAsync(person.User.Email, subject, body);
-        
+        }
+
     }
 
 

@@ -36,8 +36,6 @@ addQuestionGroupButton.addEventListener("click", async (e) => {
     
     let id:string = await addQuestionGroup(NaamQuestionGroup.value,Number(PercentageQuestionGroup.value),Number(AantalDeelnemers.value),QuestionGroups)
     await resetQuestionGroup(NaamQuestionGroup,PercentageQuestionGroup)
-    const PercentageFromTotal = document.getElementById(`totalPercentage-${id}`) as HTMLLabelElement
-    PercentageFromTotal.textContent = `(${berekenPercentageWaarde(Number(AantalDeelnemers.value),Number(PercentageQuestionGroup.value))})`
 })
 
 //options
@@ -83,6 +81,18 @@ addDeleteQuestionGroup(listOfDelete)
 addDeleteButtonToExisting(`/${TenantId.value}/api/Organizations/DeleteExtraQuestion`)
 addQuestionGroupInfoToExisting()
 
+const optionsPlaceholder = optionsContainer.querySelector('.options-placeholder') as HTMLElement;
+
+if(addOptionBtn && optionInput && optionsContainer && optionsPlaceholder) {
+    const observer = new MutationObserver(function(mutations) {
+        if (Array.from(optionsContainer.children).some(child => child !== optionsPlaceholder)) {
+            optionsPlaceholder.style.display = 'none';
+        } else {
+            optionsPlaceholder.style.display = 'block';
+        }
+    });
+    observer.observe(optionsContainer, { childList: true });
+}
 
 
 

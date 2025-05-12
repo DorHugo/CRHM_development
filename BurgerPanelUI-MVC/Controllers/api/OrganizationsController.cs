@@ -338,17 +338,12 @@ public class OrganizationsController : Controller
     }
 
     [HttpPost("startFinalLoting/{recruitmentId}")]
-    public async Task<IActionResult> StartFinalLoting(string recruitmentId)
+    public async Task<IActionResult> StartFinalLoting(Guid recruitmentId)
     {
-        if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
-        {
-            return BadRequest("Ongeldige RecruitmentId.");
-        }
-
         List<string> questionGroupIds = new List<string>();
 
-        var questiongroups = _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
-        var recruitmentSize = await _recruitmentManager.GetByIdAsync(recruitmentGuid);
+        var questiongroups = _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentId);
+        var recruitmentSize = await _recruitmentManager.GetByIdAsync(recruitmentId);
 
         foreach (var questionGroup in questiongroups)
         {
@@ -361,7 +356,8 @@ public class OrganizationsController : Controller
         //TODO wanneer finale oplevering dit uitcommenten
         /*if (!questionGroupIds.IsNullOrEmpty())
             return BadRequest(questionGroupIds);*/
-
+        
+        var panel = _recruitmentManager.GetPanelFromRecruitmentId(recruitmentId);
         foreach (var codes in questiongroups)
         {
             var amountForThatgroup = (recruitmentSize.SizeOfRecruitment * (codes.Percentage / 100.0)) / 10;
@@ -377,13 +373,13 @@ public class OrganizationsController : Controller
                 var panelLidRole = await _userManager.GetRoleByNameAsync("PanelLid");
                 user.Roles = panelLidRole;
                 await _userManager.UpdateAsync(user);
-                var panel = _recruitmentManager.GetPanelFromRecruitmentId(recruitmentGuid);
-                var PanelParticipant = new PanelParticipant(false, user, panel.Panel);
-                var panels = _panelManager.AddUserToPanel(PanelParticipant, panel.Panel);
+                var panelParticipant = new PanelParticipant(false, user, panel.Panel);
+                var panels = _panelManager.AddUserToPanel(panelParticipant, panel.Panel);
             }
         }
-
-
+        _panelManager.SendMailsTooPanelParticipants(panel.Panel,
+            "Bevestiging deelname aan het burgerpanel",
+            "Geachte [Naam],\n\nMet plezier informeren wij u dat u bent geselecteerd om deel te nemen aan ons burgerpanel. Wij heten u van harte welkom en danken u voor uw bereidheid om bij te dragen aan een representatieve en betrokken samenleving.\n\nAls panellid krijgt u de kans om uw mening te geven over uiteenlopende maatschappelijke thema’s. Uw deelname helpt ons beleid en besluitvorming beter af te stemmen op de wensen en behoeften van inwoners zoals uzelf.\n\nOp uw persoonlijke dashboard vindt u meer informatie over het burgerpanel en de eerstvolgende stappen:\n[userManager.GetUrlForView(\"PanelLid/Dashboard\")]\n\nWij kijken uit naar uw betrokken inbreng en danken u nogmaals voor uw deelname.\n\nMet vriendelijke groet,\nHet Burgerpanelteam\n[Naam organisatie]");
         return Ok();
     }
 

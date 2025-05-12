@@ -6,10 +6,8 @@ import {RecruitmentDto} from "../Interfaces/IRecruitment";
 import {Modal} from "bootstrap";
 
 export async function showNextOrPreviousTenCode(chosenQuestionGroup:HTMLSelectElement,currentPosition:number,codesList:HTMLElement): Promise<void> {
-    //zoek de codes op samen met current position
     let codes :CodesDto[] = await GetRequest(`/api/Organizations/GetNextOrPreviousTenCodes/${chosenQuestionGroup.value}/${currentPosition}`);
     
-    //Zet de html empty en vul daarna met codes waarde
     codesList.innerHTML = "";
     codes.forEach((code) => {
         codesList.insertAdjacentHTML("beforeend", `
@@ -62,7 +60,4 @@ export async function showQuestionGroupInfo(questionGroupId:string){
                 </div>
              </div>
         `;
-    const modal = new Modal(document.getElementById('questionGroupModal')!);
-    modal.show();
-    
 }

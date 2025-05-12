@@ -45,7 +45,7 @@ export async function addPiechart(dataSet:number[],labels:string[],title:string)
                         }
                     },
                     title: {
-                        display: true,
+                        display: false,
                         text: `${title}`
                     }
                 }

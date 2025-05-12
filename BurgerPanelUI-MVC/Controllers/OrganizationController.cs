@@ -305,7 +305,7 @@ public class OrganizationController : Controller
     [Authorize(Roles = "Organisatie")]
     public ViewResult Loting(Guid recruitmentId)
     {
-        var recruitment = _recruitmentManager.GetByIdAsync(recruitmentId).Result;
+        var recruitment = _recruitmentManager.GetRecruitmentWithQuestionGroups(recruitmentId);
         return View(recruitment);
     }
 
@@ -418,7 +418,16 @@ public class OrganizationController : Controller
             _panelManager.AddEnquete(newEnquete);
         }
 
-        return View(panels.Enquete);
+        return View(new EnqueteViewModel
+        {
+            EnqueteId = enquete.EnqueteId.ToString(),
+            Published = enquete.Published,
+            AantalIngevulde = 1,
+            AntalDoorgestuurt = 1,
+            EndDate = enquete.EndDate,
+            StartDate = enquete.StartDate,
+            Questions = enquete.Questions
+        });
     }
 
 
@@ -432,16 +441,22 @@ public class OrganizationController : Controller
     }
 
     [Route("PublishEnquete/{EnqueteId}")]
-    [HttpPost]
-    public RedirectToActionResult PublishEnquete(Guid EnqueteId)
+    public RedirectToActionResult PublishEnquete(Guid EnqueteId,EnqueteViewModel viewModel)
     {
         var enquete = _panelManager.GetEnqueteById(EnqueteId);
         enquete.Published = true;
+        enquete.EndDate = viewModel.EndDate;
+        enquete.StartDate = viewModel.StartDate;
         _panelManager.ChangeEnquete(enquete);
 
         var panel = _panelManager.GetPanelFromEnquete(enquete.EnqueteId);
 
-        _panelManager.SendMailsTooPanelParticipants(panel, "Lol", _userManager.GetUrlForView("PanelLid/Enquete"));
+        _panelManager.SendMailsTooPanelParticipants(panel, "Nieuwe enquête gepubliceerd – uw mening telt!",
+            $"Geachte [Naam]," +
+            $"\n\nGraag informeren wij u dat er een nieuwe enquête is gepubliceerd op ons panelplatform. Als gewaardeerd panellid nodigen wij u uit om deel te nemen en uw mening te geven over een belangrijk onderwerp." +
+            $"\n\nDe enquête is beschikbaar vanaf {viewModel.StartDate.ToShortDateString()} en kan ingevuld worden tot {viewModel.EndDate.ToShortDateString()}." +
+            $"\n\nU kunt de enquête bereiken via onderstaande link:\n{_userManager.GetUrlForView("PanelLid/Enquete")}\n" +
+            $"\nUw bijdrage is van groot belang en helpt ons waardevolle inzichten te verzamelen. Het invullen van de enquête neemt slechts enkele minuten van uw tijd in beslag.\n\nWij danken u bij voorbaat voor uw medewerking.\n\nMet vriendelijke groet,\nHet Panelteam\n[Naam organisatie]");
 
         return RedirectToAction("Enquete");
     }

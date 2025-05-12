@@ -13,4 +13,5 @@ public interface IRecruitmentRepository : IRepository<Recruitment>
     IEnumerable<QuestionGroup> ReadQuestionGroupsByRecruitmentId(Guid recruitmentId);
     Recruitment? ReadRecruitmentFromPanelIdWithCodes(Guid panelId);
     Recruitment ReadRecruitmentWithPanelAndParticipants(Guid recruitmentId);
+    Recruitment ReadRecruitmentWithQuestionGroups(Guid recruitmentId);
 }

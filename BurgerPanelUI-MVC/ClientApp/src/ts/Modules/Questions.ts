@@ -55,8 +55,10 @@ export async function submitQuestion(questionText:string,url:string,element:HTML
     let questionId:string = await PostRequestWithBodyAndReturnBody(`${url}`,newQuestion)
     const questionElement = document.createElement('div');
     questionElement.id=`${questionId}`;
+    questionElement.className = 'mb-3';
     
-    await showQuestion(questionText,questionId,element,questionElement);
+    await showQuestion(questionText,questionId,questionElement);
+    element.appendChild(questionElement);
     await showOptions(questionId);
     await deleteQuestion(questionElement,deleteUrl);
     
@@ -66,23 +68,23 @@ export async function submitQuestion(questionText:string,url:string,element:HTML
     return true;
 }
 
-export async function showQuestion(questionText:string,questionId:string,element:HTMLElement,questionElement:HTMLDivElement):Promise<void>{
-    questionElement.className = 'col-md-6 mb-4';
-    questionElement.innerHTML = `
-                            <div class="card h-100" id="${questionId}">
-                                <div class="card-body">
-                                    <div class="d-flex justify-content-between align-items-center mb-3">
-                                        <h5 class="card-title mb-0 text-break">${questionText}</h5>
-                                        <button class="btn btn-sm btn-outline-danger delete-question" id="${questionId}" type="button">
-                                            <i class="bi bi-trash"></i> Delete
-                                        </button>
-                                    </div>
-                                    <div class="options-container" id="options-${questionId}">
-                                     
-                                    </div>
-                                </div>
-                            </div>`
-    element.appendChild(questionElement);
+export async function showQuestion(questionText:string,questionId:string,questionElement:HTMLDivElement):Promise<void>{
+    const cardDiv = document.createElement('div');
+    cardDiv.className = 'card shadow-sm'; // mb-3 is nu op de outer div
+    cardDiv.id = `${questionId}`;
+    cardDiv.innerHTML = `
+    <div class="card-body p-3">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="card-title mb-0 me-3 text-break">${questionText}</h5>
+            <button class="btn btn-sm btn-outline-danger delete-question flex-shrink-0" id="${questionId}" type="button" title="Verwijder Vraag">
+                <i class="bi bi-trash me-sm-1"></i> <span class="d-none d-sm-inline">Verwijder</span>
+            </button>
+        </div>
+        <div class="options-container mt-2" id="options-${questionId}">
+            
+        </div>
+    </div>`;
+    questionElement.appendChild(cardDiv);
 }
 
 export async function showOptions(questionId:string):Promise<void>{
@@ -92,8 +94,8 @@ export async function showOptions(questionId:string):Promise<void>{
         const optionElement = document.createElement('div');
         optionElement.className = 'form-check mb-2';
         optionElement.innerHTML = `
-            <input class="form-check-input" type="radio" name="question-${questionId}">
-            <label class="form-check-label text-break" for="@option.OptionId">${option.text}</label> 
+        <input class="form-check-input" type="radio" name="extra_q_${questionId}" id="${option.text}" value="${option.optionIds}" disabled>
+        <label class="form-check-label" for="${option.optionIds}">${option.text}</label> 
     `;
         optionsContainer.appendChild(optionElement);
     });

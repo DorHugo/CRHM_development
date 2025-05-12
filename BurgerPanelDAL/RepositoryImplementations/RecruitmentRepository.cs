@@ -79,7 +79,15 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
             .ThenInclude(u => u.User)
             .SingleOrDefault(a => a.RecruitmentId == recruitmentId);
     }
-    
+
+    public Recruitment ReadRecruitmentWithQuestionGroups(Guid recruitmentId)
+    {
+        return _context.Recruitments
+                .Include(r => r.DefaultQuestionsGroups.Where(qg => qg.isLotingGroup))
+                .ThenInclude(qg => qg.Codes)
+                .SingleOrDefault(qg => qg.RecruitmentId == recruitmentId);
+    }
+
 
     public Recruitment ReadPanelFromRecruitmentId(Guid recruitmentGuid)
     {

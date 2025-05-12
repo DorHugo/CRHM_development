@@ -10,7 +10,6 @@ using Microsoft.AspNetCore.Identity;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
-[Authorize]
 [Route("{tenant}/[controller]")]
 public class AccountController : Controller
 {

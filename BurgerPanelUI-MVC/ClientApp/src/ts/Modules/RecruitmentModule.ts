@@ -26,47 +26,31 @@ export async function addQuestionGroup(name:string,percentage:number,grote:numbe
     await fillDefaultQuestions(newQuestionGroup);
     let questionGroupID = await PostRequestWithBodyAndReturnBody(`/api/Organizations/AddQuestionGroup`,newQuestionGroup)
 
-    // Show the new group visually
-    await showNewQuestionGroup(newQuestionGroup,questionGroupID,divElement, grote); // Pass 'grote'
-
-    // --- Attach event listeners to the newly added elements ---
-
+    await showNewQuestionGroup(newQuestionGroup,questionGroupID,divElement, grote);
+    
     // Link to show info modal
-    let element = document.getElementById(`${questionGroupID}`) as HTMLElement; // Link uses group ID directly
+    let element = document.getElementById(`${questionGroupID}`) as HTMLElement; 
     element.addEventListener('click', async (e) => {
-        e.preventDefault(); // Prevent '#' navigation
+        e.preventDefault();
         await showQuestionGroupInfo(questionGroupID);
     });
 
-    // Percentage input change
-    let percentageInput = document.getElementById(`perc-${questionGroupID}`) as HTMLInputElement; // ID uses 'perc-' prefix
+    let percentageInput = document.getElementById(`perc-${questionGroupID}`) as HTMLInputElement; 
     const PercentageFromTotal = document.getElementById(`totalPercentage-${questionGroupID}`) as HTMLLabelElement;
     percentageInput.addEventListener('change', async (e) => {
         await changePercentageQuestionGroup(questionGroupID,percentageInput.value);
-        PercentageFromTotal.textContent = `(${berekenPercentageWaarde(grote,Number(percentageInput.value))} Deelnemers)`; // Update text
+        PercentageFromTotal.textContent = `(${berekenPercentageWaarde(grote,Number(percentageInput.value))} Deelnemers)`;
     });
 
-    // Delete button click
-    // Note: The delete button in the new HTML uses the group ID directly as its ID now.
-    // If your delete logic relies on 'delete-' prefix, adjust either the HTML ID below or the delete handler.
-    // Sticking with the ID used in the Razor example (just the group ID):
-    // const deleteButton = document.getElementById(`${questionGroupID}`) as HTMLButtonElement; // This might conflict with the link ID!
-
-    // SAFER: Using the class to find the delete button within the specific group's div
-    const groupDiv = document.getElementById(questionGroupID)?.closest('.d-flex'); // Find the parent div using the link's ID
+    const groupDiv = document.getElementById(questionGroupID)?.closest('.d-flex');
     const deleteButton = groupDiv?.querySelector('.deleteQuestionGroup') as HTMLButtonElement | null;
 
     if (deleteButton) {
-        // Assign the correct ID expected by addDeleteQuestionGroup OR handle deletion directly here
-        deleteButton.id = `delete-${questionGroupID}`; // Add the prefix if your handler expects it
+        deleteButton.id = `delete-${questionGroupID}`;
 
         deleteButton.addEventListener("click", async (e) => {
-            // Consider calling your existing delete handler or implementing logic here
-            // Example: Direct deletion
             await deleteQuestionGroup(questionGroupID);
-            deleteButton.closest(".d-flex")?.remove(); // Remove the visual element
-            // Or call existing handler if it finds the button correctly:
-            // await deleteQuestionGroup(questionGroupID); // Already called inside addDeleteQuestionGroup
+            deleteButton.closest(".d-flex")?.remove();
         });
     } else {
         console.error("Could not find delete button for new group:", questionGroupID);
@@ -75,9 +59,8 @@ export async function addQuestionGroup(name:string,percentage:number,grote:numbe
     return questionGroupID;
 }
 export function berekenPercentageWaarde(cijfer: number, percentage: number): number {
-    // Ensure calculation handles potential floating point issues and rounds correctly
     if (isNaN(cijfer) || isNaN(percentage) || cijfer <= 0) {
-        return 0; // Return 0 or handle appropriately if inputs are invalid
+        return 0;
     }
     return Math.round((percentage / 100.0) * cijfer);
 }
@@ -155,23 +138,14 @@ async function handleQuestionGroupInfoClick(e: Event) {
 
 export function addDeleteButtonToExisting(url:string){
     let buttons = document.querySelectorAll('.delete-question') as NodeListOf<HTMLElement>;
-    console.log("Existing delete buttons found:", buttons.length);
     buttons.forEach(element => {
-        // Prevent adding multiple listeners if this runs more than once
-        element.removeEventListener('click', handleDeleteQuestionClick);
-        element.addEventListener('click', handleDeleteQuestionClick);
+        element.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const element = e.currentTarget as HTMLElement;
+            await deleteQuestion(element, url);
+        })
     });
 }
-// Define the handler function separately
-async function handleDeleteQuestionClick(e: Event) {
-    e.preventDefault();
-    const element = e.currentTarget as HTMLElement;
-    // Assuming the URL is constant or can be derived
-    // If url needs to be passed dynamically, this approach needs adjustment
-    const deleteUrl = `/api/Organizations/deleteQuestion`; // Hardcoding example, adjust as needed
-    await deleteQuestion(element, deleteUrl); // Pass element and URL
-}
-
 
 
 export async function resetQuestionGroup(NaamQuestionGroup:HTMLInputElement,PercentageQuestionGroup:HTMLInputElement){
@@ -246,10 +220,9 @@ async function handlePercentageChange(e: Event) {
     const questionGroupId = element.id.replace('perc-', ''); // Adjust ID extraction if needed
     const percentageFromTotalLabel = document.getElementById(`totalPercentage-${questionGroupId}`) as HTMLLabelElement | null; // Null check
 
-    // Assuming 'grote' (total size) is accessible here.
-    // If not, you'll need to retrieve it from the DOM (e.g., #AantalDeelnemers input) or store it somewhere accessible.
+
     const totalSizeInput = document.getElementById('AantalDeelnemers') as HTMLInputElement;
-    const grote = totalSizeInput ? parseInt(totalSizeInput.value, 10) : 0; // Get current total size
+    const grote = totalSizeInput ? parseInt(totalSizeInput.value, 10) : 0;
 
     await changePercentageQuestionGroup(questionGroupId,element.value);
 
@@ -262,13 +235,8 @@ async function handlePercentageChange(e: Event) {
 
 
 export async function deleteQuestionGroup(questionGroupId:string){
-    // Add confirmation dialog
-    if (!confirm(`Weet u zeker dat u de groep met ID ${questionGroupId} wilt verwijderen?`)) {
-        return; // Stop if user cancels
-    }
     try {
         await PostRequest(`/api/Organizations/deleteQuestionGroup/${questionGroupId}`);
-        // Remove the element from the DOM only after successful API call
         const questionGroupDiv = document.getElementById(questionGroupId)?.closest(".d-flex") ?? document.getElementById(`delete-${questionGroupId}`)?.closest(".d-flex");
         if (questionGroupDiv) {
             questionGroupDiv.remove();
@@ -290,17 +258,11 @@ export function addDeleteQuestionGroup(listForDelete:NodeListOf<HTMLButtonElemen
         element.addEventListener('click', handleDeleteGroupClick);
     });
 }
-// Define the handler function separately
+
 async function handleDeleteGroupClick(e: Event) {
     const element = e.currentTarget as HTMLButtonElement;
-    // Extract ID based on the button's ID format (e.g., 'delete-GROUPID' or just 'GROUPID')
     const questionGroupId = element.id.startsWith('delete-') ? element.id.replace('delete-', '') : element.id;
 
     await deleteQuestionGroup(questionGroupId);
-
-    // Note: DOM removal is now handled inside deleteQuestionGroup on success
-    // const questionGroupDiv = element.closest(".d-flex");
-    // if (questionGroupDiv) {
-    //     questionGroupDiv.remove();
-    // }
+    
 }
