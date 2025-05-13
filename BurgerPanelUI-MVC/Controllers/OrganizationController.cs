@@ -371,23 +371,6 @@ public class OrganizationController : Controller
             });
             
             newRecruitment.ExtraQuestions = extraQuestionGroup;
-
-            return View(new RecruitmentViewModel()
-            {
-                RecruitmentId = newRecruitment.RecruitmentId,
-                Gemeente = newRecruitment.Gemeente,
-                SizeOfRecruitment = newRecruitment.SizeOfRecruitment,
-                DefaultQuestions = defaultQuestions.Questions.Select(dq => new QuestionDto()
-                {
-                    QuestionId = dq.QuestionId,
-                    QuestionText = dq.QuestionText,
-                    OptionIds = dq.Options.Select(o => new OptionsDto()
-                    {
-                        OptionIds = o.OptionId,
-                        Text = o.OptionText
-                    }).ToList()
-                })
-            });
         }
 
         var questionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
@@ -576,7 +559,12 @@ public class OrganizationController : Controller
         var user = _userManager.GetUserAsync(User).Result;
         var organization = _organizationManager.GetOrganizationFromUser(user);
         var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
-        return View(panels);
+        return View(new MyPanelsViewModel()
+        {
+            PanelClasses = panels,
+            OrganizationId = organization.OrganizationId.ToString(),
+            OrganizationName = organization.Name,
+        });
     }
 
     [Route("PublishEnquete/{EnqueteId}")]

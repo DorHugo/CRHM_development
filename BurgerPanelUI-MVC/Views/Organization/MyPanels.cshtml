@@ -1,4 +1,5 @@
-﻿@model IEnumerable<BurgerPanelDomain.Panel.PanelClass>
+﻿@using Microsoft.IdentityModel.Tokens
+@model BurgerPanelUI_MVC.Models.MyPanelsViewModel
 @{
     ViewBag.Title = "title";
     Layout = "_Layout";
@@ -27,11 +28,13 @@
             </tr>
             </thead>
             <tbody class="text-center" id="BodyTable">
-            @foreach (var panel in Model)
+            @if (!Model.PanelClasses.IsNullOrEmpty()){
+            @foreach (var panel in Model.PanelClasses)
             {
                 <tr>
                     <th>@panel.Topic</th>
                 </tr>
+            }
             }
             </tbody>
         </table>
@@ -60,11 +63,11 @@
                                class="form-control" 
                                id="OrganisatieNaam" 
                                name="OrganisatieNaam" 
-                               value="@Model.First().Organization.Name" 
+                               value="@Model.OrganizationName"
                                placeholder="Organisatie Naam" readonly/>
                         <label for="OrganisatieNaam">Organization</label>
                     </div>
-                    <input type="hidden" id="OrganizationId"  value="@Model.First().Organization.OrganizationId" />
+                    <input type="hidden" id="OrganizationId"  value="@Model.OrganizationId" />
                     
                 </div>
                 <div class="modal-footer">

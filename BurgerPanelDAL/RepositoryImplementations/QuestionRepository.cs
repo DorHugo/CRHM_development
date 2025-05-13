@@ -31,6 +31,7 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
             .ThenInclude(o => o.Options
                 .OrderBy(op => op.Order)
             )
+            .IgnoreQueryFilters()
             .FirstOrDefault(q => !(q.isLotingGroup) && !(q.isExtraQuestions) && q.Name == "DefaultQuestions");
     }
 
