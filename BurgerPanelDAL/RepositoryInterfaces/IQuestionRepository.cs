@@ -13,4 +13,5 @@ public interface IQuestionRepository : IRepository<Question>
     Task CreateNewUsedQuestion(UsedQuestion newUsedQuestion);
     IEnumerable<Code> ReadNextTenCodesFromQuestionGroupId(Guid questionGroupId, int currentPosition);
     int ReadAmountOptionChosenInEnqueteFromOptionId(Guid optionId);
+    string? ReadGeslachtFromQuestinGroup(QuestionGroup questionGroup);
 }

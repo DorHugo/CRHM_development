@@ -6,6 +6,7 @@ using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelBL.ProvinciesInCijfersApi;
 using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
@@ -17,6 +18,7 @@ using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
+using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
 
 Env.Load("/etc/burgerpanel/.env");
@@ -51,8 +53,8 @@ var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING"
                        ?? throw new InvalidOperationException("DB_CONNECTION_STRING not found.");
 
 builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
-    options.UseNpgsql(connectionString));*/
-
+    options.UseNpgsql(connectionString));
+*/
 var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
                        throw new InvalidOperationException(
                            "Connection string 'BurgerPanelDbContextConnection' not found.");
@@ -61,7 +63,8 @@ builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
 
 
 // === Services en dependencies ===
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews()
+    .AddRazorRuntimeCompilation();
 builder.Services.AddRazorPages();
 builder.Services.AddHttpContextAccessor();
 
@@ -74,6 +77,7 @@ builder.Services.AddIdentity<UserClass, Roles>(options =>
     .AddDefaultTokenProviders()
     .AddUserStore<ApplicationUserStore>()
     .AddSignInManager<MultiTenantSigninManager>();
+
 
 builder.Services.AddStackExchangeRedisCache(options =>
 {
@@ -113,6 +117,7 @@ builder.Services.AddHttpClient("Gemini", client =>
 
 // === Dependency Injection ===
 builder.Services.AddScoped<TenantContext>();
+builder.Services.AddScoped<LoggerFactory>();
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<IOptionRepository, OptionRepository>();
 builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
@@ -151,6 +156,7 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });
 
+
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.AccessDeniedPath = "/Identity/Account/AccessDenied";
@@ -158,13 +164,14 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.HttpOnly = true;
     options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
     options.LoginPath = "/Identity/Account/Login";
+    // ReturnUrlParameter requires
+    //using Microsoft.AspNetCore.Authentication.Cookies;
     options.ReturnUrlParameter = CookieAuthenticationDefaults.ReturnUrlParameter;
     options.SlidingExpiration = true;
 });
 
 var app = builder.Build();
 
-// === Seeding ===
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetService<BurgerPanelDbContext>();

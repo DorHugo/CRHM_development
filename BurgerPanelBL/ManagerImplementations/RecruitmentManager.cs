@@ -112,7 +112,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         }
     }
 
-    public Task<Recruitment> GetRecruitmentFromCode(string code)
+    public Task<Recruitment?> GetRecruitmentFromCode(string code)
     {
         return Repository.ReadRecruitmentFromCode(code);
     }
@@ -125,7 +125,6 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         {
             totalCurrentSize += questiongroup.Codes.Where(c => c.Participating).Count();
         }
-
         return Task.FromResult(totalCurrentSize);
     }
 
@@ -139,6 +138,10 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         return Repository.ReadRecruitmentWithPanelAndParticipants(recruitmentId);
     }
 
+    public Recruitment GetRecruitmentWithQuestionGroups(Guid recruitmentId)
+    {
+        return Repository.ReadRecruitmentWithQuestionGroups(recruitmentId);
+    }
 
     public Recruitment GetPanelFromRecruitmentId(Guid recruitmentGuid)
     {

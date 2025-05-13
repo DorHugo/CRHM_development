@@ -9,19 +9,16 @@
 </head>
 <body>
 <header>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <!-- Container wrapper -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
         <div class="container">
-            <!-- Navbar brand -->
-            <a class="navbar-brand me-2" href="https://mdbgo.com/">
+            <a class="navbar-brand me-3" asp-area="" asp-controller="Home" asp-action="Index">
                 <img
-                    src="https://mdbcdn.b-cdn.net/img/logo/mdb-transaprent-noshadows.webp"
-                    height="16"
-                    alt="MDB Logo"
-                    loading="lazy"
-                    style="margin-top: -1px;"
-                />
+                    src="~/Logosamenbeslissen_AlleenLogo.png"
+                    height="35" 
+                    alt="BurgerPanel Logo" 
+                    loading="lazy" 
+                    class="d-inline-block align-text-top rounded-circle" />
+                <span class="ms-1 fw-bold align-text-top ">Samen Beslissen</span>
             </a>
 
             <!-- Toggle button -->
@@ -29,50 +26,50 @@
                 data-mdb-collapse-init
                 class="navbar-toggler"
                 type="button"
-                data-mdb-target="#navbarButtonsExample"
-                aria-controls="navbarButtonsExample"
+                data-mdb-target="#navbarContent"
+                aria-controls="navbarContent"
                 aria-expanded="false"
                 aria-label="Toggle navigation"
             >
                 <i class="fas fa-bars"></i>
             </button>
 
-            <!-- Collapsible wrapper -->
-            <div class="collapse navbar-collapse" id="navbarButtonsExample">
-                <!-- Left links -->
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
+                    @* Nav items zoals voorheen *@
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Organization" asp-action="Dashboard">Home</a>
+                        <a class="nav-link" asp-area="" asp-controller="Organization" asp-action="Dashboard">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Account"
-                           asp-action="LoginWithCode">Login with a code</a>
+                        <a class="nav-link" asp-area="" asp-controller="Account" asp-action="LoginWithCode">Login met code</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Organization" asp-action="Dashboard">Dasboard</a>
-                    </li>
+
                     @if (User.IsInRole("Admin"))
                     {
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Organization"
-                               asp-action="Pending">
-                                Approve Organizations
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Admin Beheer
                             </a>
-                    </li>
+                            <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Organization" asp-action="Pending">Goedkeuren Organisaties</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Organization" asp-action="ManageAdmins">Beheer Admins</a></li>
+                            </ul>
+                        </li>
                     }
                     @if (User.IsInRole("PanelLid"))
                     {
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Organization" asp-action="Dashboard">Dasboard</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="PanelLid" asp-action="ProjectPagina">Project Pagina</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="PanelLid" asp-action="Enquete">Enquete</a>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="panellidDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Panellid Acties
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="panellidDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Organization" asp-action="Dashboard">Dashboard</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="PanelLid" asp-action="ProjectPagina">Project Pagina</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="PanelLid" asp-action="Enquete">Enquête</a></li>
+                            </ul>
                         </li>
                     }
                 </ul>
