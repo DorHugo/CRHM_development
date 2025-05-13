@@ -377,11 +377,11 @@ public class OrganizationController : Controller
                 RecruitmentId = newRecruitment.RecruitmentId,
                 Gemeente = newRecruitment.Gemeente,
                 SizeOfRecruitment = newRecruitment.SizeOfRecruitment,
-                DefaultQuestions = defaultQuestions.Questions.Select(dq => new QuestionInfo()
+                DefaultQuestions = defaultQuestions.Questions.Select(dq => new QuestionDto()
                 {
                     QuestionId = dq.QuestionId,
                     QuestionText = dq.QuestionText,
-                    OptionIds = dq.Options.Select(o => new OptionsInfo()
+                    OptionIds = dq.Options.Select(o => new OptionsDto()
                     {
                         OptionIds = o.OptionId,
                         Text = o.OptionText
