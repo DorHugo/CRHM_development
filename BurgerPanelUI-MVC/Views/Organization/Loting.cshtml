@@ -33,12 +33,28 @@
                         {
                             foreach (var group in (Model.DefaultQuestionsGroups))
                             {
-                                <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center bg-danger-subtle border-danger-subtle QuestionGroupsBlocks" data-loting-id="@group.QuestionGroupId">
-                                    <span>@group.Name</span>
-                                    <span class="badge bg-danger rounded-pill">
-                                        @group.Codes.Count(c => c.Participating) /@((int)Math.Round((Convert.ToDouble(group.Percentage ?? 0) / 100.0) * (Model.SizeOfRecruitment ?? 0)))
-                                    </span>
-                                </a>
+                                if (group.Codes.Count(c => c.Participating) == (int)Math.Round((Convert.ToDouble(group.Percentage ?? 0) / 100.0) * (Model.SizeOfRecruitment ?? 0) / 10))
+                                {
+                                    <a href="#"
+                                       class="list-group-item list-group-item-action d-flex justify-content-between align-items-center bg-success-subtle border-success-subtle QuestionGroupsBlocks"
+                                       data-loting-id="@group.QuestionGroupId">
+                                        <span>@group.Name</span>
+                                        <span class="badge bg-success rounded-pill">
+                                            @group.Codes.Count(c => c.Participating) /@(((int)Math.Round((Convert.ToDouble(group.Percentage ?? 0) / 100.0) * (Model.SizeOfRecruitment ?? 0))) / 10)
+                                        </span>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="#"
+                                       class="list-group-item list-group-item-action d-flex justify-content-between align-items-center bg-danger-subtle border-danger-subtle QuestionGroupsBlocks"
+                                       data-loting-id="@group.QuestionGroupId">
+                                        <span>@group.Name</span>
+                                        <span class="badge bg-danger rounded-pill">
+                                            @group.Codes.Count(c => c.Participating) /@(((int)Math.Round((Convert.ToDouble(group.Percentage ?? 0) / 100.0) * (Model.SizeOfRecruitment ?? 0))) / 10)
+                                        </span>
+                                    </a>
+                                }
                             }
                         }
                     </div>
