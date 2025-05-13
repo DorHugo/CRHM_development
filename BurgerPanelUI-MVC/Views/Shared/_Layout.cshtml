@@ -21,7 +21,7 @@
                 <span class="ms-1 fw-bold align-text-top ">Samen Beslissen</span>
             </a>
 
-            <!-- Rest van je navbar (button, collapse div, etc.) blijft hetzelfde -->
+            <!-- Toggle button -->
             <button
                 data-mdb-collapse-init
                 class="navbar-toggler"
@@ -46,6 +46,15 @@
                     <li class="nav-item">
                         <a class="nav-link" asp-area="" asp-controller="Account" asp-action="LoginWithCode">Login met code</a>
                     </li>
+                    @if (User.IsInRole("Organisatie"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Organization"
+                               asp-action="ManageOrganizationUsers">
+                                User Management
+                            </a>
+                        </li>
+                    }
 
                     @if (User.IsInRole("Admin"))
                     {
