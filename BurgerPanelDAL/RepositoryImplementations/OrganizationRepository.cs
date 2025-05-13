@@ -13,7 +13,35 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
     public OrganizationRepository(BurgerPanelDbContext context) : base(context)
     {
     }
+    
+    public async Task<OrganizationQuestion> ReadOrganizationQuestionByGuidAsync(Guid id)
+    {
+        return await _context.OrganizationQuestions.SingleAsync(oq => oq.Id.Equals(id));
+    }
 
+    public async Task<OrganizationClass> ReadOrganizationClassByIdWithAnswerQuestionsAsync(Guid id)
+    {
+        return await _dbSet.Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Question)
+            .Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Option)
+            .SingleAsync(o => o.OrganizationId.Equals(id));
+    }
+    
+    public async Task<bool> CreateOrganizationAnswerQuestion(OrganizationAnswerQuestion organizationAnswerQuestion)
+    {
+        await _context.OrganizationAnswerQuestions.AddAsync(organizationAnswerQuestion);
+        return await _context.SaveChangesAsync() > 0;
+    }
+    
+    public async Task<bool> ClearOrganizationAnswerQuestionsFromOrganization(Guid organizationId)
+    {
+        _context.OrganizationAnswerQuestions.RemoveRange(_context.OrganizationAnswerQuestions.Where(oaq => oaq.Organization.OrganizationId.Equals(organizationId)));
+        return await _context.SaveChangesAsync() > 0;
+    }
+    
+    public async Task<IEnumerable<OrganizationQuestion>> ReadOrganizationQuestionsWithOptionsAsync()
+    {
+        return await _context.OrganizationQuestions.Include(oq => oq.Options).ToListAsync();
+    }
 
     public async Task<List<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId)
     {

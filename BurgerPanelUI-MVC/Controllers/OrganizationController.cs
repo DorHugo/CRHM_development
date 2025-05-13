@@ -307,6 +307,60 @@ public class OrganizationController : Controller
 
     #endregion
 
+    [HttpGet("Questionnaire")]
+    [Authorize(Roles = "Organisatie")]
+    public async Task<ActionResult> Questionnaire()
+    {
+        var questions = await _organizationManager.GetOrganizationQuestionsWithOptions();
+        return View(questions.ToList());
+    }
+
+    [HttpPost("SubmitQuestionnaire")]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Organisatie")]
+    public async Task<IActionResult> SubmitQuestionnaire([Bind] QuestionnaireViewModel viewModel)
+    {
+        if (!ModelState.IsValid)
+        {
+            // If model validation fails, return to the form with existing data
+            var questions = await _organizationManager.GetOrganizationQuestionsWithOptions();
+            return View("Questionnaire", questions.ToList());
+        }
+
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null)
+        {
+            return Unauthorized();
+        }
+
+        var organization = _organizationManager.GetOrganizationFromUser(user);
+        if (organization == null)
+        {
+            return Unauthorized();
+        }
+
+        var succeeded =
+            await _organizationManager.ClearOrganizationAnswerQuestionsFromOrganization(organization.OrganizationId);
+
+        if (!succeeded)
+        {
+            return BadRequest();
+        }
+
+        var listOfTasks = new List<Task>();
+
+        foreach (var answer in viewModel.Questions)
+        {
+            listOfTasks.Add(_organizationManager.AddOrganizationAnswerQuestionAsync(organization.OrganizationId,
+                answer.QuestionId,
+                answer.SelectedOptionId));
+        }
+
+        await Task.WhenAll(listOfTasks);
+
+        return RedirectToAction("Results", new { organizationId = organization.OrganizationId });
+    }
+
     [Route("RekrutingDashboard")]
     [Authorize(Roles = "Organisatie,Admin")]
     public async Task<ViewResult> RekrutingDashboard()
@@ -642,5 +696,58 @@ public class OrganizationController : Controller
         {
             RecruitmentId = RecruitmentId,
         });
+    }
+
+    [HttpGet("Results")]
+    [Authorize(Roles = "Organisatie")]
+    public async Task<IActionResult> Results(Guid organizationId)
+    {
+        var organization = await _organizationManager.GetOrganizationClassByIdWithAnswerQuestionsAsync(organizationId);
+
+        if (organization == null)
+        {
+            return NotFound();
+        }
+
+        int totalScore = (int)organization.QuestionsAndAnswers
+            .Where(a => a.Option != null)
+            .Sum(a => a.Option.Weight);
+
+        string recommendation;
+        string recommendationClass;
+
+        if (totalScore <= 13)
+        {
+            recommendation = "Een burgerpanel is minder geschikt";
+            recommendationClass = "danger";
+        }
+        else if (totalScore <= 19)
+        {
+            recommendation = "Een burgerpanel kan mits een aantal knelpunten";
+            recommendationClass = "warning";
+        }
+        else
+        {
+            recommendation = "Een burgerpanel is zeer geschikt";
+            recommendationClass = "success";
+        }
+
+        var viewModel = new ResultsViewModel
+        {
+            TotalScore = totalScore,
+            Recommendation = recommendation,
+            RecommendationClass = recommendationClass,
+            AnsweredQuestions = organization.QuestionsAndAnswers
+                .Where(a => a.Option != null)
+                .Select(a => new AnsweredQuestionViewModel
+                {
+                    QuestionText = a.Question.QuestionText,
+                    SelectedOptionText = a.Option.OptionText,
+                    Weight = (int)a.Option.Weight
+                })
+                .ToList()
+        };
+
+        return View(viewModel);
     }
 }

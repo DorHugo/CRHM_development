@@ -10,12 +10,44 @@ namespace BurgerPanelBL.ManagerImplementations;
 public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationRepository>, IOrganizationManager
 {
     private readonly IPanelManager _panelManager;
-
-    public OrganizationManager(IOrganizationRepository repository, IPanelManager panelManager) : base(repository)
+    private readonly IOptionManager _optionManager;
+    
+    public OrganizationManager(IOrganizationRepository repository, IPanelManager panelManager, IOptionManager optionManager) : base(repository)
     {
         _panelManager = panelManager;
+        _optionManager = optionManager;
     }
 
+
+    public async Task<bool> AddOrganizationAnswerQuestionAsync(Guid organizationId, Guid questionId, Guid optionId)
+    {
+        OrganizationAnswerQuestion organizationAnswerQuestion = new OrganizationAnswerQuestion();
+        organizationAnswerQuestion.Organization = await GetByIdAsync(organizationId);        
+        organizationAnswerQuestion.Question = await GetOrganizationQuestionByGuidAsync(questionId);
+        organizationAnswerQuestion.Option = await _optionManager.GetOrganizationOptionByGuid(optionId);
+        
+        return await Repository.CreateOrganizationAnswerQuestion(organizationAnswerQuestion);
+    }
+
+    public Task<OrganizationClass> GetOrganizationClassByIdWithAnswerQuestionsAsync(Guid id)
+    {
+        return Repository.ReadOrganizationClassByIdWithAnswerQuestionsAsync(id);
+    }
+
+    public Task<OrganizationQuestion> GetOrganizationQuestionByGuidAsync(Guid id)
+    {
+        return Repository.ReadOrganizationQuestionByGuidAsync(id);
+    }
+    
+    public Task<bool> ClearOrganizationAnswerQuestionsFromOrganization(Guid organizationId)
+    {
+        return Repository.ClearOrganizationAnswerQuestionsFromOrganization(organizationId);
+    }
+
+    public Task<IEnumerable<OrganizationQuestion>> GetOrganizationQuestionsWithOptions()
+    {
+        return Repository.ReadOrganizationQuestionsWithOptionsAsync();
+    }
 
     public Task<OrganizationClass?> GetOrganizationWithContactPerson(Guid id)
     {
