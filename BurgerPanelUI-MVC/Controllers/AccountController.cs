@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -18,14 +19,16 @@ public class AccountController : Controller
     private readonly IQuestionManager _questionManager;
     private readonly UserManager _userManager;
     private readonly IOptionManager _optionManager;
+    private readonly IEmailSender _mailSender;
 
-    public AccountController(IRecruitmentManager recruitmentManager, ICodeManager codeManager, IQuestionManager questionManager, UserManager userManager, IOptionManager optionManager)
+    public AccountController(IRecruitmentManager recruitmentManager, ICodeManager codeManager, IQuestionManager questionManager, UserManager userManager, IOptionManager optionManager, IEmailSender mailSender1)
     {
         _recruitmentManager = recruitmentManager;
         _codeManager = codeManager;
         _questionManager = questionManager;
         _userManager = userManager;
         _optionManager = optionManager;
+        _mailSender = mailSender1;
     }
 
     [Route("LoginWithCode")]
@@ -73,13 +76,13 @@ public class AccountController : Controller
     {
 
         var code = await _codeManager.GetCodeByCodeString(viewModel.Code);
-        if (code == null) return BadRequest();
+        if (code == null) return RedirectToAction("LoginWithCode");
 
         code.SignedUp = true;
         code.Participating = viewModel.WantsToSignup;
         await _codeManager.ChangeAsync(code);
 
-        if (!viewModel.WantsToSignup) return Ok();
+        if (!viewModel.WantsToSignup) return RedirectToAction("Index","Home");
 
         DateOnly.TryParse(viewModel.BirthDate, out DateOnly date);
         var result = await _userManager.CreateAsync(
@@ -102,10 +105,13 @@ public class AccountController : Controller
             User = _userManager.GetUserAsync(User).GetAwaiter().GetResult(),
             QuestionGroup = _questionManager.GetExtraQuestionFromRecruitmentId(recruitment.RecruitmentId)
         }));
+
+        await _mailSender.SendEmailAsync(viewModel.Email, "Bevestiging van uw aanmelding – Burgerpanel", 
+    $"Geachte {viewModel.Voornaam},\n\nHartelijk dank voor uw aanmelding voor het burgerpanel.\n\nUw account is succesvol aangemaakt. U kunt inloggen met de volgende gegevens:\n\nGebruikersnaam: {viewModel.Email}\nWachtwoord: {viewModel.Code}t&\n\nLet op: deze gegevens zijn persoonlijk en vertrouwelijk.\n\nOp een later moment nemen wij contact met u op als u geselecteerd wordt om deel te nemen aan het panel. Tot die tijd hoeft u verder niets te doen.\n\nMet vriendelijke groet,\nHet Burgerpanelteam\n[Naam organisatie]");
        
 
-        return RedirectToAction("Privacy","Home");
-    }
+        return RedirectToAction("Index","Home");
+    }   
     
     [Route("QrCode/{qrCode}")]
     public ViewResult QrCode(string qrCode)

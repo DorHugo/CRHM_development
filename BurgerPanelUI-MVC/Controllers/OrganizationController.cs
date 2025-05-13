@@ -397,15 +397,30 @@ public class OrganizationController : Controller
         return View(model);
     }
 
-
-    [Route("Enquete")]
-    public ViewResult Enquete()
+    [Route("EnqueteTabel")]
+    public ViewResult EnqueteTabel()
     {
-        var user = _userManager.GetUserAsync(User).Result;
+        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
         var organization = _organizationManager.GetOrganizationFromUser(user);
-        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId)
-            .First(p => p.Topic == "Mobiliteit");
-        var enquete = _panelManager.GetEnqueteFromPanelId(panels.PanelId);
+
+        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
+        return View(panels);
+    }
+    [Route("ProjectPaginaTable")]
+    public ViewResult ProjectPaginaTable()
+    {
+        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
+        var organization = _organizationManager.GetOrganizationFromUser(user);
+
+        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
+        return View(panels);
+    }
+    
+    [Route("Enquete/{panelId}")]
+    public ViewResult Enquete(Guid panelId)
+    {
+        var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
+        var enquete = _panelManager.GetEnqueteFromPanelId(panelId);
 
         if (enquete is null)
         {
@@ -413,9 +428,10 @@ public class OrganizationController : Controller
             {
                 Published = false
             };
-            panels.Enquete = newEnquete;
-            _panelManager.ChangeAsync(panels);
+            panel.Enquete = newEnquete;
+            _panelManager.ChangeAsync(panel);
             _panelManager.AddEnquete(newEnquete);
+            enquete = newEnquete;
         }
 
         return View(new EnqueteViewModel
@@ -458,18 +474,15 @@ public class OrganizationController : Controller
             $"\n\nU kunt de enquête bereiken via onderstaande link:\n{_userManager.GetUrlForView("PanelLid/Enquete")}\n" +
             $"\nUw bijdrage is van groot belang en helpt ons waardevolle inzichten te verzamelen. Het invullen van de enquête neemt slechts enkele minuten van uw tijd in beslag.\n\nWij danken u bij voorbaat voor uw medewerking.\n\nMet vriendelijke groet,\nHet Panelteam\n[Naam organisatie]");
 
-        return RedirectToAction("Enquete");
+        return RedirectToAction("Enquete",new { id = panel.PanelId });
     }
 
 
-    [Route("ProjectPagina")]
-    public ViewResult ProjectPagina()
+    [Route("ProjectPagina/{panelId}")]
+    public ViewResult ProjectPagina(Guid panelId)
     {
-        var user = _userManager.GetUserAsync(User).Result;
-        var organization = _organizationManager.GetOrganizationFromUser(user);
-        var panel = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId)
-            .SingleOrDefault(c => c.Topic == "Mobiliteit");
-        var projectPagina = _panelManager.GetProjectPaginaDocumentFromPanelId(panel.PanelId);
+        var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
+        var projectPagina = _panelManager.GetProjectPaginaDocumentFromPanelId(panelId);
 
         if (projectPagina is null)
         {
