@@ -194,14 +194,13 @@ public class OrganizationsController : Controller
     {
         if (!Guid.TryParse(questionId, out Guid questionGuid))
             return BadRequest("Invalid question ID format");
-
+           
         var question = await _questionManager.GetByIdAsync(questionGuid);
         var options = _questionManager.GetOptionsByQuestionId(question.QuestionId);
         foreach (var option in options)
         {
             await _optionManager.RemoveAsync(option);
         }
-
         await _questionManager.RemoveAsync(question);
 
         return Ok();
@@ -382,7 +381,7 @@ public class OrganizationsController : Controller
             "Geachte [Naam],\n\nMet plezier informeren wij u dat u bent geselecteerd om deel te nemen aan ons burgerpanel. Wij heten u van harte welkom en danken u voor uw bereidheid om bij te dragen aan een representatieve en betrokken samenleving.\n\nAls panellid krijgt u de kans om uw mening te geven over uiteenlopende maatschappelijke thema’s. Uw deelname helpt ons beleid en besluitvorming beter af te stemmen op de wensen en behoeften van inwoners zoals uzelf.\n\nOp uw persoonlijke dashboard vindt u meer informatie over het burgerpanel en de eerstvolgende stappen:\n[userManager.GetUrlForView(\"PanelLid/Dashboard\")]\n\nWij kijken uit naar uw betrokken inbreng en danken u nogmaals voor uw deelname.\n\nMet vriendelijke groet,\nHet Burgerpanelteam\n[Naam organisatie]");
         return Ok();
     }
-
+    
     [HttpPost("ForceFinalLoting/{recruitmentId}")]
     public async Task<IActionResult> ForceFinalLoting(string recruitmentId)
     {
@@ -417,7 +416,6 @@ public class OrganizationsController : Controller
     }
 
     #endregion
-    
 
     [HttpPost("AddQuestion/{questionGroupId}")]
     public async Task<IActionResult> AddQuestion(Guid questionGroupId, [FromBody] QuestionDto dto)

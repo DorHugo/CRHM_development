@@ -36,6 +36,10 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     {
         var codeClass = _context.Codes.SingleOrDefault(q => q.Value == code);
         return _context.Recruitments
+            .AsSplitQuery()
+            .Include(r => r.ExtraQuestions)
+            .ThenInclude(eq => eq.Questions)
+            .ThenInclude(q => q.Options)
             .Include(r => r.Panel)
             .Include(eq => eq.ExtraQuestions).ThenInclude(q => q.Questions).ThenInclude(o => o.Options)
             .Include(r => r.DefaultQuestionsGroups.Where(q => q.Codes.Contains(codeClass)))
@@ -87,7 +91,6 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
                 .ThenInclude(qg => qg.Codes)
                 .SingleOrDefault(qg => qg.RecruitmentId == recruitmentId);
     }
-
 
     public Recruitment ReadPanelFromRecruitmentId(Guid recruitmentGuid)
     {

@@ -241,10 +241,6 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
             .WithMany()
             .HasForeignKey(o => o.ContactPersoonId);
 
-        
-      
-
-   
 
         builder.SharedTypeEntity<Dictionary<Guid, Option>>("QuestionChoice", entity =>
         {

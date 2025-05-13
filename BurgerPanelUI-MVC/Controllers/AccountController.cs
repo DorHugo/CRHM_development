@@ -37,7 +37,11 @@ public class AccountController : Controller
         return View();
     }
     
-
+    [HttpGet("LoginWithCode")]
+    public ViewResult LoginWithCode()
+    {
+        return View("../Accounts/LoginWithCode");
+    }
     
     [Route("SignUpPanelLid")]
     [Route("SignUpPanelLid/{code}")]

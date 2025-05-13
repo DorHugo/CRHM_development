@@ -1,4 +1,5 @@
-﻿using BurgerPanelDAL.DBContext_package;
+﻿using System.Collections;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Recruitment;

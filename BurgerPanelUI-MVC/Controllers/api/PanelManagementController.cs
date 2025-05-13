@@ -87,12 +87,10 @@ public class PanelManagementController : Controller
         {
             return Unauthorized();
         }
-
         if (!facilitation.TenantId.Equals(user.TenantId))
         {
             return Unauthorized();
         }
-
         _facilitationManager.DeleteFacilitationById(id);
         return NoContent();
     }

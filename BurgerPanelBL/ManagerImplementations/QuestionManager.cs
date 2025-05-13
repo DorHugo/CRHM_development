@@ -92,4 +92,9 @@ public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuest
     {
         return Repository.ReadGeslachtFromQuestinGroup(questionGroup);
     }
+
+    public int GetAmountOptionChosenInEnqueteFromOptionId(Guid OptionId)
+    {
+        return Repository.ReadAmountOptionChosenInEnqueteFromOptionId(OptionId);
+    }
 }

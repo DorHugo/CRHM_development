@@ -19,6 +19,7 @@ public class AccountsController : Controller
     public AccountsController(UserManager userManager,
         IQuestionManager questionManager, ICodeManager codeManager, IOptionManager optionManager)
     {
+        _recruitmentManager = recruitmentManager;
         _userManager = userManager;
         _questionManager = questionManager;
         _codeManager = codeManager;

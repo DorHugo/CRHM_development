@@ -20,3 +20,4 @@ public interface IRecruitmentManager : IManager<Recruitment>
     Recruitment GetRecruitmentWithPanelAndParticipants(Guid recruitmentId);
     Recruitment GetRecruitmentWithQuestionGroups(Guid recruitmentId);
 }
+
