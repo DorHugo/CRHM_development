@@ -1,8 +1,8 @@
-﻿import {PostRequestWithBodyAndReturnBody} from "./RestApi";
+﻿import {PostRequestWithBody} from "./RestApi";
 
 
 export async function createNewPanel(topic: string, organizationId: string,table:HTMLTableElement) {
-    const panel = await PostRequestWithBodyAndReturnBody(`/Default/api/PanelManagement/AddPanel/${organizationId}`,topic)
+    await PostRequestWithBody(`/api/PanelManagement/AddPanel/${organizationId}`,topic)
     await addNewTableRow(topic, table)
 }
 
@@ -10,6 +10,7 @@ export async function addNewTableRow(topic: string,table:HTMLTableElement) {
     table.insertAdjacentHTML('beforeend', `
       <tr>
                     <th${topic}</th>
-                    <th>@panel.CurrentPhase</th>
+                    <th></th>
+               
                 </tr>`)
 }

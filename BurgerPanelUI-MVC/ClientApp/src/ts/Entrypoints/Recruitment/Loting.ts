@@ -18,6 +18,7 @@ questionGroups.forEach(questionGroup => {
     const finalLotingButton = document.getElementById("FinalLoting") as HTMLButtonElement;
 finalLotingButton.addEventListener("click", async (e) => {
     e.preventDefault()
-    await startFinalLoting();    
+    await startFinalLoting();  
+    window.location.href=("../RecruitmentDashboard")
 })
 
