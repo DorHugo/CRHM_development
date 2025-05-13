@@ -9,4 +9,8 @@ public class VoteDto
     [Required]
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public VoteType Voted { get; set; }
+    
+    public string? Comment { get; set; }  
+    
+
 }

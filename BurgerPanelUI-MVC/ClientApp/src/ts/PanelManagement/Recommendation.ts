@@ -136,15 +136,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const formData = new FormData(voteForm);
         const recId = formData.get("RecommendationId")?.toString();
-        const voted = formData.get("Voted")?.toString(); 
+        const voted = formData.get("Voted")?.toString();
+        const commentaar = formData.get("Commentaar")?.toString().trim();
 
         if (!recId || !voted) {
             alert("Maak een keuze voordat je stemt.");
             return;
         }
-        
+
         const dto = {
-            Voted: voted 
+            Voted: voted,
+            Comment: commentaar || null
         };
 
         try {
@@ -167,8 +169,8 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error("Netwerkfout of server niet bereikbaar:", error);
             alert("Netwerkfout of server niet bereikbaar.");
         }
-
     });
+
 
     document.querySelectorAll<HTMLButtonElement>("#btnSettings").forEach(button => {
         button.addEventListener("click", () => {

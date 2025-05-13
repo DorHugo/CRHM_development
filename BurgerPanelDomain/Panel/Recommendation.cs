@@ -6,7 +6,7 @@ namespace BurgerPanelDomain.Panel;
 
 public class Recommendation
 {
-    public Recommendation(string title, string description, DateTime dueDate, List<Vote> votes, PanelClass panel, Guid panelId, string visibility)
+    public Recommendation(string title, string description, DateTime dueDate, List<Vote> votes, PanelClass panel, Guid panelId, string visibility, bool isFinished)
     {
         RecommendationId = Guid.NewGuid();
         Title = title;
@@ -16,6 +16,7 @@ public class Recommendation
         Panel = panel;
         PanelId = panelId;
         Visibility = visibility;
+        IsFinished = isFinished;
     }
 
     public Recommendation()
@@ -27,6 +28,8 @@ public class Recommendation
     public string Description { get; set; }
     public DateTime DueDate { get; set; }
     public string Visibility { get; set; }
+    
+    public Boolean IsFinished { get; set; }
     public List<Vote> Votes { get; set; }
     [Required]
     public PanelClass Panel { get; set; }

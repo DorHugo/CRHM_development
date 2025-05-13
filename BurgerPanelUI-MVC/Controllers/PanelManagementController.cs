@@ -49,7 +49,7 @@ public class PanelManagementController : Controller
     public async Task<ViewResult> RecommendationPage()
     {
         ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
-        var aanbevelingen = _panelManager.GetRecommendations().ToList();
+        var aanbevelingen = _panelManager.GetRecommendations().Where(r => r.IsFinished == false).ToList();
 
         var voteCounts = new Dictionary<Guid, int>();
 

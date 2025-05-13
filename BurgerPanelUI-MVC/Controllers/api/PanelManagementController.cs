@@ -68,7 +68,8 @@ public class PanelManagementController : Controller
             Panel = _panelManager.GetByName(dto.PanelName),
             Title = dto.Title,
             Description = dto.Description,
-            DueDate = dto.DueDate
+            DueDate = dto.DueDate,
+            IsFinished = false
         };
 
         _panelManager.AddRecommendationToPanel(recommendation,_panelManager.GetByName(dto.PanelName));
@@ -83,27 +84,39 @@ public class PanelManagementController : Controller
     }
     
     [HttpPost("AddVote/{recId}")]
-    public async Task<IActionResult> AddVote(String recId, VoteDto dto)
+    public async Task<IActionResult> AddVote(string recId, VoteDto dto)
     {
         if (!Guid.TryParse(recId, out Guid recGuid))
         {
-            return BadRequest("Ongeldige OrganizationId.");
+            return BadRequest("Ongeldige RecommendationId.");
         }
+
         var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (userIdClaim == null)
         {
             return Unauthorized(); 
         }
+
         var vote = new Vote
         {
             Voted = dto.Voted,
+            Comment = dto.Comment,  
             RecommendationId = recGuid,
             UserId = Guid.Parse(userIdClaim)
         };
-        var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recGuid);
-        _panelManager.AddVoteToRecommendation(vote,recommendation ?? throw new InvalidOperationException());
+
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == recGuid);
+
+        if (recommendation == null)
+        {
+            return NotFound("Recommendation niet gevonden.");
+        }
+
+        _panelManager.AddVoteToRecommendation(vote, recommendation);
         return CreatedAtAction(nameof(AddVote), new { id = vote.VoteId }, vote);
     }
+
     
     [HttpPost("UpdateSettings")]
     public IActionResult UpdateSettings(RecommendationSettingsViewModel model)
@@ -139,6 +152,7 @@ public class PanelManagementController : Controller
         {
             UserName = _userManager.GetUserById(vote.UserId.ToString())?.UserName ?? "Onbekend",
             Voted = vote.Voted.ToString(),
+            Comment = vote.Comment ?? null,
         }).ToList();
 
         return PartialView("_VoteListPartial", voteDisplayList);
