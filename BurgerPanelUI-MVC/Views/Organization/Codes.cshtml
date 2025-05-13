@@ -19,9 +19,9 @@
                             <option value="" selected disabled>Kies een panel...</option>
                             @foreach (var panel in Model)
                             {
-                                if (panel.DefaultQuestions.Any(q => q.Codes.Any()))
+                                if (panel.DefaultQuestionsGroups.Any(q => q.Codes.Any()))
                                 {
-                                    <option id="@panel.RecruitmentId">@panel.Panel?.Topic</option>
+                                    <option value="@panel.RecruitmentId">@panel.Panel?.Topic</option>
                                 }
                             }
                         </select>

@@ -1,4 +1,4 @@
-﻿using BurgerPanelBL.ManagerInterfaces;
+﻿﻿using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain;
 
 namespace BurgerPanelUI_MVC.Middleware;
@@ -117,18 +117,49 @@ public class TenantMiddleware : IMiddleware
         // Set TenantContext
         _tenantContext.Tenant = await _tenantManager.FindByTenantIdAsync(tenantId);
 
-            if (pathSegments.Length > 0 && pathSegments[0].Equals("Default", StringComparison.OrdinalIgnoreCase))
+        // Strip tenant prefix for Identity URLs
+        if (pathSegments.Length > 0 && pathSegments[0].Equals(tenantId, StringComparison.OrdinalIgnoreCase) &&
+            pathSegments.Contains("Identity"))
+        {
+            var newPath = "/" + string.Join("/", pathSegments.Skip(1));
+            context.Request.Path = new PathString(string.IsNullOrEmpty(newPath) ? "/" : newPath);
+            _logger.LogInformation($"Stripped tenant prefix for Identity, new Path: {context.Request.Path}");
+        }
+        // Redirect GET requests if they don't include tenant
+        else if (context.Request.Method != HttpMethods.Post &&
+                 !path.StartsWith($"/{tenantId}", StringComparison.OrdinalIgnoreCase))
+        {
+            if (context.Request.Method == HttpMethods.Delete)
             {
-                var newPath = $"/{string.Join("/", pathSegments.Skip(1))}";
-                _logger.LogInformation($"Rewriting path from {context.Request.Path} to {newPath}");
-                context.Request.Path = newPath;
+                context.Request.Path = "/Default" + context.Request.Path;
             }
+            else
+            {
+                var tenants = await _tenantManager.GetAllAsyncc();
+                var match = tenants.Any(t => path.StartsWith($"/" + t.Id, StringComparison.OrdinalIgnoreCase));
+                if (match)
+                {
+                await next(context);
+                return;
+                }
 
-            await next(context);
-            return;
+                var redirectPath = "/" + tenantId + path;
+                _logger.LogInformation($"Redirecting GET to include tenant: {redirectPath}");
+                context.Response.Redirect(redirectPath);
+                return;
+            }
+        }
+        // Redirect POST if tenant prefix is missing (and not Identity)
+        else if (context.Request.Method == HttpMethods.Post &&
+                 !path.StartsWith($"/{tenantId}", StringComparison.OrdinalIgnoreCase) &&
+                 !pathSegments.Contains("Identity"))
+        {
+            var redirectPath = "/" + tenantId + path;
+            _logger.LogInformation($"Redirecting POST to include tenant: {redirectPath}");
+            context.Request.Path = redirectPath;
         }
 
-        _logger.LogWarning("No tenant found, including default. Returning 404.");
-        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        // Continue pipeline
+        await next(context);
     }
 }

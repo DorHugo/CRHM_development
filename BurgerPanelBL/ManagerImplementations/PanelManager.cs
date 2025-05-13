@@ -110,45 +110,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         }
 
     }
-
-    public void AddEnquete(Enquete enquete)
-    {
-        Repository.CreateEnquete(enquete);
-    }
-
-    public void ChangeEnquete(Enquete enquete)
-    {
-        Repository.UpdateEnquete(enquete);
-    }
-
-    public PanelClass GetPanelFromEnquete(Guid enqueteEnqueteId)
-    {
-        return Repository.ReadPanelFromEnquete(enqueteEnqueteId);
-    }
-
-    public async void SendMailsTooPanelParticipants(PanelClass panel, string subject, string body)
-    {
-        foreach (var person in panel.Participants)
-            await _emailSender.SendEmailAsync(person.User.Email, subject, body);
-        
-    }
-
-
-    public IEnumerable<Document> GetDocumentsFromPanel(Guid PanelId)
-    {
-        return Repository.ReadDocumentsFromPanel(PanelId);
-    }
-
-    public Document GetProjectPaginaDocumentFromPanelId(Guid PanelId)
-    {
-        return Repository.ReadProjectPaginaDocumentFromPanelId(PanelId);
-    }
-
-    public IEnumerable<Recommendation> GetRecommendationsForPanel(Guid PanelId)
-    {
-        return Repository.ReadRecommendationsFromPanel(PanelId);
-    }
-}
+    
 
     public IEnumerable<Document> GetDocumentsFromPanel(Guid PanelId)
     {
