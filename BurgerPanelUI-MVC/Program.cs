@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using BurgerPanelBL;
@@ -14,7 +15,14 @@ using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Middleware;
 using BurgerPanelUI_MVC.Services;
 using DotNetEnv;
+using Google.Apis.Auth;
+using Google.Apis.Auth.AspNetCore3;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
@@ -81,13 +89,6 @@ builder.Services.AddStackExchangeRedisCache(options =>
     options.InstanceName = "BurgerPanel:";
 });
 
-builder.Services.AddSession(options =>
-{
-    options.IdleTimeout = TimeSpan.FromMinutes(30);
-    options.Cookie.HttpOnly = true;
-    options.Cookie.IsEssential = true;
-});
-
 builder.Services.AddHttpClient<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>((provider, client) =>
 {
     var config = provider.GetRequiredService<IConfiguration>();
@@ -139,9 +140,114 @@ builder.Services.AddScoped<ProvincieInCijfersManager>();
 builder.Services.AddScoped<ITenantRepository, TenantRepository>();
 builder.Services.AddScoped<ITenantManager, TenantManager>();
 
+/*builder.Services.Configure<CookiePolicyOptions>(options =>
+{
+    options.MinimumSameSitePolicy = SameSiteMode.Lax;
+    options.Secure = CookieSecurePolicy.SameAsRequest;
+
+    // Critical fix for OAuth flows
+    options.OnAppendCookie = cookieContext =>
+    {
+        if (cookieContext.CookieName.Contains(".AspNetCore.Correlation."))
+        {
+            cookieContext.CookieOptions.SameSite = SameSiteMode.None;
+            cookieContext.CookieOptions.Secure = true;
+        }
+    };
+
+    options.OnDeleteCookie = cookieContext =>
+    {
+        if (cookieContext.CookieName.Contains(".AspNetCore.Correlation."))
+        {
+            cookieContext.CookieOptions.SameSite = SameSiteMode.None;
+            cookieContext.CookieOptions.Secure = true;
+        }
+    };
+});*/
+
+/*builder.Services.AddAuthentication(options =>
+    {
+        options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+        options.DefaultChallengeScheme = GoogleDefaults.AuthenticationScheme;
+    })
+    .AddCookie()
+    .AddGoogle(options =>
+    {
+        options.ClientId = builder.Configuration["Authentication:Google:ClientId"];
+        options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+        options.SignInScheme = IdentityConstants.ExternalScheme;
+
+        // Fix: Explicitly set the callback path to match the redirect URI
+        options.CallbackPath = "/signin-google";
+
+        // Critical settings for OAuth state
+        options.CorrelationCookie.SameSite = SameSiteMode.None;
+        options.CorrelationCookie.SecurePolicy = CookieSecurePolicy.Always;
+        options.CorrelationCookie.Path = "/"; // Ensure cookie is accessible everywhere
+
+        options.SaveTokens = true;
+    });*/
+
+builder.Services
+    .AddAuthentication(o =>
+    {
+        o.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+        o.DefaultChallengeScheme = GoogleOpenIdConnectDefaults.AuthenticationScheme;
+    })
+    .AddCookie()
+    /*.AddGoogleOpenIdConnect(options =>
+    {
+        options.ClientId = builder.Configuration["Authentication:Google:ClientId"];
+        options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+        options.CallbackPath = "/signin-google";
+        
+        options.CorrelationCookie.SameSite   = SameSiteMode.None;
+        options.CorrelationCookie.SecurePolicy = CookieSecurePolicy.Always;
+
+        options.NonceCookie.SameSite   = SameSiteMode.None;
+        options.NonceCookie.SecurePolicy = CookieSecurePolicy.Always;
+
+        options.Events = new OpenIdConnectEvents
+        {
+            OnTokenValidated = async ctx =>
+            {
+                var userMgr = ctx.HttpContext.RequestServices.GetRequiredService<UserManager<UserClass>>();
+                var signInMgr = ctx.HttpContext.RequestServices.GetRequiredService<SignInManager<UserClass>>();
+
+                var googleSub = ctx.Principal.FindFirstValue("sub");
+                var email = ctx.Principal.FindFirstValue(ClaimTypes.Email);
+
+                var user = await userMgr.FindByLoginAsync("Google", googleSub)
+                           ?? new UserClass { UserName = email, Email = email };
+
+                if (user.Id == null)
+                    await userMgr.CreateAsync(user);
+
+                await userMgr.AddLoginAsync(user, new UserLoginInfo("Google", googleSub, "Google"));
+
+                var principal = await signInMgr.CreateUserPrincipalAsync(user);
+
+                await ctx.HttpContext.SignInAsync(
+                    CookieAuthenticationDefaults.AuthenticationScheme,
+                    principal
+                );
+            }
+        };
+    })*/;
+
+
 builder.Services
     .AddTenantContext()
     .AddScoped<TenantMiddleware>();
+
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+});
 
 TenantContextAccessorExtensions.AddTenantContext(builder.Services);
 
@@ -151,6 +257,13 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
         options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });
+
+builder.Services.Configure<CookiePolicyOptions>(options =>
+{
+    options.MinimumSameSitePolicy = SameSiteMode.None;
+    options.Secure = CookieSecurePolicy.Always;
+    options.CheckConsentNeeded = _ => false;
+});
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -162,6 +275,10 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.ReturnUrlParameter = CookieAuthenticationDefaults.ReturnUrlParameter;
     options.SlidingExpiration = true;
 });
+
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(@"Keys"))
+    .SetApplicationName("YourAppName");
 
 var app = builder.Build();
 
@@ -193,12 +310,18 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-// app.UseHttpsRedirection(); // Tijdelijk uitgeschakeld
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+});
+
+app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 app.UseSession();
 app.UseMiddleware<TenantMiddleware>();
 app.UseRouting();
+app.UseCookiePolicy();
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -221,6 +344,60 @@ app.MapControllerRoute(
 app.MapControllerRoute(
     "tenant",
     "{tenant}/{controller=Home}/{action=Index}/{id?}");
+
+app.MapPost("/signin-google", async (HttpContext ctx) =>
+{
+    // 1) Read the form payload
+    if (!ctx.Request.HasFormContentType)
+        return Results.BadRequest();
+
+    var form = await ctx.Request.ReadFormAsync();
+    var credential = form["credential"].FirstOrDefault();
+    if (string.IsNullOrEmpty(credential))
+        return Results.BadRequest();
+
+    // 2) Validate the ID token
+    GoogleJsonWebSignature.Payload payload;
+    try
+    {
+        payload = await GoogleJsonWebSignature.ValidateAsync(credential, new GoogleJsonWebSignature.ValidationSettings
+        {
+            Audience = new[] { builder.Configuration["Authentication:Google:ClientId"] }
+        });
+    }
+    catch (InvalidJwtException)
+    {
+        return Results.Unauthorized();
+    }
+
+    // 3) Lookup or create your local user
+    var userMgr   = ctx.RequestServices.GetRequiredService<UserManager<UserClass>>();
+    var signInMgr = ctx.RequestServices.GetRequiredService<SignInManager<UserClass>>();
+    var email     = payload.Email;
+    var sub       = payload.Subject;       // Google's unique user ID
+
+    var user = await userMgr.FindByLoginAsync("Google", sub)
+               ?? await userMgr.FindByEmailAsync(email);
+
+    if (user == null)
+    {
+        user = new UserClass { UserName = email, Email = email };
+        var createRes = await userMgr.CreateAsync(user);
+        if (!createRes.Succeeded) return Results.Problem("Could not create user");
+        await userMgr.AddLoginAsync(user, new UserLoginInfo("Google", sub, "Google"));
+    }
+    else if (!await userMgr.GetLoginsAsync(user)
+                        .ContinueWith(t => t.Result.Any(li => li.LoginProvider == "Google" && li.ProviderKey == sub)))
+    {
+        await userMgr.AddLoginAsync(user, new UserLoginInfo("Google", sub, "Google"));
+    }
+
+    // 4) Build the cookie principal & sign in
+    await signInMgr.SignInAsync(user, isPersistent: true);
+
+    // 5) Redirect to your home page (or wherever)
+    return Results.Redirect("/");
+});
 
 app.MapRazorPages();
 app.Run();

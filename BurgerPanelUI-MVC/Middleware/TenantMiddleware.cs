@@ -24,6 +24,13 @@ public class TenantMiddleware : IMiddleware
         var path = context.Request.Path.Value ?? string.Empty;
         _logger.LogDebug($">>> RAW PATH: '{path}'");
 
+        if (path.StartsWith("/signin-google", StringComparison.OrdinalIgnoreCase))
+        {
+            await next(context);
+            return;
+        }
+
+
         // Skip health check endpoint early
         if (path.TrimEnd('/').Equals("/_health", StringComparison.OrdinalIgnoreCase))
         {
@@ -117,17 +124,27 @@ public class TenantMiddleware : IMiddleware
         // Set TenantContext
         _tenantContext.Tenant = await _tenantManager.FindByTenantIdAsync(tenantId);
 
-        // Strip tenant prefix for Identity URLs
-        if (pathSegments.Length > 0 && pathSegments[0].Equals(tenantId, StringComparison.OrdinalIgnoreCase) &&
-            pathSegments.Contains("Identity"))
+        // Handle authentication-related paths carefully to avoid breaking OAuth
+        if (path.Contains("/Account/", StringComparison.OrdinalIgnoreCase) || 
+            path.Contains("/Identity/", StringComparison.OrdinalIgnoreCase))
         {
-            var newPath = "/" + string.Join("/", pathSegments.Skip(1));
-            context.Request.Path = new PathString(string.IsNullOrEmpty(newPath) ? "/" : newPath);
-            _logger.LogInformation($"Stripped tenant prefix for Identity, new Path: {context.Request.Path}");
+            // Strip tenant prefix for Identity URLs
+            if (pathSegments.Length > 0 && pathSegments[0].Equals(tenantId, StringComparison.OrdinalIgnoreCase) &&
+                (path.Contains("/Identity/", StringComparison.OrdinalIgnoreCase) || path.Contains("/Account/", StringComparison.OrdinalIgnoreCase)))
+            {
+                var newPath = "/" + string.Join("/", pathSegments.Skip(1));
+                context.Request.Path = new PathString(string.IsNullOrEmpty(newPath) ? "/" : newPath);
+                _logger.LogInformation($"Stripped tenant prefix for auth path, new Path: {context.Request.Path}");
+            }
+            
+            // Continue pipeline for auth paths without further redirection
+            await next(context);
+            return;
         }
+        
         // Redirect GET requests if they don't include tenant
-        else if (context.Request.Method != HttpMethods.Post &&
-                 !path.StartsWith($"/{tenantId}", StringComparison.OrdinalIgnoreCase))
+        if (context.Request.Method != HttpMethods.Post &&
+            !path.StartsWith($"/{tenantId}", StringComparison.OrdinalIgnoreCase))
         {
             if (context.Request.Method == HttpMethods.Delete)
             {
@@ -139,8 +156,8 @@ public class TenantMiddleware : IMiddleware
                 var match = tenants.Any(t => path.StartsWith($"/" + t.Id, StringComparison.OrdinalIgnoreCase));
                 if (match)
                 {
-                await next(context);
-                return;
+                    await next(context);
+                    return;
                 }
 
                 var redirectPath = "/" + tenantId + path;
@@ -149,10 +166,11 @@ public class TenantMiddleware : IMiddleware
                 return;
             }
         }
-        // Redirect POST if tenant prefix is missing (and not Identity)
+        // Redirect POST if tenant prefix is missing (and not Identity/Account)
         else if (context.Request.Method == HttpMethods.Post &&
                  !path.StartsWith($"/{tenantId}", StringComparison.OrdinalIgnoreCase) &&
-                 !pathSegments.Contains("Identity"))
+                 !path.Contains("/Identity/", StringComparison.OrdinalIgnoreCase) &&
+                 !path.Contains("/Account/", StringComparison.OrdinalIgnoreCase))
         {
             var redirectPath = "/" + tenantId + path;
             _logger.LogInformation($"Redirecting POST to include tenant: {redirectPath}");

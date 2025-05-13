@@ -41,8 +41,11 @@
           "BurgerPanelDomain": "1.0.0",
           "DotNetEnv": "3.1.1",
           "EFCore.BulkExtensions": "8.1.3",
+          "Google.Apis.Auth.AspNetCore3": "1.69.0",
+          "Google.Apis.Drive.v3": "1.69.0.3769",
           "Google.Cloud.SecretManager.V1": "2.5.0",
           "Google.Cloud.Storage.V1": "4.11.0",
+          "Microsoft.AspNetCore.Authentication.Google": "8.0.15",
           "Microsoft.AspNetCore.Http": "2.3.0",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "8.0.13",
           "Microsoft.AspNetCore.Identity.UI": "8.0.13",
@@ -602,7 +605,7 @@
         "dependencies": {
           "Google.Api.CommonProtos": "2.15.0",
           "Google.Api.Gax": "4.9.0",
-          "Google.Apis.Auth": "1.68.0",
+          "Google.Apis.Auth": "1.69.0",
           "Grpc.Auth": "2.60.0",
           "Grpc.Core.Api": "2.60.0",
           "Grpc.Net.Client": "2.60.0",
@@ -621,7 +624,7 @@
       "Google.Api.Gax.Rest/4.9.0": {
         "dependencies": {
           "Google.Api.Gax": "4.9.0",
-          "Google.Apis.Auth": "1.68.0",
+          "Google.Apis.Auth": "1.69.0",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2"
         },
         "runtime": {
@@ -634,54 +637,84 @@
           "lib/netstandard2.0/Google.Api.Gax.Rest.dll": {}
         }
       },
-      "Google.Apis/1.68.0": {
+      "Google.Apis/1.69.0": {
         "dependencies": {
-          "Google.Apis.Core": "1.68.0"
+          "Google.Apis.Core": "1.69.0"
         },
         "runtime": {
           "lib/net6.0/Google.Apis.dll": {
-            "assemblyVersion": "1.68.0.0",
-            "fileVersion": "1.68.0.0"
+            "assemblyVersion": "1.69.0.0",
+            "fileVersion": "1.69.0.0"
           }
         },
         "compile": {
           "lib/net6.0/Google.Apis.dll": {}
         }
       },
-      "Google.Apis.Auth/1.68.0": {
+      "Google.Apis.Auth/1.69.0": {
         "dependencies": {
-          "Google.Apis": "1.68.0",
-          "Google.Apis.Core": "1.68.0",
+          "Google.Apis": "1.69.0",
+          "Google.Apis.Core": "1.69.0",
           "System.Management": "7.0.2"
         },
         "runtime": {
           "lib/net6.0/Google.Apis.Auth.dll": {
-            "assemblyVersion": "1.68.0.0",
-            "fileVersion": "1.68.0.0"
+            "assemblyVersion": "1.69.0.0",
+            "fileVersion": "1.69.0.0"
           }
         },
         "compile": {
           "lib/net6.0/Google.Apis.Auth.dll": {}
         }
       },
-      "Google.Apis.Core/1.68.0": {
+      "Google.Apis.Auth.AspNetCore3/1.69.0": {
+        "dependencies": {
+          "Google.Apis.Auth": "1.69.0",
+          "Microsoft.AspNetCore.Authentication.OpenIdConnect": "3.0.3"
+        },
+        "runtime": {
+          "lib/netcoreapp3.0/Google.Apis.Auth.AspNetCore3.dll": {
+            "assemblyVersion": "1.69.0.0",
+            "fileVersion": "1.69.0.0"
+          }
+        },
+        "compile": {
+          "lib/netcoreapp3.0/Google.Apis.Auth.AspNetCore3.dll": {}
+        }
+      },
+      "Google.Apis.Core/1.69.0": {
         "dependencies": {
           "Newtonsoft.Json": "13.0.3"
         },
         "runtime": {
           "lib/net6.0/Google.Apis.Core.dll": {
-            "assemblyVersion": "1.68.0.0",
-            "fileVersion": "1.68.0.0"
+            "assemblyVersion": "1.69.0.0",
+            "fileVersion": "1.69.0.0"
           }
         },
         "compile": {
           "lib/net6.0/Google.Apis.Core.dll": {}
         }
       },
+      "Google.Apis.Drive.v3/1.69.0.3769": {
+        "dependencies": {
+          "Google.Apis": "1.69.0",
+          "Google.Apis.Auth": "1.69.0"
+        },
+        "runtime": {
+          "lib/net6.0/Google.Apis.Drive.v3.dll": {
+            "assemblyVersion": "1.69.0.3769",
+            "fileVersion": "1.69.0.3769"
+          }
+        },
+        "compile": {
+          "lib/net6.0/Google.Apis.Drive.v3.dll": {}
+        }
+      },
       "Google.Apis.Storage.v1/1.68.0.3604": {
         "dependencies": {
-          "Google.Apis": "1.68.0",
-          "Google.Apis.Auth": "1.68.0"
+          "Google.Apis": "1.69.0",
+          "Google.Apis.Auth": "1.69.0"
         },
         "runtime": {
           "lib/net6.0/Google.Apis.Storage.v1.dll": {
@@ -765,7 +798,7 @@
       },
       "Grpc.Auth/2.60.0": {
         "dependencies": {
-          "Google.Apis.Auth": "1.68.0",
+          "Google.Apis.Auth": "1.69.0",
           "Grpc.Core.Api": "2.60.0"
         },
         "runtime": {
@@ -1370,6 +1403,31 @@
         },
         "compile": {
           "lib/netstandard2.0/MedallionTopologicalSort.dll": {}
+        }
+      },
+      "Microsoft.AspNetCore.Authentication.Google/8.0.15": {
+        "runtime": {
+          "lib/net8.0/Microsoft.AspNetCore.Authentication.Google.dll": {
+            "assemblyVersion": "8.0.15.0",
+            "fileVersion": "8.0.1525.16505"
+          }
+        },
+        "compile": {
+          "lib/net8.0/Microsoft.AspNetCore.Authentication.Google.dll": {}
+        }
+      },
+      "Microsoft.AspNetCore.Authentication.OpenIdConnect/3.0.3": {
+        "dependencies": {
+          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "7.5.0"
+        },
+        "runtime": {
+          "lib/netcoreapp3.0/Microsoft.AspNetCore.Authentication.OpenIdConnect.dll": {
+            "assemblyVersion": "3.0.3.0",
+            "fileVersion": "3.0.320.7303"
+          }
+        },
+        "compile": {
+          "lib/netcoreapp3.0/Microsoft.AspNetCore.Authentication.OpenIdConnect.dll": {}
         }
       },
       "Microsoft.AspNetCore.Cryptography.Internal/8.0.13": {
@@ -6659,26 +6717,40 @@
       "path": "google.api.gax.rest/4.9.0",
       "hashPath": "google.api.gax.rest.4.9.0.nupkg.sha512"
     },
-    "Google.Apis/1.68.0": {
+    "Google.Apis/1.69.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-s2MymhdpH+ybZNBeZ2J5uFgFHApBp+QXf9FjZSdM1lk/vx5VqIknJwnaWiuAzXxPrLEkesX0Q+UsiWn39yZ9zw==",
-      "path": "google.apis/1.68.0",
-      "hashPath": "google.apis.1.68.0.nupkg.sha512"
+      "sha512": "sha512-1TfjsXFejwIf7iWaE7A0FbnOEsk8FPlbdFAt1r+I8aSMQfLLdSVWCLdZz6TzuWVwoCGEuJUHTZ/FXdptdU3qWw==",
+      "path": "google.apis/1.69.0",
+      "hashPath": "google.apis.1.69.0.nupkg.sha512"
     },
-    "Google.Apis.Auth/1.68.0": {
+    "Google.Apis.Auth/1.69.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-hFx8Qz5bZ4w0hpnn4tSmZaaFpjAMsgVElZ+ZgVLUZ2r9i+AKcoVgwiNfv1pruNS5cCvpXqhKECbruBCfRezPHA==",
-      "path": "google.apis.auth/1.68.0",
-      "hashPath": "google.apis.auth.1.68.0.nupkg.sha512"
+      "sha512": "sha512-ar07yxn/s41jdqQ3sMh8EAehiSvXQ9yE1MS4McmZINeSWvolnLHmIZ9Yxj4tHVIYYz0c7H/lpToVqm7C2aYx9g==",
+      "path": "google.apis.auth/1.69.0",
+      "hashPath": "google.apis.auth.1.69.0.nupkg.sha512"
     },
-    "Google.Apis.Core/1.68.0": {
+    "Google.Apis.Auth.AspNetCore3/1.69.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-pAqwa6pfu53UXCR2b7A/PAPXeuVg6L1OFw38WckN27NU2+mf+KTjoEg2YGv/f0UyKxzz7DxF1urOTKg/6dTP9g==",
-      "path": "google.apis.core/1.68.0",
-      "hashPath": "google.apis.core.1.68.0.nupkg.sha512"
+      "sha512": "sha512-ChONU4jRaaM406IgSPlffnDhUOe4bv4BjYt7JwtKj5Lu4rAi4TEWEDiaNn95NN5pDlkt+ss87MFtDVXw3MZFfg==",
+      "path": "google.apis.auth.aspnetcore3/1.69.0",
+      "hashPath": "google.apis.auth.aspnetcore3.1.69.0.nupkg.sha512"
+    },
+    "Google.Apis.Core/1.69.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-SXUcurNUPxYMtOnawvB2Av18VrPBC9W7So9q9ikmXIXLGiv4RX7Zbu4kc+8PbwTdd8wLt54r0PBGOT5RaKoTjQ==",
+      "path": "google.apis.core/1.69.0",
+      "hashPath": "google.apis.core.1.69.0.nupkg.sha512"
+    },
+    "Google.Apis.Drive.v3/1.69.0.3769": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZR3M7WDyEcDxJ1M46KJY8pAOYjrw12qsGm/gqS99NB9+RRhTBUAc1ffRgXmMJCnDIzaLk8rjRv308WCZGFqMeA==",
+      "path": "google.apis.drive.v3/1.69.0.3769",
+      "hashPath": "google.apis.drive.v3.1.69.0.3769.nupkg.sha512"
     },
     "Google.Apis.Storage.v1/1.68.0.3604": {
       "type": "package",
@@ -7106,6 +7178,20 @@
       "sha512": "sha512-dcAqM8TcyZQ/T466CvqNMUUn/G0FQE+4R7l62ngXH7hLFP9yA7yoP/ySsLgiXx3pGUQC3J+cUvXmJOOR/eC+oQ==",
       "path": "medalliontopologicalsort/1.0.0",
       "hashPath": "medalliontopologicalsort.1.0.0.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Authentication.Google/8.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-AjlL4AAfH7UZ1L4wYxUABd50aD2E1svyqa02fpsjMcjX3utqvHXwBceIyrI4X9ulfzRytE/BcbV2QTzn73/93w==",
+      "path": "microsoft.aspnetcore.authentication.google/8.0.15",
+      "hashPath": "microsoft.aspnetcore.authentication.google.8.0.15.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Authentication.OpenIdConnect/3.0.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Ovzy0Yd3cO7xeDuams4lTHW4z+3OHU0yyBERdi9qOLcBnbtz5rQqtIdPpog20jhZWMX2AcA9HB4mCUqPHyLz2w==",
+      "path": "microsoft.aspnetcore.authentication.openidconnect/3.0.3",
+      "hashPath": "microsoft.aspnetcore.authentication.openidconnect.3.0.3.nupkg.sha512"
     },
     "Microsoft.AspNetCore.Cryptography.Internal/8.0.13": {
       "type": "package",
