@@ -373,6 +373,7 @@ app.MapPost("/signin-google", async (HttpContext ctx) =>
     // 3) Lookup or create your local user
     var userMgr   = ctx.RequestServices.GetRequiredService<UserManager<UserClass>>();
     var signInMgr = ctx.RequestServices.GetRequiredService<SignInManager<UserClass>>();
+    var roleManager = ctx.RequestServices.GetRequiredService<RoleManager<Roles>>();
     var email     = payload.Email;
     var sub       = payload.Subject;       // Google's unique user ID
 
@@ -381,7 +382,7 @@ app.MapPost("/signin-google", async (HttpContext ctx) =>
 
     if (user == null)
     {
-        user = new UserClass { UserName = email, Email = email };
+        user = new UserClass { UserName = email, Email = email, TenantId = "Default", Role = Role.Burger, Roles = await roleManager.FindByNameAsync("Burger") ?? new BurgerRole()};
         var createRes = await userMgr.CreateAsync(user);
         if (!createRes.Succeeded) return Results.Problem("Could not create user");
         await userMgr.AddLoginAsync(user, new UserLoginInfo("Google", sub, "Google"));
