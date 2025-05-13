@@ -1,4 +1,4 @@
-# Projectnaam
+# Samen Beslissen
 
 Dit is het eindproject van 2024 - 2025. Hierbij is de opdracht om een platform te maken waarop organisaties burgerpanels kunnen aanmaken
 en beheren. Dit project wordt gemaakt door de groep CRMH solutions.

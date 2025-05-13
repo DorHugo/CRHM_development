@@ -54,9 +54,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const confirmDelete = confirm("Weet je zeker dat je deze facilitation wil verwijderen?");
             if (!confirmDelete) return;
-
+            
+            const tenantId = document.getElementById("TenantId") as HTMLInputElement
+            
             try {
-                const response = await fetch(`/api/PanelManagement/DeleteFacilitation/${facilitationId}`, {
+                const response = await fetch(`/${tenantId.value}/api/PanelManagement/DeleteFacilitation/${facilitationId}`, {
                     method: "DELETE"
                 });
 
@@ -65,6 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     location.reload();
                 } else {
                     const errorText = await response.text();
+                    console.log(errorText);
                     alert("Verwijderen mislukt: " + errorText);
                 }
             } catch (error) {

@@ -23,9 +23,10 @@ document.addEventListener("DOMContentLoaded", () => {
             PanelId: panelId,
             PanelName: panelName
         };
+        const tenantId = document.getElementById("TenantId") as HTMLInputElement
 
         try {
-            const response = await fetch(`/api/PanelManagement/AddRecommendation/${panelId}`, {
+            const response = await fetch(`/${tenantId.value}/api/PanelManagement/AddRecommendation/${panelId}`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -37,6 +38,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 location.reload();
             } else {
                 const errorText = await response.text();
+                console.log(errorText);
+
                 alert("Er ging iets mis bij het toevoegen: " + errorText);
             }
         } catch (error) {
