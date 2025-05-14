@@ -7,7 +7,7 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 
 public interface IOrganizationRepository : IRepository<OrganizationClass>
 {
-    Task<OrganizationClass> ReadOrganizationClassByIdWithAnswerQuestionsAsync(Guid id);
+    Task<OrganizationClass?> ReadOrganizationClassByIdWithAnswerQuestionsAsync(Guid id);
     Task<OrganizationQuestion> ReadOrganizationQuestionByGuidAsync(Guid id);
     Task<bool> CreateOrganizationAnswerQuestion(OrganizationAnswerQuestion organizationAnswerQuestion);
     Task<bool> ClearOrganizationAnswerQuestionsFromOrganization(Guid organizationId);

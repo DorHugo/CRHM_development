@@ -698,7 +698,7 @@ public class OrganizationController : Controller
         });
     }
 
-    [HttpGet("Results")]
+    [HttpGet("Results/{organizationId?}")]
     [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> Results(Guid organizationId)
     {

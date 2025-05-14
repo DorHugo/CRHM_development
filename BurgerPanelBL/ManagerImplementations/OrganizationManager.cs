@@ -29,7 +29,7 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
         return await Repository.CreateOrganizationAnswerQuestion(organizationAnswerQuestion);
     }
 
-    public Task<OrganizationClass> GetOrganizationClassByIdWithAnswerQuestionsAsync(Guid id)
+    public Task<OrganizationClass?> GetOrganizationClassByIdWithAnswerQuestionsAsync(Guid id)
     {
         return Repository.ReadOrganizationClassByIdWithAnswerQuestionsAsync(id);
     }

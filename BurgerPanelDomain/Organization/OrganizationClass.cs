@@ -19,11 +19,13 @@ public class OrganizationClass : ITenanted
 
     public OrganizationClass()
     {
+        QuestionsAndAnswers = new List<OrganizationAnswerQuestion>();
     }
 
     public OrganizationClass(string name)
     {
         Name = name;
+        QuestionsAndAnswers = new List<OrganizationAnswerQuestion>();
     }
 
     [Key] [Required] public Guid OrganizationId { get; set; }

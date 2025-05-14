@@ -7,7 +7,7 @@ namespace BurgerPanelBL.ManagerInterfaces;
 
 public interface IOrganizationManager : IManager<OrganizationClass>
 {
-    Task<OrganizationClass> GetOrganizationClassByIdWithAnswerQuestionsAsync(Guid id);
+    Task<OrganizationClass?> GetOrganizationClassByIdWithAnswerQuestionsAsync(Guid id);
     Task<OrganizationQuestion> GetOrganizationQuestionByGuidAsync(Guid id);
     Task<bool> AddOrganizationAnswerQuestionAsync(Guid organizationId, Guid questionId, Guid optionId);
     Task<bool> ClearOrganizationAnswerQuestionsFromOrganization(Guid organizationId);

@@ -19,11 +19,11 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
         return await _context.OrganizationQuestions.SingleAsync(oq => oq.Id.Equals(id));
     }
 
-    public async Task<OrganizationClass> ReadOrganizationClassByIdWithAnswerQuestionsAsync(Guid id)
+    public async Task<OrganizationClass?> ReadOrganizationClassByIdWithAnswerQuestionsAsync(Guid id)
     {
         return await _dbSet.Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Question)
             .Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Option)
-            .SingleAsync(o => o.OrganizationId.Equals(id));
+            .SingleOrDefaultAsync(o => o.OrganizationId.Equals(id));
     }
     
     public async Task<bool> CreateOrganizationAnswerQuestion(OrganizationAnswerQuestion organizationAnswerQuestion)
