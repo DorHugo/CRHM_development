@@ -6016,3 +6016,5 @@ C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Net.Client.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Net.Common.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Sprache.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation.dll
