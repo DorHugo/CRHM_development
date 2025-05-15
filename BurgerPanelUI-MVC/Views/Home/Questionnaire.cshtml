@@ -1,6 +1,7 @@
-﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+﻿@using BurgerPanelDomain
+@using Microsoft.AspNetCore.Mvc.TagHelpers
 @model List<BurgerPanelDomain.Organization.OrganizationQuestion>
-
+@inject Tenant Tenant
 @{
     ViewBag.Title = "Organisatie Vragenlijst";
     Layout = "_Layout";

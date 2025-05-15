@@ -4,7 +4,9 @@ using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelBL.ProvinciesInCijfersApi;
 using BurgerPanelDomain.Organization;
 using BurgerPanelUI_MVC.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -30,8 +32,6 @@ public class HomeController : Controller
         var questions = _organizationManager.GetOrganizationQuestionsWithOptions().GetAwaiter().GetResult();
         return View(questions.ToList());
     }
-    
-    
     
     [HttpPost]
     public IActionResult Results([Bind]QuestionnaireViewModel viewModel)
@@ -90,12 +90,25 @@ public class HomeController : Controller
                     SelectedOptionText = a.Option.OptionText,
                     Weight = (int)a.Option.Weight
                 })
-                .ToList()
+                .ToList(),
+            Questions = viewModel.Questions
         };
+        TempData["ResultsData"] = JsonConvert.SerializeObject(resultsViewModel);
 
         return View(resultsViewModel);
     }
 
+    [HttpGet]
+    public IActionResult Results()
+    {
+        if (TempData["ResultsData"] is string serializedData)
+        {
+            var model = JsonConvert.DeserializeObject<ResultsViewModel>(serializedData);
+            TempData["ResultsData"] = serializedData; 
+            return View(model);
+        }
+        return RedirectToAction("Questionnaire");
+    }
 
 
     public IActionResult Privacy()
