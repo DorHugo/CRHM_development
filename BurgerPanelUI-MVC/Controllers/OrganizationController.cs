@@ -322,7 +322,6 @@ public class OrganizationController : Controller
     {
         if (!ModelState.IsValid)
         {
-            // If model validation fails, return to the form with existing data
             var questions = await _organizationManager.GetOrganizationQuestionsWithOptions();
             return View("Questionnaire", questions.ToList());
         }

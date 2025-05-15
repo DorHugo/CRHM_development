@@ -30,6 +30,7 @@ export default defineConfig({
                 EnquetePanelLid:resolve(__dirname, 'src/ts/PanelLid.ts'),
                 Navbar:resolve(__dirname, 'src/ts/Organization/Navbar.ts'),
                 Recommendation:resolve(__dirname, 'src/ts/PanelManagement/Recommendation.ts'),
+                QuestionnaireScss:resolve(__dirname, 'src/scss/Questionnaire.scss'),
             },
             output: {
                 entryFileNames: '[name].entry.js',

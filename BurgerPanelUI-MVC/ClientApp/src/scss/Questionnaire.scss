@@ -1,0 +1,112 @@
+﻿// Variabelen (kun je aanpassen naar de huisstijl)
+$primary-color: #007bff;     // Standaard Bootstrap blauw
+$secondary-color: #6c757d;  // Standaard Bootstrap grijs
+$light-gray: #f8f9fa;       // Lichte achtergrond voor opties
+$border-color: #dee2e6;     // Standaard border kleur
+$text-color: #212529;       // Standaard tekstkleur
+$question-title-color: $primary-color; // Kleur voor "Vraag X"
+
+$option-hover-bg: #e9ecef;          // Achtergrondkleur bij hover over optie
+$option-selected-bg: $primary-color; // Achtergrondkleur geselecteerde optie
+$option-selected-text: white;       // Tekstkleur geselecteerde optie
+
+$form-bg: #ffffff;                  // Achtergrond van het formulier
+$form-padding: 2rem;                // Padding binnen het formulier
+$border-radius: 0.375rem;           // Standaard Bootstrap border-radius
+
+.questionnaire-form {
+  max-width: 800px; // Optimale breedte voor leesbaarheid
+  margin: 2rem auto; // Centreren met ruimte boven/onder
+  padding: $form-padding;
+  background-color: $form-bg;
+  border-radius: $border-radius * 2; // Iets rondere hoeken voor de kaart
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1); // Subtiele schaduw
+  color: $text-color;
+
+  .question-block {
+    // De mb-5 class van Bootstrap zorgt voor de ruimte tussen de blokken.
+    // Je kunt hier nog extra styling toevoegen als je een lijn of iets dergelijks tussen vragen wilt.
+    // border-bottom: 1px solid $light-gray;
+    // padding-bottom: 1.5rem; // Als je een border-bottom toevoegt
+    // &:last-of-type {
+    //   border-bottom: none;
+    //   margin-bottom: 0; // Als mb-5 te veel is voor de laatste
+    // }
+
+    .question-number {
+      font-size: 1.5rem; // Groter dan standaard h5
+      font-weight: 600;
+      color: $question-title-color;
+      margin-bottom: 0.75rem;
+    }
+
+    .question-text {
+      font-size: 1.1rem; // Iets groter voor betere leesbaarheid
+      line-height: 1.6;
+      margin-bottom: 1.5rem; // Ruimte voor de opties beginnen
+    }
+
+    .options-group {
+      .option-item {
+        margin-bottom: 0.75rem; // Ruimte tussen de optie-items
+
+        &:last-child {
+          margin-bottom: 0; // Geen extra ruimte na de laatste optie in een groep
+        }
+
+        // De input[type="radio"] is nu verborgen via Bootstrap's .visually-hidden class.
+        // We stijlen de focus en checked states op basis van de input naar de label.
+
+        // Stijl de label wanneer de (verborgen) radio button focus krijgt (toegankelijkheid)
+        input[type="radio"].visually-hidden:focus + .option-label {
+          outline: 2px solid $primary-color; // Duidelijke focus indicator
+          outline-offset: 2px;
+          // Alternatief: Bootstrap's focus box-shadow
+          // box-shadow: 0 0 0 0.25rem rgba(desaturate(lighten($primary-color, 10%), 15%), 0.5);
+        }
+
+        // Stijl de label wanneer de radio button is aangevinkt
+        input[type="radio"].visually-hidden:checked + .option-label {
+          background-color: $option-selected-bg;
+          color: $option-selected-text;
+          border-color: darken($option-selected-bg, 10%);
+          font-weight: 500; // Maak de geselecteerde tekst iets vetter
+
+          // Optioneel: een vinkje of ander icoon voor de geselecteerde optie
+          // &::before {
+          //   content: '✔';
+          //   font-weight: bold;
+          //   margin-right: 0.5em;
+          //   color: $option-selected-text; // Zorg dat het vinkje ook de juiste kleur heeft
+          // }
+        }
+      }
+
+      .option-label {
+        display: block; // Zorgt dat de label de volledige breedte van .option-item pakt
+        padding: 0.75rem 1.25rem; // Ruime padding voor een goed klikgebied
+        background-color: $light-gray;
+        border: 1px solid $border-color;
+        border-radius: $border-radius;
+        cursor: pointer;
+        transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out;
+        font-weight: 400;
+
+        &:hover {
+          background-color: $option-hover-bg;
+          border-color: darken($border-color, 10%);
+        }
+      }
+    }
+  }
+
+  .form-actions {
+    // De text-center, mt-5, pt-4, border-top klassen van Bootstrap handelen de basis layout al af.
+    // Je kunt hier eventueel nog specifieke styling voor de knopcontainer toevoegen.
+    .btn-primary {
+      // btn-lg en px-5 zijn al goede Bootstrap klassen voor een duidelijke knop.
+      font-weight: 600; // Maak de tekst op de knop wat vetter
+      // min-width: 200px; // Optioneel: minimale breedte voor de knop
+    }
+  }
+}

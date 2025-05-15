@@ -6004,3 +6004,15 @@ C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Stores.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Logging.Abstractions.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Formats.Asn1.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\DotNetEnv.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Api.CommonProtos.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Api.Gax.Grpc.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Cloud.Iam.V1.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Cloud.Location.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Cloud.SecretManager.V1.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Protobuf.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Auth.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Core.Api.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Net.Client.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Net.Common.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Sprache.dll

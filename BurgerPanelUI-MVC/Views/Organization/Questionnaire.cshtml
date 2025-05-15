@@ -5,7 +5,7 @@
     ViewBag.Title = "title";
     Layout = "_Layout";
 }
-
+<link rel="stylesheet" href="~/dist/QuestionnaireScss.css"/>
 
 <div class="container mt-4">
     <div class="row justify-content-center">
@@ -14,26 +14,27 @@
                 <div class="card-header bg-primary text-white">
                     <h3 class="mb-0">Organisatie Vragenlijst</h3>
                 </div>
-                <div class="card-body">
-                    <form asp-controller="Organization" asp-action="SubmitQuestionnaire" method="post">
+                <div>
+                    <form asp-controller="Organization" asp-action="SubmitQuestionnaire" method="post" class="questionnaire-form">
                         @for (int i = 0; i < Model.Count; i++)
                         {
-                            <div class="card mb-4 question-card">
-                                <div class="card-header bg-light">
-                                    <h5 class="mb-0">Vraag @(i + 1)</h5>
-                                </div>
-                                <div class="card-body">
-                                    <p class="mb-3">@Model[i].QuestionText</p>
-                                    <input type="hidden" name="Questions[@i].QuestionId" value="@Model[i].Id" />
-                                    
+                            <div class="question-block mb-5"> @* Container voor elke vraag, mb-5 voor bottom margin *@
+                                <h5 class="question-number">Vraag @(i + 1)</h5>
+                                <p class="question-text">@Model[i].QuestionText</p>
+                                <input type="hidden" name="Questions[@i].QuestionId" value="@Model[i].Id" />
+
+                                <div class="options-group"> @* Groepeer de radio-opties *@
                                     @foreach (var option in Model[i].Options)
                                     {
-                                        <div class="form-check mb-2">
-                                            <input class="form-check-input" type="radio" 
-                                                name="Questions[@i].SelectedOptionId" 
-                                                id="q@(i)_opt@(option.OptionId)" 
-                                                value="@option.OptionId" required>
-                                            <label class="form-check-label" for="q@(i)_opt@(option.OptionId)">
+                                        <div class="option-item"> @* Wrapper voor elke individuele optie *@
+                                            <input type="radio"
+                                                   name="Questions[@i].SelectedOptionId"
+                                                   id="q@(i)_opt@(option.OptionId)"
+                                                   value="@option.OptionId"
+                                                   class="visually-hidden" @* Bootstrap class om input visueel te verbergen maar toegankelijk te houden *@
+                                                   required>
+                                            <label class="option-label" @* Custom class voor styling van de klikbare label *@
+                                                   for="q@(i)_opt@(option.OptionId)">
                                                 @option.OptionText
                                             </label>
                                         </div>
@@ -41,8 +42,8 @@
                                 </div>
                             </div>
                         }
-                        
-                        <div class="text-center mt-4">
+
+                        <div class="form-actions text-center mt-5 pt-4 border-top"> @* Container voor de submit knop *@
                             <button type="submit" class="btn btn-primary btn-lg px-5">Versturen</button>
                         </div>
                     </form>
