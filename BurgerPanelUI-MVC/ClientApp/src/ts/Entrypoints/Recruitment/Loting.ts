@@ -2,15 +2,23 @@
 
 setupLotingPage();
 
-let LotingGroups = document.getElementById("LotingGroups") as HTMLSelectElement;
-LotingGroups.addEventListener("change", async (e) => {
-    e.preventDefault();
-    await updateLotingGroup(LotingGroups.value)
+
+
+const questionGroups = document.querySelectorAll('.QuestionGroupsBlocks') as NodeListOf<HTMLElement>;
+questionGroups.forEach(questionGroup => {
+    questionGroup.addEventListener('click',async (e) => {
+        e.preventDefault();
+     
+        const lotingId = questionGroup.dataset.lotingId!;
+        await updateLotingGroup(lotingId);
+    })
 })
 
-let finalLotingButton = document.getElementById("FinalLoting") as HTMLButtonElement;
+    
+    const finalLotingButton = document.getElementById("FinalLoting") as HTMLButtonElement;
 finalLotingButton.addEventListener("click", async (e) => {
     e.preventDefault()
-    await startFinalLoting();    
+    await startFinalLoting();  
+    window.location.href=("../RecruitmentDashboard")
 })
 

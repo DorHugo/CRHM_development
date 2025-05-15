@@ -1,6 +1,7 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelUI_MVC.Models;
+using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -49,7 +50,7 @@ public class PanelLidController : Controller
         var description = string.Join('\n', lines.Skip(1)); 
         var documentss = _panelManager.GetDocumentsFromPanel(panel.PanelId);
 
-        return View(new ProjectPaginaViewModel
+        return View(new ProjectPaginaDto
         {
             PanelId = panel.PanelId,
             Title = title,

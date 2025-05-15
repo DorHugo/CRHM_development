@@ -1,39 +1,38 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using BurgerPanelDomain.Recruitment;
 using BurgerPanelUI_MVC.Models.CustomConstraints;
 
 namespace BurgerPanelUI_MVC.Models;
 
 public class SignupViewModel
 {
-    public SignupViewModel()
-    {
-        Voornaam = string.Empty;
-        Achternaam = string.Empty;
-        Email = string.Empty;
-        Gender = string.Empty;
-        City = string.Empty;
-        BirthDate = DateTime.MinValue;
-    }
-
     public bool WantsToSignup { get; set; }
 
     [Required(ErrorMessage = "Voornaam is verplicht")]
-    public string Voornaam { get; set; }
+    public string? Voornaam { get; set; }
 
     [Required(ErrorMessage = "Achternaam is verplicht")]
-    public string Achternaam { get; set; }
+    public string? Achternaam { get; set; }
 
     [Required(ErrorMessage = "E-mail is verplicht")]
     [EmailAddress(ErrorMessage = "Ongeldig e-mailadres")]
-    public string Email { get; set; }
+    public string? Email { get; set; }
 
     [Required(ErrorMessage = "Geboortedatum is verplicht")]
-    [CustomDate]
-    public DateTime BirthDate { get; set; }
+    public string BirthDate { get; set; }
 
-    [Required(ErrorMessage = "Geslacht is verplicht")]
-    public string Gender { get; set; }
+    public List<ExtraQuestionAnswerDto>? ExtraQuestionsAntwoorden { get; set; } = new();
+    
+    public string? PanelTopic { get; set; }
+    public string? Gemeente { get; set; }
+    public string? RecruitmentId { get; set; }
+    public string? Geslacht { get; set; }
+    public string? Code { get; set; }
+    public QuestionGroup? ExtraQuestions { get; set; }
+}
 
-    [Required(ErrorMessage = "Gemeente is verplicht")]
-    public string City { get; set; }
+public class ExtraQuestionAnswerDto
+{
+    public Guid QuestionId { get; set; }
+    public Guid OptionId { get; set; }
 }

@@ -21,7 +21,7 @@ public class PanelLidsController : Controller
     }
 
     [HttpPost("EnqueteAnswers")]
-    public async Task<IActionResult> EnqueteAnswers([FromBody] List<QuestionInfo> dto)
+    public async Task<IActionResult> EnqueteAnswers([FromBody] List<QuestionDto> dto)
     {
         dto.ForEach(q =>
         {

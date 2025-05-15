@@ -1,24 +1,85 @@
-﻿
+﻿@using Microsoft.IdentityModel.Tokens
+@model BurgerPanelUI_MVC.Models.MyPanelsViewModel
 @{
     ViewBag.Title = "title";
     Layout = "_Layout";
 }
 
 <partial name="_Navbar"/>
+<div class="container py-5">
 
-<div class="table-responsive rounded shadow-sm">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Panels Overzicht</h2>
+        <button class="btn btn-primary btn-lg d-flex align-items-center gap-2"
+        data-bs-toggle="modal" data-bs-target="#addPanel">
+            <i class="bi bi-plus-circle"></i> Nieuwe Panel
+        </button>
+    </div>
+    <div class="table-responsive rounded shadow-sm">
         <table class="table table-bordered table-hover align-middle mb-0">
             <thead class="table-light text-center">
             <tr>
                 <th>Titel</th>
-                <th>Panel</th>
-                <th>Phase</th>
-                <th>Stemmen</th>
+                <th>Fase 1 - Planningsgroep</th>
+                <th>Fase 2 - Rekrutering</th>
+                <th>Fase 3 - Informatie Project</th>
+                <th>Fase 4 - Faciliteren</th>
+                <th>Fase 5 - Reflecteren</th>
             </tr>
             </thead>
-            <tbody class="text-center">
-            <tr></tr>
+            <tbody class="text-center" id="BodyTable">
+            @if (!Model.PanelClasses.IsNullOrEmpty()){
+            @foreach (var panel in Model.PanelClasses)
+            {
+                <tr>
+                    <th>@panel.Topic</th>
+                </tr>
+            }
+            }
             </tbody>
         </table>
-
+    </div>
 </div>
+<div class="modal fade" id="addPanel" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content shadow-lg rounded-3">
+            <form id="addFacilitationForm">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addFacilitationModalLabel">Nieuwe Panel starten</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-floating mb-3">
+                        <input type="text" 
+                               class="form-control" 
+                               id="PanelTopic" 
+                               name="PanelTopic" 
+                               placeholder="Panel Topic" />
+                        <label for="PanelTopic">Panel Topic</label>
+                    </div>
+                    
+                    <div class="form-floating mb-3">
+                        <input type="text" 
+                               class="form-control" 
+                               id="OrganisatieNaam" 
+                               name="OrganisatieNaam" 
+                               value="@Model.OrganizationName"
+                               placeholder="Organisatie Naam" readonly/>
+                        <label for="OrganisatieNaam">Organization</label>
+                    </div>
+                    <input type="hidden" id="OrganizationId"  value="@Model.OrganizationId" />
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" id="addPanelButton" class="btn btn-success">Toevoegen</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="~/dist/MyPanel.entry.js" type="module"></script>
+}

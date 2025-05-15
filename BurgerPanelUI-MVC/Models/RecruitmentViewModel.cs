@@ -14,20 +14,20 @@ public class RecruitmentViewModel
     public Guid? QuestionGroupId { get; set; }
     public IEnumerable<QuestionGroupInfo>? DefaultQuestionGroups { get; set; }
     public IEnumerable<QuestionGroupInfo>? ExtraQuestionGroups { get; set; }
-    public IEnumerable<QuestionInfo>? DefaultQuestions {get; set;}
-    public IEnumerable<QuestionInfo>? ExtraQuestions {get; set;}
+    public IEnumerable<QuestionDto>? DefaultQuestions {get; set;}
+    public IEnumerable<QuestionDto>? ExtraQuestions {get; set;}
 
 }
 
 
-public class QuestionInfo
+public class QuestionDto
 {
     public Guid? QuestionId { get; set; }
     public string? QuestionText { get; set; }
-    public IEnumerable<OptionsInfo>? OptionIds { get; set; }
+    public IEnumerable<OptionsDto>? OptionIds { get; set; }
 }
 
-public class OptionsInfo
+public class OptionsDto
 {
         public string? Text { get; set; }
         public Guid? OptionIds { get; set; } 

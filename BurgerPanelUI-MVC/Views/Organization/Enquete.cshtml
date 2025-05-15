@@ -1,149 +1,188 @@
 ﻿@using Microsoft.IdentityModel.Tokens
-@model BurgerPanelDomain.Panel.Enquete
+@using BurgerPanelUI_MVC.Models
+@model EnqueteViewModel
 @{
     ViewBag.Title = "Enquête maken";
     Layout = "_Layout";
+    var tenant = ViewContext.RouteData.Values["tenant"]?.ToString();
 }
 <partial name="_Navbar"/>
-<input type="hidden" value="@Model.EnqueteId" id="EnqueteId"/>
-<h2 class="text-center">Enquete</h2>
-@if (!Model.Published)
-{
-    <div class="align-items-center text-center">
-        <div class="stat-card text-center mb-4">
-            <div class="stat-label">
-                Op deze pagina kan je je eigen enquete opzetten! Deze kan je opzetten met je meerkeuzen vragen en een
-                hoelang deze zal duren.<br/>
-                Deze kan je dan doorsturen naar je panelleden om zo meer feedback te krijgen over hoe je panel nu
-                eigenlijk verlopen is.<br/>
-                Wil je nu je eigen service gebruiken voor de enquete? Dit is geen probleem! je kan nog steeds onze
-                e-mail service gebruiken om mails naar de panelleden te sturen.
+
+<div class="container my-4">
+
+    <input type="hidden" value="@Model.EnqueteId" id="EnqueteId"/>
+    <h2 class="text-center mb-4">Enquete</h2>
+
+    @if (!Model.Published)
+    {
+        <div style="max-width: 90%; margin-left: auto; margin-right: auto;">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="alert alert-info mb-3 text-center" role="alert">
+                        <p class="mb-1">Op deze pagina kan je je eigen enquete opzetten! Deze kan je opzetten met je meerkeuzen vragen en een hoelang deze zal duren.</p>
+                        <p class="mb-1">Deze kan je dan doorsturen naar je panelleden om zo meer feedback te krijgen over hoe je panel nu eigenlijk verlopen is.</p>
+                        <hr>
+                        <p class="mb-0 small">Wil je nu je eigen service gebruiken voor de enquete? Dit is geen probleem! je kan nog steeds onze e-mail service gebruiken om mails naar de panelleden te sturen.</p>
+                    </div>
+
+                    <div class="row mb-3 justify-content-center">
+                         <div class="col-md-5"> @* Gebruik columns voor naast elkaar plaatsen *@
+                             <label asp-for="StartDate" class="form-label fw-bold">Start Datum:</label>
+                             <input asp-for="StartDate" type="date" class="form-control" asp-format="{0:yyyy-MM-dd}" />
+                             <span asp-validation-for="StartDate" class="text-danger small"></span> @* Toon validatie errors *@
+                        </div>
+                         <div class="col-md-5">
+                             <label asp-for="EndDate" class="form-label fw-bold">Eind Datum:</label>
+                            <input asp-for="EndDate" type="date" class="form-control" asp-format="{0:yyyy-MM-dd}" />
+                            <span asp-validation-for="EndDate" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <hr> @* Scheiding voor knoppen *@
+                    @* Actieknoppen blijven hetzelfde *@
+                    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mt-3">
+                        <button type="button" class="btn btn-outline-secondary">
+                            <i class="bi bi-mailbox"></i> Mail service
+                        </button>
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#extraQuestionModal">
+                            <i class="bi bi-plus-circle"></i> Voeg nieuwe vraag toe
+                        </button>
+                    </div>
+                </div>
             </div>
-        </div>
 
-        <button type="button" class="btn btn-primary mb-4">
-            <i class="bi bi-mailbox"></i> Mail service
-        </button>
-        <button type="button" class="btn btn-primary mb-4" data-bs-toggle="modal" data-bs-target="#extraQuestionModal">
-            <i class="bi bi-plus-circle"></i> Voeg nieuwe vraag toe
-        </button>
-    </div>
-    <div class="container-fluid" style="max-width: 80%;">
-        <div class="row" id="ExtraQuestionsList">
+            <div class="questions-display-area border rounded p-3 bg-light mb-4">
+                 <h4 class="mb-3 text-center text-secondary">Reeds Toegevoegde Vragen</h4>
+                <div class="row g-3" id="questionList">
 
-            @if (!Model.Questions.IsNullOrEmpty())
-            {
-                @foreach (var Question in Model.Questions)
-                {
-                    <div class="col-md-6 mb-4">
-                        <div class="card h-100" id="@Question.QuestionId">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <h5 class="card-title mb-0 text-break">@Question.QuestionText</h5>
+                    @if (Model.Questions == null || !Model.Questions.Any())
+                    {
+                        <div class="col-12">
+                            <p class="text-muted text-center fst-italic">Er zijn nog geen vragen toegevoegd aan deze enquête.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var Question in Model.Questions)
+                    {
+                        <div class="col-12 mb-3">
+                             <div class="list-group-item list-group-item-action flex-column align-items-start p-3 border rounded bg-white shadow-sm" id="@Question.QuestionId">
+                                <div class="d-flex w-100 justify-content-between align-items-center"> 
+                                     <h5 class="text-primary text-break text-center flex-grow-1 me-3">@Question.QuestionText</h5> 
                                     <button class="btn btn-sm btn-outline-danger delete-question"
-                                            id="@Question.QuestionId" type="button">
+                                            id="@Question.QuestionId" type="button" title="Verwijder vraag" style="opacity: 0.7;">
                                         <i class="bi bi-trash"></i> Delete
                                     </button>
                                 </div>
-                                <div class="options-container">
-                                    @foreach (var option in Question.Options)
+                                 <hr class="my-2">
+                                <div class="options-container mt-2 text-center">
+                                    @if (Question.Options == null || !Question.Options.Any())
                                     {
-                                        <div class="form-check mb-2">
-                                            <input class="form-check-input" type="radio" name="@option.OptionId">
-                                            <label class="form-check-label text-break"
-                                                   for="@option.OptionId">@option.OptionText</label>
-                                        </div>
+                                        <small class="text-muted">Nog geen opties toegevoegd.</small>
+                                    }
+                                    else
+                                    {
+                                        @foreach (var option in Question.Options)
+                                        {
+                                            <div class="form-check form-check-inline mb-1 me-3">
+                                                <input class="form-check-input" type="radio" name="@option.OptionId" id="option_@option.OptionId" value="@option.OptionId" disabled>
+                                                <label class="form-check-label text-break small" for="option_@option.OptionId">@option.OptionText</label>
+                                            </div>
+                                        }
                                     }
                                 </div>
                             </div>
                         </div>
+                    }
+                    }
+                </div>
+            </div>
+            
+                <div class="text-center mt-4 pt-4 border-top">
+                    <form asp-action="PublishEnquete" asp-controller="Organization" method="post"
+                          asp-route-tenant="@tenant"
+                          asp-route-EnqueteId="@Model.EnqueteId"
+                          onsubmit="return confirm('Weet je zeker dat je deze enquête wilt publiceren? Na publicatie kunnen geen vragen of datums meer worden gewijzigd.');">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="bi bi-check-circle-fill me-1"></i> Publish enquete
+                        </button>
+                    </form>
+                </div>
+        </div>
+    }
+    else
+    {
+        <div class="container py-5">
+            <div class="row g-4 mb-4 text-center">
+                <div class="col-md-3">
+                    <div class="stat-card card p-3 shadow-sm"> @* Stijl toegevoegd *@
+                        <div class="stat-number count display-6" id="AantalDoorgestuurd">@Model.AntalDoorgestuurt</div>
+                        <div class="stat-label text-muted mt-1">Aantal Doorgestuurd</div>
                     </div>
-                }
-            }
-        </div>
-    </div>
-
-    <form asp-action="PublishEnquete" asp-controller="Organization" method="post"
-          asp-route-tenant="@Context.GetRouteValue("tenant")"
-          asp-route-EnqueteId="@Model.EnqueteId">
-        <button type="submit" class="btn btn-primary mb-4">
-            Publish enquete
-        </button>
-    </form>
-}
-else
-{
-    <div class="container py-5">
-        <div class="row g-4 mb-4 text-center">
-            <div class="col-md-3">
-                <div class="stat-card">
-                    <div class="stat-number count" id="AantalDoorgestuurd">0</div>
-                    <div class="stat-label">Aantal Doorgestuurd</div>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stat-card">
-                    <div class="stat-number count" id="AantalIngevuld">0</div>
-                    <div class="stat-label">Aantal Ingevuld</div>
+                <div class="col-md-3">
+                    <div class="stat-card card p-3 shadow-sm">
+                        <div class="stat-number count display-6" id="AantalIngevuld">@Model.AantalIngevulde</div>
+                        <div class="stat-label text-muted mt-1">Aantal Ingevuld</div>
+                    </div>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stat-card">
-                    <div class="stat-number"></div>
-                    <div class="stat-label"></div>
+                <div class="col-md-3">
+                     <div class="stat-card card p-3 shadow-sm">
+                        <div class="stat-number display-6">@Model.EndDate.ToString("dd-MM-yyyy")</div>
+                        <div class="stat-label text-muted mt-1">Eind Datum</div>
+                    </div>
+                </div>
+                 <div class="col-md-3">
+                      <div class="stat-card card p-3 shadow-sm">
+                        @* Toon bv Start Datum hier *@
+                        <div class="stat-number display-6">@Model.StartDate.ToString("dd-MM-yyyy")</div>
+                        <div class="stat-label text-muted mt-1">Start Datum</div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div>
-        <div class="poll-container" style="max-width: 500px; margin: 0 auto;" id="questionStatContainer">
-
+        <div>
+            <div class="text-center mt-3"> @* Knop centreren *@
+                <button class="btn btn-secondary" id="loadQuestions">
+                    <i class="bi bi-arrow-clockwise"></i> Resultaten Laden/Vernieuwen
+                </button>
+            </div>
         </div>
-        <button id="loadQuestions">load questions</button>
-    </div>
-}
+    }
 
-@section Scripts
-{
-    <script src="~/dist/Enquete.entry.js" type="module"></script>
-}
-
-
-
+</div>
 
 <div class="modal fade" id="extraQuestionModal" tabindex="-1" aria-labelledby="extraQuestionModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header bg-light">
-                <h5 class="modal-title" id="extraQuestionModalLabel">Extra vragen bij het aanloggen</h5>
+                <h5 class="modal-title" id="extraQuestionModalLabel">Nieuwe Vraag Toevoegen</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <div id="newQuestionTemplate">
-                    <h5 class="mb-3 text-primary">Nieuwe vraag</h5>
-
                     <div class="mb-3">
-                        <label for="questionInput" class="form-label small fw-bold">Vraag:</label>
-                        <input type="text" id="questionInput" class="form-control" placeholder="Typ vraag...">
+                        <label for="questionInput" class="form-label fw-bold">Vraag:</label>
+                        <input type="text" id="questionInput" class="form-control" placeholder="Typ hier de vraag">
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label small fw-bold">Opties:</label>
-                        <div id="optionsContainer" class="mb-2">
+                        <label class="form-label fw-bold">Opties:</label>
+                        <div id="optionsContainer" class="mb-2 list-group list-group-flush border rounded p-2" style="max-height: 150px; overflow-y: auto;">
                         </div>
                         <div class="input-group">
                             <input type="text" id="optionInput" class="form-control" placeholder="Nieuwe optie">
-                            <button id="addOptionBtn" class="btn btn-primary" type="button">
+                            <button id="addOptionBtn" class="btn btn-outline-primary" type="button"> 
                                 <i class="bi bi-plus"></i> Toevoegen
                             </button>
                         </div>
+                         <div class="form-text">Voeg minimaal 2 opties toe.</div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button>
-                <button type="button" class="btn btn-success" id="addExtraQuestion" data-bs-dismiss="modal">
+                <button type="button" class="btn btn-success" id="addQuestion" data-bs-dismiss="modal">
                     <i class="bi bi-check"></i> Opslaan
                 </button>
             </div>
@@ -151,3 +190,12 @@ else
     </div>
 </div>
 
+
+@section Scripts
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <script src="~/dist/Enquete.entry.js" type="module"></script>
+}

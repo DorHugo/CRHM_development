@@ -9,6 +9,7 @@ using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
+using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -26,12 +27,12 @@ public class OrganizationController : Controller
     private readonly IPanelManager _panelManager;
     private readonly IQuestionManager _questionManager;
     private readonly DocumentProcessor _documentProcessor;
-    private readonly IManager<QuestionGroup> _questionGroupManager;
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly UserManager _userManager;
     private readonly RoleManager<Roles> _roleManager;
     private readonly ILogger _logger;
     private readonly IEmailSender _emailSender;
+    private readonly IQuestionGroupManager _questionGroupManager;
 
     public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager,
         DocumentProcessor documentProcessor,
@@ -49,6 +50,7 @@ public class OrganizationController : Controller
         _questionGroupManager = questionGroupManager;
         _roleManager = roleManager;
         _emailSender = emailSender;
+        _questionGroupManager = questionGroupManager;
         _logger = new Logger<OrganizationController>(loggerFactory);
     }
 
@@ -119,7 +121,7 @@ public class OrganizationController : Controller
         organization.ContactPersoon.IsActive = true;
         organization.ContactPersoon.LockoutEnabled = false;
         await _organizationManager.ChangeAsync(organization);
-        var result = await _userManager.UpdateAsync(organization.ContactPersoon);
+        await _userManager.UpdateAsync(organization.ContactPersoon);
         return RedirectToAction(nameof(Pending));
     }
 
@@ -411,62 +413,45 @@ public class OrganizationController : Controller
         if (recruitment == null)
         {
             var newRecruitment = await _recruitmentManager.AddAsync(r => { r.Panel = panel; });
-
-            var extraQuestionGroup = new QuestionGroup
+            
+            var extraQuestionGroup = await _questionGroupManager.AddAsync(r =>
             {
-                RecruitmentId = newRecruitment.RecruitmentId,
-                Name = "Extra Questions",
-                isLotingGroup = false,
-                isExtraQuestions = true
-            };
-
-            newRecruitment.ExtraQuestions = extraQuestionGroup;
-
-            return View(new RecruitmentViewModel()
-            {
-                RecruitmentId = newRecruitment.RecruitmentId,
-                Gemeente = newRecruitment.Gemeente,
-                SizeOfRecruitment = newRecruitment.SizeOfRecruitment,
-                DefaultQuestions = defaultQuestions.Questions.Select(dq => new QuestionInfo()
-                {
-                    QuestionId = dq.QuestionId,
-                    QuestionText = dq.QuestionText,
-                    OptionIds = dq.Options.Select(o => new OptionsInfo()
-                    {
-                        OptionIds = o.OptionId,
-                        Text = o.OptionText
-                    }).ToList()
-                })
+                r.RecruitmentId = newRecruitment.RecruitmentId;
+                r.Name = "Extra Questions";
+                r.isLotingGroup = false;
+                r.isExtraQuestions = true;
+                r.TenantId = user.TenantId;
             });
+            
+            newRecruitment.ExtraQuestions = extraQuestionGroup;
         }
 
-        var QuestionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
+        var questionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
         return View(new RecruitmentViewModel()
         {
             RecruitmentId = recruitment.RecruitmentId,
             Gemeente = recruitment.Gemeente,
             SizeOfRecruitment = recruitment.SizeOfRecruitment,
-            DefaultQuestionGroups = QuestionGroups.Select(dq => new QuestionGroupInfo()
+            DefaultQuestionGroups = questionGroups.Select(dq => new QuestionGroupInfo()
             {
                 QuestionGroupId = dq.QuestionGroupId,
                 QuestionGroupName = dq.Name,
                 QuestionGroupPercentage = dq.Percentage
             }),
-            DefaultQuestions = defaultQuestions.Questions.Select(dq => new QuestionInfo()
+            DefaultQuestions = defaultQuestions?.Questions.Select(dq => new QuestionDto()
             {
                 QuestionId = dq.QuestionId,
                 QuestionText = dq.QuestionText,
-                OptionIds = dq.Options.Select(o => new OptionsInfo()
+                OptionIds = dq.Options.Select(o => new OptionsDto()
                 {
                     OptionIds = o.OptionId,
                     Text = o.OptionText
                 }).ToList()
             }),
-            ExtraQuestions = recruitment.ExtraQuestions?.Questions.Select(dq => new QuestionInfo()
-            {
-                QuestionId = dq.QuestionId,
+            ExtraQuestions = recruitment.ExtraQuestions?.Questions.Select(dq => new QuestionDto()
+            {QuestionId = dq.QuestionId,
                 QuestionText = dq.QuestionText,
-                OptionIds = dq.Options.Select(o => new OptionsInfo()
+                OptionIds = dq.Options.Select(o => new OptionsDto()
                 {
                     OptionIds = o.OptionId,
                     Text = o.OptionText
@@ -474,12 +459,12 @@ public class OrganizationController : Controller
             }),
         });
     }
-
+        
     [Route("Loting/{recruitmentId}")]
     [Authorize(Roles = "Organisatie")]
     public ViewResult Loting(Guid recruitmentId)
     {
-        var recruitment = _recruitmentManager.GetByIdAsync(recruitmentId).Result;
+        var recruitment = _recruitmentManager.GetRecruitmentWithQuestionGroups(recruitmentId);
         return View(recruitment);
     }
 
@@ -494,7 +479,6 @@ public class OrganizationController : Controller
         }
 
         var organization = _organizationManager.GetOrganizationFromUser(user);
-        if (organization == null) return View(new List<Recruitment>());
 
         var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
 
@@ -520,7 +504,6 @@ public class OrganizationController : Controller
     {
         var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
         var organization = _organizationManager.GetOrganizationFromUser(user);
-        if (organization == null) return View(new List<Recruitment>());
 
         var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
 
@@ -573,28 +556,53 @@ public class OrganizationController : Controller
         return View(model);
     }
 
-
-    [Route("Enquete")]
-    public ViewResult Enquete()
+    [Route("EnqueteTabel")]
+    public ViewResult EnqueteTabel()
     {
-        var user = _userManager.GetUserAsync(User).Result;
+        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
         var organization = _organizationManager.GetOrganizationFromUser(user);
-        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId)
-            .First(p => p.Topic == "Mobiliteit");
-        var enquete = _panelManager.GetEnqueteFromPanelId(panels.PanelId);
+
+        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
+        return View(panels);
+    }
+    [Route("ProjectPaginaTable")]
+    public ViewResult ProjectPaginaTable()
+    {
+        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
+        var organization = _organizationManager.GetOrganizationFromUser(user);
+
+        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
+        return View(panels);
+    }
+    
+    [Route("Enquete/{panelId}")]
+    public ViewResult Enquete(Guid panelId)
+    {
+        var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
+        var enquete = _panelManager.GetEnqueteFromPanelId(panelId);
 
         if (enquete is null)
         {
-            var Enquete = new Enquete
+            var newEnquete = new Enquete
             {
                 Published = false
             };
-            panels.Enquete = Enquete;
-            _panelManager.ChangeAsync(panels);
-            _panelManager.AddEnquete(Enquete);
+            panel.Enquete = newEnquete;
+            _panelManager.ChangeAsync(panel);
+            _panelManager.AddEnquete(newEnquete);
+            enquete = newEnquete;
         }
 
-        return View(panels.Enquete);
+        return View(new EnqueteViewModel
+        {
+            EnqueteId = enquete.EnqueteId.ToString(),
+            Published = enquete.Published,
+            AantalIngevulde = 1,
+            AntalDoorgestuurt = 1,
+            EndDate = enquete.EndDate,
+            StartDate = enquete.StartDate,
+            Questions = enquete.Questions
+        });
     }
 
 
@@ -604,33 +612,41 @@ public class OrganizationController : Controller
         var user = _userManager.GetUserAsync(User).Result;
         var organization = _organizationManager.GetOrganizationFromUser(user);
         var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
-        return View(panels);
+        return View(new MyPanelsViewModel()
+        {
+            PanelClasses = panels,
+            OrganizationId = organization.OrganizationId.ToString(),
+            OrganizationName = organization.Name,
+        });
     }
 
     [Route("PublishEnquete/{EnqueteId}")]
-    [HttpPost]
-    public RedirectToActionResult PublishEnquete(Guid EnqueteId)
+    public RedirectToActionResult PublishEnquete(Guid EnqueteId,EnqueteViewModel viewModel)
     {
         var enquete = _panelManager.GetEnqueteById(EnqueteId);
         enquete.Published = true;
+        enquete.EndDate = viewModel.EndDate;
+        enquete.StartDate = viewModel.StartDate;
         _panelManager.ChangeEnquete(enquete);
 
         var panel = _panelManager.GetPanelFromEnquete(enquete.EnqueteId);
 
-        _panelManager.SendMailsTooPanelParticipants(panel, "Lol", _userManager.GetUrlForView("PanelLid/Enquete"));
+        _panelManager.SendMailsTooPanelParticipants(panel, "Nieuwe enquête gepubliceerd – uw mening telt!",
+            $"Geachte [Naam]," +
+            $"\n\nGraag informeren wij u dat er een nieuwe enquête is gepubliceerd op ons panelplatform. Als gewaardeerd panellid nodigen wij u uit om deel te nemen en uw mening te geven over een belangrijk onderwerp." +
+            $"\n\nDe enquête is beschikbaar vanaf {viewModel.StartDate.ToShortDateString()} en kan ingevuld worden tot {viewModel.EndDate.ToShortDateString()}." +
+            $"\n\nU kunt de enquête bereiken via onderstaande link:\n{_userManager.GetUrlForView("PanelLid/Enquete")}\n" +
+            $"\nUw bijdrage is van groot belang en helpt ons waardevolle inzichten te verzamelen. Het invullen van de enquête neemt slechts enkele minuten van uw tijd in beslag.\n\nWij danken u bij voorbaat voor uw medewerking.\n\nMet vriendelijke groet,\nHet Panelteam\n[Naam organisatie]");
 
-        return RedirectToAction("Enquete");
+        return RedirectToAction("Enquete",new { id = panel.PanelId });
     }
 
 
-    [Route("ProjectPagina")]
-    public ViewResult ProjectPagina()
+    [Route("ProjectPagina/{panelId}")]
+    public ViewResult ProjectPagina(Guid panelId)
     {
-        var user = _userManager.GetUserAsync(User).Result;
-        var organization = _organizationManager.GetOrganizationFromUser(user);
-        var panel = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId)
-            .SingleOrDefault(c => c.Topic == "Mobiliteit");
-        var projectPagina = _panelManager.GetProjectPaginaDocumentFromPanelId(panel.PanelId);
+        var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
+        var projectPagina = _panelManager.GetProjectPaginaDocumentFromPanelId(panelId);
 
         if (projectPagina is null)
         {
@@ -638,14 +654,25 @@ public class OrganizationController : Controller
                 panel.PanelId, DateTime.UtcNow, Visibility.Prive);
 
             var documents = _panelManager.GetDocumentsFromPanel(panel.PanelId);
-
-            return View(new ProjectPaginaViewModel
+            var aanbevelingen = _panelManager.GetRecommendations().ToList();
+            
+            return View(new ProjectPaginaDto
             {
                 PanelId = panel.PanelId,
                 Documents = documents.Select(d => new DocumentViewModel
                 {
+                    DocumentId = d.DocumentId.ToString(),
                     Title = d.Title,
-                    Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult()
+                    Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult(),
+                    Visibility = d.Visibility.ToString(),
+                    ReleaseDate = d.CreatedAt.ToShortDateString()
+                }),
+                Aanbevelingen = aanbevelingen.Select(a => new AanbevelingViewModel()
+                {
+                    Title = a.Title,
+                    Description = a.Description,
+                    DueDate = a.DueDate.ToShortDateString(),
+                    Votes = a.Votes.Count()
                 })
             });
         }
@@ -656,8 +683,9 @@ public class OrganizationController : Controller
         var title = lines[0];
         var description = string.Join('\n', lines.Skip(1));
         var documentss = _panelManager.GetDocumentsFromPanel(panel.PanelId);
+        var aanbevelingenn = _panelManager.GetRecommendations().ToList();
 
-        return View(new ProjectPaginaViewModel
+        return View(new ProjectPaginaDto
         {
             PanelId = panel.PanelId,
             Title = title,
@@ -665,7 +693,16 @@ public class OrganizationController : Controller
             Documents = documentss.Select(d => new DocumentViewModel
             {
                 Title = d.Title,
-                Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult()
+                Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult(),
+                Visibility = d.Visibility.ToString(),
+                ReleaseDate = d.CreatedAt.ToShortDateString()
+            }),
+            Aanbevelingen = aanbevelingenn.Select(a => new AanbevelingViewModel()
+            {
+                Title = a.Title,
+                Description = a.Description,
+                DueDate = a.DueDate.ToShortDateString(),
+                Votes = a.Votes.Count()
             })
         });
     }

@@ -52,6 +52,7 @@ public class PanelClass : ITenanted
     [Key] [Required] public Guid PanelId { get; set; }
 
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter the topic of the panel")]
+    [StringLength(255)]
     public string Topic { get; set; }
 
     [Required] public OrganizationClass Organization { get; set; }
@@ -67,5 +68,7 @@ public class PanelClass : ITenanted
         if (CurrentPhase != null) CurrentPhase = Phases.ElementAt(Phases.IndexOf(CurrentPhase) + 1);
     }
 
+    [Required]
+    [StringLength(255)]
     public string TenantId { get; set; }
 }

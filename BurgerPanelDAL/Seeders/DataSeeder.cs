@@ -192,14 +192,12 @@ public class DataSeeder
         #endregion
 
         #region Recruitments Test
-
         Recruitment recruitment1 = new Recruitment()
         {
             Panel = panel,
             Gemeente = "Antwerpen",
             SizeOfRecruitment = 10
         };
-
         #region QuestionGroup+usedQuestions
 
         QuestionGroup questionGroup = new QuestionGroup()
@@ -215,14 +213,16 @@ public class DataSeeder
             Option = defaultQuestion1.Options.FirstOrDefault(),
             Question = defaultQuestion1,
             QuestionGroup = questionGroup
+
         };
         UsedQuestion used2 = new UsedQuestion()
         {
             Option = defaultQuestion2.Options.FirstOrDefault(),
             Question = defaultQuestion2,
             QuestionGroup = questionGroup
-        };
 
+        };
+        
         QuestionGroup questionGroup2 = new QuestionGroup()
         {
             Recruitment = recruitment1,
@@ -245,19 +245,20 @@ public class DataSeeder
             Option = defaultQuestion1.Options.FirstOrDefault(),
             Question = defaultQuestion1,
             QuestionGroup = questionGroup2
+
         };
         UsedQuestion used4 = new UsedQuestion()
         {
             Option = defaultQuestion4.Options.FirstOrDefault(),
             Question = defaultQuestion4,
             QuestionGroup = questionGroup2
-        };
 
+        };
         #endregion
 
-
-        recruitment1.DefaultQuestions.Add(questionGroup);
-        recruitment1.DefaultQuestions.Add(questionGroup2);
+        
+        recruitment1.DefaultQuestionsGroups.Add(questionGroup);
+        recruitment1.DefaultQuestionsGroups.Add(questionGroup2);
         recruitment1.Draws.Add(draw);
         _context.Recruitments.Add(recruitment1);
         _context.QuestionGroups.Add(questionGroup);
@@ -304,7 +305,8 @@ public class DataSeeder
         #endregion
 
         #region Enquete
-
+        
+        
         var enquete = new Enquete()
         {
             Published = false,
@@ -347,7 +349,7 @@ public class DataSeeder
         question3.Options.Add(new Option("Zeer Ontevreden", 5));
 
         #endregion
-
+        
         enquete.Questions.Add(question1);
         enquete.Questions.Add(question2);
         enquete.Questions.Add(question3);
@@ -356,7 +358,7 @@ public class DataSeeder
         panel.Enquete = enquete;
         _context.Panels.Update(panel);
         _context.SaveChanges();
-
+        
         #endregion
 
         #region DefaultQuestionsForOrganizationWhenMakingPanel

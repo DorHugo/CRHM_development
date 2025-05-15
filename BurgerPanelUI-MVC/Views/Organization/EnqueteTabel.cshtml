@@ -1,0 +1,38 @@
+﻿@model IEnumerable<BurgerPanelDomain.Panel.PanelClass>
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<partial name="_Navbar"/>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Enquetes</h2>
+    </div>
+    
+    <div class="table-responsive rounded shadow-sm">
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead class="table-light text-center">
+                <tr>
+                    <th>Panel</th>
+                    <th>Actie</th>
+                </tr>
+            </thead>
+            <tbody class="text-center" id="BodyTable">
+                @foreach (var panel in Model)
+                {
+                    <tr>
+                        <td>@(panel.Topic)</td>
+                        <td>
+                            <a href="@Url.Action("Enquete", new { id = panel.PanelId })" 
+                               class="btn btn-sm btn-primary">
+                                <i class="bi bi-arrow-right"></i> Bekijk
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

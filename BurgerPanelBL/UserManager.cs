@@ -56,7 +56,7 @@ public class UserManager : UserManager<UserClass>
         if (request == null)
             throw new Exception("HttpContext is null");
 
-        var url = $"{request.Scheme}://{request.Host}/loginWithCode/{code}";
+        var url = $"{request.Scheme}://{request.Host}/SignUpPanelLid/{code}";
 
         using (var qrGenerator = new QRCodeGenerator())
         {

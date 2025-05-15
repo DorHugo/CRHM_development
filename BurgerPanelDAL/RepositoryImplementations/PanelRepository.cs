@@ -47,9 +47,7 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     {
         _context.PanelParticipants.Add(panelParticipant);
         _context.SaveChanges();
-          _context.PanelParticipants.Add(panelParticipant);
-          _context.SaveChanges();
-          
+        
     }
     
     public void AddNewPanelRecommendation(Recommendation recommendation)
