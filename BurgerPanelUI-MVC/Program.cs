@@ -209,8 +209,8 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection(); // Tijdelijk uitgeschakeld
-
+app.UseForwardedHeaders(); 
+app.UseHttpsRedirection(); 
 app.UseStaticFiles();
 app.UseSession();
 app.UseMiddleware<TenantMiddleware>();
