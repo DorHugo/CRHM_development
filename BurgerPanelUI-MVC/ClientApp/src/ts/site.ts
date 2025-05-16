@@ -6,6 +6,5 @@ import 'bootstrap/dist/css/bootstrap.css';
 // Custom CSS imports
 import '../scss/site.scss';
 import '../scss/NavBar.scss'
-
-
+import '../scss/PanelDashboard.scss';
 console.log('The \'site\' bundle has been loaded!');
