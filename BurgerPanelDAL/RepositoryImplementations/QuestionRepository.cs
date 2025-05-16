@@ -2,6 +2,7 @@
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
+using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Recruitment;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,7 +13,7 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
     public QuestionRepository(BurgerPanelDbContext context) : base(context)
     {
     }
-
+    
 
     public IEnumerable<UsedQuestion> ReadUsedQuestionsOfQuestionGroup(Guid questionGroup)
     {

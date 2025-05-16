@@ -7,6 +7,11 @@ namespace BurgerPanelBL.ManagerInterfaces;
 
 public interface IOrganizationManager : IManager<OrganizationClass>
 {
+    Task<OrganizationClass?> GetOrganizationClassByIdWithAnswerQuestionsAsync(Guid id);
+    Task<OrganizationQuestion> GetOrganizationQuestionByGuidAsync(Guid id);
+    Task<bool> AddOrganizationAnswerQuestionAsync(Guid organizationId, Guid questionId, Guid optionId);
+    Task<bool> ClearOrganizationAnswerQuestionsFromOrganization(Guid organizationId);
+    Task<IEnumerable<OrganizationQuestion>> GetOrganizationQuestionsWithOptions();
     Task<OrganizationClass?> GetOrganizationWithContactPerson(Guid id);
     Task<IEnumerable<OrganizationClass>> GetAllOrganizationsWithContactPerson();
 
@@ -20,4 +25,5 @@ public interface IOrganizationManager : IManager<OrganizationClass>
     Task<List<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId);
     OrganizationClass GetOrganizationFromUser(UserClass user);
     void ChangeDocument(Document document);
+    void ChangeOrganizationQuestion(OrganizationQuestion organizationQuestion);
 }

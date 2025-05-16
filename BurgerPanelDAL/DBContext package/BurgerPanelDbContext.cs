@@ -18,7 +18,8 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
     : IdentityDbContext<UserClass>(options)
 {
     public DbSet<OrganizationClass> Organizations { get; set; }
-
+    
+    public DbSet<OrganizationQuestion> OrganizationQuestions { get; set; }
     public DbSet<Tenant> Tenants { get; set; }
     public DbSet<UserClass> Users { get; set; }
     public DbSet<Roles> Roles { get; set; }
@@ -31,12 +32,12 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
     public DbSet<Draw> Draws { get; set; }
     public DbSet<Enquete> Enquetes { get; set; }
 
-
+    public DbSet<OrganizationOption> OrganizationOptions { get; set; }
     public DbSet<Document> Documents { get; set; }
     public DbSet<PanelClass> Panels { get; set; }
     public DbSet<PanelParticipant> PanelParticipants { get; set; }
     public DbSet<Recommendation> Recommendations { get; set; }
-
+    public DbSet<OrganizationAnswerQuestion> OrganizationAnswerQuestions { get; set; }
     public DbSet<Option> Options { get; set; }
     public DbSet<Facilitation> Facilitations { get; set; }
 
@@ -68,15 +69,84 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
                 .HasValueGenerator<TenantIdValueGenerator>()
                 ;
         }
-
-
+        
         builder.ApplyConfigurationsFromAssembly(typeof(BurgerPanelDbContext).Assembly);
 
-        // builder.Entity<HealingPod>().HasQueryFilter(e => e.TenantId == TenantId);
-        // builder.Entity<PokemonAdmission>().HasQueryFilter(e => e.TenantId == TenantId);
-
         base.OnModelCreating(builder);
+        
+        builder.Entity<OrganizationClass>(entity =>
+        {
+            // Configure primary key
+            entity.HasKey(o => o.OrganizationId);
 
+            // Configure QuestionsAndAnswers relationship
+            entity.HasMany(o => o.QuestionsAndAnswers)
+                .WithOne(a => a.Organization)
+                .HasForeignKey("OrganizationId")  // Shadow property
+                .IsRequired();
+        });
+
+        builder.Entity<OrganizationAnswerQuestion>(entity =>
+        {
+            // Configure composite primary key using shadow properties
+            entity.HasKey("QuestionId", "OrganizationId");
+
+            // Configure Question relationship
+            entity.HasOne(a => a.Question)
+                .WithMany()
+                .HasForeignKey("QuestionId")
+                .IsRequired();
+
+            // Configure Option relationship
+            entity.HasOne(a => a.Option)
+                .WithMany()
+                .HasForeignKey("OptionId")
+                .IsRequired(false);
+
+        });
+        
+        builder.Entity<Option>(opt =>
+        {
+            opt.ToTable("Options");
+            opt.HasKey(o => o.OptionId);
+        
+            opt.Property(o => o.OptionText)
+                .IsRequired(false)
+                .HasMaxLength(500);
+
+            opt.Property(o => o.Order)
+                .HasColumnName("OrderIndex")
+                .IsRequired(false); 
+        });
+        
+        builder.Entity<OrganizationOption>(oo =>
+        {
+            oo.ToTable("OrganizationOptions");
+
+            oo
+                .HasOne<OrganizationQuestion>()                    
+                .WithMany(q => q.Options)                          
+                .HasForeignKey("OrganizationQuestionId")           
+                .OnDelete(DeleteBehavior.Cascade);
+
+            oo.Property(o => o.Weight)
+                .IsRequired(false);
+        });
+        
+        builder.Entity<OrganizationQuestion>(q =>
+        {
+            q.ToTable("OrganizationQuestions");
+            q.HasKey(x => x.Id);
+
+            q.Property(x => x.QuestionText)
+                .IsRequired()
+                .HasMaxLength(1000);
+
+            q.HasMany(x => x.Options)
+                .WithOne()                                        
+                .HasForeignKey("OrganizationQuestionId");
+        });
+        
         // Configureer PanelClass
         builder.Entity<PanelClass>(entity =>
         {

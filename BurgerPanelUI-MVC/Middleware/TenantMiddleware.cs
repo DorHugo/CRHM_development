@@ -143,8 +143,8 @@ public class TenantMiddleware : IMiddleware
                 return;
                 }
 
-                var redirectPath = "/" + tenantId + path;
-                _logger.LogInformation($"Redirecting GET to include tenant: {redirectPath}");
+                var queryString = context.Request.QueryString.Value;
+                var redirectPath = $"/{tenantId}{path}{queryString}";
                 context.Response.Redirect(redirectPath);
                 return;
             }

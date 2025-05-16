@@ -29,7 +29,10 @@ export default defineConfig({
                 Navbar:resolve(__dirname, 'src/ts/Organization/Navbar.ts'),
                 Recommendation:resolve(__dirname, 'src/ts/PanelManagement/Recommendation.ts'),
                 PanelDashboard:resolve(__dirname, 'src/scss/PanelDashboard.scss'),
-                MyPanels:resolve(__dirname, 'src/scss/MyPanels.scss')
+                MyPanels:resolve(__dirname, 'src/scss/MyPanels.scss'),
+                QuestionnaireScss:resolve(__dirname, 'src/scss/Questionnaire.scss'),
+                ResultPage:resolve(__dirname, 'src/scss/ResultPage.scss'),
+                Questionaire:resolve(__dirname, 'src/ts/Entrypoints/Admin/Questionnaire.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',
