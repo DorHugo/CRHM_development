@@ -158,4 +158,37 @@ public class PanelManagementController : Controller
         return PartialView("_VoteListPartial", voteDisplayList);
     }
 
+    [HttpGet("Endvoting/{recId}")]
+    public IActionResult EndVoting(string recId)
+    {
+        if (!Guid.TryParse(recId, out Guid recGuid))
+        {
+            throw new ArgumentException("Invalid recommendation id");
+        }
+    
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == recGuid);
+        
+        if (recommendation == null)
+        {
+            throw new ArgumentException("No ending recommendation");
+        } 
+    
+        recommendation.IsFinished = true;
+        var panelId = recommendation.PanelId;
+    
+        return RedirectToAction("GetAllResults", new { panelId = panelId.ToString() });
+    }
+
+    [HttpGet("GetResults/{panelId}")]
+    public async Task<IActionResult> GetAllResults(string panelId)
+    {
+        if (!Guid.TryParse(panelId, out Guid panelGuid))
+        {
+            return BadRequest("Ongeldige RecommendationId.");
+        }
+
+        var finishedRecs =  _panelManager.GetRecommendationsForPanel(panelGuid).ToList();
+        return View(finishedRecs);
+    }
 }
