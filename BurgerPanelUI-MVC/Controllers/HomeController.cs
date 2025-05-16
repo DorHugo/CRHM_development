@@ -3,18 +3,25 @@ using BurgerPanelBL;
 using BurgerPanelBL.ProvinciesInCijfersApi;
 using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
 public class HomeController : Controller
 {
-
-    private readonly UserManager _userManager;
-    public HomeController(UserManager userManager)
+    public override void OnActionExecuting(ActionExecutingContext context)
     {
-        _userManager = userManager;
-    }
+        base.OnActionExecuting(context);
 
+        if (RouteData.Values.TryGetValue("tenant", out var tenantObj) && tenantObj is string tenant && !string.IsNullOrWhiteSpace(tenant))
+        {
+            ViewData["Tenant"] = tenant;
+        }
+        else
+        {
+            ViewData["Tenant"] = null; 
+        }
+    }
     public IActionResult Index()
     {
         return View();
@@ -30,6 +37,4 @@ public class HomeController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
-    
-    
 }

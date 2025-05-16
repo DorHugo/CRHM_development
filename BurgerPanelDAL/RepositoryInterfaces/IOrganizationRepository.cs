@@ -10,7 +10,6 @@ public interface IOrganizationRepository : IRepository<OrganizationClass>
     Task<List<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId);
     Task<OrganizationClass?> ReadOrganizationThatIsNotActiveWithContactPersonAsync(Guid id);
     Task<IEnumerable<OrganizationClass>> ReadOrganizationsThatAreNotActiveWithContactPerson();
-    Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId);
     Task<Document> CreateDocumentToPanel(Document document);
     Task<int> ReadAmountOfDocuments();
     Document ReadDocumentById(Guid documentId);

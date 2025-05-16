@@ -9,7 +9,7 @@ using Xunit.Sdk;
 namespace BurgerPanelUI_MVC.Controllers;
 
 [Authorize]
-[Route("{tenant}/[controller]")]
+[Route("{tenant}/{panelId}/[controller]")]
 public class PanelManagementController : Controller
 {
     private readonly IFacilitationManager _facilitationManager;

@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const panelId = formData.get("PanelId")?.toString().trim();
         const panelName = recommendationForm.querySelector<HTMLSelectElement>("select[name='PanelId']")?.selectedOptions[0]?.text;
 
-        const requiredFields = ["PanelId", "Title", "Description", "DueDate"];
+        const requiredFields = ["PanelId", "Title", "Description", "DueDate", "Visibility"];
         for (const field of requiredFields) {
             if (!formData.get(field) || formData.get(field)?.toString().trim() === "") {
                 alert(`Veld '${field}' is verplicht.`);
@@ -28,8 +28,10 @@ document.addEventListener("DOMContentLoaded", () => {
             Description: formData.get("Description"),
             DueDate: formData.get("DueDate"),
             PanelId: panelId,
-            PanelName: panelName
+            PanelName: panelName,
+            Visibility: formData.get("Visibility")?.toString() 
         };
+
 
         try {
             const response = await fetch(`/api/PanelManagement/AddRecommendation/${panelId}`, {

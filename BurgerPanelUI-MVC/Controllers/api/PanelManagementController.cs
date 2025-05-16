@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BurgerPanelUI_MVC.Controllers.api;
 
 [ApiController]
-[Route("{tenant}/api/[controller]")]
+[Route("{tenant}/{panelId}/[controller]")]
 public class PanelManagementController : Controller
 {
     private readonly IFacilitationManager _facilitationManager;
@@ -97,7 +97,7 @@ public class PanelManagementController : Controller
         return NoContent();
     }
     
-    [HttpPost("AddRecommendation/{panelId}")]
+    [HttpPost("AddRecommendation")]
     public async Task<IActionResult> AddRecommendation(String panelId, RecommendationDto dto)
     {
         if (!Guid.TryParse(panelId, out Guid panelGuid))
@@ -110,6 +110,7 @@ public class PanelManagementController : Controller
             Panel = _panelManager.GetByName(dto.PanelName),
             Title = dto.Title,
             Description = dto.Description,
+            Visibility = dto.Visibility,
             DueDate = dto.DueDate
         };
 
@@ -124,7 +125,7 @@ public class PanelManagementController : Controller
         return NoContent(); 
     }
     
-    [HttpPost("addPanel/{OrganizationId}")]
+    [HttpPost("addPanel")]
     public async Task<IActionResult> AddPanel(Guid organizationId,[FromBody]string topic)
     {
         var user = await _userManager.GetUserAsync(User);
@@ -238,7 +239,7 @@ public class PanelManagementController : Controller
         return RedirectToAction("GetAllResults", new { panelId = panelId.ToString() });
     }
 
-    [HttpGet("GetResults/{panelId}")]
+    [HttpGet("GetResults")]
     public async Task<IActionResult> GetAllResults(string panelId)
     {
         if (!Guid.TryParse(panelId, out Guid panelGuid))

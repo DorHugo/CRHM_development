@@ -20,12 +20,11 @@ ViewData["Title"] = "Aanbeveling Instellingen";
         <input type="hidden" name="RecommendationId" value="@Model.RecommendationId" />
 
         <div class="mb-3">
-            <label for="visibility" class="form-label">Zichtbaarheid</label>
-            <select class="form-select" id="visibility" name="Visibility" required>
-                <option value="Public">Openbaar</option>
-                <option value="PanelMember">Panellid</option>
-                <option value="Organization">Organisatie</option>
-                <option value="Admin">Admin</option>
+            <label for="Visibility" class="form-label">Zichtbaarheid</label>
+            <select class="form-select" name="Visibility" id="Visibility" required>
+                <option value="Prive">Privé</option>
+                <option value="PanelLeden">Panelleden</option>
+                <option value="Publiek">Publiek</option>
             </select>
         </div>
 

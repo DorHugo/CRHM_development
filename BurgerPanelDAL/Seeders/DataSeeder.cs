@@ -172,12 +172,13 @@ public class DataSeeder
             TenantId = tenantId
         };
 
-        PanelClass panelss = new PanelClass("Test", organization, phases)
+        var panel4 = new PanelClass("Test", organization, phases)
         {
             TenantId = tenantId
         };
-        _context.Panels.Add(panelss);
+        _context.Panels.Add(panel4);
         _context.Panels.Add(panel2);
+        _context.Panels.Add(panel);
         _context.Panels.Add(panel3);
         _context.SaveChanges();
 
@@ -288,13 +289,13 @@ public class DataSeeder
         {
             new(Guid.NewGuid(), "Advies Mobiliteit", panel, panel.PanelId, Visibility.Publiek,
                 File.ReadAllBytes("wwwroot/dummy1.pdf"), now.AddDays(-30), ".pdf"),
-            new(Guid.NewGuid(), "Klimaatplan Burgerideeën", panel, panel.PanelId, Visibility.PanelLeden,
+            new(Guid.NewGuid(), "Klimaatplan Burgerideeën", panel2, panel2.PanelId, Visibility.PanelLeden,
                 File.ReadAllBytes("wwwroot/dummy2.pdf"), now.AddDays(-20), ".pdf"),
-            new(Guid.NewGuid(), "Advies Jeugdbeleid", panel, panel.PanelId, Visibility.Publiek,
+            new(Guid.NewGuid(), "Advies Jeugdbeleid", panel3, panel3.PanelId, Visibility.Publiek,
                 File.ReadAllBytes("wwwroot/dummy3.pdf"), now.AddDays(-15), ".pdf"),
             new(Guid.NewGuid(), "Voorstel Groene Ruimte", panel, panel.PanelId, Visibility.Prive,
                 File.ReadAllBytes("wwwroot/dummy4.pdf"), now.AddDays(-10), ".pdf"),
-            new(Guid.NewGuid(), "Burgerbevraging Mobiliteit", panel, panel.PanelId, Visibility.Publiek,
+            new(Guid.NewGuid(), "Burgerbevraging Mobiliteit", panel2, panel2.PanelId, Visibility.Publiek,
                 File.ReadAllBytes("wwwroot/dummy5.pdf"), now.AddDays(-5), ".pdf")
         };
 
@@ -360,7 +361,7 @@ public class DataSeeder
         
         #region Aanbevelingen
         
-        Recommendation recommendation = new Recommendation("Nieuw Jeugdbeleid", "Dit gaat over een aanpassing van het beleid binnen de organisatie",DateTime.Now.AddDays(5),new List<Vote>(), panel, panel.PanelId,"Openbaar",false);
+        Recommendation recommendation = new Recommendation("Nieuw Jeugdbeleid", "Dit gaat over een aanpassing van het beleid binnen de organisatie",DateTime.Now.AddDays(5),new List<Vote>(), panel, panel.PanelId,"Publiek",false);
         _context.Recommendations.Add(recommendation);
         _context.SaveChanges();
         #endregion

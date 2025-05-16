@@ -66,17 +66,7 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
     {
         return Repository.ReadAmountOfDocuments();
     }
-
-    public IEnumerable<Document> GetAllDocumentsFromPanel(string tenantId)
-    {
-        return Repository.ReadDocumentsForTenant(tenantId).GetAwaiter().GetResult().ToList();
-    }
-
-    public Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId)
-    {
-        return Repository.ReadDocumentsForTenant(tenantId);
-    }
-
+    
     public Document GetDocumentById(Guid documentId)
     {
         return Repository.ReadDocumentById(documentId);

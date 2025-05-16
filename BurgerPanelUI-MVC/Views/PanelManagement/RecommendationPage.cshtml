@@ -21,6 +21,7 @@ ViewData["Title"] = "Aanbevelingenbeheer";
             <tr>
                 <th>Titel</th>
                 <th>Panel</th>
+                <th>Zichtbaarheid</th>
                 <th>Deadline</th>
                 <th>Stemmen</th>
                 <th>Acties</th>
@@ -35,6 +36,7 @@ ViewData["Title"] = "Aanbevelingenbeheer";
             <tr>
                 <td>@item.Title</td>
                 <td>@item.Panel.Topic</td>
+                <td>@item.Visibility</td>
                 <td>@item.DueDate.ToShortDateString()</td>
                 <td>@stemCount</td>
                 <td>
@@ -98,7 +100,14 @@ ViewData["Title"] = "Aanbevelingenbeheer";
                         <label class="form-label">Deadline</label>
                         <input type="date" class="form-control" name="DueDate" required />
                     </div>
-
+                    <div class="mb-3">
+                        <label class="form-label" for="Visibility">Zichtbaarheid</label>
+                        <select class="form-select" name="Visibility" id="Visibility" required>
+                            <option value="Prive">Privé</option>
+                            <option value="PanelLeden">Panelleden</option>
+                            <option value="Publiek">Publiek</option>
+                        </select>
+                    </div>
                     <div class="mb-3">
                         <label class="form-label">Kies Panel</label>
                         <select class="form-select" name="PanelId" required>

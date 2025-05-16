@@ -218,15 +218,19 @@ app.MapGet("/", context =>
 
 app.MapControllers();
 
-// === Routing ===
+
+app.MapControllerRoute(
+    name: "tenantWithPanel",
+    pattern: "{tenant}/Panel/{panelId}/{controller=PanelManagement}/{action=Index}/{id?}");
+
+app.MapControllerRoute(
+    name: "tenantOnly",
+    pattern: "{tenant}/{controller=Home}/{action=Index}/{id?}");
+
 app.MapControllerRoute(
     name: "default",
-    "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
-// Special route for when the tenant is in the URL path
-app.MapControllerRoute(
-    "tenant",
-    "{tenant}/{controller=Home}/{action=Index}/{id?}");
 
 app.MapRazorPages();
 app.Run();
