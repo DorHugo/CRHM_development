@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const settingsForm = document.getElementById("settingsForm") as HTMLFormElement;
     const btnViewVotes = document.getElementById("btnViewVotes");
     const btnSaveSettings = document.getElementById("btnUpdateSettings");
-    
+
     recommendationForm?.addEventListener("submit", async function (e: SubmitEvent) {
         e.preventDefault();
 
@@ -211,8 +211,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (response.ok) {
                 alert("Instellingen succesvol opgeslagen.");
-                window.location.href = `/PanelManagement/RecommendationPage`;
-            } else {
+                const tenant = window.location.pathname.split('/')[1];
+                window.location.href = `/${tenant}/PanelManagement/RecommendationPage`;
+            }
+         else {
                 const errorText = await response.text();
                 alert("Opslaan mislukt: " + errorText);
             }

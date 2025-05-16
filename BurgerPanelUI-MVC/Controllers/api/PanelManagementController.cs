@@ -1,6 +1,8 @@
+using System.Security.Claims;
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
+using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -138,5 +140,115 @@ public class PanelManagementController : Controller
         
         return Created(); 
     }
+    
+    [HttpPost("AddVote/{recId}")]
+    public async Task<IActionResult> AddVote(string recId, VoteDto dto)
+    {
+        if (!Guid.TryParse(recId, out Guid recGuid))
+        {
+            return BadRequest("Ongeldige RecommendationId.");
+        }
+
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (userIdClaim == null)
+        {
+            return Unauthorized(); 
+        }
+
+        var vote = new Vote
+        {
+            Voted = dto.Voted,
+            Comment = dto.Comment,  
+            RecommendationId = recGuid,
+            UserId = Guid.Parse(userIdClaim)
+        };
+
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == recGuid);
+
+        if (recommendation == null)
+        {
+            return NotFound("Recommendation niet gevonden.");
+        }
+
+        _panelManager.AddVoteToRecommendation(vote, recommendation);
+        return CreatedAtAction(nameof(AddVote), new { id = vote.VoteId }, vote);
+    }
+
+    
+    [HttpPost("UpdateSettings")]
+    public IActionResult UpdateSettings(RecommendationSettingsViewModel model)
+    {
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == model.RecommendationId);
+
+        if (recommendation == null) return NotFound();
+
+        recommendation.Visibility = model.Visibility;
+        recommendation.DueDate = model.DueDate;
+
+        _panelManager.UpdateRecommendation(recommendation);
+
+        TempData["SuccessMessage"] = "Instellingen succesvol opgeslagen.";
+        return RedirectToAction("RecommendationPage", new { id = model.RecommendationId });
+    }
+
+    [HttpGet("GetVotes/{recId}")]
+    public async Task<IActionResult> GetVotes(string recId)
+    {
+        if (!Guid.TryParse(recId, out Guid recGuid))
+        {
+            return BadRequest("Ongeldige RecommendationId.");
+        }
+
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == recGuid) ?? throw new InvalidOperationException();
+
+        var votes = _panelManager.GetVotesForRecommendation(recommendation).ToList();
+
+        var voteDisplayList = votes.Select(vote => new VoteDisplayViewModel
+        {
+            UserName = _userManager.GetUserById(vote.UserId.ToString())?.UserName ?? "Onbekend",
+            Voted = vote.Voted.ToString(),
+            Comment = vote.Comment ?? null,
+        }).ToList();
+
+        return PartialView("_VoteListPartial", voteDisplayList);
+    }
+
+    [HttpGet("Endvoting/{recId}")]
+    public IActionResult EndVoting(string recId)
+    {
+        if (!Guid.TryParse(recId, out Guid recGuid))
+        {
+            throw new ArgumentException("Invalid recommendation id");
+        }
+    
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == recGuid);
+        
+        if (recommendation == null)
+        {
+            throw new ArgumentException("No ending recommendation");
+        } 
+    
+        recommendation.IsFinished = true;
+        var panelId = recommendation.PanelId;
+    
+        return RedirectToAction("GetAllResults", new { panelId = panelId.ToString() });
+    }
+
+    [HttpGet("GetResults/{panelId}")]
+    public async Task<IActionResult> GetAllResults(string panelId)
+    {
+        if (!Guid.TryParse(panelId, out Guid panelGuid))
+        {
+            return BadRequest("Ongeldige RecommendationId.");
+        }
+
+        var finishedRecs =  _panelManager.GetRecommendationsForPanel(panelGuid).ToList();
+        return View(finishedRecs);
+    }
+
     
 }

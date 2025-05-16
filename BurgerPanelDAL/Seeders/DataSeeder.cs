@@ -19,7 +19,6 @@ public class DataSeeder
     }
 
 
-    //TODO implement criteria
     public async Task Seed(IConfiguration config)
     {
         var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException("TenantId is null");
@@ -359,10 +358,13 @@ public class DataSeeder
         
         #endregion
         
+        #region Aanbevelingen
         
+        Recommendation recommendation = new Recommendation("Nieuw Jeugdbeleid", "Dit gaat over een aanpassing van het beleid binnen de organisatie",DateTime.Now.AddDays(5),new List<Vote>(), panel, panel.PanelId,"Openbaar",false);
+        _context.Recommendations.Add(recommendation);
+        _context.SaveChanges();
+        #endregion
         
-        
-
         _context.ChangeTracker.Clear();
     }
 }

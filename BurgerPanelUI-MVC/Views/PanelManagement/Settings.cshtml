@@ -16,7 +16,7 @@ ViewData["Title"] = "Aanbeveling Instellingen";
         </div>
     }
 
-    <form id="settingsForm">
+    <form id="settingsForm" asp-action="Settings" asp-route-recId="@Model.RecommendationId" asp-route-tenant="Default" method="post">
         <input type="hidden" name="RecommendationId" value="@Model.RecommendationId" />
 
         <div class="mb-3">
