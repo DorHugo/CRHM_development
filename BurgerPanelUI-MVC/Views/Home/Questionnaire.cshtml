@@ -1,0 +1,57 @@
+﻿@using BurgerPanelDomain
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model List<BurgerPanelDomain.Organization.OrganizationQuestion>
+@inject Tenant Tenant
+@{
+    ViewBag.Title = "Organisatie Vragenlijst";
+    Layout = "_Layout";
+}
+<link rel="stylesheet" href="~/dist/QuestionnaireScss.css"/>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            
+            <h2 class="text-center mb-4 questionnaire-main-title">Organisatie Vragenlijst</h2>
+            
+            <p class="text-center mb-5 questionnaire-intro-text">
+                Overweegt uw organisatie een burgerpanel in te zetten? Een burgerpanel kan een krachtig instrument zijn om burgers te betrekken bij beleidsvorming, maar het vraagt ook de nodige tijd en middelen.
+                Deze korte vragenlijst van 10 vragen is ontworpen om u te helpen een eerste inschatting te maken of een burgerpanel de meest geschikte aanpak is voor uw specifieke situatie en doelstellingen.
+                Na het invullen krijgt u een indicatie die u verder op weg helpt.
+            </p>
+
+            <form asp-controller="Home" asp-action="Results" class="questionnaire-form">
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    <div class="question-block">
+                        <h5 class="question-number">Vraag @(i + 1)</h5>
+                        <p class="question-text">@Model[i].QuestionText</p>
+                        <input type="hidden" name="Questions[@i].QuestionId" value="@Model[i].Id" />
+
+                        <div class="options-group">
+                            @foreach (var option in Model[i].Options)
+                            {
+                                <div class="option-item">
+                                    <input type="radio"
+                                           name="Questions[@i].SelectedOptionId"
+                                           id="q@(i)_opt@(option.OptionId)"
+                                           value="@option.OptionId"
+                                           class="visually-hidden"
+                                           required>
+                                    <label class="option-label"
+                                           for="q@(i)_opt@(option.OptionId)">
+                                        @option.OptionText
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <div class="form-actions text-center">
+                    <button type="submit" class="btn btn-primary btn-lg px-5">Versturen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
