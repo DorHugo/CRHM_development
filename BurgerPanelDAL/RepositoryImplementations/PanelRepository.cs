@@ -20,57 +20,57 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 
     public async Task<int> GetAmountOfPanelsAsync()
     {
-        return await _dbSet.CountAsync();
+        return await DbSet.CountAsync();
     }
     
     public IEnumerable<Document> ReadAllDocumentsFromPanel(Guid panelId)
     {
-        return _dbSet.Include(p => p.CurrentPhase).ThenInclude(p => p.Documents).SingleOrDefault(p => p.PanelId.Equals(panelId)).CurrentPhase.Documents;
+        return DbSet.Include(p => p.CurrentPhase).ThenInclude(p => p.Documents).SingleOrDefault(p => p.PanelId.Equals(panelId)).CurrentPhase.Documents;
     }
     
     public async Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId)
     {
-        return await _context.Panels.Where(p => p.TenantId == tenantId).ToListAsync();
+        return await Context.Panels.Where(p => p.TenantId == tenantId).ToListAsync();
     }
 
     public PanelClass ReadByName(string test)
     {
-        return _context.Panels.Where(p => p.Topic == test).SingleOrDefault();
+        return Context.Panels.Where(p => p.Topic == test).SingleOrDefault();
     }
 
     public IEnumerable<Recommendation> ReadRecommendations()
     {
-        return _context.Recommendations;
+        return Context.Recommendations;
     }
     
     public void AddNewPanelParticipant(PanelParticipant panelParticipant)
     {
-        _context.PanelParticipants.Add(panelParticipant);
-        _context.SaveChanges();
+        Context.PanelParticipants.Add(panelParticipant);
+        Context.SaveChanges();
         
     }
     
     public void AddNewPanelRecommendation(Recommendation recommendation)
     {
-        _context.Recommendations.Add(recommendation);
-        _context.SaveChanges();
+        Context.Recommendations.Add(recommendation);
+        Context.SaveChanges();
           
     }
 
     public void RemoveRecommendation(Guid recommendationId)
     {
-        _context.Recommendations.Remove(_context.Recommendations.Find(recommendationId)!);
-        _context.SaveChanges();
+        Context.Recommendations.Remove(Context.Recommendations.Find(recommendationId)!);
+        Context.SaveChanges();
     }
 
     public IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId)
     {
-        return _context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToList();
+        return Context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToList();
     }
 
     public PanelClass ReadPanelFromPanelLidByUser(UserClass? user)
     {
-        return _context.Panels.Include(e => e.Enquete)
+        return Context.Panels.Include(e => e.Enquete)
             .ThenInclude(q => q.Questions)
             .ThenInclude(o => o.Options)
             .Where(p => p.Participants.Any(participant => participant.User == user)).SingleOrDefault();
@@ -78,7 +78,7 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 
     public Enquete? ReadEnqueteFromPanelId(Guid panelId)
     {
-        return _context.Panels.
+        return Context.Panels.
             Include(panelClass => panelClass.Enquete)
             .ThenInclude(q => q.Questions)
             .ThenInclude(o => o.Options)
@@ -87,7 +87,7 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 
     public Enquete? ReadEnqueteById(Guid enqueteId)
     {
-        return _context.Enquetes
+        return Context.Enquetes
             .Include(q => q.Questions)
             .ThenInclude(o => o.Options)
             .SingleOrDefault(e => e.EnqueteId == enqueteId);
@@ -95,24 +95,24 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 
     public void CreateEnquete(Enquete enquete)
     {
-        _context.Enquetes.Add(enquete);
-        _context.SaveChanges();
+        Context.Enquetes.Add(enquete);
+        Context.SaveChanges();
     }
     public IEnumerable<Recommendation> ReadRecommendationsFromPanel(Guid panelId)
     {
-        return _context.Recommendations.Where(r => r.PanelId == panelId).ToList();
+        return Context.Recommendations.Where(r => r.PanelId == panelId).ToList();
     }
     
 
     public void UpdateEnquete(Enquete enquete)
     {
-        _context.Enquetes.Update(enquete);
-        _context.SaveChanges();
+        Context.Enquetes.Update(enquete);
+        Context.SaveChanges();
     }
 
     public PanelClass ReadPanelFromEnquete(Guid enqueteEnqueteId)
     {
-        return _context.Panels
+        return Context.Panels
             .Include(p => p.Participants)
             .ThenInclude(u => u.User)
             .Include(r => r.Enquete)
@@ -121,11 +121,11 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 
     public IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId)
     {
-        return _context.Documents.Where(p => p.PanelId == panelId && p.Title!="ProjectPagina").ToList();
+        return Context.Documents.Where(p => p.PanelId == panelId && p.Title!="ProjectPagina").ToList();
     }
 
     public Document ReadProjectPaginaDocumentFromPanelId(Guid panelId)
     {
-        return _context.Documents.Where(p => p.PanelId == panelId && p.Title=="ProjectPagina").SingleOrDefault();
+        return Context.Documents.Where(p => p.PanelId == panelId && p.Title=="ProjectPagina").SingleOrDefault();
     }
 }

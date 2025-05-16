@@ -17,62 +17,62 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
 
     public async Task<List<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId)
     {
-        return await _dbSet.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User).Where(tenant =>
+        return await DbSet.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User).Where(tenant =>
                 tenant.TenantId == tenantId && tenant.OrganizationUsers.Any(ou => ou.User.Id.Equals(userId.ToString())))
             .ToListAsync();
     }
 
     public async Task<OrganizationClass?> ReadOrganizationThatIsNotActiveWithContactPersonAsync(Guid id)
     {
-        return await _dbSet.Include(o => o.ContactPersoon).IgnoreQueryFilters().AsNoTracking()
+        return await DbSet.Include(o => o.ContactPersoon).IgnoreQueryFilters().AsNoTracking()
             .SingleOrDefaultAsync(o => o.OrganizationId == id && !o.IsActive);
     }
 
     public async Task<IEnumerable<OrganizationClass>> ReadOrganizationsThatAreNotActiveWithContactPerson()
     {
-        return await _dbSet.Include(o => o.ContactPersoon).Where(o => !o.IsActive).IgnoreQueryFilters().AsNoTracking()
+        return await DbSet.Include(o => o.ContactPersoon).Where(o => !o.IsActive).IgnoreQueryFilters().AsNoTracking()
             .ToListAsync();
     }
 
     public async Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId)
     {
-        return await _context.Documents.Include(document => document.Panel)
+        return await Context.Documents.Include(document => document.Panel)
             .Where(doc => doc.Panel.TenantId.Equals(tenantId)).ToListAsync();
     }
 
     
     public async Task<Document> CreateDocumentToPanel(Document document)
     {
-        var result = await _context.Documents.AddAsync(document);
-        await _context.SaveChangesAsync();
+        var result = await Context.Documents.AddAsync(document);
+        await Context.SaveChangesAsync();
         return result.Entity;
     }
 
     public Task<int> ReadAmountOfDocuments()
     {
-        return _context.Documents.CountAsync();
+        return Context.Documents.CountAsync();
     }
 
     public Document ReadDocumentById(Guid documentId)
     {
-        return _context.Documents.Find(documentId)!;
+        return Context.Documents.Find(documentId)!;
     }
 
     public void RemoveDocumentById(Guid documentId)
     {
-        _context.Documents
-            .Remove(_context.Documents.Find(documentId)!);
-        _context.SaveChanges();
+        Context.Documents
+            .Remove(Context.Documents.Find(documentId)!);
+        Context.SaveChanges();
     }
 
     public OrganizationClass ReadOrganizationFromUser(UserClass user)
     {
-        return _context.Organizations.SingleOrDefault(OrgUser => OrgUser.OrganizationUsers.Any(a => a.User == user));
+        return Context.Organizations.SingleOrDefault(OrgUser => OrgUser.OrganizationUsers.Any(a => a.User == user));
     }
 
     public void UpdateDocument(Document document)
     {
-        _context.Documents.Update(document);
-        _context.SaveChanges();
+        Context.Documents.Update(document);
+        Context.SaveChanges();
     }
 }

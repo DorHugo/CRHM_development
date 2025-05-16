@@ -11,7 +11,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
 {
     public Recruitment? ReadRecruitmentWithPanelByUser(Guid userId)
     {
-        return _context.Recruitments
+        return Context.Recruitments
             .Include(r => r.Panel)
             .Include(q => q.DefaultQuestionsGroups).FirstOrDefault(a => a.RecruitmentId == userId);
     }
@@ -19,13 +19,13 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
 
     public Recruitment ReadRecruitmentWithPanel(Guid id = default)
     {
-        return _context.Recruitments.Include(r => r.Panel).Include(r => r.DefaultQuestionsGroups).SingleOrDefault(r => r.RecruitmentId == id) ??
-               _context.Recruitments.Include(r => r.Panel).Include(r => r.DefaultQuestionsGroups).First();
+        return Context.Recruitments.Include(r => r.Panel).Include(r => r.DefaultQuestionsGroups).SingleOrDefault(r => r.RecruitmentId == id) ??
+               Context.Recruitments.Include(r => r.Panel).Include(r => r.DefaultQuestionsGroups).First();
     }
 
     public Recruitment? ReadExtraQuestionFromRecruitmentId(Guid result)
     {
-        return _context.Recruitments
+        return Context.Recruitments
             .Include(r => r.ExtraQuestions)
             .ThenInclude(qg => qg.Questions)
             .ThenInclude(q => q.Options)
@@ -34,8 +34,8 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
 
     public Task<Recruitment?> ReadRecruitmentFromCode(string code)
     {
-        var codeClass = _context.Codes.SingleOrDefault(q => q.Value == code);
-        return _context.Recruitments
+        var codeClass = Context.Codes.SingleOrDefault(q => q.Value == code);
+        return Context.Recruitments
             .AsSplitQuery()
             .Include(r => r.ExtraQuestions)
             .ThenInclude(eq => eq.Questions)
@@ -53,7 +53,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
 
     public IEnumerable<QuestionGroup> ReadQuestionGroupsByRecruitmentId(Guid recruitmentId)
     {
-        return _context.QuestionGroups
+        return Context.QuestionGroups
             .Where(qg => qg.RecruitmentId == recruitmentId)
             .Where(q => q.isLotingGroup)
             .ToList();
@@ -61,7 +61,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
 
     public Recruitment? ReadRecruitmentFromPanelIdWithCodes(Guid panelId)
     {
-        var recruitment = _context.Recruitments.Include(r => r.DefaultQuestionsGroups)
+        var recruitment = Context.Recruitments.Include(r => r.DefaultQuestionsGroups)
             .ThenInclude(c => c.Codes)
             .Include(r => r.ExtraQuestions)
             .ThenInclude(q => q.Questions)
@@ -77,7 +77,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
 
     public Recruitment? ReadRecruitmentWithPanelAndParticipants(Guid recruitmentId)
     {
-        return _context.Recruitments
+        return Context.Recruitments
             .Include(p => p.Panel)
             .ThenInclude(q => q.Participants)
             .ThenInclude(u => u.User)
@@ -86,7 +86,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
 
     public Recruitment ReadRecruitmentWithQuestionGroups(Guid recruitmentId)
     {
-        return _context.Recruitments
+        return Context.Recruitments
                 .Include(r => r.DefaultQuestionsGroups.Where(qg => qg.isLotingGroup))
                 .ThenInclude(qg => qg.Codes)
                 .SingleOrDefault(qg => qg.RecruitmentId == recruitmentId);

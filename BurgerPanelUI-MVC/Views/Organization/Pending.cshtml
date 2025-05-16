@@ -31,13 +31,20 @@
                     <td>@org.ContactPersoon.UserName</td>
                     <td>@org.ContactPersoon.Email</td>
                     <td>
+                        <div class="btn-group">
                         <form action="/Default/Organization/Approve/@org.OrganizationId" method="post">
                             @Html.AntiForgeryToken()
-                            <button type="submit" class="btn btn-success btn-sm">
+                            <button type="submit" class="btn btn-success btn-sm d-inline me-2">
                                 <i class="fas fa-check"></i> Approve
                             </button>
                         </form>
-
+                        <form action="/Default/Organization/Reject/@org.OrganizationId" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger btn-sm d-inline">
+                                <i class="fas fa-check"></i> Reject
+                            </button>
+                        </form>
+                        </div>
                     </td>
                 </tr>
             }

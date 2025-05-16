@@ -14,13 +14,13 @@ public class FacilitationRepository : BaseRepository<Facilitation>, IFaciliation
     
     public void RemoveFacilitationById(Guid facilitationId)
     {
-        _context.Facilitations
-            .Remove(_context.Facilitations.Find(facilitationId)!);
-        _context.SaveChanges();
+        Context.Facilitations
+            .Remove(Context.Facilitations.Find(facilitationId)!);
+        Context.SaveChanges();
     }
 
     public async Task<List<Facilitation>> ReadFacilitationsWithPanels()
     {
-        return await _dbSet.Include(f => f.Panel).ToListAsync();
+        return await DbSet.Include(f => f.Panel).ToListAsync();
     }
 }

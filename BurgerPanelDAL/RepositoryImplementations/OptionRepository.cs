@@ -15,7 +15,7 @@ public class OptionRepository : BaseRepository<Option>, IOptionRepository
 
     public string? ReadOptionTextById(Guid optionId)
     {
-       return _context.Options
+       return Context.Options
             .Where(o => o.OptionId == optionId)
             .Select(o => o.OptionText)
             .FirstOrDefault();

@@ -5,6 +5,7 @@ namespace BurgerPanelDAL.GenericRepository;
 
 public interface IRepository<TEntity> where TEntity : class
 {
+    Task<bool> DeleteByIdAsync(Guid id);
     Task<TEntity> ReadByIdAsync(Guid id);
     Task<TEntity> CreateAsync(TEntity entity);
     Task<bool> UpdateAsync(TEntity entity);

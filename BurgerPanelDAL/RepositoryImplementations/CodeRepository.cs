@@ -14,14 +14,14 @@ public class CodeRepository : BaseRepository<Code>, ICodeRepository
 
     public int ReadTotalAmountRecruited(string to)
     {
-        var questionGroup = _context.QuestionGroups
+        var questionGroup = Context.QuestionGroups
             .Include(q => q.Codes).FirstOrDefault(Qp => Qp.QuestionGroupId.ToString() == to);
         return questionGroup!.Codes.Count;
     }
 
     public int ReadTotalAmountLogedIn(string questiongroupid)
     {
-        var questionGroup = _context.QuestionGroups
+        var questionGroup = Context.QuestionGroups
             .Include(q => q.Codes)
             .FirstOrDefault(qp => qp.QuestionGroupId.ToString() == questiongroupid && qp.Codes.Any(c => c.SignedUp));
         
@@ -31,7 +31,7 @@ public class CodeRepository : BaseRepository<Code>, ICodeRepository
 
     public int ReadTotalAmountParticapating(string questiongroupid)
     {
-        var questionGroup = _context.QuestionGroups
+        var questionGroup = Context.QuestionGroups
             .Include(q => q.Codes)
             .FirstOrDefault(qp => qp.QuestionGroupId.ToString() == questiongroupid && qp.Codes.Any(c => c.Participating));
         
@@ -41,11 +41,11 @@ public class CodeRepository : BaseRepository<Code>, ICodeRepository
     
     public async Task<Code?> ReadCodeByStringCode(string code)
     {
-        return await _context.Codes.Where(codeFromDatabase => codeFromDatabase.Value == code).FirstOrDefaultAsync();
+        return await Context.Codes.Where(codeFromDatabase => codeFromDatabase.Value == code).FirstOrDefaultAsync();
     }
 
     public IEnumerable<Code> ReadCodesFromQuestionGroup(Guid questionGroupId)
     {
-        return _context.Codes.Where(c => c.Group.QuestionGroupId == questionGroupId);
+        return Context.Codes.Where(c => c.Group.QuestionGroupId == questionGroupId);
     }
 }

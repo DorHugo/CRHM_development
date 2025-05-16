@@ -16,7 +16,7 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
 
     public IEnumerable<UsedQuestion> ReadUsedQuestionsOfQuestionGroup(Guid questionGroup)
     {
-        return _context.UsedQuestions.Where(q => q.QuestionGroup.QuestionGroupId == questionGroup)
+        return Context.UsedQuestions.Where(q => q.QuestionGroup.QuestionGroupId == questionGroup)
             .Include(q => q.Question)
             .Include(o => o.Option)
             .Include(qG => qG.QuestionGroup)
@@ -25,7 +25,7 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
 
     public QuestionGroup? ReadDefaultQuestions()
     {
-        return _context.QuestionGroups
+        return Context.QuestionGroups
             .Include(q => q.Questions
                 .OrderBy(q => q.QuestionText)
             )
@@ -38,25 +38,25 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
 
     public Recruitment ReadRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId)
     {
-        return _context.Recruitments.Include(q => q.ExtraQuestions)
+        return Context.Recruitments.Include(q => q.ExtraQuestions)
             .SingleOrDefault(r => r.RecruitmentId == dtoRecruitmentId);
     }
 
     public IEnumerable<Option> ReadOptionsByQuestionId(Guid questionQuestionId)
     {
-        return _context.Options.Where(o => o.QuestionId == questionQuestionId);
+        return Context.Options.Where(o => o.QuestionId == questionQuestionId);
     }
 
     public Task CreateNewUsedQuestion(UsedQuestion newUsedQuestion)
     {
-        _context.UsedQuestions.Add(newUsedQuestion);
-        _context.SaveChanges();
+        Context.UsedQuestions.Add(newUsedQuestion);
+        Context.SaveChanges();
         return Task.CompletedTask;
     }
 
     public IEnumerable<Code> ReadNextTenCodesFromQuestionGroupId(Guid questionGroupId, int currentPosition)
     {
-        return _context.Codes
+        return Context.Codes
             .Where(q => q.GroupId == questionGroupId)
             .OrderBy(c => c.Value)
             .Skip(currentPosition)
@@ -65,12 +65,12 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
 
     public int ReadAmountOptionChosenInEnqueteFromOptionId(Guid optionId)
     {
-        return _context.UsedQuestions.Count(o => o.Option.OptionId == optionId);
+        return Context.UsedQuestions.Count(o => o.Option.OptionId == optionId);
     }
 
     public string? ReadGeslachtFromQuestinGroup(QuestionGroup questionGroup)
     {
-        return _context.UsedQuestions
+        return Context.UsedQuestions
             .Include(q => q.QuestionGroup)
             .Include(q => q.Question)
             .Include(o => o.Option)

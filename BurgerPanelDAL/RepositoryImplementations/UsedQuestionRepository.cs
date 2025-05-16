@@ -15,8 +15,8 @@ public class UsedQuestionRepository : BaseRepository<UsedQuestion>, IUsedQuestio
     public void AddQuestionGroupToUsedQuestion(UsedQuestion question, QuestionGroup questionGroup)
     {
         question.QuestionGroup = questionGroup;
-        _context.UsedQuestions.Add(question);
-        _context.SaveChanges();
+        Context.UsedQuestions.Add(question);
+        Context.SaveChanges();
     }
 
     

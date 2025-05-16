@@ -393,7 +393,6 @@ C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/Syst
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Composition.Runtime.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Composition.TypedParts.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Configuration.ConfigurationManager.dll
-C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Formats.Asn1.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Memory.Data.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Reflection.MetadataLoadContext.dll
@@ -580,12 +579,6 @@ C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/obj/Debug/net8.0/scop
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/obj/Debug/net8.0/staticwebassets.build.json
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/obj/Debug/net8.0/staticwebassets.development.json
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/obj/Debug/net8.0/staticwebassets.build.endpoints.json
-C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/obj/Debug/net8.0/staticwebassets/msbuild.BurgerPanelUI-MVC.Microsoft.AspNetCore.StaticWebAssets.props
-C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/obj/Debug/net8.0/staticwebassets/msbuild.BurgerPanelUI-MVC.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
-C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/obj/Debug/net8.0/staticwebassets/msbuild.build.BurgerPanelUI-MVC.props
-C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.BurgerPanelUI-MVC.props
-C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.BurgerPanelUI-MVC.props
-C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/obj/Debug/net8.0/staticwebassets.pack.json
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/obj/Debug/net8.0/BurgerPa.406BD5CF.Up2Date
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/obj/Debug/net8.0/BurgerPanelUI-MVC.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/obj/Debug/net8.0/refint/BurgerPanelUI-MVC.dll
@@ -4418,8 +4411,6 @@ C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.CSharp.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Caching.Abstractions.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Caching.Memory.dll
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Configuration.Abstractions.dll
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Configuration.Binder.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Configuration.CommandLine.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Configuration.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Configuration.EnvironmentVariables.dll
@@ -4456,7 +4447,6 @@ C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Options.ConfigurationExtensions.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Options.DataAnnotations.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Options.dll
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Primitives.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.WebEncoders.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.JSInterop.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Net.Http.Headers.dll
@@ -4728,7 +4718,6 @@ C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Syst
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Composition.TypedParts.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Diagnostics.EventLog.dll
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Formats.Asn1.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Memory.Data.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Reflection.MetadataLoadContext.dll
@@ -4920,12 +4909,6 @@ C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\scop
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\staticwebassets.build.json
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\staticwebassets.development.json
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\staticwebassets.build.endpoints.json
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\staticwebassets\msbuild.BurgerPanelUI-MVC.Microsoft.AspNetCore.StaticWebAssets.props
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\staticwebassets\msbuild.BurgerPanelUI-MVC.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\staticwebassets\msbuild.build.BurgerPanelUI-MVC.props
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.BurgerPanelUI-MVC.props
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.BurgerPanelUI-MVC.props
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\staticwebassets.pack.json
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPa.406BD5CF.Up2Date
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\refint\BurgerPanelUI-MVC.dll
@@ -5236,3 +5219,27 @@ C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Options.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Diagnostics.DiagnosticSource.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Security.Cryptography.Xml.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.FileProviders.Embedded.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Core.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Stores.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Formats.Asn1.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\DotNetEnv.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Api.CommonProtos.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Api.Gax.Grpc.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Cloud.Iam.V1.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Cloud.Location.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Cloud.SecretManager.V1.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Protobuf.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Auth.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Core.Api.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Net.Client.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Net.Common.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Sprache.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\obj\Debug\net8.0\staticwebassets.build.json.cache

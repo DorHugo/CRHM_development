@@ -125,6 +125,19 @@ public class OrganizationController : Controller
         return RedirectToAction(nameof(Pending));
     }
 
+    [HttpPost("Reject/{id}")]
+    [Authorize(Roles = "Admin")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Reject(Guid id)
+    {
+        var organization = await _organizationManager.GetOrganizationWithContactPerson(id);
+        if (organization == null) return NotFound();
+        bool succeeded = await _organizationManager.RemoveAsync(organization);
+        if (!succeeded) return NotFound();
+        await _userManager.DeleteAsync(organization.ContactPersoon);
+        return RedirectToAction(nameof(Pending));
+    }
+
     [HttpGet("ManageAdmins")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> ManageAdmins()
