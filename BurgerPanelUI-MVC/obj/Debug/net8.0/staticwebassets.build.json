@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "eGluD0xVsPGL3cqnXr78QjNcFIsFFsv/ajf7AJt5HW4=",
+  "Hash": "X0YEivJQUhvGhQ8uLTNLfC5UMJF6Jhqioj6H/BsoxZY=",
   "Source": "BurgerPanelUI-MVC",
   "BasePath": "_content/BurgerPanelUI-MVC",
   "Mode": "Default",
@@ -834,12 +834,12 @@
       "OriginalItemSpec": "wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Rekrutingscss.entry.js",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Rekrutingscss.css",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/Rekrutingscss.entry.js",
+      "RelativePath": "dist/Rekrutingscss.css",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -850,26 +850,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\Rekrutingscss.entry.js"
-    },
-    {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Rekrutingscss.entry.js.map",
-      "SourceId": "BurgerPanelUI-MVC",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
-      "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/Rekrutingscss.entry.js.map",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "AssetMergeBehavior": "PreferTarget",
-      "AssetMergeSource": "",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\Rekrutingscss.entry.js.map"
+      "OriginalItemSpec": "wwwroot\\dist\\Rekrutingscss.css"
     },
     {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ResultPage.css",

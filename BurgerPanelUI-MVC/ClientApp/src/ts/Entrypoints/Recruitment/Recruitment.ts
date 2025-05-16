@@ -4,16 +4,16 @@
     addPercentageChangeTOexisting,
     addQuestionGroup,
     addQuestionGroupInfoToExisting,
-    berekenPercentageWaarde,
-    changePercentageQuestionGroup,
-    deleteQuestionGroup,
     resetQuestionGroup,
     startRecruitment,
     updateGemeenteEnGroteRecruitment
 } from "../../Modules/RecruitmentModule";
+
 import {addOptionToList, submitQuestion} from "../../Modules/Questions";
 import {GetRecruitmentId} from "../../Modules/IdModules";
-import {CheckIfGemeenteExist} from "../../Modules/ProvincieInvoiceStadAntwerpen";
+import {CheckIfGemeenteExist, loadAllGegevens} from "../../Modules/ProvincieInvoiceStadAntwerpen";
+import {GetRequest} from "../../Modules/RestApi";
+
 const TenantId = document.getElementById("TenantId") as HTMLInputElement;
 
 const Gemeente = document.getElementById("Gemeente") as HTMLInputElement;
@@ -23,7 +23,10 @@ const GemeenteEnSize = document.getElementById("GemeenteEnSize") as HTMLInputEle
 GemeenteEnSize.addEventListener("click", async (e) => {
     e.preventDefault();
     await updateGemeenteEnGroteRecruitment(Gemeente.value,Number(AantalDeelnemers.value),TenantId.value);
-    await CheckIfGemeenteExist(Gemeente.value,TenantId.value);
+    let gemeenteCode:string = await CheckIfGemeenteExist(Gemeente.value)
+    if(gemeenteCode != null && gemeenteCode != ""){
+        await loadAllGegevens(gemeenteCode)
+    }
 })
 
 const PercentageQuestionGroup = document.getElementById("PercentageQuestionGroup") as HTMLInputElement;

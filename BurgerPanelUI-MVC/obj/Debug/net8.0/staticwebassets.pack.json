@@ -113,12 +113,8 @@
       "PackagePath": "staticwebassets\\dist\\RekruteringQuestionGroup.entry.js.map"
     },
     {
-      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Rekrutingscss.entry.js",
-      "PackagePath": "staticwebassets\\dist\\Rekrutingscss.entry.js"
-    },
-    {
-      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Rekrutingscss.entry.js.map",
-      "PackagePath": "staticwebassets\\dist\\Rekrutingscss.entry.js.map"
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Rekrutingscss.css",
+      "PackagePath": "staticwebassets\\dist\\Rekrutingscss.css"
     },
     {
       "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ResultPage.css",

@@ -2,6 +2,7 @@ using System.Text;
 using BurgerPanelBL;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelBL.ProvinciesInCijfersApi;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
@@ -25,12 +26,13 @@ public class OrganizationsController : Controller
     private readonly IQuestionGroupManager _questionGroupManager;
     private readonly IQuestionManager _questionManager;
     private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IProvincieInCijfersApiClient _apiClient;
     private readonly UserManager _userManager;
 
     public OrganizationsController(IRecruitmentManager recruitmentManager,
         IOptionManager optionManager, IQuestionGroupManager questionGroupManager,
         IQuestionManager questionManager, ICodeManager codeManager, IPanelManager panelManager,
-        UserManager userManager, IOrganizationManager organizationManager)
+        UserManager userManager, IOrganizationManager organizationManager, IProvincieInCijfersApiClient apiClient)
     {
         _recruitmentManager = recruitmentManager;
         _optionManager = optionManager;
@@ -40,10 +42,12 @@ public class OrganizationsController : Controller
         _panelManager = panelManager;
         _userManager = userManager;
         _organizationManager = organizationManager;
+        _apiClient = apiClient;
     }
 
     private async Task<UnauthorizedResult?> ValidateTenant(Guid recruitmentId)
     {
+        
         var recruitment = _recruitmentManager.GetRecruitmentWithPanel(recruitmentId);
         var user = await _userManager.GetUserAsync(User);
         if (user == null || recruitment.Panel == null)
@@ -58,6 +62,50 @@ public class OrganizationsController : Controller
 
         return null;
     }
+
+    [HttpGet("GetGemeentes")]
+    public async Task<IActionResult> GetGemeentes()
+    {
+        var gemeentes = await _apiClient.GetGemeentes();
+        return Ok(gemeentes);
+    }
+    
+ [HttpGet("GetGemeentesGegevens/{gemeenteCode}")]
+public async Task<IActionResult> GetGemeentes(string gemeenteCode)
+{
+    var gegevens = new GemeenteGegevensDto
+    {
+        CollectiveHouseholdMember = await _apiClient.GetCollectiveHouseholdMemberByGemeenteAsync(gemeenteCode),
+        OtherPersonInHousehold = await _apiClient.GetOtherPersonInHouseholdByGemeenteAsync(gemeenteCode),
+        ResidentOtherPerson = await _apiClient.GetResidentOtherPersonByGemeenteAsync(gemeenteCode),
+        ChildWithUnmarriedCouple = await _apiClient.GetChildWithUnmarriedCoupleByGemeenteAsync(gemeenteCode),
+        UnmarriedWithoutChildren = await _apiClient.GetUnmarriedWithoutChildrenByGemeenteAsync(gemeenteCode),
+        UnmarriedWithChildren = await _apiClient.GetUnmarriedWithChildrenByGemeenteAsync(gemeenteCode),
+        ChildAtMarriedCouple = await _apiClient.GetChildAtMarriedCoupleByGemeenteAsync(gemeenteCode),
+        MarriedWithoutChildren = await _apiClient.GetMarriedWithoutChildrenByGemeenteAsync(gemeenteCode),
+        MarriedWithChildren = await _apiClient.GetMarriedWithChildrenByGemeenteAsync(gemeenteCode),
+        ChildrenWithSingleParent = await _apiClient.GetChildrenWithSingleParentByGemeenteAsync(gemeenteCode),
+        SingleParentHouseholds = await _apiClient.GetSingleParentHouseholdsByGemeenteAsync(gemeenteCode),
+        AloneLivingHouseholds = await _apiClient.GetAloneLivingHouseholdsByGemeenteAsync(gemeenteCode),
+        Age0To19 = await _apiClient.GetAge0To19ByGemeenteAsync(gemeenteCode),
+        Age20To39 = await _apiClient.GetAge20To39ByGemeenteAsync(gemeenteCode),
+        Age40To59 = await _apiClient.GetAge40To59ByGemeenteAsync(gemeenteCode),
+        Age60To79 = await _apiClient.GetAge60To79ByGemeenteAsync(gemeenteCode),
+        Age80Plus = await _apiClient.GetAge80PlusByGemeenteAsync(gemeenteCode),
+        NonEuHeritage = await _apiClient.GetNonEuHeritageByGemeenteAsync(gemeenteCode),
+        EuHeritage = await _apiClient.GetEuHeritageByGemeenteAsync(gemeenteCode),
+        BelgianHeritage = await _apiClient.GetBelgianHeritageByGemeenteAsync(gemeenteCode),
+        NietEuropeseNationaliteit = await _apiClient.GetNietEuropeseNationaliteitAsync(gemeenteCode),
+        EuropeseNationaliteit = await _apiClient.GetEuropeseNationaliteitAsync(gemeenteCode),
+        NietBelgischeNationaliteit = await _apiClient.GetNietBelgischeNationaliteitAsync(gemeenteCode),
+        BelgischeNationaliteit = await _apiClient.GetBelgischeNationaliteitAsync(gemeenteCode),
+        TotalResidents = await _apiClient.GetAmountOfResidentsInGemeente(gemeenteCode),
+        MenAndWomen = await _apiClient.GetAmountOfMenAndWomenInGemeente(gemeenteCode)
+    };
+
+    return Ok(gegevens);
+}
+
     
     [HttpPost("AddDocument/{panelId}")]
     public async Task<IActionResult> AddDocument(Guid panelId, DocumentDto dto)
@@ -118,7 +166,7 @@ public class OrganizationsController : Controller
         {
             return Unauthorized();
         }
-
+        
         var tenantId = user.TenantId;
         var newQuestionGroupName = dto.QuestionGroupName;
         var newQuestionGroupPercentage = dto.QuestionGroupPercentage;
