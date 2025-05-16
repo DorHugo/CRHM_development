@@ -32,7 +32,8 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
             .ThenInclude(o => o.Options
                 .OrderBy(op => op.Order)
             )
-            .FirstOrDefault(q => !(q.isLotingGroup) && !(q.isExtraQuestions));
+            .IgnoreQueryFilters()
+            .FirstOrDefault(q => !(q.isLotingGroup) && !(q.isExtraQuestions) && q.Name == "DefaultQuestions");
     }
 
     public Recruitment ReadRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId)
@@ -50,16 +51,32 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
     {
         _context.UsedQuestions.Add(newUsedQuestion);
         _context.SaveChanges();
-        _context.ChangeTracker.Clear();
         return Task.CompletedTask;
     }
 
-    public IEnumerable<Code> ReadNextTenCodesFromQuestionGroupId(Guid questionGroupId,int currentPosition)
+    public IEnumerable<Code> ReadNextTenCodesFromQuestionGroupId(Guid questionGroupId, int currentPosition)
     {
         return _context.Codes
             .Where(q => q.GroupId == questionGroupId)
             .OrderBy(c => c.Value)
             .Skip(currentPosition)
             .Take(10);
+    }
+
+    public int ReadAmountOptionChosenInEnqueteFromOptionId(Guid optionId)
+    {
+        return _context.UsedQuestions.Count(o => o.Option.OptionId == optionId);
+    }
+
+    public string? ReadGeslachtFromQuestinGroup(QuestionGroup questionGroup)
+    {
+        return _context.UsedQuestions
+            .Include(q => q.QuestionGroup)
+            .Include(q => q.Question)
+            .Include(o => o.Option)
+            .FirstOrDefault(q => q.QuestionGroup == questionGroup && q.Question.QuestionText.ToLower().Equals("geslacht"))
+            ?.Option.OptionText;
+         
+
     }
 }

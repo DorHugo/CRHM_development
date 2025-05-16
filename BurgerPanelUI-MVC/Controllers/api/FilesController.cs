@@ -1,10 +1,12 @@
-﻿﻿using BurgerPanelBL;
+﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelUI_MVC.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 
+[Route("{tenant}/[controller]")]
 public class FilesController : Controller
 {
     private readonly CloudStorageService _cloudStorageService;
@@ -19,7 +21,8 @@ public class FilesController : Controller
         _organizationManager = organizationManager;
     }
 
-    [HttpPost]
+    [HttpPost("UploadFile")]
+    [Authorize(Roles = "Organisatie")]
     public async Task<ActionResult> UploadFile(IFormFile file)
     {
         var fileType = string.Empty;
@@ -48,12 +51,8 @@ public class FilesController : Controller
         return Ok(new { response });
     }
 
-    public IActionResult Upload()
-    {
-        return View("Upload");
-    }
-
-    [HttpGet]
+    [HttpGet("GetFile")]
+    [Authorize(Roles = "Organisatie,Admin")]
     public Task<IActionResult> GetFile(Guid id)
     {
         var doc = _organizationManager.GetDocumentById(id);

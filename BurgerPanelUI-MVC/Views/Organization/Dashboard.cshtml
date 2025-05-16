@@ -1,47 +1,163 @@
-﻿@model BurgerPanelUI_MVC.Models.DashboardViewModel
-@{
-ViewBag.Title = "Burgerpanel Dashboard";
-Layout = "_Layout";
+﻿@{
+    ViewData["Title"] = "Dashboard: Groene Stadsinitiatieven";
 }
-<div class="container py-5">
-    <div class="d-flex justify-content-center gap-4 mb-4 text-center flex-wrap">
-        <div class="stat-card">
-            <div class="stat-number count" data-count="@Model.ActievePanels">0</div>
-            <div class="stat-label">Actieve panels</div>
+<partial name="_Navbar"/>
+<div class="panel-dashboard-page container-fluid px-md-4 py-4">
+    <header class="dashboard-header row align-items-center mb-4 g-3">
+        <div class="col-md">
+            <h1 class="h3 mb-0 panel-title-main">Groene Stadsinitiatieven</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb small bg-transparent p-0 m-0">
+                    <li class="breadcrumb-item"><a href="/MyPanels">Mijn Panelen</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                </ol>
+            </nav>
         </div>
-        <div class="stat-card">
-            <div class="stat-number count" data-count="85">0</div>
-            <div class="stat-label">Voelt zich gehoord</div>
+        <div class="col-md-auto">
+            <div class="btn-group" role="group" aria-label="Panel Actions">
+                <button type="button" class="btn btn-sm btn-outline-secondary"><i class="fas fa-cog me-1"></i> Instellingen</button>
+            </div>
         </div>
-        <div class="stat-card">
-            <div class="stat-number">@Model.LaatsteFacilitation.Date.ToShortDateString()</div>
-            <div class="stat-label">Volgende sessie: @Model.LaatsteFacilitation.Panel.Topic</div>
+    </header>
+
+    <section class="phases-strip mb-4 mb-md-5">
+        <div class="phase-item-dash completed">
+            <div class="phase-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="phase-details">
+                <div class="phase-name-dash">Fase 1 - StuurGroep</div>
+                <div class="phase-status-dash">Voltooid: 14 feb 2024</div>
+            </div>
         </div>
-    </div>
+        <div class="phase-connector-dash"></div>
+        <div class="phase-item-dash active">
+            <div class="phase-icon"><i class="fas fa-play-circle"></i></div>
+            <div class="phase-details">
+                <div class="phase-name-dash">Fase 2 - Rekruting</div>
+                <div class="phase-status-dash">Actief sinds 15 feb 2024</div>
+            </div>
+             <a href="#" class="btn btn-primary btn-sm mt-2 manage-phase-btn">Beheer Fase</a>
+        </div>
+        <div class="phase-connector-dash"></div>
+        <div class="phase-item-dash upcoming">
+            <div class="phase-icon"><i class="fas fa-hourglass-half"></i></div>
+            <div class="phase-details">
+                <div class="phase-name-dash">Fase 3 - Informatie Project</div>
+                <div class="phase-status-dash">Gepland: Vanaf 01 apr 2024</div>
+            </div>
+        </div>
+        <div class="phase-connector-dash"></div>
+        <div class="phase-item-dash upcoming">
+            <div class="phase-icon"><i class="fas fa-hourglass-start"></i></div>
+            <div class="phase-details">
+                <div class="phase-name-dash">Fase 4 - Faciliteiten</div>
+                <div class="phase-status-dash">Gepland</div>
+            </div>
+        </div>
+    </section>
 
+    <div class="row g-4">
+        <div class="col-lg-7 col-xl-8">
+            <section class="dashboard-section recent-activity-section">
+                <div class="section-header">
+                    <h2 class="section-title h5"><i class="fas fa-history me-2 text-primary"></i>Openstaande voor Rekruting</h2>
+                    <a href="#" class="btn btn-link btn-sm disabled" aria-disabled="true">Beeindig fasen</a>
+                </div>
+                
+                <div class="tasks-list mt-3">
+                    <div class="task-item completed">
+                        <div class="task-description-left">
+                            <div class="task-title">Kies Gemeente en grote van Rekruting </div>
+                            <div class="task-date-info">Voltooid: 18 feb 2024</div>
+                        </div>
+                        <div class="task-status-indicator">
+                            <i class="fas fa-check-circle text-success task-completed-icon fa-lg" title="Taak voltooid"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="task-item">
+                        <div class="task-description-left">
+                            <div class="task-title">Maak Vaste loting deelgroep en extra vragen</div>
+                            <div class="task-date-info">Gestart: 15 feb 2024</div>
+                        </div>
+                        <div class="task-status-indicator">
+                            <button class="btn btn-sm btn-outline-success task-complete-btn" title="Taak voltooien">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
 
-    <div class="alert alert-success custom-alert mx-auto" role="alert">
-        <i class="bi bi-people-fill me-2"></i>
-        Jij bent 1 van de <strong>120 burgers</strong> die actief meebeslist in dit project!
-    </div>
+                    <div class="task-item">
+                        <div class="task-description-left">
+                            <div class="task-title">Genereer Codes</div>
+                            <div class="task-date-info">Gestart: 15 feb 2024</div>
+                        </div>
+                        <div class="task-status-indicator">
+                            <button class="btn btn-sm btn-outline-success task-complete-btn" title="Taak voltooien">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
 
+                    <div class="task-item">
+                        <div class="task-description-left">
+                            <div class="task-title">Beeindig finale loting</div>
+                            <div class="task-date-info">Gestart: 15 feb 2024</div>
+                        </div>
+                        <div class="task-status-indicator">
+                            <button class="btn btn-sm btn-outline-success task-complete-btn" title="Taak voltooien">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="stat-card text-center mb-4">
-        <div id="countdown" class="stat-number" data-deadline="@Model.LaatsteFacilitation.Date.ToString("yyyy-MM-dd")">-</div>
-        <div class="stat-label">Nog tot de volgende sessie</div>
-    </div>
-    
-    <div class="card mb-4 shadow-sm">
-        <div class="card-body text-center">
-            <h5 class="card-title">Nieuw bij het burgerpanel?</h5>
-            <p class="card-text">Bekijk onze korte video over hoe jij mee het beleid beïnvloedt.</p>
-            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn btn-outline-primary">
-                <i class="bi bi-play-circle"></i> Bekijk video
-            </a>
+            </section>
+        </div>
+
+        <div class="col-lg-5 col-xl-4">
+            <section class="dashboard-section quick-stats-section">
+                <div class="section-header">
+                     <h2 class="section-title h5"><i class="fas fa-chart-pie me-2 text-primary"></i>Snelle Statistieken</h2>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">
+                        <i class="fas fa-users me-1 text-muted"></i> Deelnemers
+                    </div>
+                    <div class="stat-value">128</div>
+                    <div class="progress stat-progress" style="height: 6px;">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">
+                        <i class="fas fa-lightbulb me-1 text-muted"></i> Ingebrachte Ideeën
+                    </div>
+                    <div class="stat-value">74</div>
+                     <div class="progress stat-progress" style="height: 6px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 88%;" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">
+                        <i class="fas fa-comments me-1 text-muted"></i> Reacties & Discussies
+                    </div>
+                    <div class="stat-value">350+</div>
+                     <div class="progress stat-progress" style="height: 6px;">
+                        <div class="progress-bar" role="progressbar" style="width: 40%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                 <div class="stat-item">
+                    <div class="stat-label">
+                        <i class="fas fa-check-double me-1 text-muted"></i> Goedgekeurde Aanbevelingen
+                    </div>
+                    <div class="stat-value">12</div>
+                     <div class="progress stat-progress" style="height: 6px;">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+            </section>
         </div>
     </div>
 </div>
 
-@section Scripts {
-<script src="~/dist/Dashboard.entry.js" type="module"></script>
-}
+<link rel="stylesheet" href="~/dist/PanelDashboard.css" />

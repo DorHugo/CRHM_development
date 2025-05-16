@@ -1,0 +1,46 @@
+﻿// _offcanvas_sidebar.scss (of waar je het hebt geplaatst)
+
+$secondary-text-color: #6c757d;
+$primary-color: #0d6efd;
+$app-sidebar-width: 260px; // <<<--- NIEUWE VARIABELE VOOR DE BREEDTE, of pas direct aan
+
+#appSidebar {
+  &.offcanvas-start {
+    width: $app-sidebar-width; // Gebruik de variabele of zet hier direct de waarde
+  }
+
+  .offcanvas-header {
+    // ...
+  }
+
+  .offcanvas-body {
+    .nav-item-header {
+      padding-top: 1px;
+      padding-bottom: 1px;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+      display: block;
+
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: $secondary-text-color;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-link {
+      padding-top: 0.4rem;
+      padding-bottom: 0.4rem;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+      font-size: 0.93rem;
+      color: #212529;
+
+      &.link-dark:hover,
+      &.link-dark.active {
+        background-color: rgba($primary-color, 0.1);
+        color: $primary-color;
+      }
+    }
+  }
+}

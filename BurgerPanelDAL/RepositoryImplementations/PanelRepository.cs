@@ -1,10 +1,14 @@
-﻿using System.Collections;
+﻿using System.Reflection.Metadata;
 using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
+using Microsoft.EntityFrameworkCore;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
+using Microsoft.EntityFrameworkCore;
+using Document = BurgerPanelDomain.ContentManagement.Document;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
@@ -12,6 +16,21 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 {
     public PanelRepository(BurgerPanelDbContext context) : base(context)
     {
+    }
+
+    public async Task<int> GetAmountOfPanelsAsync()
+    {
+        return await _dbSet.CountAsync();
+    }
+    
+    public IEnumerable<Document> ReadAllDocumentsFromPanel(Guid panelId)
+    {
+        return _dbSet.Include(p => p.CurrentPhase).ThenInclude(p => p.Documents).SingleOrDefault(p => p.PanelId.Equals(panelId)).CurrentPhase.Documents;
+    }
+    
+    public async Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId)
+    {
+        return await _context.Panels.Where(p => p.TenantId == tenantId).ToListAsync();
     }
 
     public PanelClass ReadByName(string test)
@@ -24,24 +43,18 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         return _context.Recommendations;
     }
     
-    public void CreateNewPanelParticipant(PanelParticipant panelParticipant)
+    public void AddNewPanelParticipant(PanelParticipant panelParticipant)
     {
-          _context.PanelParticipants.Add(panelParticipant);
-          _context.SaveChanges();
-          
+        _context.PanelParticipants.Add(panelParticipant);
+        _context.SaveChanges();
+        
     }
     
-    public void CreateNewPanelRecommendation(Recommendation recommendation)
+    public void AddNewPanelRecommendation(Recommendation recommendation)
     {
         _context.Recommendations.Add(recommendation);
         _context.SaveChanges();
           
-    }
-
-    public void CreateVote(Vote vote)
-    {
-        _context.Votes.Add(vote);
-        _context.SaveChanges();
     }
 
     public void RemoveRecommendation(Guid recommendationId)
@@ -55,16 +68,56 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         return _context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToList();
     }
 
-    public IEnumerable<Vote> ReadVotesForRecommendation(Recommendation recommendation)
+    public PanelClass ReadPanelFromPanelLidByUser(UserClass? user)
     {
-        return _context.Votes.Where(v => v.RecommendationId == recommendation.RecommendationId);
+        return _context.Panels.Include(e => e.Enquete)
+            .ThenInclude(q => q.Questions)
+            .ThenInclude(o => o.Options)
+            .Where(p => p.Participants.Any(participant => participant.User == user)).SingleOrDefault();
     }
 
+    public Enquete? ReadEnqueteFromPanelId(Guid panelId)
+    {
+        return _context.Panels.
+            Include(panelClass => panelClass.Enquete)
+            .ThenInclude(q => q.Questions)
+            .ThenInclude(o => o.Options)
+            .SingleOrDefault(e => e.PanelId == panelId)?.Enquete;
+    }
+
+    public Enquete? ReadEnqueteById(Guid enqueteId)
+    {
+        return _context.Enquetes
+            .Include(q => q.Questions)
+            .ThenInclude(o => o.Options)
+            .SingleOrDefault(e => e.EnqueteId == enqueteId);
+    }
+
+    public void CreateEnquete(Enquete enquete)
+    {
+        _context.Enquetes.Add(enquete);
+        _context.SaveChanges();
+    }
     public IEnumerable<Recommendation> ReadRecommendationsFromPanel(Guid panelId)
     {
         return _context.Recommendations.Where(r => r.PanelId == panelId).ToList();
     }
     
+
+    public void UpdateEnquete(Enquete enquete)
+    {
+        _context.Enquetes.Update(enquete);
+        _context.SaveChanges();
+    }
+
+    public PanelClass ReadPanelFromEnquete(Guid enqueteEnqueteId)
+    {
+        return _context.Panels
+            .Include(p => p.Participants)
+            .ThenInclude(u => u.User)
+            .Include(r => r.Enquete)
+            .SingleOrDefault(e => e.Enquete.EnqueteId == enqueteEnqueteId);
+    }
 
     public IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId)
     {
@@ -74,11 +127,5 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     public Document ReadProjectPaginaDocumentFromPanelId(Guid panelId)
     {
         return _context.Documents.Where(p => p.PanelId == panelId && p.Title=="ProjectPagina").SingleOrDefault();
-    }
-
-    public async Task<bool> UpdateRecommendation(Recommendation recommendation)
-    {
-        _context.Recommendations.Update(recommendation);
-        return await _context.SaveChangesAsync() > 0;
     }
 }

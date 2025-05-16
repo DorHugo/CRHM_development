@@ -4,8 +4,9 @@ using BurgerPanelDAL.GenericRepository;
 
 namespace BurgerPanelBL.GenericManager;
 
-public class BaseManager<TEntity, TRepository> : IManager<TEntity>
-    where TEntity : class where TRepository : IRepository<TEntity>
+public abstract class BaseManager<TEntity, TRepository>
+    where TEntity : class, new()
+    where TRepository : IRepository<TEntity>
 {
     protected readonly TRepository Repository;
 
@@ -19,8 +20,10 @@ public class BaseManager<TEntity, TRepository> : IManager<TEntity>
         return Repository.ReadByIdAsync(id);
     }
 
-    public async Task<TEntity> AddAsync(TEntity entity)
+    public async Task<TEntity> AddAsync(Action<TEntity> buildEntity)
     {
+        var entity = new TEntity();
+        buildEntity(entity);
         ValidateModel(entity);
         return await Repository.CreateAsync(entity);
     }

@@ -1,22 +1,26 @@
-﻿@using Microsoft.IdentityModel.Tokens
-@model BurgerPanelUI_MVC.Models.ProjectPaginaViewModel
+﻿@inject TenantContext TenantContext
+@using BurgerPanelDomain
+@using Microsoft.IdentityModel.Tokens
+@model BurgerPanelUI_MVC.Models.Dto.ProjectPaginaDto
 @{
     ViewBag.Title = "title";
     Layout = "_Layout";
 }
+<partial name="_Navbar"/>
 <input hidden value="@Model.PanelId" id="panelId"/>
 <div class="container mt-4">
     <div class="row mb-4">
         <div class="col">
             <div class="d-flex justify-content-between align-items-center">
                 <div class="d-flex align-items-center order-1" id="EditTitleArea">
-                    <h2 class="mb-0 me-3" id="TitleTekst"><strong>@(Model.Title.IsNullOrEmpty() ? "Hier komt de Titel" : Model.Title)</strong></h2>
+                    <h2 class="mb-0 me-3" id="TitleTekst">
+                        <strong>@(Model.Title.IsNullOrEmpty() ? "Hier komt de Titel" : Model.Title)</strong></h2>
                     <button class="btn btn-sm btn-outline-secondary me-2" id="EditTitleButton">
                         <i class="bi bi-pencil"></i> Edit
                     </button>
                 </div>
                 <div class="d-flex align-items-center order-0" id="SaveTitleArea" hidden>
-                    <textarea id="SaveTitleTekst" rows="1" cols="50" hidden></textarea>               
+                    <textarea class="form-control" id="SaveTitleTekst" rows="1" cols="50" hidden></textarea>
                     <button class="btn btn-sm btn-outline-secondary me-2" id="SaveTitleButton" hidden>
                         <i class="bi bi-floppy"></i> Save Title
                     </button>
@@ -27,160 +31,164 @@
     </div>
 
     <div class="row mb-4">
-    <div class="col">
-    <div class="card">
-    <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="card-title">Body Text</h5>
-            <div class="d-flex gap-2"> <!-- Nieuwe div toegevoegd voor de button groep -->
-                <button class="btn btn-sm btn-outline-secondary" id="EditBodyButton">
-                    <i class="bi bi-pencil"></i> Edit
-                </button>
-                <button class="btn btn-sm btn-outline-secondary" id="TextBold" hidden>
-                    <i class="bi bi-type-bold"></i>
-                </button>
-                <button class="btn btn-sm btn-outline-secondary" id="TextUnderlined" hidden>
-                    <i class="bi bi-type-underline"></i>
-                </button>
-                <button class="btn btn-sm btn-outline-secondary" id="TextSlant" hidden>
-                    <i class="bi bi-type-italic"></i>
-                </button>
-                <button class="btn btn-sm btn-outline-secondary" id="SaveBodyButton" hidden>
-                    <i class="bi bi-floppy"></i> Save
-                </button>
-            </div>
-        </div>
-    <p class="card-text" id="BodyTekst">@(Model.Description.IsNullOrEmpty() ? "Hier komt je uitleg over je organisatie en burgerpanel" : Model.Description)</p>
-    <textarea id="SaveBodyTekst" style="width: 100%; min-height: 200px; resize: none;" hidden></textarea>
-    </div>
-        </div>
-        </div>
-        </div>
-    </div>
-
-<div class="container-fluid py-5">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="horizontal-timeline">
-                <ul class="list-inline items">
-                    <li class="list-inline-item items-list">
-                        <div class="px-4">
-                            <div class="event-date badge bg-info p-2 fs-6">Vorige Fasen</div>
-                            <h5 class="pt-2">Stuurgroepen</h5>
-                            <p class="text-muted">It will be as simple as occidental in fact it will be Occidental Cambridge friend</p>
-                            <div>
-                                <a href="#" data-mdb-ripple-init class="btn btn-primary btn-sm">Read more</a>
-                            </div>
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title">Body Text</h5>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-secondary" id="EditBodyButton">
+                                <i class="bi bi-pencil"></i> Edit
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="TextBold" hidden>
+                                <i class="bi bi-type-bold"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="TextUnderlined" hidden>
+                                <i class="bi bi-type-underline"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="TextSlant" hidden>
+                                <i class="bi bi-type-italic"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="SaveBodyButton" hidden>
+                                <i class="bi bi-floppy"></i> Save
+                            </button>
                         </div>
-                    </li>
-                    <li class="list-inline-item items-list">
-                        <div class="px-4">
-                            <div class="event-date badge bg-success p-2 fs-6">Huidige Fasen</div>
-                            <h5 class="pt-2">Recruitment</h5>
-                            <p class="text-muted">Everyone realizes why a new common language one could refuse translators.</p>
-                            <div>
-                                <a href="#" data-mdb-ripple-init class="btn btn-primary btn-sm">Read more</a>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="list-inline-item items-list">
-                        <div class="px-4">
-                            <div class="event-date badge bg-danger p-2 fs-6">Volgende Fasen</div>
-                            <h5 class="pt-2">Bijeenkomstens</h5>
-                            <p class="text-muted">If several languages coalesce the grammar of the resulting simple and regular</p>
-                            <div>
-                                <a href="#" data-mdb-ripple-init class="btn btn-primary btn-sm">Read more</a>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
+                    </div>
+                    <p class="card-text"
+                       id="BodyTekst">@(Model.Description.IsNullOrEmpty() ? "Hier komt je uitleg over je organisatie en burgerpanel" : Html.Raw(Model.Description))</p>
+                    <textarea id="SaveBodyTekst" class="form-control"
+                              style="width: 100%; min-height: 200px; resize: none;" hidden></textarea>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-
-
 <div class="row">
-        <div class="col-md-6 mb-4">
-            <div class="card text-center">
-                <div class="card-body">
-                    <h5 class="card-title mb-3">Verslagen</h5>
-                    @if (Model.Documents is null)
-                    {
-                        <p class="text-muted">Geen Verslagen</p>
-                    }
-                    else
-                    {
-                        <div class="d-flex flex-column gap-3">
-                            @foreach (var doc in Model.Documents.Take(3))
-                            {
-                                    <div class="card">
-                                        <div class="card-body">
-                                            <h6 class="card-title fw-bold mb-2">@doc.Title</h6>
-                                            <p class="card-text text-muted small text-truncate mb-0">@(doc.Content.Length > 100 ? doc.Content.Substring(0, 100)+"..." : doc.Content)</p>
-                                        </div>
+    <div class="col-md-6 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Verslagen</h5>
+                @if (Model.Documents is null)
+                {
+                    <p class="text-muted">Geen Verslagen</p>
+                }
+                else
+                {
+                    <div class="document-list">
+                        @foreach (var doc in Model.Documents.Take(3))
+                        {
+                            <div class="card clickable"
+                                 data-bs-toggle="modal"
+                                 data-bs-target="#documentDetailModal"
+                                 data-id="@doc.DocumentId"
+                                 data-doc-title="@doc.Title"
+                                 data-doc-releasedate="@doc.ReleaseDate"
+                                 data-doc-visibility="@doc.Visibility"
+                                 data-doc-content="@doc.Content">
+
+                                <div class="card-body">
+                                    <div class="card-header-custom">
+                                        <h6 class="card-title-custom">@doc.Title</h6>    <!-- TWEEDE = rechts -->
+                                        <span class="card-date">@doc.ReleaseDate</span> <!-- EERST = links -->
                                     </div>
-                            }
-                        </div>
-                    }
-                </div>
+                                    <p class="card-content-text">
+                                        @doc.Content
+                                    </p>
+                                    <div class="card-footer-custom">
+                                        @{
+                                            string pillClass = "pill-default";
+                                            string visibilityText = doc.Visibility;
+                                            string normalizedVisibility = doc.Visibility?.ToLowerInvariant() ?? string.Empty;
+
+                                            switch (normalizedVisibility)
+                                            {
+                                                case "prive": pillClass = "pill-private"; break;
+                                                case "panelleden": pillClass = "pill-panel"; break;
+                                                case "publiek": pillClass = "pill-public"; break;
+                                            }
+                                        }
+                                        <span class="visibility-pill @pillClass">@visibilityText</span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="card-footer bg-transparent border-top-0 d-flex justify-content-center gap-2">
+                @if (Model.Documents is null || Model.Documents.Count() > 3)
+                {
+                    <button class="btn btn-sm btn-outline-secondary text-nowrap" data-bs-toggle="modal"
+                            data-bs-target="#documentsModal">
+                        Meer Verslagen
+                    </button>
+                }
+                <form asp-action="Verslagen" method="POST" class="mb-0">
+                    <button class="btn btn-sm btn-outline-secondary text-nowrap">
+                        Beheer Verslagen
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Aanbevelingen</h5>
+                @if (Model.Aanbevelingen is not null)
+                {
+                    <p class="text-muted">Geen Verslagen</p>
+                }
+                else
+                {
+                   <div class="document-list">
+                        @foreach (var aanbeveling in Model.Aanbevelingen.Take(3))
+                        {
+                            <div class="card clickable"
+                                 data-bs-toggle="modal"
+                                 data-bs-target="#documentDetailModal"
+                                 data-votes="@aanbeveling.Votes"
+                                 data-aanbeveling-title="@aanbeveling.Title"
+                                 data-aanbeveling-releasedate="@aanbeveling.DueDate"
+                                 data-aanbeveling-content="@aanbeveling.Description">
+
+                                <div class="card-body">
+                                    <div class="card-header-custom">
+                                        <h6 class="card-title-custom">@aanbeveling.Title</h6>    <!-- TWEEDE = rechts -->
+                                        <span class="card-date">@aanbeveling.DueDate</span> <!-- EERST = links -->
+                                    </div>
+                                    <p class="card-content-text">
+                                        @aanbeveling.Description
+                                    </p>
+                                    <div class="card-footer-custom">
+                                        <span class="visibility-pill pill-default">@aanbeveling.Votes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="card-footer bg-transparent border-top-0">
                 <div class="card-footer bg-transparent border-top-0 d-flex justify-content-center gap-2">
                     @if (Model.Documents is null || Model.Documents.Count() > 3)
                     {
-                        <button class="btn btn-sm btn-outline-secondary text-nowrap" data-bs-toggle="modal" data-bs-target="#documentsModal">
-                            Meer Verslagen
+                        <button class="btn btn-sm btn-outline-secondary text-nowrap" data-bs-toggle="modal"
+                                data-bs-target="#aanbevelingenModal">
+                            Meer Aanbevelingen
                         </button>
                     }
                     <form asp-action="Verslagen" method="POST" class="mb-0">
                         <button class="btn btn-sm btn-outline-secondary text-nowrap">
-                            Beheer Verslagen
-                        </button>    
+                            Beheer Aanbevelingen
+                        </button>
                     </form>
                 </div>
             </div>
         </div>
-        <div class="col-md-6 mb-4">
-            <div class="card text-center">
-                <div class="card-body">
-                    <h5 class="card-title">Aanbevelingen</h5>
-                    @if (Model.Documents is not null)
-                    {
-                        <p class="text-muted">Geen Verslagen</p>
-                    }
-                    else
-                    {
-                        <div class="d-flex flex-column gap-3">
-                            @foreach (var doc in Model.Documents.Take(3))
-                            {
-                                <div class="card">
-                                    <div class="card-body">
-                                        <h6 class="card-title fw-bold mb-2">@doc.Title</h6>
-                                        <p class="card-text text-muted small text-truncate mb-0">@(doc.Content.Length > 100 ? doc.Content.Substring(0, 100)+"..." : doc.Content)</p>
-                                    </div>
-                                </div>
-                            }
-                        </div>
-                    }
-                </div>
-                <div class="card-footer bg-transparent border-top-0">
-                    <div class="card-footer bg-transparent border-top-0 d-flex justify-content-center gap-2">
-                        @if (Model.Documents is null || Model.Documents.Count() > 3)
-                        {
-                            <button class="btn btn-sm btn-outline-secondary text-nowrap" data-bs-toggle="modal" data-bs-target="#aanbevelingenModal">
-                                Meer Aanbevelingen
-                            </button>
-                        }
-                        <form asp-action="Verslagen" method="POST" class="mb-0">
-                            <button class="btn btn-sm btn-outline-secondary text-nowrap">
-                                Beheer Aanbevelingen
-                            </button>    
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
+</div>
 
 
 @section Scripts
@@ -191,20 +199,48 @@
 <div class="modal fade" id="documentsModal" tabindex="-1" aria-labelledby="documentsModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <div class="modal-header text-center"> 
+            <div class="modal-header text-center">
                 <h5 class="modal-title w-100" id="documentsModalLabel">Alle Documenten</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 @if (Model.Documents is not null)
                 {
-                    <div class="d-flex flex-column gap-3 mx-auto" style="max-width: 800px;"> 
+                    <div class="document-list">
                         @foreach (var doc in Model.Documents)
                         {
-                            <div class="card">
-                                <div class="card-body text-center">
-                                    <h6 class="card-title fw-bold mb-2">@doc.Title</h6>
-                                    <p class="card-text text-muted small mb-0"> @(doc.Content.Length > 100 ? doc.Content.Substring(0, 100)+"..." : doc.Content)</p>
+                            <div class="card clickable"
+                                 data-bs-toggle="modal"
+                                 data-bs-target="#documentDetailModal"
+                                 data-id="@doc.DocumentId"
+                                 data-doc-title="@doc.Title"
+                                 data-doc-releasedate="@doc.ReleaseDate"
+                                 data-doc-visibility="@doc.Visibility"
+                                 data-doc-content="@doc.Content">
+
+                                <div class="card-body">
+                                    <div class="card-header-custom">
+                                        <h6 class="card-title-custom">@doc.Title</h6>    <!-- TWEEDE = rechts -->
+                                        <span class="card-date">@doc.ReleaseDate</span> <!-- EERST = links -->
+                                    </div>
+                                    <p class="card-content-text">
+                                        @doc.Content
+                                    </p>
+                                    <div class="card-footer-custom">
+                                        @{
+                                            string pillClass = "pill-default";
+                                            string visibilityText = doc.Visibility;
+                                            string normalizedVisibility = doc.Visibility?.ToLowerInvariant() ?? string.Empty;
+
+                                            switch (normalizedVisibility)
+                                            {
+                                                case "prive": pillClass = "pill-private"; break;
+                                                case "panelleden": pillClass = "pill-panel"; break;
+                                                case "publiek": pillClass = "pill-public"; break;
+                                            }
+                                        }
+                                        <span class="visibility-pill @pillClass">@visibilityText</span>
+                                    </div>
                                 </div>
                             </div>
                         }
@@ -218,23 +254,24 @@
     </div>
 </div>
 
-<div class="modal fade" id="aanbevelingenModal" tabindex="-1" aria-labelledby="aanbevelingenModalLabal" aria-hidden="true">
+<div class="modal fade" id="aanbevelingenModal" tabindex="-1" aria-labelledby="aanbevelingenModalLabal"
+     aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <div class="modal-header text-center"> 
+            <div class="modal-header text-center">
                 <h5 class="modal-title w-100" id="aanbevelingenModalLabal">Alle Documenten</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 @if (Model.Documents is not null)
                 {
-                    <div class="d-flex flex-column gap-3 mx-auto" style="max-width: 800px;"> 
+                    <div class="d-flex flex-column gap-3 mx-auto" style="max-width: 800px;">
                         @foreach (var doc in Model.Documents)
                         {
                             <div class="card">
                                 <div class="card-body text-center">
                                     <h6 class="card-title fw-bold mb-2">@doc.Title</h6>
-                                    <p class="card-text text-muted small mb-0"> @(doc.Content.Length > 100 ? doc.Content.Substring(0, 100)+"..." : doc.Content)</p>
+                                    <p class="card-text text-muted small mb-0"> @(doc.Content.Length > 100 ? doc.Content.Substring(0, 100) + "..." : doc.Content)</p>
                                 </div>
                             </div>
                         }
@@ -247,3 +284,177 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="documentDetailModal" tabindex="-1" aria-labelledby="documentDetailModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title" id="ViewDocumentTitle"></h5>
+                    <small id="ViewDocumentVisibilityText" class="text-muted"></small>
+                </div>
+                <div class="ms-auto text-end">
+                    <small id="ViewDocumentReleaseDateHeader" class="d-block text-muted"></small>
+                   
+                </div>
+                <button type="button" class="btn-close ms-2" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="ViewDocumentBody">
+
+            </div>
+            <input type="hidden" id="ViewDocumentId" value=""/>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+                <a id="modalDownloadVerslag" class="btn btn-success" data-bs-dismiss="modal"
+                   data-download-url-template="@Url.Action("GetFile", "Files", new { id = "__DOCUMENT_ID_PLACEHOLDER__", tenant = TenantContext.Tenant?.Id })"> Download Verslag
+                </a>
+                </div>
+        </div>
+    </div>
+</div>
+<style>
+    /* Basis en Box Sizing */
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background-color: #f8f9fa;
+        padding: 20px; /* Ruimte aan de zijkanten van de pagina */
+        color: #212529;
+        overflow-x: hidden; /* Voorkomt horizontaal scrollen op body-niveau - BELANGRIJK */
+    }
+
+    .document-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;       
+    }
+
+    .document-list .card { 
+        background-color: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 0.375rem;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        overflow: hidden;
+        width: 100%; 
+    }
+
+    .card {
+        background-color: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 0.375rem;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        overflow: hidden;
+        width: 100%;
+    }
+
+    .card.clickable {
+        cursor: pointer;
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+    .card.clickable:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, .15);
+    }
+
+    .card-body {
+        padding: 1.25rem; 
+        display: flex;
+        flex-direction: column;
+        min-height: 180px;
+    }
+    
+    .card-header-custom {
+        display: flex;
+        justify-content: space-between; 
+        align-items: flex-start;
+        margin-bottom: 0.75rem;
+        gap: 0.5rem; 
+    }
+
+    .card-date {
+        font-size: 0.8em;
+        color: #6c757d;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    /* Titel (rechts) - DIT IS HET KRITISCHE ELEMENT VOOR KRIMPEN */
+    .card-title-custom {
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-align: left; /* Lijn tekst rechts uit BINNEN zijn eigen box */
+        margin: 0;
+
+        /* Essentiële Flexbox & Overflow Eigenschappen voor de Titel: */
+        flex-grow: 1; /* Neem beschikbare ruimte */
+        flex-shrink: 1; /* STA TOE TE KRIMPEN */
+        min-width: 0; /* ZEER BELANGRIJK: sta toe kleiner te worden dan content */
+        overflow: hidden; /* Verberg wat niet past */
+        text-overflow: ellipsis; /* Toon "..." */
+        white-space: nowrap; /* Zorg voor één regel voor ellipsis */
+        /* Optioneel, voor het geval van extreem lange woorden die problemen veroorzaken voor ellipsis: */
+        /* overflow-wrap: break-word; */ /* Dit is meestal niet nodig met nowrap + ellipsis */
+    }
+
+
+    /* Kaart Inhoud (Tekst) */
+    .card-content-text {
+        font-size: 0.95rem;
+        color: #495057;
+        margin-top: 0.5rem;
+        margin-bottom: 1rem;
+        flex-grow: 1;
+
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        /* Om lange woorden af te breken als ze de box overschrijden (voor multi-line) */
+        overflow-wrap: break-word;
+        word-break: break-word; /* Agressiever dan overflow-wrap */
+    }
+
+    /* Kaart Footer (Pill) */
+    .card-footer-custom {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: auto;
+    }
+
+    /* Zichtbaarheidspil Styling */
+    .visibility-pill {
+        padding: 0.3em 0.75em;
+        font-size: 0.75em;
+        font-weight: 500;
+        border-radius: 50rem;
+        color: #fff;
+        text-transform: capitalize;
+    }
+
+    .pill-private {
+        background-color: #dc3545;
+    }
+
+    .pill-panel {
+        background-color: #ffc107;
+        color: #212529;
+    }
+
+    .pill-public {
+        background-color: #198754;
+    }
+
+    .pill-default {
+        background-color: #6c757d;
+    }
+</style>

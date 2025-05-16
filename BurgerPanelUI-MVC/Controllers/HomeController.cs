@@ -8,13 +8,11 @@ namespace BurgerPanelUI_MVC.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly ILogger<HomeController> _logger;
-    private readonly ProvincieInCijfersManager  _provincieInCijfersManager;
-    
-    public HomeController(ILogger<HomeController> logger, ProvincieInCijfersManager provincieInCijfersManager)
+
+    private readonly UserManager _userManager;
+    public HomeController(UserManager userManager)
     {
-        _logger = logger;
-        _provincieInCijfersManager = provincieInCijfersManager;
+        _userManager = userManager;
     }
 
     public IActionResult Index()
@@ -24,9 +22,6 @@ public class HomeController : Controller
 
     public IActionResult Privacy()
     {
-        string code = _provincieInCijfersManager.GetGemeenteCode("Antwerpen").GetAwaiter().GetResult();
-        var test = _provincieInCijfersManager.GetAmountOfPeopleWithAgesFromGemeenteWithStepsOf20Async(code).GetAwaiter().GetResult();
-        var test2 = _provincieInCijfersManager.GetAmountOfPeopleWithPositionInHuishoudenFromGemeenteAsync(code).GetAwaiter().GetResult();
         return View();
     }
 
@@ -35,4 +30,6 @@ public class HomeController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
+    
+    
 }

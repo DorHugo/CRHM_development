@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using BurgerPanelDomain.Panel;
 
 namespace BurgerPanelDomain.Recruitment;
 
@@ -46,6 +47,7 @@ public class Question
     public virtual QuestionGroup? QuestionGroup { get; set; }
     
     public Dictionary<Guid, Option> Choices { get; set; }
+    public Enquete? Enquete { get; set; } // Foreign key (nullable)
     
     [Required]
     [JsonPropertyName("options")]

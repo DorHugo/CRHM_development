@@ -2,10 +2,12 @@
 @using BurgerPanelDomain.Panel
 @using Microsoft.AspNetCore.Mvc.TagHelpers
 @model List<BurgerPanelDomain.Panel.Facilitation>
+@inject BurgerPanelDomain.TenantContext TenantContext
 
 @{
 ViewData["Title"] = "Facilitations Beheer";
 }
+<partial name="_Navbar"/>
 
 <div class="mb-4 overflow-auto">
     <div class="d-flex flex-row align-items-center gap-3 px-2 py-3 border rounded timeline-bar">
@@ -129,6 +131,7 @@ ViewData["Title"] = "Facilitations Beheer";
         </div>
     </div>
 </div>
+<input type="hidden" id="TenantId" value="@TenantContext.Tenant?.Id" />
 
 @section Scripts {
 <script src="~/dist/Facilitation.entry.js" type="module"></script>
