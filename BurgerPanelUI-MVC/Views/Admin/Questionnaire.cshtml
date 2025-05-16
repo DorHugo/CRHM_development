@@ -1,5 +1,6 @@
 ﻿@using BurgerPanelDomain
 @using Microsoft.AspNetCore.Mvc.TagHelpers
+@using Newtonsoft.Json
 @model List<BurgerPanelDomain.Organization.OrganizationQuestion>
 @inject Tenant Tenant
 @{
@@ -21,16 +22,18 @@
                 Deze korte vragenlijst van 10 vragen is ontworpen om u te helpen een eerste inschatting te maken of een burgerpanel de meest geschikte aanpak is voor uw specifieke situatie en doelstellingen.
                 Na het invullen krijgt u een indicatie die u verder op weg helpt.
             </p>
-
-            <form asp-controller="Home" asp-action="Results" class="questionnaire-form">
-                @for (int i = 0; i < Model.Count; i++)
-                {
-                    <div class="question-block questionblock-popup p-5"
-                         data-bs-toggle="modal" data-bs-target="#WijzigVraag">
-                        <h5 class="question-number">Vraag @(i + 1)</h5>
-                        <p class="question-text">@Model[i].QuestionText</p>
+ 
+            <form asp-controller="Home" asp-action="Results" class="questionnaire-form"> 
+                @for (int i = 0; i < Model.Count; i++) 
+                { 
+                    <div class="question-block questionblock-popup p-5" 
+                         data-bs-toggle="modal" data-bs-target="#WijzigVraag"
+                         data-question-id="@Model[i].Id"
+                         data-question-text="@Model[i].QuestionText"
+                         data-options='@Html.Raw(JsonConvert.SerializeObject(Model[i].Options))'>
+                        <h5 class="question-number">Vraag @(i + 1)</h5> 
+                        <p class="question-text">@Model[i].QuestionText</p> 
                         <input type="hidden" name="Questions[@i].QuestionId" value="@Model[i].Id" />
-
                         <div class="options-group">
                             @foreach (var option in Model[i].Options)
                             {
@@ -60,28 +63,95 @@
 </div>
 @section Scripts
 {
-    <script src="dist/Questionaire.entry.js"></script>
+    <script src="~/dist/Questionaire.entry.js" type="module"></script>
 }
-<div class="modal fade" id="WijzigVraag" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
+<div class="modal fade" id="WijzigVraag" tabindex="-1" aria-labelledby="addVerslagModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content shadow-lg rounded-3">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="addVerslagModalLabel">Vraag Wijzigen</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
+            <div class="modal-header">
+                <h5 class="modal-title" id="addVerslagModalLabel">Vraag Wijzigen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
+            </div>
+            <form>
+                <div class="modal-body">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="questionText" name="question" placeholder="Typ hier de vraag" />
+                        <label for="questionText">Vraag</label>
+                    </div>
+
+                    <hr>
+                    <h6 class="mb-3">Opties en Gewichten</h6>
+
+                    <!-- Optie 1 -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-md">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="option0Text" name="option1_text" placeholder="Tekst voor optie 1" />
+                                <label for="option0Text">Optie 1</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <input type="number" class="form-control" id="option0Weight" name="option1_weight" placeholder="Gewicht" min="0" max="3" />
+                                <label for="option0Weight">Gewicht Optie 1 (0-3)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Optie 2 -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-md">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="option1Text" name="option2_text" placeholder="Tekst voor optie 2" />
+                                <label for="option1Text">Optie 2</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <input type="number" class="form-control" id="option1Weight" name="option2_weight" placeholder="Gewicht" min="0" max="3" />
+                                <label for="option1Weight">Gewicht Optie 2 (0-3)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Optie 3 -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-md">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="option2Text" name="option3_text" placeholder="Tekst voor optie 3" />
+                                <label for="option2Text">Optie 3</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <input type="number" class="form-control" id="option2Weight" name="option3_weight" placeholder="Gewicht" min="0" max="3" />
+                                <label for="option2Weight">Gewicht Optie 3 (0-3)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Optie 4 -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-md">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="option3Text" name="option4_text" placeholder="Tekst voor optie 4" />
+                                <label for="option3Text">Optie 4</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <input type="number" class="form-control" id="option3Weight" name="option4_weight" placeholder="Gewicht" min="0" max="3" />
+                                <label for="option3Weight">Gewicht Optie 4 (0-3)</label>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" value="" id="OrganizationQuestionId"/>
                 </div>
-                <input type="text" placeholder="Question"/>
-                <input type="text" placeholder="optie 1"/>
-                <input type="number" placeholder="optie 1 weight"/>
-                <input type="text" placeholder="optie 2"/>
-                <input type="number" placeholder="optie 2 weight"/> 
-                <input type="text" placeholder="optie 3"/>
-                <input type="number" placeholder="optie 3 weight"/>
-                <input type="text" placeholder="optie 4"/>
-                <input type="number" placeholder="optie 4 weight"/>
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-success">Opslaan</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleer</button>
+                    <button type="submit" id="submitModal" class="btn btn-success">Opslaan</button>
                 </div>
+            </form>
         </div>
     </div>
 </div>

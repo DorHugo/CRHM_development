@@ -16,6 +16,10 @@ public class OrganizationQuestion
         Options = new List<OrganizationOption>();
     }
 
+    public OrganizationQuestion()
+    {
+    }
+
     public OrganizationQuestion(string questionText, List<OrganizationOption> options)
     {
         QuestionText = questionText;

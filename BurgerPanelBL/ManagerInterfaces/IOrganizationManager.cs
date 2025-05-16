@@ -25,4 +25,5 @@ public interface IOrganizationManager : IManager<OrganizationClass>
     Task<List<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId);
     OrganizationClass GetOrganizationFromUser(UserClass user);
     void ChangeDocument(Document document);
+    void ChangeOrganizationQuestion(OrganizationQuestion organizationQuestion);
 }

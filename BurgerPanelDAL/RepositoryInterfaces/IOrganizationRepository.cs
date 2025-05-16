@@ -22,4 +22,5 @@ public interface IOrganizationRepository : IRepository<OrganizationClass>
     void RemoveDocumentById(Guid documentId);
     OrganizationClass ReadOrganizationFromUser(UserClass user);
     void UpdateDocument(Document document);
+    void UpdateOrganizationQuestion(OrganizationQuestion organizationQuestion);
 }

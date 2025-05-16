@@ -94,6 +94,12 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
     {
         Repository.UpdateDocument(document);
     }
+
+    public void ChangeOrganizationQuestion(OrganizationQuestion organizationQuestion)
+    {
+        Repository.UpdateOrganizationQuestion(organizationQuestion);
+    }
+
     public Task<int> GetAmountOfDocuments()
     {
         return Repository.ReadAmountOfDocuments();

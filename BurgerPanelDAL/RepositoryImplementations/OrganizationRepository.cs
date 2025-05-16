@@ -103,4 +103,11 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
         _context.Documents.Update(document);
         _context.SaveChanges();
     }
+
+    public void UpdateOrganizationQuestion(OrganizationQuestion organizationQuestion)
+    {
+        _context.OrganizationQuestions.Update(organizationQuestion);
+        _context.SaveChanges();
+        _context.ChangeTracker.Clear();
+    }
 }

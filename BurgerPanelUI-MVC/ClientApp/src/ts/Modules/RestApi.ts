@@ -8,7 +8,7 @@
             body: JSON.stringify(body),
         });
         if(!post.ok){
-            console.log("error status :"+post.statusText);
+            console.log("error status :"+post.status);
             console.log("Check if url wrong"+post.url);
         }
     }
