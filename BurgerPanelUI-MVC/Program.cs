@@ -63,8 +63,7 @@ builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
 */
 
 // === Services en dependencies ===
-builder.Services.AddControllersWithViews()
-    .AddRazorRuntimeCompilation();
+builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 builder.Services.AddHttpContextAccessor();
 
@@ -210,7 +209,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-// app.UseHttpsRedirection(); // Tijdelijk uitgeschakeld
+app.UseHttpsRedirection(); // Tijdelijk uitgeschakeld
 
 app.UseStaticFiles();
 app.UseSession();
