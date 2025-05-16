@@ -11,6 +11,7 @@ public interface IOrganizationRepository : IRepository<OrganizationClass>
     Task<OrganizationClass?> ReadOrganizationThatIsNotActiveWithContactPersonAsync(Guid id);
     Task<IEnumerable<OrganizationClass>> ReadOrganizationsThatAreNotActiveWithContactPerson();
     Task<Document> CreateDocumentToPanel(Document document);
+    Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId);
     Task<int> ReadAmountOfDocuments();
     Document ReadDocumentById(Guid documentId);
     void RemoveDocumentById(Guid documentId);

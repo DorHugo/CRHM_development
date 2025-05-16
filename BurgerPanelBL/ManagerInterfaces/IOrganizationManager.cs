@@ -13,6 +13,7 @@ public interface IOrganizationManager : IManager<OrganizationClass>
     Document AddDocumentToPanel(string title, byte[] data, string? fileType, Guid panelId, DateTime createdAt,
         Visibility visibility);
 
+    Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId);
     Task<int> GetAmountOfDocuments();
     Document GetDocumentById(Guid documentId);
     void DeleteDocumentById(Guid documentId);

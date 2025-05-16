@@ -3,6 +3,7 @@
 
 @{
 ViewData["Title"] = "Aanbeveling Instellingen";
+var currentTenant = ViewContext.RouteData.Values["tenant"]?.ToString() ?? "Default";
 }
 
 <div class="container mt-5">
@@ -40,7 +41,7 @@ ViewData["Title"] = "Aanbeveling Instellingen";
             <button type="button" id="btnViewVotes" class="btn btn-secondary" data-rec-id="@Model.RecommendationId">
                 <i class="bi bi-eye"></i> Bekijk stemmen
             </button>
-            <button type="button" id="btnFinishRec" class="btn btn-outline-danger" data-rec-id="@Model.RecommendationId">
+            <button type="button" id="btnFinishRec" class="btn btn-outline-danger" data-rec-id="@Model.RecommendationId" data-tenant="@currentTenant">
                 <i class="bi bi-circle"></i> Beeïndig stemmen
             </button>
         </div>
@@ -67,5 +68,5 @@ ViewData["Title"] = "Aanbeveling Instellingen";
 
 
 @section Scripts {
-    <script src="~/dist/Recommendation.entry.js" type="module"></script>
+    <script src="~/dist/Results.entry.js" type="module"></script>
 }

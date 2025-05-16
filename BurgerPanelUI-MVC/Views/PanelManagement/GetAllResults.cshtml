@@ -1,2 +1,79 @@
+@model List<BurgerPanelUI_MVC.Models.RecommendationResultViewModel>
+
+<div class="container mt-4">
+    <h2 class="mb-4">Voting Results</h2>
+
+    @if (!Model.Any())
+    {
+    <div class="alert alert-info">
+        No finished recommendations found for this panel.
+    </div>
+    }
+    else
+    {
+    <div class="row">
+        @foreach (var result in Model)
+        {
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="card-title mb-0">@result.Recommendation.Title</h5>
+                    <small class="text-muted">Due: @result.Recommendation.DueDate.ToString("d")</small>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">@result.Recommendation.Description</p>
+
+                    <div class="mb-3">
+                        <h6>Voting Results</h6>
+                        <div class="progress mb-2" style="height: 25px;">
+                            <div class="progress-bar bg-success" role="progressbar"
+                                 style="width: @result.YesPercentage%"
+                                 aria-valuenow="@result.YesPercentage"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100">
+                                Yes: @result.YesVotes (@result.YesPercentage%)
+                            </div>
+                        </div>
+                        <div class="progress mb-2" style="height: 25px;">
+                            <div class="progress-bar bg-danger" role="progressbar"
+                                 style="width: @result.NoPercentage%"
+                                 aria-valuenow="@result.NoPercentage"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100">
+                                No: @result.NoVotes (@result.NoPercentage%)
+                            </div>
+                        </div>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar bg-secondary" role="progressbar"
+                                 style="width: @result.AbstainPercentage%"
+                                 aria-valuenow="@result.AbstainPercentage"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100">
+                                Abstain: @result.AbstainVotes (@result.AbstainPercentage%)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-info text-dark">
+                                    Total Votes: @result.TotalVotes
+                                </span>
+                        <span class="badge @(result.YesVotes > result.NoVotes ? "bg-success" : "bg-warning text-dark")">
+                                    @(result.YesVotes > result.NoVotes ? "Approved" : "Not Approved")
+                                </span>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <small class="text-muted">
+                        Visibility: @result.Recommendation.Visibility
+                    </small>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+    }
+</div>
+
 
 

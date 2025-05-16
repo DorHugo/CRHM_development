@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BurgerPanelUI_MVC.Controllers.api;
 
 [ApiController]
-[Route("{tenant}/{panelId}/[controller]")]
+[Route("{tenant}/api/[controller]")]
 public class PanelManagementController : Controller
 {
     private readonly IFacilitationManager _facilitationManager;
@@ -222,34 +222,20 @@ public class PanelManagementController : Controller
     {
         if (!Guid.TryParse(recId, out Guid recGuid))
         {
-            throw new ArgumentException("Invalid recommendation id");
+            return BadRequest("Invalid recommendation ID format."); 
         }
-    
+
         var recommendation = _panelManager.GetRecommendations()
             .FirstOrDefault(r => r.RecommendationId == recGuid);
-        
+
         if (recommendation == null)
         {
-            throw new ArgumentException("No ending recommendation");
-        } 
-    
-        recommendation.IsFinished = true;
-        var panelId = recommendation.PanelId;
-    
-        return RedirectToAction("GetAllResults", new { panelId = panelId.ToString() });
-    }
-
-    [HttpGet("GetResults")]
-    public async Task<IActionResult> GetAllResults(string panelId)
-    {
-        if (!Guid.TryParse(panelId, out Guid panelGuid))
-        {
-            return BadRequest("Ongeldige RecommendationId.");
+            return NotFound("Recommendation not found."); 
         }
 
-        var finishedRecs =  _panelManager.GetRecommendationsForPanel(panelGuid).ToList();
-        return View(finishedRecs);
-    }
+        recommendation.IsFinished = true;
+        _panelManager.UpdateRecommendation(recommendation);
 
-    
+        return RedirectToAction("RecommendationPage");
+    }
 }

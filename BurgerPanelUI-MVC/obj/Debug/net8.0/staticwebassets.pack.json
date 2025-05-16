@@ -101,6 +101,14 @@
       "PackagePath": "staticwebassets\\dist\\RekruteringQuestionGroup.entry.js.map"
     },
     {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Results.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Results.entry.js"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Results.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Results.entry.js.map"
+    },
+    {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js",
       "PackagePath": "staticwebassets\\dist\\Verslag.entry.js"
     },

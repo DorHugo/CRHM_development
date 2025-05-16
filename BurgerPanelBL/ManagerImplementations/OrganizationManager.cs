@@ -71,4 +71,10 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
     {
         return Repository.ReadDocumentById(documentId);
     }
+
+    public Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId)
+    {
+        return Repository.ReadDocumentsForTenant(tenantId);
+    }
+
 }

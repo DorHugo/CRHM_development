@@ -6,7 +6,14 @@ html, body {
   height: 100%; // Kan nuttig zijn voor full-height layouts, maar evalueer of het nodig is
   margin: 0;
 }
-
+.progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  white-space: nowrap;
+  padding-left: 8px;
+}
 body {
   display: flex;          // Dit impliceert een flex-gebaseerde hoofdlayout.
   flex-direction: column; // Typisch voor header-content-footer.

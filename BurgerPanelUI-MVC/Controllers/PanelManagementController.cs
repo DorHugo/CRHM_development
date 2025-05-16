@@ -9,7 +9,7 @@ using Xunit.Sdk;
 namespace BurgerPanelUI_MVC.Controllers;
 
 [Authorize]
-[Route("{tenant}/{panelId}/[controller]")]
+[Route("{tenant}/[controller]")]
 public class PanelManagementController : Controller
 {
     private readonly IFacilitationManager _facilitationManager;
@@ -104,5 +104,28 @@ public class PanelManagementController : Controller
         var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
         return View(recommendation);
     }
+    
+    [HttpGet("GetAllResults")]
+    public IActionResult GetAllResults(string panelId)
+    {
+        if (!Guid.TryParse(panelId, out Guid panelGuid))
+        {
+            return BadRequest("Invalid Panel ID format.");
+        }
 
+        var finishedRecs = _panelManager.GetRecommendationsForPanel(panelGuid)
+            .Where(r => r.IsFinished)
+            .ToList();
+    
+        var viewModel = finishedRecs.Select(r => new RecommendationResultViewModel
+        {
+            Recommendation = r,
+            TotalVotes = r.Votes.Count,
+            YesVotes = r.Votes.Count(v => v.Voted == VoteType.Akkoord),
+            NoVotes = r.Votes.Count(v => v.Voted == VoteType.NietAkkoord),
+            AbstainVotes = r.Votes.Count(v => v.Voted == VoteType.Onthouden)
+        }).ToList();
+
+        return View(viewModel);
+    }
 }

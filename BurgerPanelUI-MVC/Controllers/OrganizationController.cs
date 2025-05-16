@@ -481,7 +481,7 @@ public class OrganizationController : Controller
             return View(new List<Document>());
         }
 
-        var documenten = _panelManager.GetDocumentsFromPanel(new Guid("C01BE015-7441-4267-B555-3D11E918552E")).ToList();
+        var documenten = _organizationManager.GetDocumentsForTenant(user.TenantId).GetAwaiter().GetResult().ToList();
         ViewBag.Panels = await _panelManager.GetPanelsForTenantAsync(user.TenantId);
 
         return View(documenten);

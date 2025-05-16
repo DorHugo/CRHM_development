@@ -41,6 +41,13 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
         return result.Entity;
     }
 
+    public async Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId)
+    {
+        return await _context.Documents.Include(document => document.Panel)
+            .Where(doc => doc.Panel.TenantId.Equals(tenantId)).ToListAsync();
+    }
+
+    
     public Task<int> ReadAmountOfDocuments()
     {
         return _context.Documents.CountAsync();
