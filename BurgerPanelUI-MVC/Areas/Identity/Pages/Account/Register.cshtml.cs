@@ -1,5 +1,3 @@
-#nullable disable
-
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using System.Text.Encodings.Web;
@@ -70,7 +68,7 @@ public class RegisterModel : PageModel
         ReturnUrl = returnUrl;
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
         ExistingTenantIds = new List<string>();
-        var tenants = await _tenantManager.GetAllAsyncc();
+        var tenants = await _tenantManager.GetAll();
 
         ExistingTenantIds = tenants.Select(t => t.Id).ToList();
 
@@ -86,7 +84,7 @@ public class RegisterModel : PageModel
         returnUrl ??= Url.Content("~/");
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
         ExistingTenantIds = new List<string>();
-        var tenantsEnumerator = await _tenantManager.GetAllAsyncc();
+        var tenantsEnumerator = await _tenantManager.GetAll();
 
         ExistingTenantIds = tenantsEnumerator.Select(t => t.Id).ToList();
 

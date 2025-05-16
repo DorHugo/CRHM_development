@@ -9,20 +9,20 @@ public interface IPanelRepository : IRepository<PanelClass>
 {
     Task<int> GetAmountOfPanelsAsync();
     Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId);
-    PanelClass ReadByName(string test);
-    void AddNewPanelParticipant(PanelParticipant panelParticipant);
-    IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId);
-    IEnumerable<Recommendation> ReadRecommendations();
-    void RemoveRecommendation(Guid recommendationId);
-    PanelClass ReadPanelFromPanelLidByUser(UserClass? user);
+    Task<PanelClass?> ReadByTopicAsync(string topic);
+    Task<bool> CreateNewPanelParticipantAsync(PanelParticipant panelParticipant);
+    Task<IEnumerable<PanelClass>> ReadPanelsFromOrganizationIdAsync(Guid organizationId);
+    Task<IEnumerable<Recommendation>> ReadRecommendationsAsync();
+    Task<bool> DeleteRecommendationAsync(Guid recommendationId);
+    Task<PanelClass> ReadPanelFromPanelLidByUserAsync(UserClass? user);
     Enquete? ReadEnqueteFromPanelId(Guid panelId);
-    Enquete? ReadEnqueteById(Guid enqueteId);
-    void CreateEnquete(Enquete enquete);
-    void UpdateEnquete(Enquete enquete);
-    PanelClass ReadPanelFromEnquete(Guid enqueteEnqueteId);
+    Task<Enquete?> ReadEnqueteByIdAsync(Guid enqueteId);
+    Task<bool> CreateEnqueteAsync(Enquete enquete);
+    Task<bool> UpdateEnqueteAsync(Enquete enquete);
+    Task<PanelClass?> ReadPanelFromEnqueteAsync(Guid enqueteId);
     IEnumerable<Document> ReadAllDocumentsFromPanel(Guid panelId);
-    IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId);
-    Document ReadProjectPaginaDocumentFromPanelId(Guid panelId);
-    IEnumerable<Recommendation> ReadRecommendationsFromPanel(Guid PanelId);
-    void AddNewPanelRecommendation(Recommendation recommendation);
+    Task<IEnumerable<Document>> ReadDocumentsFromPanelAsync(Guid panelId);
+    Task<Document?> ReadProjectPaginaDocumentFromPanelIdAsync(Guid panelId);
+    Task<IEnumerable<Recommendation>> ReadRecommendationsFromPanelAsync(Guid PanelId);
+    Task<bool> CreateNewPanelRecommendationAsync(Recommendation recommendation);
 }

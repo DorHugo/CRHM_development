@@ -14,10 +14,10 @@
             <a class="navbar-brand me-3" asp-area="" asp-controller="Home" asp-action="Index">
                 <img
                     src="~/Logosamenbeslissen_AlleenLogo.png"
-                    height="35" 
-                    alt="BurgerPanel Logo" 
-                    loading="lazy" 
-                    class="d-inline-block align-text-top rounded-circle" />
+                    height="35"
+                    alt="BurgerPanel Logo"
+                    loading="lazy"
+                    class="d-inline-block align-text-top rounded-circle"/>
                 <span class="ms-1 fw-bold align-text-top ">Samen Beslissen</span>
             </a>
 
@@ -44,31 +44,39 @@
                         <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Account" asp-action="LoginWithCode">Login met code</a>
+                        <a class="nav-link" asp-area="" asp-controller="Account" asp-action="LoginWithCode">Login met
+                            code</a>
                     </li>
 
                     @if (User.IsInRole("Admin"))
                     {
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
                                 Admin Beheer
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="adminDropdown">
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Organization" asp-action="Pending">Goedkeuren Organisaties</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Organization" asp-action="ManageAdmins">Beheer Admins</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Organization"
+                                       asp-action="Pending">Goedkeuren Organisaties</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Organization"
+                                       asp-action="ManageAdmins">Beheer Admins</a></li>
                             </ul>
                         </li>
                     }
                     @if (User.IsInRole("PanelLid"))
                     {
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="panellidDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <a class="nav-link dropdown-toggle" href="#" id="panellidDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
                                 Panellid Acties
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="panellidDropdown">
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Organization" asp-action="Dashboard">Dashboard</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="PanelLid" asp-action="ProjectPagina">Project Pagina</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="PanelLid" asp-action="Enquete">Enquête</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Organization"
+                                       asp-action="Dashboard">Dashboard</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="PanelLid"
+                                       asp-action="ProjectPagina">Project Pagina</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="PanelLid" asp-action="Enquete">Enquête</a>
+                                </li>
                             </ul>
                         </li>
                     }

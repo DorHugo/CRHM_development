@@ -1,5 +1,4 @@
 ﻿using System.Linq.Expressions;
-using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelDAL.GenericRepository;
 

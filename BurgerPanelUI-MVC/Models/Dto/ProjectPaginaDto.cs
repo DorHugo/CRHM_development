@@ -1,6 +1,4 @@
-﻿using BurgerPanelDomain.ContentManagement;
-
-namespace BurgerPanelUI_MVC.Models.Dto;
+﻿namespace BurgerPanelUI_MVC.Models.Dto;
 
 public class ProjectPaginaDto
 {

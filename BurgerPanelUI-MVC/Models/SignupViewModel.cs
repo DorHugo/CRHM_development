@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using BurgerPanelDomain.Recruitment;
-using BurgerPanelUI_MVC.Models.CustomConstraints;
 
 namespace BurgerPanelUI_MVC.Models;
 
@@ -22,7 +21,7 @@ public class SignupViewModel
     public string BirthDate { get; set; }
 
     public List<ExtraQuestionAnswerDto>? ExtraQuestionsAntwoorden { get; set; } = new();
-    
+
     public string? PanelTopic { get; set; }
     public string? Gemeente { get; set; }
     public string? RecruitmentId { get; set; }

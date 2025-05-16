@@ -2,22 +2,22 @@
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Recruitment;
+using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class OptionRepository : BaseRepository<Option>, IOptionRepository
+public class OptionRepository(BurgerPanelDbContext context) : BaseRepository<Option>(context), IOptionRepository
 {
-    public OptionRepository(BurgerPanelDbContext context) : base(context)
+    /// <summary>
+    /// Returns the text from the provided option
+    /// </summary>
+    /// <param name="optionId"></param>
+    /// <returns>The optionText</returns>
+    public async Task<string?> ReadOptionTextByIdAsync(Guid optionId)
     {
-    }
-
-
-
-    public string? ReadOptionTextById(Guid optionId)
-    {
-       return Context.Options
+        return await Context.Options
             .Where(o => o.OptionId == optionId)
             .Select(o => o.OptionText)
-            .FirstOrDefault();
+            .SingleOrDefaultAsync();
     }
 }

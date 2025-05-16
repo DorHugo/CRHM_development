@@ -1,5 +1,6 @@
-﻿@model BurgerPanelUI_MVC.Models.RecruitmentViewModel
-@inject BurgerPanelDomain.TenantContext TenantContext
+﻿@using BurgerPanelDomain
+@model BurgerPanelUI_MVC.Models.RecruitmentViewModel
+@inject TenantContext TenantContext
 @{
     ViewBag.Title = "Rekrutering Configuratie";
     Layout = "_Layout";
@@ -12,8 +13,8 @@
 *@
 
 <partial name="_Navbar"/>
-<input type="hidden" id="TenantId" value="@TenantContext.Tenant.Id" />
-<input type="hidden" id="recruitmentId" value="@Model.RecruitmentId" />
+<input type="hidden" id="TenantId" value="@TenantContext.Tenant.Id"/>
+<input type="hidden" id="recruitmentId" value="@Model.RecruitmentId"/>
 
 <div class="container-fluid py-4">
 
@@ -70,170 +71,198 @@
             <div class="card-header bg-light py-3">
                 <h2 class="h5 mb-0">Vaste Loting Criteria (Deelgroepen)</h2>
             </div>
-        <div class="card-body">
-            <p class="text-muted small mb-3">Definieer groepen gebaseerd op vaste criteria (bv. leeftijd, geslacht) en wijs een percentage van het totaal aantal deelnemers toe.</p>
-            <!-- Define New Group Section -->
-        <div class="border rounded p-3 mb-4 bg-white">
-            <h3 class="h6 mb-3">Nieuwe Deelgroep Definiëren</h3>
-        <div class="row g-3 mb-3">
-            <div class="col-lg-7 col-md-12 mb-3 mb-lg-0"> <!-- Stacks on md and below, side-by-side on lg -->
-                <div class="form-floating">
-                    <input type="text"
-                           class="form-control"
-                           id="NaamQuestionGroup"
-                           name="NaamQuestionGroup"
-                           placeholder="Naam van de deelgroep" required/>
-                    <label for="NaamQuestionGroup">Naam van de deelgroep</label>
-                </div>
-            </div>
-        <div class="col-lg-5 col-md-12"> <!-- Stacks on md and below, side-by-side on lg -->
-        <div class="form-floating">
-            <input type="number"
-                   class="form-control"
-                   id="PercentageQuestionGroup"
-                   name="PercentageQuestionGroup"
+            <div class="card-body">
+                <p class="text-muted small mb-3">Definieer groepen gebaseerd op vaste criteria (bv. leeftijd, geslacht)
+                    en wijs een percentage van het totaal aantal deelnemers toe.</p>
+                <!-- Define New Group Section -->
+                <div class="border rounded p-3 mb-4 bg-white">
+                    <h3 class="h6 mb-3">Nieuwe Deelgroep Definiëren</h3>
+                    <div class="row g-3 mb-3">
+                        <div class="col-lg-7 col-md-12 mb-3 mb-lg-0">
+                            <!-- Stacks on md and below, side-by-side on lg -->
+                            <div class="form-floating">
+                                <input type="text"
+                                       class="form-control"
+                                       id="NaamQuestionGroup"
+                                       name="NaamQuestionGroup"
+                                       placeholder="Naam van de deelgroep" required/>
+                                <label for="NaamQuestionGroup">Naam van de deelgroep</label>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 col-md-12"> <!-- Stacks on md and below, side-by-side on lg -->
+                            <div class="form-floating">
+                                <input type="number"
+                                       class="form-control"
+                                       id="PercentageQuestionGroup"
+                                       name="PercentageQuestionGroup"
                                        placeholder="Percentage" required min="0" max="100" step="any"/>
-             <label for="PercentageQuestionGroup">Percentage (%)</label>
-                </div>
-                </div>
-                </div>
+                                <label for="PercentageQuestionGroup">Percentage (%)</label>
+                            </div>
+                        </div>
+                    </div>
                     <!-- Default Questions for Group Definition -->
                     <form id="FormId">
-                    <h4 class="h6 text-muted mt-4 mb-3">Selecteer criteria voor deze groep:</h4>
-                <div class="row g-3">
-                    @if (Model.DefaultQuestions is not null)
-                    {
-                    @foreach (var question in Model.DefaultQuestions)
-                        {
-                        <div class="col-md-6">
-                        <div class="question-card p-3 border rounded bg-light h-100">
-                        <label id="@question.QuestionId" class="fw-bold d-block mb-2 user-select-none">@question.QuestionText</label>
-                        <div class="question-container">
-                            @if (question.OptionIds is not null)
+                        <h4 class="h6 text-muted mt-4 mb-3">Selecteer criteria voor deze groep:</h4>
+                        <div class="row g-3">
+                            @if (Model.DefaultQuestions is not null)
                             {
-                            <div class="form-check mb-2">
-                                <input type="radio" class="form-check-input" id="no-option-@question.QuestionId" name="@question.QuestionId" value="" checked />
-                                <label class="form-check-label small text-muted" for="no-option-@question.QuestionId">Geen selectie</label>
-                            </div>
-                        @foreach (var option in question.OptionIds)
-                        {
-                <div class="form-check mb-2">
-                    <input type="radio" class="form-check-input" id="@option.OptionIds" name="@question.QuestionId" value="@option.OptionIds"/>
-        <label class="form-check-label" for="@option.OptionIds">@option.Text</label>
-                    </div>
-                    }
-                }
-                else
-                {
-                <p class="text-muted small">Geen opties beschikbaar.</p>
-                }
-            </div>
-            </div>
-            </div>
-            }
-            }
-            else
-            {
-            <div class="col-12"><p class="text-danger">Fout: Standaard vragen konden niet geladen worden.</p></div>
-            }
-         </div>
-            <div class="text-end mt-3">
-            <button type="button" id="addQuestionGroup" name="submit" class="btn btn-info">
-                <i class="bi bi-plus-circle me-1"></i> Groep Toevoegen
-            </button>
-        </div>
-        </form>
-        </div>
+                                @foreach (var question in Model.DefaultQuestions)
+                                {
+                                    <div class="col-md-6">
+                                        <div class="question-card p-3 border rounded bg-light h-100">
+                                            <label id="@question.QuestionId"
+                                                   class="fw-bold d-block mb-2 user-select-none">@question.QuestionText</label>
+                                            <div class="question-container">
+                                                @if (question.OptionIds is not null)
+                                                {
+                                                    <div class="form-check mb-2">
+                                                        <input type="radio" class="form-check-input"
+                                                               id="no-option-@question.QuestionId"
+                                                               name="@question.QuestionId" value="" checked/>
+                                                        <label class="form-check-label small text-muted"
+                                                               for="no-option-@question.QuestionId">Geen
+                                                            selectie</label>
+                                                    </div>
+                                                    @foreach (var option in question.OptionIds)
+                                                    {
+                                                        <div class="form-check mb-2">
+                                                            <input type="radio" class="form-check-input"
+                                                                   id="@option.OptionIds" name="@question.QuestionId"
+                                                                   value="@option.OptionIds"/>
+                                                            <label class="form-check-label"
+                                                                   for="@option.OptionIds">@option.Text</label>
+                                                        </div>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <p class="text-muted small">Geen opties beschikbaar.</p>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="col-12"><p class="text-danger">Fout: Standaard vragen konden niet geladen
+                                        worden.</p></div>
+                            }
+                        </div>
+                        <div class="text-end mt-3">
+                            <button type="button" id="addQuestionGroup" name="submit" class="btn btn-info">
+                                <i class="bi bi-plus-circle me-1"></i> Groep Toevoegen
+                            </button>
+                        </div>
+                    </form>
+                </div>
 
-            <!-- Existing Groups List -->
-        <section id="QuestionGroups" class="mb-4">
-            <h3 class="h6 text-muted mt-4 mb-3 border-top pt-3">Toegevoegde Deelgroepen:</h3>
-            @if (Model.DefaultQuestionGroups != null && Model.DefaultQuestionGroups.Any())
-            {
-            @foreach (var questionGroup in Model.DefaultQuestionGroups)
-            {
-            // Responsive layout for each group item
-            <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between border rounded p-2 gap-2 mt-2 bg-white">
-            <a id="@questionGroup.QuestionGroupId"
-            href="#"
-            class="fw-bold link-primary question-group-link mb-2 mb-sm-0 text-break" @* text-break for long names on small screens *@
-            data-bs-toggle="modal"
-            data-bs-target="#questionGroupModal">
-            @questionGroup.QuestionGroupName
+                <!-- Existing Groups List -->
+                <section id="QuestionGroups" class="mb-4">
+                    <h3 class="h6 text-muted mt-4 mb-3 border-top pt-3">Toegevoegde Deelgroepen:</h3>
+                    @if (Model.DefaultQuestionGroups != null && Model.DefaultQuestionGroups.Any())
+                    {
+                        @foreach (var questionGroup in Model.DefaultQuestionGroups)
+                        {
+                            // Responsive layout for each group item
+                            <div
+                                class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between border rounded p-2 gap-2 mt-2 bg-white">
+                                <a id="@questionGroup.QuestionGroupId"
+                                   href="#"
+                                   class="fw-bold link-primary question-group-link mb-2 mb-sm-0 text-break"
+                                   @* text-break for long names on small screens *@
+                                   data-bs-toggle="modal"
+                                   data-bs-target="#questionGroupModal">
+                                    @questionGroup.QuestionGroupName
                                 </a>
-            <div class="d-flex align-items-center gap-2 ms-sm-auto">
-            <label for="perc-@questionGroup.QuestionGroupId" class="mb-0 small text-nowrap">Percentage:</label>
-            <input type="number" id="perc-@questionGroup.QuestionGroupId" value="@questionGroup.QuestionGroupPercentage" class="form-control form-control-sm text-center percentageGroups" style="width: 70px; min-width: 70px;" min="0" max="100" step="any">
-                <label id="totalPercentage-@questionGroup.QuestionGroupId" class="mb-0 small text-muted text-nowrap" style="min-width: 100px;"> @* min-width to prevent squishing *@
-                    (@(Model.SizeOfRecruitment.HasValue ? ( (double)questionGroup.QuestionGroupPercentage / 100.0 * Model.SizeOfRecruitment.Value ).ToString("F0") : "?") Deelnemers)
-                </label>
-                <button id="@questionGroup.QuestionGroupId" type="button" class="btn btn-sm btn-outline-danger deleteQuestionGroup" title="Verwijder Groep">
-                    <i class="bi bi-trash"></i>
-                </button>
+                                <div class="d-flex align-items-center gap-2 ms-sm-auto">
+                                    <label for="perc-@questionGroup.QuestionGroupId" class="mb-0 small text-nowrap">Percentage:</label>
+                                    <input type="number" id="perc-@questionGroup.QuestionGroupId"
+                                           value="@questionGroup.QuestionGroupPercentage"
+                                           class="form-control form-control-sm text-center percentageGroups"
+                                           style="width: 70px; min-width: 70px;" min="0" max="100" step="any">
+                                    <label id="totalPercentage-@questionGroup.QuestionGroupId"
+                                           class="mb-0 small text-muted text-nowrap"
+                                           style="min-width: 100px;"> @* min-width to prevent squishing *@
+                                        (@(Model.SizeOfRecruitment.HasValue ? ( (double)questionGroup.QuestionGroupPercentage / 100.0 * Model.SizeOfRecruitment.Value).ToString("F0") : "?") Deelnemers)
+                                    </label>
+                                    <button id="@questionGroup.QuestionGroupId" type="button"
+                                            class="btn btn-sm btn-outline-danger deleteQuestionGroup"
+                                            title="Verwijder Groep">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary small" role="alert">
+                            Nog geen deelgroepen toegevoegd. Definieer een nieuwe groep hierboven.
+                        </div>
+                    }
+                </section>
             </div>
-            </div>
-            }
-            }
-            else
-            {
-            <div class="alert alert-secondary small" role="alert">
-                Nog geen deelgroepen toegevoegd. Definieer een nieuwe groep hierboven.
-            </div>
-            }
-            </section>
-        </div>
         </div>
 
         <div class="card mb-4 shadow-sm">
-            <div class="card-header bg-light py-3 d-flex flex-wrap justify-content-between align-items-center"> @* flex-wrap for small screens *@
-            <h2 class="h5 mb-0 me-3">Extra Vragen (Optioneel)</h2>
-                <button type="button" class="btn btn-sm btn-outline-primary mt-2 mt-sm-0" data-bs-toggle="modal" data-bs-target="#extraQuestionModal"> @* margin top for small screens if it wraps *@
+            <div
+                class="card-header bg-light py-3 d-flex flex-wrap justify-content-between align-items-center"> @* flex-wrap for small screens *@
+                <h2 class="h5 mb-0 me-3">Extra Vragen (Optioneel)</h2>
+                <button type="button" class="btn btn-sm btn-outline-primary mt-2 mt-sm-0" data-bs-toggle="modal"
+                        data-bs-target="#extraQuestionModal"> @* margin top for small screens if it wraps *@
                     <i class="bi bi-plus-circle me-1"></i> Nieuwe Vraag Toevoegen
                 </button>
             </div>
             <div class="card-body">
-                <p class="text-muted small mb-3">Voeg hier extra vragen toe die aan kandidaten worden gesteld tijdens het aanmelden (bv. motivatie, beschikbaarheid). Deze beïnvloeden de loting niet direct.</p>
-            <div id="questionList">
-                @if (Model.ExtraQuestions != null && Model.ExtraQuestions.Any())
-                {
-                @foreach (var question in Model.ExtraQuestions)
-                {
-              <div class="card mb-3 shadow-sm" id="@question.QuestionId">
-            <div class="card-body p-3">
-             <div class="d-flex justify-content-between align-items-start mb-2">
-                    <h5 class="card-title mb-0 me-3 text-break">@question.QuestionText</h5> @* text-break for long question text *@
-                    <button class="btn btn-sm btn-outline-danger delete-question flex-shrink-0" id="@question.QuestionId" type="button" title="Verwijder Vraag">
-                    <i class="bi bi-trash me-sm-1"></i> <span class="d-none d-sm-inline">Verwijder</span> @* Hide text on xs screens *@
-                </button>
-                </div>
-                    <div class="options-container mt-2" id="options-@question.QuestionId">
-                @if (question.OptionIds is not null && question.OptionIds.Any())
-                {
-            @foreach (var option in question.OptionIds)
+                <p class="text-muted small mb-3">Voeg hier extra vragen toe die aan kandidaten worden gesteld tijdens
+                    het aanmelden (bv. motivatie, beschikbaarheid). Deze beïnvloeden de loting niet direct.</p>
+                <div id="questionList">
+                    @if (Model.ExtraQuestions != null && Model.ExtraQuestions.Any())
                     {
-                    <div class="form-check mb-2">
-                        <input class="form-check-input" type="radio" name="extra_q_@question.QuestionId" id="@option.OptionIds" value="@option.OptionIds" disabled>
-                <label class="form-check-label" for="@option.OptionIds">@option.Text</label>
+                        @foreach (var question in Model.ExtraQuestions)
+                        {
+                            <div class="card mb-3 shadow-sm" id="@question.QuestionId">
+                                <div class="card-body p-3">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title mb-0 me-3 text-break">@question.QuestionText</h5> @* text-break for long question text *@
+                                        <button class="btn btn-sm btn-outline-danger delete-question flex-shrink-0"
+                                                id="@question.QuestionId" type="button" title="Verwijder Vraag">
+                                            <i class="bi bi-trash me-sm-1"></i> <span class="d-none d-sm-inline">Verwijder</span> @* Hide text on xs screens *@
+                                        </button>
+                                    </div>
+                                    <div class="options-container mt-2" id="options-@question.QuestionId">
+                                        @if (question.OptionIds is not null && question.OptionIds.Any())
+                                        {
+                                            @foreach (var option in question.OptionIds)
+                                            {
+                                                <div class="form-check mb-2">
+                                                    <input class="form-check-input" type="radio"
+                                                           name="extra_q_@question.QuestionId" id="@option.OptionIds"
+                                                           value="@option.OptionIds" disabled>
+                                                    <label class="form-check-label"
+                                                           for="@option.OptionIds">@option.Text</label>
+                                                </div>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <p class="text-muted small mb-0">Deze vraag heeft geen vooraf gedefinieerde
+                                                antwoordopties (open vraag?).</p>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary small" role="alert">
+                            Nog geen extra vragen toegevoegd. Klik op 'Nieuwe Vraag Toevoegen' om te beginnen.
+                        </div>
+                    }
+                </div>
             </div>
-            }
-            }
-            else
-            {
-            <p class="text-muted small mb-0">Deze vraag heeft geen vooraf gedefinieerde antwoordopties (open vraag?).</p>
-            }
-        </div>
-            </div>
-            </div>
-            }
-            }
-            else
-            {
-            <div class="alert alert-secondary small" role="alert">
-                Nog geen extra vragen toegevoegd. Klik op 'Nieuwe Vraag Toevoegen' om te beginnen.
-            </div>
-            }
-        </div>
-        </div>
         </div>
 
         <div class="text-end mt-4 pt-3 border-top">
@@ -247,7 +276,8 @@
 </div>
 
 
-<div class="modal fade" id="loadingModal" tabindex="-1" aria-labelledby="loadingModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+<div class="modal fade" id="loadingModal" tabindex="-1" aria-labelledby="loadingModalLabel" aria-hidden="true"
+     data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
@@ -258,7 +288,8 @@
                     <span class="visually-hidden">Bezig met laden...</span>
                 </div>
                 <h5 class="mb-1">Codes worden aangemaakt</h5>
-                <p class="text-muted">Dit kan even duren afhankelijk van het aantal deelnemers. Sluit dit venster niet.</p>
+                <p class="text-muted">Dit kan even duren afhankelijk van het aantal deelnemers. Sluit dit venster
+                    niet.</p>
             </div>
         </div>
     </div>
@@ -285,7 +316,8 @@
     </div>
 </div>
 
-<div class="modal fade" id="extraQuestionModal" tabindex="-1" aria-labelledby="extraQuestionModalLabel" aria-hidden="true">
+<div class="modal fade" id="extraQuestionModal" tabindex="-1" aria-labelledby="extraQuestionModalLabel"
+     aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header bg-light">
@@ -295,17 +327,20 @@
             <div class="modal-body">
                 <div class="mb-3">
                     <label for="questionInput" class="form-label fw-bold">Vraag:</label>
-                    <input type="text" id="questionInput" class="form-control" placeholder="Typ hier de volledige vraag...">
+                    <input type="text" id="questionInput" class="form-control"
+                           placeholder="Typ hier de volledige vraag...">
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label fw-bold">Antwoord Opties (indien van toepassing):</label>
-                    <p class="small text-muted">Voeg hier vooraf gedefinieerde antwoordopties toe. Laat leeg voor een open vraag.</p>
+                    <p class="small text-muted">Voeg hier vooraf gedefinieerde antwoordopties toe. Laat leeg voor een
+                        open vraag.</p>
                     <div id="optionsContainer" class="mb-3 p-3 border rounded bg-light" style="min-height: 50px;">
                         <p class="text-muted small text-center mb-0 options-placeholder">Nog geen opties toegevoegd.</p>
                     </div>
                     <div class="input-group">
-                        <input type="text" id="optionInput" class="form-control" placeholder="Nieuwe antwoord optie tekst">
+                        <input type="text" id="optionInput" class="form-control"
+                               placeholder="Nieuwe antwoord optie tekst">
                         <button id="addOptionBtn" class="btn btn-outline-secondary" type="button">
                             <i class="bi bi-plus-lg"></i> Toevoegen
                         </button>
@@ -324,5 +359,5 @@
 
 @section Scripts
 {
-<script src="~/dist/RekruteringQuestionGroup.entry.js" type="module"></script>
+    <script src="~/dist/RekruteringQuestionGroup.entry.js" type="module"></script>
 }

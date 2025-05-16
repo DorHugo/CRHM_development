@@ -19,22 +19,22 @@ let questionStatContainer = document.getElementById('questionStatContainer') as 
 
 addOptionBtn.addEventListener("click", async (e) => {
     e.preventDefault();
-    
-    await addOptionToList(optionInput.value,optionsContainer)
+
+    await addOptionToList(optionInput.value, optionsContainer)
     optionInput.value = "";
 })
 
 addQuestion.addEventListener("click", async (e) => {
     e.preventDefault();
-    
-    await submitQuestion(questionInput.value,`/api/Organizations/AddEnqueteQuestion/${EnqueteId.value}`,
-        questionList,optionsContainer,`/api/Organizations/DeleteEnqueteQuestion`)
+
+    await submitQuestion(questionInput.value, `/api/Organizations/AddEnqueteQuestion/${EnqueteId.value}`,
+        questionList, optionsContainer, `/api/Organizations/DeleteEnqueteQuestion`)
     optionInput.value = "";
     questionInput.value = "";
 })
 
 loadQuestions.addEventListener('click', async (e) => {
     e.preventDefault();
-    
-    await loadQuestionStats(EnqueteId.value,questionStatContainer)
+
+    await loadQuestionStats(EnqueteId.value, questionStatContainer)
 })

@@ -1,11 +1,11 @@
-﻿@{
+﻿@using BurgerPanelDomain
+@{
     ViewData["Title"] = "Home Page";
 }
-@using BurgerPanelDomain
 @inject Tenant tenant
 
 
 <div class="text-center">
     <h1 class="display-4">Welcome at @tenant.Name</h1>
-<p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
 </div>

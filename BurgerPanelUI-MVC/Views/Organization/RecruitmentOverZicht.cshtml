@@ -9,51 +9,51 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="mb-0">Recruitments</h2>
     </div>
-    
+
     <div class="table-responsive rounded shadow-sm">
         <table class="table table-bordered table-hover align-middle mb-0">
             <thead class="table-light text-center">
-                <tr>
-                    <th>Panel</th>
-                    <th># Standaard Vragen</th>
-                    <th># Extra Vragen</th>
-                    <th>Status</th>
-                    <th>Actie</th>
-                </tr>
+            <tr>
+                <th>Panel</th>
+                <th># Standaard Vragen</th>
+                <th># Extra Vragen</th>
+                <th>Status</th>
+                <th>Actie</th>
+            </tr>
             </thead>
             <tbody class="text-center" id="BodyTable">
-                @foreach (var recruitment in Model)
-                {
-                    var isFinished = recruitment.DefaultQuestionsGroups.Any(q => q.Codes.Any());
-                    
-                    <tr class="@(isFinished ? "table-light" : "")">
-                        <td>@(recruitment.Panel?.Topic)</td>
-                        <td>@recruitment.DefaultQuestionsGroups.Count</td>
-                        <td>
-                            @(recruitment.ExtraQuestions?.Questions.Count ?? 0)
-                        </td>
-                        <td>
-                            @if (isFinished)
-                            {
-                                <span class="badge text-bg-secondary rounded-pill">
+            @foreach (var recruitment in Model)
+            {
+                var isFinished = recruitment.DefaultQuestionsGroups.Any(q => q.Codes.Any());
+
+                <tr class="@(isFinished ? "table-light" : "")">
+                    <td>@(recruitment.Panel?.Topic)</td>
+                    <td>@recruitment.DefaultQuestionsGroups.Count</td>
+                    <td>
+                        @(recruitment.ExtraQuestions?.Questions.Count ?? 0)
+                    </td>
+                    <td>
+                        @if (isFinished)
+                        {
+                            <span class="badge text-bg-secondary rounded-pill">
                                     <i class="bi bi-check-circle me-1"></i> Voltooid
                                 </span>
-                            }
-                            else
-                            {
-                                <span class="badge text-bg-primary rounded-pill">
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-primary rounded-pill">
                                     <i class="bi bi-activity me-1"></i> Actief
                                 </span>
-                            }
-                        </td>
-                        <td>
-                            <a href="@Url.Action("Rekruting", new { id = recruitment.Panel?.PanelId })" 
-                               class="btn btn-sm @(isFinished ? "btn-outline-secondary" : "btn-primary")">
-                                <i class="bi bi-arrow-right"></i> Bekijk
-                            </a>
-                        </td>
-                    </tr>
-                }
+                        }
+                    </td>
+                    <td>
+                        <a href="@Url.Action("Rekruting", new { id = recruitment.Panel?.PanelId })"
+                           class="btn btn-sm @(isFinished ? "btn-outline-secondary" : "btn-primary")">
+                            <i class="bi bi-arrow-right"></i> Bekijk
+                        </a>
+                    </td>
+                </tr>
+            }
             </tbody>
         </table>
     </div>

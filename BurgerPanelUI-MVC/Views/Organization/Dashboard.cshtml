@@ -1,7 +1,7 @@
 ﻿@model BurgerPanelUI_MVC.Models.DashboardViewModel
 @{
-ViewBag.Title = "Burgerpanel Dashboard";
-Layout = "_Layout";
+    ViewBag.Title = "Burgerpanel Dashboard";
+    Layout = "_Layout";
 }
 <partial name="_Navbar"/>
 <div class="container py-5">
@@ -28,10 +28,12 @@ Layout = "_Layout";
 
 
     <div class="stat-card text-center mb-4">
-        <div id="countdown" class="stat-number" data-deadline="@Model.LaatsteFacilitation.Date.ToString("yyyy-MM-dd")">-</div>
+        <div id="countdown" class="stat-number" data-deadline="@Model.LaatsteFacilitation.Date.ToString("yyyy-MM-dd")">
+            -
+        </div>
         <div class="stat-label">Nog tot de volgende sessie</div>
     </div>
-    
+
     <div class="card mb-4 shadow-sm">
         <div class="card-body text-center">
             <h5 class="card-title">Nieuw bij het burgerpanel?</h5>
@@ -44,5 +46,5 @@ Layout = "_Layout";
 </div>
 
 @section Scripts {
-<script src="~/dist/Dashboard.entry.js" type="module"></script>
+    <script src="~/dist/Dashboard.entry.js" type="module"></script>
 }

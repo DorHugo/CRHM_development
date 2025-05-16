@@ -11,6 +11,7 @@ public class GegevensDto
     public List<ExtraQuestionAnswerDto> ExtraQuestionsAntwoorden { get; set; } = new();
     public string Code { get; set; }
 }
+
 public class ExtraQuestionAnswerDto
 {
     public Guid QuestionId { get; set; }

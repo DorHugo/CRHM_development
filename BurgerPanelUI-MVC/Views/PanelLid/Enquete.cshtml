@@ -5,41 +5,43 @@
     Layout = "_Layout";
 }
 <div class="mx-0 mx-sm-auto">
-<div class="card">
-    <div class="card-body">
-        <div class="text-center">
-            <i class="far fa-file-alt fa-4x mb-3 text-primary"></i>
-            <p>
-                <strong>Your opinion matters</strong>
-            </p>
-            <p>
-                Have some ideas how to improve our product?
-                <strong>Give us your feedback.</strong>
-            </p>
-        </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="text-center">
+                <i class="far fa-file-alt fa-4x mb-3 text-primary"></i>
+                <p>
+                    <strong>Your opinion matters</strong>
+                </p>
+                <p>
+                    Have some ideas how to improve our product?
+                    <strong>Give us your feedback.</strong>
+                </p>
+            </div>
 
-        <hr />
+            <hr/>
 
-        <form class="px-4" action="">
-            @foreach (var question in Model.Questions)
-            {
-                <p class="text-center"><strong>@question.QuestionText</strong></p>
-                foreach (var option in question.Options)
+            <form class="px-4" action="">
+                @foreach (var question in Model.Questions)
                 {
-                    <div class="form-check mb-2">
-                        <input class="form-check-input" type="radio" name="@question.QuestionId" id="@option.OptionId" />
-                        <label class="form-check-label" for="@question.QuestionId">
-                            @option.OptionText
-                        </label>
-                    </div>
+                    <p class="text-center"><strong>@question.QuestionText</strong></p>
+                    foreach (var option in question.Options)
+                    {
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="@question.QuestionId"
+                                   id="@option.OptionId"/>
+                            <label class="form-check-label" for="@question.QuestionId">
+                                @option.OptionText
+                            </label>
+                        </div>
+                    }
                 }
-            }
-        </form>
+            </form>
+        </div>
+        <div class="card-footer text-end">
+            <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary" id="submit">Submit
+            </button>
+        </div>
     </div>
-    <div class="card-footer text-end">
-        <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary" id="submit" >Submit</button>
-    </div>
-</div>
 </div>
 
 <script src="~/dist/EnquetePanelLid.entry.js" type="module"></script>

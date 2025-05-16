@@ -29,46 +29,34 @@ public class PanelManagementController : Controller
     {
         var organization = await _organizationManager.GetByIdAsync(organizationId);
         var user = await _userManager.GetUserAsync(User);
-        if (user == null)
-        {
-            return Unauthorized();
-        }
+        if (user == null) return Unauthorized();
 
-        if (!organization.TenantId.Equals(user.TenantId))
-        {
-            return Unauthorized();
-        }
+        if (!organization.TenantId.Equals(user.TenantId)) return Unauthorized();
 
         return null;
     }
 
     [HttpPost("AddFacilitation/{organizationId}")]
     [Authorize(Roles = "Organisatie")]
-    public async Task<IActionResult> AddFacilitation(String organizationId, FacilitationDto dto)
+    public async Task<IActionResult> AddFacilitation(string organizationId, FacilitationDto dto)
     {
-        var panel = _panelManager.GetByName(dto.PanelName);
+        var panel = _panelManager.GetPanelByTopic(dto.PanelName);
 
-        if (!Guid.TryParse(organizationId, out Guid organizationGuid))
-        {
-            return BadRequest("Ongeldige OrganizationId.");
-        }
+        if (!Guid.TryParse(organizationId, out var organizationGuid)) return BadRequest("Ongeldige OrganizationId.");
 
         var resultValidation = await ValidateTenant(organizationGuid);
-        if (resultValidation != null)
-        {
-            return resultValidation;
-        }
+        if (resultValidation != null) return resultValidation;
 
         var facilitation = await _facilitationManager.AddAsync(async f =>
         {
-            f.Organization =  await _organizationManager.GetByIdAsync(organizationGuid);
+            f.Organization = await _organizationManager.GetByIdAsync(organizationGuid);
             f.Panel = panel;
             f.Date = dto.Date;
             f.Duration = dto.Duration;
             f.Meeting = dto.MeetingType;
         });
-        
-        _panelManager.SendMailsTooPanelParticipants(
+
+        _panelManager.SendMailsTooPanelParticipantsAsync(
             panel,
             $"Nieuwe Facilitation voor {panel.Topic}",
             $"Er is een nieuwe Facilitation toegevoegd aan {panel.Topic}. Deze zal zich plaatse vinden {facilitation.Date}," +
@@ -83,47 +71,38 @@ public class PanelManagementController : Controller
     {
         var facilitation = await _facilitationManager.GetByIdAsync(id);
         var user = await _userManager.GetUserAsync(User);
-        if (user == null)
-        {
-            return Unauthorized();
-        }
-        if (!facilitation.TenantId.Equals(user.TenantId))
-        {
-            return Unauthorized();
-        }
-        _facilitationManager.DeleteFacilitationById(id);
+        if (user == null) return Unauthorized();
+        if (!facilitation.TenantId.Equals(user.TenantId)) return Unauthorized();
+        _facilitationManager.DeleteFacilitationByIdAsync(id);
         return NoContent();
     }
-    
+
     [HttpPost("AddRecommendation/{panelId}")]
-    public async Task<IActionResult> AddRecommendation(String panelId, RecommendationDto dto)
+    public async Task<IActionResult> AddRecommendation(string panelId, RecommendationDto dto)
     {
-        if (!Guid.TryParse(panelId, out Guid panelGuid))
-        {
-            return BadRequest("Ongeldige panelId.");
-        }
-        var recommendation = new Recommendation()
+        if (!Guid.TryParse(panelId, out var panelGuid)) return BadRequest("Ongeldige panelId.");
+        var recommendation = new Recommendation
         {
             PanelId = panelGuid,
-            Panel = _panelManager.GetByName(dto.PanelName),
+            Panel = _panelManager.GetPanelByTopic(dto.PanelName),
             Title = dto.Title,
             Description = dto.Description,
             DueDate = dto.DueDate
         };
 
-        _panelManager.AddRecommendationToPanel(recommendation,_panelManager.GetByName(dto.PanelName));
+        _panelManager.AddRecommendationToPanel(recommendation, _panelManager.GetPanelByTopic(dto.PanelName));
         return CreatedAtAction(nameof(AddRecommendation), new { id = recommendation.RecommendationId }, recommendation);
     }
-    
-    [HttpDelete("DeleteRecommendation/{id}")]
+
+    [HttpDelete("RemoveRecommendationAsync/{id}")]
     public async Task<IActionResult> DeleteRecommendation(Guid id)
     {
-        _panelManager.DeleteRecommendation(id);
-        return NoContent(); 
+        _panelManager.RemoveRecommendationAsync(id);
+        return NoContent();
     }
-    
+
     [HttpPost("addPanel/{OrganizationId}")]
-    public async Task<IActionResult> AddPanel(Guid organizationId,[FromBody]string topic)
+    public async Task<IActionResult> AddPanel(Guid organizationId, [FromBody] string topic)
     {
         var user = await _userManager.GetUserAsync(User);
 
@@ -135,8 +114,7 @@ public class PanelManagementController : Controller
             p.Participants = new List<PanelParticipant>();
             p.Phases = new List<Phase>();
         });
-        
-        return Created(); 
+
+        return Created();
     }
-    
 }

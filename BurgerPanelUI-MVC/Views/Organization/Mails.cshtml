@@ -17,13 +17,13 @@
                         <div class="mb-3">
                             <div class="mb-3">
                                 <label asp-for="Subject" class="form-label">Subject:</label>
-                                <input asp-for="Subject" class="form-control" value="@Model.Subject" />
+                                <input asp-for="Subject" class="form-control" value="@Model.Subject"/>
                                 <span asp-validation-for="Subject" class="text-danger"></span>
                             </div>
                             <label asp-for="Body" class="form-label">Message:</label>
                             <textarea asp-for="Body" class="form-control" rows="10" value="@Model.Body"></textarea>
                             <span asp-validation-for="Body" class="text-danger"></span>
-                            <input asp-for="RecruitmentId" hidden value="@Model.RecruitmentId" />
+                            <input asp-for="RecruitmentId" hidden value="@Model.RecruitmentId"/>
                         </div>
                         <div class="d-grid">
                             <button type="submit" class="btn btn-primary">Send Email</button>

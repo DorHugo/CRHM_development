@@ -7,26 +7,38 @@ using BurgerPanelDomain.User;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
-public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationRepository>, IOrganizationManager
+public class OrganizationManager(IOrganizationRepository repository, IPanelManager panelManager)
+    : BaseManager<OrganizationClass, IOrganizationRepository>(repository), IOrganizationManager
 {
-    private readonly IPanelManager _panelManager;
-
-    public OrganizationManager(IOrganizationRepository repository, IPanelManager panelManager) : base(repository)
-    {
-        _panelManager = panelManager;
-    }
-
-
+    /// <summary>
+    /// gets an organization with its contact person
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns>An organization</returns>
     public Task<OrganizationClass?> GetOrganizationWithContactPerson(Guid id)
     {
         return Repository.ReadOrganizationThatIsNotActiveWithContactPersonAsync(id);
     }
-
+    
+    /// <summary>
+    /// gets all organizations with their contact person
+    /// </summary>
+    /// <returns>An IEnumerable of Organization</returns>
     public Task<IEnumerable<OrganizationClass>> GetAllOrganizationsWithContactPerson()
     {
         return Repository.ReadOrganizationsThatAreNotActiveWithContactPerson();
     }
-
+    
+    /// <summary>
+    /// Adds a document to a panel
+    /// </summary>
+    /// <param name="title"></param>
+    /// <param name="data"></param>
+    /// <param name="fileType"></param>
+    /// <param name="panelId"></param>
+    /// <param name="createdAt"></param>
+    /// <param name="visibility"></param>
+    /// <returns>The newly added document</returns>
     public Document AddDocumentToPanel(string title, byte[] data, string? fileType, Guid panelId, DateTime createdAt,
         Visibility visibility)
     {
@@ -38,47 +50,76 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
             PanelId = panelId,
             CreatedAt = createdAt,
             Visibility = visibility,
-            Panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult()
+            Panel = panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult()
         };
-        return Repository.CreateDocumentToPanel(document).GetAwaiter().GetResult();
+        return Repository.CreateDocumentToPanelAsync(document).GetAwaiter().GetResult();
     }
-
+    
+    /// <summary>
+    /// Deletes a document
+    /// </summary>
+    /// <param name="documentId"></param>
     public void DeleteDocumentById(Guid documentId)
     {
         Repository.RemoveDocumentById(documentId);
     }
-
-    public Task<List<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId)
+    
+    /// <summary>
+    /// returns an organization from a tenant and a user
+    /// </summary>
+    /// <param name="tenantId"></param>
+    /// <param name="userId"></param>
+    /// <returns>An IEnumerable of organization from a tenant</returns>
+    public Task<IEnumerable<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId)
     {
         return Repository.ReadOrganizationFromTenantAndUserAsync(tenantId, userId);
     }
-
-    public OrganizationClass GetOrganizationFromUser(UserClass user)
+    
+    /// <summary>
+    /// returns the organization from a user
+    /// </summary>
+    /// <param name="user"></param>
+    /// <returns>An organization (nullable)</returns>
+    public OrganizationClass? GetOrganizationFromUser(UserClass user)
     {
         return Repository.ReadOrganizationFromUser(user);
     }
 
-    public void ChangeDocument(Document document)
+    /// <summary>
+    /// Updates an existing document
+    /// </summary>
+    /// <param name="document"></param>
+    public async Task ChangeDocumentAsync(Document document)
     {
-        Repository.UpdateDocument(document);
+        await Repository.UpdateDocumentAsync(document);
     }
+
+    /// <summary>
+    /// Gets the amount of documents in a tenant
+    /// </summary>
+    /// <returns>the amount of documents</returns>
     public Task<int> GetAmountOfDocuments()
     {
-        return Repository.ReadAmountOfDocuments();
+        return Repository.ReadAmountOfDocumentsAsync();
     }
-
-    public IEnumerable<Document> GetAllDocumentsFromPanel(string tenantId)
-    {
-        return Repository.ReadDocumentsForTenant(tenantId).GetAwaiter().GetResult().ToList();
-    }
-
+    
+    /// <summary>
+    /// returns the documents for a tenant
+    /// </summary>
+    /// <param name="tenantId"></param>
+    /// <returns>An IEnumerable of Document</returns>
     public Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId)
     {
-        return Repository.ReadDocumentsForTenant(tenantId);
+        return Repository.ReadDocumentsForTenantAsync(tenantId);
     }
-
-    public Document GetDocumentById(Guid documentId)
+    
+    /// <summary>
+    /// Gets a document by document id
+    /// </summary>
+    /// <param name="documentId"></param>
+    /// <returns>A document</returns>
+    public ValueTask<Document?> GetDocumentById(Guid documentId)
     {
-        return Repository.ReadDocumentById(documentId);
+        return Repository.ReadDocumentByIdAsync(documentId);
     }
 }

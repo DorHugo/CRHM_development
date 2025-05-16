@@ -1,24 +1,18 @@
-﻿using System.ComponentModel.DataAnnotations;
-using BurgerPanelDomain.Recruitment;
-
-namespace BurgerPanelUI_MVC.Models;
-
+﻿namespace BurgerPanelUI_MVC.Models;
 
 public class RecruitmentViewModel
 {
     public Guid RecruitmentId { get; set; }
-    public string? Gemeente {get; set;}
-    public int? SizeOfRecruitment {get; set;}
+    public string? Gemeente { get; set; }
+    public int? SizeOfRecruitment { get; set; }
     public string? QuestionGroupName { get; set; }
     public int? QuestionGroupPercentage { get; set; }
     public Guid? QuestionGroupId { get; set; }
     public IEnumerable<QuestionGroupInfo>? DefaultQuestionGroups { get; set; }
     public IEnumerable<QuestionGroupInfo>? ExtraQuestionGroups { get; set; }
-    public IEnumerable<QuestionDto>? DefaultQuestions {get; set;}
-    public IEnumerable<QuestionDto>? ExtraQuestions {get; set;}
-
+    public IEnumerable<QuestionDto>? DefaultQuestions { get; set; }
+    public IEnumerable<QuestionDto>? ExtraQuestions { get; set; }
 }
-
 
 public class QuestionDto
 {
@@ -29,8 +23,8 @@ public class QuestionDto
 
 public class OptionsDto
 {
-        public string? Text { get; set; }
-        public Guid? OptionIds { get; set; } 
+    public string? Text { get; set; }
+    public Guid? OptionIds { get; set; }
 }
 
 public class QuestionGroupInfo
@@ -39,4 +33,3 @@ public class QuestionGroupInfo
     public string? QuestionGroupName { get; set; }
     public int? QuestionGroupPercentage { get; set; }
 }
-    

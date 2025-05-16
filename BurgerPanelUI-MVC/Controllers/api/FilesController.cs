@@ -46,7 +46,7 @@ public class FilesController : Controller
         //TODO implement method too handle large files
         using var memoryStream = new MemoryStream();
         await file.CopyToAsync(memoryStream);
-        var response = await _documentProcessor.ProcessDocument(memoryStream.ToArray(), fileType,true);
+        var response = await _documentProcessor.ProcessDocument(memoryStream.ToArray(), fileType, true);
         //var url = _cloudStorageService.UploadFileToBucket(memoryStream);
         return Ok(new { response });
     }
@@ -55,7 +55,7 @@ public class FilesController : Controller
     [Authorize(Roles = "Organisatie,Admin")]
     public Task<IActionResult> GetFile(Guid id)
     {
-        var doc = _organizationManager.GetDocumentById(id);
+        var doc = _organizationManager.GetDocumentById(id).GetAwaiter().GetResult();
         var (extension, mimeType) = doc.FileType.ToLower() switch
         {
             ".pdf" => (".pdf", "application/pdf"),

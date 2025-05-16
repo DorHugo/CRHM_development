@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using BurgerPanelBL;
-using BurgerPanelBL.ProvinciesInCijfersApi;
 using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,8 +7,8 @@ namespace BurgerPanelUI_MVC.Controllers;
 
 public class HomeController : Controller
 {
-
     private readonly UserManager _userManager;
+
     public HomeController(UserManager userManager)
     {
         _userManager = userManager;
@@ -30,6 +29,4 @@ public class HomeController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
-    
-    
 }

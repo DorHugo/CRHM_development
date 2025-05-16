@@ -1,5 +1,4 @@
 ﻿using System.Security.Claims;
-using BurgerPanelDomain;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
@@ -29,7 +28,8 @@ public class MultiTenantSigninManager(
 
         if (!user.IsActive) return SignInResult.NotAllowed;
 
-        var result = await base.PasswordSignInAsync(user.UserName ?? string.Empty, password, isPersistent, lockoutOnFailure);
+        var result =
+            await base.PasswordSignInAsync(user.UserName ?? string.Empty, password, isPersistent, lockoutOnFailure);
         return result;
     }
 
@@ -58,4 +58,4 @@ public class MultiTenantSigninManager(
 
         return principal;
     }
-};
+}

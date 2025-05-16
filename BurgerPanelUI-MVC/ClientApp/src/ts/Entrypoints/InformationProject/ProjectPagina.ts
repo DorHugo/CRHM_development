@@ -2,10 +2,10 @@ import {
     changeButtonsVisibility,
     changeText,
     saveText,
-    setTextBold, setTextSlant,
+    setTextBold,
+    setTextSlant,
     setTextUnderLined
 } from "../../Modules/ProjectPaginaModule";
-import {Modal} from "bootstrap";
 
 let EditTitleButton = document.getElementById("EditTitleButton") as HTMLButtonElement;
 let TitleTekst = document.getElementById("TitleTekst") as HTMLElement;
@@ -16,10 +16,10 @@ let SaveTitleButton = document.getElementById("SaveTitleButton") as HTMLButtonEl
 let SaveTitleTekst = document.getElementById("SaveTitleTekst") as HTMLTextAreaElement;
 
 let EditElement = [EditTitleButton, EditTitleArea, TitleTekst];
-let SaveElement = [SaveTitleButton, SaveTitleArea,SaveTitleTekst];
+let SaveElement = [SaveTitleButton, SaveTitleArea, SaveTitleTekst];
 
 EditTitleButton.addEventListener("click", async () => {
-    await changeText(TitleTekst.textContent,SaveTitleTekst);
+    await changeText(TitleTekst.textContent, SaveTitleTekst);
     await changeButtonsVisibility(EditElement);
     await changeButtonsVisibility(SaveElement);
 
@@ -31,8 +31,8 @@ EditTitleButton.addEventListener("click", async () => {
 })
 
 SaveTitleButton.addEventListener("click", async () => {
-    await changeText(SaveTitleTekst.value,TitleTekst);
-    await saveText(SaveTitleTekst.value,`${BodyTekst.textContent}`);
+    await changeText(SaveTitleTekst.value, TitleTekst);
+    await saveText(SaveTitleTekst.value, `${BodyTekst.textContent}`);
     await changeButtonsVisibility(EditElement);
     await changeButtonsVisibility(SaveElement);
 
@@ -46,7 +46,7 @@ SaveTitleButton.addEventListener("click", async () => {
 
 
 let EditBodyButton = document.getElementById("EditBodyButton") as HTMLButtonElement;
-let BodyTekst  = document.getElementById("BodyTekst") as HTMLParagraphElement;
+let BodyTekst = document.getElementById("BodyTekst") as HTMLParagraphElement;
 
 let SaveBodyButton = document.getElementById("SaveBodyButton") as HTMLButtonElement;
 let SaveBodyTekst = document.getElementById("SaveBodyTekst") as HTMLTextAreaElement;
@@ -55,20 +55,20 @@ let TextBold = document.getElementById("TextBold") as HTMLButtonElement;
 let TextUnderlined = document.getElementById("TextUnderlined") as HTMLButtonElement;
 let TextSlant = document.getElementById("TextSlant") as HTMLButtonElement;
 
-let TextEditor = [TextBold,TextUnderlined,TextSlant]
-let EditBodyTextArea = [EditBodyButton,BodyTekst]
-let SaveBodyTextArea = [SaveBodyTekst,SaveBodyButton];
+let TextEditor = [TextBold, TextUnderlined, TextSlant]
+let EditBodyTextArea = [EditBodyButton, BodyTekst]
+let SaveBodyTextArea = [SaveBodyTekst, SaveBodyButton];
 
 EditBodyButton.addEventListener("click", async () => {
-    await changeText(BodyTekst.textContent,SaveBodyTekst);
+    await changeText(BodyTekst.textContent, SaveBodyTekst);
     await changeButtonsVisibility(EditBodyTextArea);
     await changeButtonsVisibility(SaveBodyTextArea);
     await changeButtonsVisibility(TextEditor);
 })
 
 SaveBodyButton.addEventListener("click", async () => {
-    await changeText(SaveBodyTekst.value,BodyTekst);
-    await saveText(TitleTekst.textContent,`${SaveBodyTekst.value}`);
+    await changeText(SaveBodyTekst.value, BodyTekst);
+    await saveText(TitleTekst.textContent, `${SaveBodyTekst.value}`);
     await changeButtonsVisibility(EditBodyTextArea);
     await changeButtonsVisibility(SaveBodyTextArea);
     await changeButtonsVisibility(TextEditor);
@@ -111,13 +111,13 @@ document.querySelectorAll('.card.clickable').forEach(card => {
             const urlTemplate = modalDownloadButton.dataset.downloadUrlTemplate;
             if (urlTemplate) {
                 modalDownloadButton.href = urlTemplate.replace('__DOCUMENT_ID_PLACEHOLDER__', id.toString());
-                modalDownloadButton.style.display = ''; 
+                modalDownloadButton.style.display = '';
             }
         }
         modalDownloadButton.addEventListener("", async () => {
             const urlTemplate = modalDownloadButton.dataset.downloadUrlTemplate;
             if (urlTemplate) {
-                modalDownloadButton.href = urlTemplate.replace(id.toString(),'__DOCUMENT_ID_PLACEHOLDER__');
+                modalDownloadButton.href = urlTemplate.replace(id.toString(), '__DOCUMENT_ID_PLACEHOLDER__');
                 modalDownloadButton.style.display = '';
             }
         })

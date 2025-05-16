@@ -2,22 +2,21 @@
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Recruitment;
-using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class UsedQuestionRepository : BaseRepository<UsedQuestion>, IUsedQuestionRepository
+public class UsedQuestionRepository(BurgerPanelDbContext context)
+    : BaseRepository<UsedQuestion>(context), IUsedQuestionRepository
 {
-    public UsedQuestionRepository(BurgerPanelDbContext context) : base(context)
+    /// <summary>
+    /// Adds a questionGroup to an usedQuestion
+    /// </summary>
+    /// <param name="question"></param>
+    /// <param name="questionGroup"></param>
+    /// <returns></returns>
+    public async Task<bool> CreateQuestionGroupToUsedQuestionAsync(UsedQuestion question)
     {
-    }
-    
-    public void AddQuestionGroupToUsedQuestion(UsedQuestion question, QuestionGroup questionGroup)
-    {
-        question.QuestionGroup = questionGroup;
         Context.UsedQuestions.Add(question);
-        Context.SaveChanges();
+        return await Context.SaveChangesAsync() > 0;
     }
-
-    
 }

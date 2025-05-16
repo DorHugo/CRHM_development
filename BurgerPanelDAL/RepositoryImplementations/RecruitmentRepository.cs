@@ -9,30 +9,50 @@ namespace BurgerPanelDAL.RepositoryImplementations;
 public class RecruitmentRepository(BurgerPanelDbContext context)
     : BaseRepository<Recruitment>(context), IRecruitmentRepository
 {
-    public Recruitment? ReadRecruitmentWithPanelByUser(Guid userId)
+    /// <summary>
+    /// returns the recruitment that a user is in together with the recruitment's panel
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <returns>A Recruitment (nullable)</returns>
+    public async Task<Recruitment?> ReadRecruitmentWithPanelByUserAsync(Guid userId)
     {
-        return Context.Recruitments
+        return await Context.Recruitments
             .Include(r => r.Panel)
-            .Include(q => q.DefaultQuestionsGroups).FirstOrDefault(a => a.RecruitmentId == userId);
+            .Include(q => q.DefaultQuestionsGroups).FirstOrDefaultAsync(a => a.RecruitmentId == userId);
     }
 
-
+    /// <summary>
+    /// returns the recruitment with its panel
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns>A recruitment</returns>
     public Recruitment ReadRecruitmentWithPanel(Guid id = default)
     {
-        return Context.Recruitments.Include(r => r.Panel).Include(r => r.DefaultQuestionsGroups).SingleOrDefault(r => r.RecruitmentId == id) ??
+        return Context.Recruitments.Include(r => r.Panel).Include(r => r.DefaultQuestionsGroups)
+                   .SingleOrDefault(r => r.RecruitmentId == id) ??
                Context.Recruitments.Include(r => r.Panel).Include(r => r.DefaultQuestionsGroups).First();
     }
 
-    public Recruitment? ReadExtraQuestionFromRecruitmentId(Guid result)
+    /// <summary>
+    /// returns the recruitment with extra questions and their options
+    /// </summary>
+    /// <param name="recruitmentId"></param>
+    /// <returns>A recruitment (nullable)</returns>
+    public async Task<Recruitment?> ReadExtraQuestionFromRecruitmentIdAsync(Guid recruitmentId)
     {
-        return Context.Recruitments
+        return await Context.Recruitments
             .Include(r => r.ExtraQuestions)
             .ThenInclude(qg => qg.Questions)
             .ThenInclude(q => q.Options)
-            .FirstOrDefault(q => q.RecruitmentId == result);
+            .FirstOrDefaultAsync(q => q.RecruitmentId == recruitmentId);
     }
 
-    public Task<Recruitment?> ReadRecruitmentFromCode(string code)
+    /// <summary>
+    /// returns a recruitment with its extra questions, options, panel, defaultQuestionGroup and codes
+    /// </summary>
+    /// <param name="code"></param>
+    /// <returns>A recruitment (nullable)</returns>
+    public Task<Recruitment?> ReadRecruitmentFromCodeAsync(string code)
     {
         var codeClass = Context.Codes.SingleOrDefault(q => q.Value == code);
         return Context.Recruitments
@@ -59,42 +79,63 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
             .ToList();
     }
 
-    public Recruitment? ReadRecruitmentFromPanelIdWithCodes(Guid panelId)
+    /// <summary>
+    /// returns recruitment with codes, extra questions and panel
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns>A single recruitment</returns>
+    public async Task<Recruitment?> ReadRecruitmentFromPanelIdWithCodes(Guid panelId)
     {
-        var recruitment = Context.Recruitments.Include(r => r.DefaultQuestionsGroups)
+        var recruitment = await Context.Recruitments.Include(r => r.DefaultQuestionsGroups)
             .ThenInclude(c => c.Codes)
             .Include(r => r.ExtraQuestions)
             .ThenInclude(q => q.Questions)
             .ThenInclude(q => q.Options)
             .Include(r => r.Panel)
-            .SingleOrDefault(p => p.Panel.PanelId == panelId);
+            .SingleOrDefaultAsync(p => p.Panel.PanelId == panelId);
 
         if (recruitment != null)
-            recruitment.DefaultQuestionsGroups = recruitment.DefaultQuestionsGroups.Where(r => r.isLotingGroup).ToList();
+            recruitment.DefaultQuestionsGroups =
+                recruitment.DefaultQuestionsGroups.Where(r => r.isLotingGroup).ToList();
 
         return recruitment;
     }
-
-    public Recruitment? ReadRecruitmentWithPanelAndParticipants(Guid recruitmentId)
+    
+    /// <summary>
+    /// returns the recruitment with its panel and the participants of that panel
+    /// </summary>
+    /// <param name="recruitmentId"></param>
+    /// <returns>A recruitment (nullable)</returns>
+    public async Task<Recruitment?> ReadRecruitmentWithPanelAndParticipants(Guid recruitmentId)
     {
-        return Context.Recruitments
+        return await Context.Recruitments
             .Include(p => p.Panel)
             .ThenInclude(q => q.Participants)
             .ThenInclude(u => u.User)
-            .SingleOrDefault(a => a.RecruitmentId == recruitmentId);
+            .SingleOrDefaultAsync(a => a.RecruitmentId == recruitmentId);
     }
-
-    public Recruitment ReadRecruitmentWithQuestionGroups(Guid recruitmentId)
+    
+    /// <summary>
+    /// returns a recruitment with its default questionGroups
+    /// </summary>
+    /// <param name="recruitmentId"></param>
+    /// <returns>A single recruitment (nullable)</returns>
+    public async Task<Recruitment?> ReadRecruitmentWithQuestionGroups(Guid recruitmentId)
     {
-        return Context.Recruitments
-                .Include(r => r.DefaultQuestionsGroups.Where(qg => qg.isLotingGroup))
-                .ThenInclude(qg => qg.Codes)
-                .SingleOrDefault(qg => qg.RecruitmentId == recruitmentId);
+        return await Context.Recruitments
+            .Include(r => r.DefaultQuestionsGroups.Where(qg => qg.isLotingGroup))
+            .ThenInclude(qg => qg.Codes)
+            .SingleOrDefaultAsync(qg => qg.RecruitmentId == recruitmentId);
     }
-
-    public Recruitment ReadPanelFromRecruitmentId(Guid recruitmentGuid)
+    
+    /// <summary>
+    /// returns the panel with its participants from a recruitment
+    /// </summary>
+    /// <param name="recruitmentGuid"></param>
+    /// <returns>A single recruitment (nullable)</returns>
+    public async Task<Recruitment?> ReadPanelFromRecruitmentId(Guid recruitmentGuid)
     {
-        return context.Recruitments.Include(p => p.Panel).ThenInclude(pp => pp.Participants)
-            .SingleOrDefault(p => p.RecruitmentId == recruitmentGuid);
+        return await Context.Recruitments.Include(p => p.Panel).ThenInclude(pp => pp.Participants)
+            .SingleOrDefaultAsync(p => p.RecruitmentId == recruitmentGuid);
     }
 }

@@ -11,7 +11,7 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>Panels Overzicht</h2>
         <button class="btn btn-primary btn-lg d-flex align-items-center gap-2"
-        data-bs-toggle="modal" data-bs-target="#addPanel">
+                data-bs-toggle="modal" data-bs-target="#addPanel">
             <i class="bi bi-plus-circle"></i> Nieuwe Panel
         </button>
     </div>
@@ -28,13 +28,14 @@
             </tr>
             </thead>
             <tbody class="text-center" id="BodyTable">
-            @if (!Model.PanelClasses.IsNullOrEmpty()){
-            @foreach (var panel in Model.PanelClasses)
+            @if (!Model.PanelClasses.IsNullOrEmpty())
             {
-                <tr>
-                    <th>@panel.Topic</th>
-                </tr>
-            }
+                @foreach (var panel in Model.PanelClasses)
+                {
+                    <tr>
+                        <th>@panel.Topic</th>
+                    </tr>
+                }
             }
             </tbody>
         </table>
@@ -50,25 +51,25 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-floating mb-3">
-                        <input type="text" 
-                               class="form-control" 
-                               id="PanelTopic" 
-                               name="PanelTopic" 
-                               placeholder="Panel Topic" />
+                        <input type="text"
+                               class="form-control"
+                               id="PanelTopic"
+                               name="PanelTopic"
+                               placeholder="Panel Topic"/>
                         <label for="PanelTopic">Panel Topic</label>
                     </div>
-                    
+
                     <div class="form-floating mb-3">
-                        <input type="text" 
-                               class="form-control" 
-                               id="OrganisatieNaam" 
-                               name="OrganisatieNaam" 
+                        <input type="text"
+                               class="form-control"
+                               id="OrganisatieNaam"
+                               name="OrganisatieNaam"
                                value="@Model.OrganizationName"
                                placeholder="Organisatie Naam" readonly/>
                         <label for="OrganisatieNaam">Organization</label>
                     </div>
-                    <input type="hidden" id="OrganizationId"  value="@Model.OrganizationId" />
-                    
+                    <input type="hidden" id="OrganizationId" value="@Model.OrganizationId"/>
+
                 </div>
                 <div class="modal-footer">
                     <button type="submit" id="addPanelButton" class="btn btn-success">Toevoegen</button>

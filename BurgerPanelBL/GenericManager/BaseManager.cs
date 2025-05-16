@@ -4,16 +4,11 @@ using BurgerPanelDAL.GenericRepository;
 
 namespace BurgerPanelBL.GenericManager;
 
-public abstract class BaseManager<TEntity, TRepository>
+public abstract class BaseManager<TEntity, TRepository>(TRepository repository)
     where TEntity : class, new()
     where TRepository : IRepository<TEntity>
 {
-    protected readonly TRepository Repository;
-
-    public BaseManager(TRepository repository)
-    {
-        Repository = repository;
-    }
+    protected readonly TRepository Repository = repository;
 
     public Task<TEntity> GetByIdAsync(Guid id)
     {
@@ -59,9 +54,7 @@ public abstract class BaseManager<TEntity, TRepository>
         var validationResults = new List<ValidationResult>();
         var context = new ValidationContext(model);
         if (!Validator.TryValidateObject(model, context, validationResults, true))
-        {
             throw new ValidationException("Validation failed for the following properties: " +
                                           string.Join(", ", validationResults));
-        }
     }
 }

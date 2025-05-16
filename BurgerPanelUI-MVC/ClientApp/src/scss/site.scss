@@ -8,9 +8,9 @@ html, body {
 }
 
 body {
-  display: flex;          // Dit impliceert een flex-gebaseerde hoofdlayout.
+  display: flex; // Dit impliceert een flex-gebaseerde hoofdlayout.
   flex-direction: column; // Typisch voor header-content-footer.
-  font-size: 14px;        // Algemene font-size.
+  font-size: 14px; // Algemene font-size.
   // LET OP: De body als flex container kan invloed hebben op hoe de offcanvas backdrop zich gedraagt
   // of hoe andere full-screen elementen werken. Als je problemen ziet, overweeg dan body niet flex te maken.
 }
@@ -23,8 +23,8 @@ body {
 
 // Behouden: Navbar styling (als dit je hoofdnavbar is, niet de sidebar)
 .navbar { // Gaat er vanuit dat dit je MDB top navbar is
-  z-index: 1040;     // Standaard Bootstrap z-index voor navbars
-  position: fixed;   // Als je hoofdnavbar fixed is
+  z-index: 1040; // Standaard Bootstrap z-index voor navbars
+  position: fixed; // Als je hoofdnavbar fixed is
   width: 100%;
   top: 0;
 }
@@ -123,7 +123,7 @@ button.accept-policy { // Specifieke button, behouden als je hem gebruikt
 // Behouden: .layout-container (als dit de hoofd wrapper is onder de body)
 .layout-container {
   display: flex; // Als dit een flex container is
-  flex: 1;       // Om ruimte op te vullen als body ook flex is
+  flex: 1; // Om ruimte op te vullen als body ook flex is
   width: 100%;
 }
 
@@ -147,7 +147,7 @@ button.accept-policy { // Specifieke button, behouden als je hem gebruikt
 #sidebar ul li { ... }
 */
 
-#sidebar ul{
+#sidebar ul {
   font-family: Calibri, ui-serif;
 }
 
@@ -208,7 +208,7 @@ button.accept-policy { // Specifieke button, behouden als je hem gebruikt
 
   &:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   }
 }
 
@@ -226,8 +226,8 @@ button.accept-policy { // Specifieke button, behouden als je hem gebruikt
         position: absolute;
         width: 100%;
         transform: scaleX(0); // Begin onzichtbaar (0 breedte)
-        height: 2px;          // Dikte van de lijn
-        bottom: -4px;         // Positie onder de tekst (pas aan voor gewenste afstand)
+        height: 2px; // Dikte van de lijn
+        bottom: -4px; // Positie onder de tekst (pas aan voor gewenste afstand)
         left: 0;
         background-color: #0056b3; // Kleur van de lijn (pas aan naar je accentkleur)
         transform-origin: bottom right; // Animatie start van rechts

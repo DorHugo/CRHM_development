@@ -2,7 +2,7 @@
 
 let submit = document.getElementById("submit") as HTMLButtonElement;
 
-submit.addEventListener("click",async (e) => {
+submit.addEventListener("click", async (e) => {
     e.preventDefault();
 
     const radioButtons = document.querySelectorAll('input[type="radio"]:checked') as NodeListOf<HTMLInputElement>;

@@ -1,12 +1,11 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace BurgerPanelDomain.Panel;
 
-
 public class Recommendation
 {
-    public Recommendation(string title, string description, DateTime dueDate, IEnumerable<Vote> votes, PanelClass panel, Guid panelId)
+    public Recommendation(string title, string description, DateTime dueDate, IEnumerable<Vote> votes, PanelClass panel,
+        Guid panelId)
     {
         RecommendationId = Guid.NewGuid();
         Title = title;
@@ -20,14 +19,14 @@ public class Recommendation
     public Recommendation()
     {
     }
-    
+
     [Key] [Required] public Guid RecommendationId { get; set; }
     public string Title { get; set; }
     public string Description { get; set; }
     public DateTime DueDate { get; set; }
     public IEnumerable<Vote> Votes { get; set; }
-    [Required]
-    public PanelClass Panel { get; set; }
-    [Required]
-    public Guid PanelId { get; set; }
+
+    [Required] public PanelClass Panel { get; set; }
+
+    [Required] public Guid PanelId { get; set; }
 }

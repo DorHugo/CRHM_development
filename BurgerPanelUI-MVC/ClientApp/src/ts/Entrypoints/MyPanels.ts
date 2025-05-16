@@ -8,5 +8,5 @@ const toevoegen = document.getElementById("addPanelButton") as HTMLButtonElement
 toevoegen.addEventListener("click", async (event) => {
     event.preventDefault();
 
-    await createNewPanel(Topic.value,organizationId.value,bodyTable)
+    await createNewPanel(Topic.value, organizationId.value, bodyTable)
 })

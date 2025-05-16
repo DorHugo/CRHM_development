@@ -1,4 +1,4 @@
-﻿﻿using BurgerPanelBL.ManagerInterfaces;
+﻿using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain;
 
 namespace BurgerPanelUI_MVC.Middleware;
@@ -31,7 +31,7 @@ public class TenantMiddleware : IMiddleware
             await next(context);
             return;
         }
-        
+
         // Skip static resources
         if (path.StartsWith("/dist/") || path.StartsWith("/lib/") ||
             path.StartsWith("/css/") || path.StartsWith("/js/"))
@@ -135,12 +135,12 @@ public class TenantMiddleware : IMiddleware
             }
             else
             {
-                var tenants = await _tenantManager.GetAllAsyncc();
-                var match = tenants.Any(t => path.StartsWith($"/" + t.Id, StringComparison.OrdinalIgnoreCase));
+                var tenants = await _tenantManager.GetAll();
+                var match = tenants.Any(t => path.StartsWith("/" + t.Id, StringComparison.OrdinalIgnoreCase));
                 if (match)
                 {
-                await next(context);
-                return;
+                    await next(context);
+                    return;
                 }
 
                 var redirectPath = "/" + tenantId + path;

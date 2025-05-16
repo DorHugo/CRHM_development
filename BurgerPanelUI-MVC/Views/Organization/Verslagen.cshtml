@@ -1,16 +1,17 @@
 ﻿@{
     ViewData["Title"] = "Verslagenbeheer";
 }
+@using BurgerPanelDomain
 @using BurgerPanelDomain.ContentManagement
 @model IEnumerable<BurgerPanelDomain.ContentManagement.Document>
-@inject BurgerPanelDomain.TenantContext TenantContext
+@inject TenantContext TenantContext
 
 <partial name="_Navbar"/>
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>Verslagen Overzicht</h2>
         <button class="btn btn-primary btn-lg d-flex align-items-center gap-2"
-                data-bs-toggle="modal" data-bs-target="#addVerslagModal" >
+                data-bs-toggle="modal" data-bs-target="#addVerslagModal">
             <i class="bi bi-plus-circle"></i> Nieuw Verslag
         </button>
     </div>
@@ -20,51 +21,53 @@
         <div class="table-responsive rounded shadow-sm">
             <table class="table table-bordered table-hover align-middle mb-0">
                 <thead class="table-light text-center">
-                    <tr>
-                        <th>Titel</th>
-                        <th>Panel</th>
-                        <th>Datum</th>
-                        <th>Visibility</th>
-                        <th>Acties</th>
-                    </tr>
+                <tr>
+                    <th>Titel</th>
+                    <th>Panel</th>
+                    <th>Datum</th>
+                    <th>Visibility</th>
+                    <th>Acties</th>
+                </tr>
                 </thead>
                 <tbody class="text-center">
-                    @foreach (var item in Model)
-                    {
-                        <tr>
-                            <td>@item.Title</td>
-                            <td>@item.Panel?.Topic</td>
-                            <td>@item.CreatedAt.ToShortDateString()</td>
-                            <td>
-                                <span class="badge bg-@(item.Visibility == Visibility.Publiek ? "success" : item.Visibility == Visibility.PanelLeden ? "warning" : "danger")">
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>@item.Panel?.Topic</td>
+                        <td>@item.CreatedAt.ToShortDateString()</td>
+                        <td>
+                                <span
+                                    class="badge bg-@(item.Visibility == Visibility.Publiek ? "success" : item.Visibility == Visibility.PanelLeden ? "warning" : "danger")">
                                     @item.Visibility
                                 </span>
-                            </td>
-                            <td>
-                                <div class="d-flex justify-content-center gap-2">
-                                    <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 px-2 btn-remove"
-                                            data-id="@item.DocumentId" 
-                                            data-tenant="@TenantContext.Tenant?.Id"
-                                            id="btnRemove">
-                                        <i class="bi bi-trash3"></i> Verwijder
-                                    </button>
+                        </td>
+                        <td>
+                            <div class="d-flex justify-content-center gap-2">
+                                <button
+                                    class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 px-2 btn-remove"
+                                    data-id="@item.DocumentId"
+                                    data-tenant="@TenantContext.Tenant?.Id"
+                                    id="btnRemove">
+                                    <i class="bi bi-trash3"></i> Verwijder
+                                </button>
 
-                                    <button type="button"
-                                            class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 px-2 btn-summarize"
-                                            data-id="@item.DocumentId"
-                                            data-tenant="@TenantContext.Tenant?.Id">
-                                        <i class="bi bi-journal-text"></i> Vat samen
-                                    </button>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 px-2 btn-summarize"
+                                        data-id="@item.DocumentId"
+                                        data-tenant="@TenantContext.Tenant?.Id">
+                                    <i class="bi bi-journal-text"></i> Vat samen
+                                </button>
 
-                                    <a class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 px-2"
-                                       href="@Url.Action("GetFile", "Files", new { id = item.DocumentId, tenant = TenantContext.Tenant?.Id })"
-                                       target="_blank">
-                                        <i class="bi bi-download"></i> Download
-                                    </a>
-                                </div>
-                            </td>
-                        </tr>
-                    }
+                                <a class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 px-2"
+                                   href="@Url.Action("GetFile", "Files", new { id = item.DocumentId, tenant = TenantContext.Tenant?.Id })"
+                                   target="_blank">
+                                    <i class="bi bi-download"></i> Download
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
                 </tbody>
             </table>
         </div>
@@ -81,7 +84,7 @@
     <div class="modal-dialog">
         <div class="modal-content shadow-lg rounded-3">
             <form id="addVerslagForm" enctype="multipart/form-data">
-                <input type="hidden" name="TenantId" value="@TenantContext.Tenant?.Id" />
+                <input type="hidden" name="TenantId" value="@TenantContext.Tenant?.Id"/>
                 <div class="modal-header">
                     <h5 class="modal-title" id="addVerslagModalLabel">Nieuw Verslag Toevoegen</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
@@ -130,5 +133,5 @@
 </div>
 
 @section Scripts {
-<script src="~/dist/Verslag.entry.js" type="module"></script>
+    <script src="~/dist/Verslag.entry.js" type="module"></script>
 }

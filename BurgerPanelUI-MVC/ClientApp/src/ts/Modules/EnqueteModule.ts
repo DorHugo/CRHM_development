@@ -1,8 +1,8 @@
 ﻿import {GetRequest} from "./RestApi";
 import {QuestionStats} from "../Interfaces/IReflection";
 
-export async function loadQuestionStats(enqueteId: string,questionStatContainer:HTMLElement): Promise<void> {
-    let QuestionStats:QuestionStats[] = await GetRequest(`/api/Organizations/GetEnqueteQuestionStats/${enqueteId}`)
+export async function loadQuestionStats(enqueteId: string, questionStatContainer: HTMLElement): Promise<void> {
+    let QuestionStats: QuestionStats[] = await GetRequest(`/api/Organizations/GetEnqueteQuestionStats/${enqueteId}`)
 
     QuestionStats.forEach((item) => {
         questionStatContainer.insertAdjacentHTML("beforeend", `
@@ -16,7 +16,7 @@ export async function loadQuestionStats(enqueteId: string,questionStatContainer:
 
         item.options.forEach((option) => {
             let options = document.getElementById(`${item.questionId}`) as HTMLDivElement;
-            let percentage = (option.amountChosen/item.totalAnswers)*100
+            let percentage = (option.amountChosen / item.totalAnswers) * 100
 
             options.insertAdjacentHTML("beforebegin", `
                 <div class="d-flex justify-content-between mb-1">

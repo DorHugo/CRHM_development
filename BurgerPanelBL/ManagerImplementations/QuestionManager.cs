@@ -1,96 +1,150 @@
-﻿using System.Collections;
-using System.Linq.Expressions;
-using BurgerPanelBL.GenericManager;
+﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
-public class QuestionManager : BaseManager<Question, IQuestionRepository>,IQuestionManager
+public class QuestionManager(
+    IQuestionRepository repository,
+    IUsedQuestionRepository usedQuestionRepository,
+    IQuestionGroupRepository questionGroupRepository,
+    IOptionRepository optionRepository)
+    : BaseManager<Question, IQuestionRepository>(repository), IQuestionManager
 {
-    private readonly IUsedQuestionRepository? _usedQuestionRepository;
-    private readonly IOptionRepository? _optionRepository;
-    private readonly IQuestionGroupRepository? _questionGroupRepository;
-    
-    
-    public QuestionManager(IQuestionRepository repository, IUsedQuestionRepository usedQuestionRepository, IQuestionGroupRepository? questionGroupRepository, IOptionRepository? optionRepository) : base(repository)
-    {
-        _usedQuestionRepository = usedQuestionRepository;
-        _questionGroupRepository = questionGroupRepository;
-        _optionRepository = optionRepository;
-    }
 
-    public void AddQuestionGroupToUsedQuestion(UsedQuestion question, QuestionGroup questionGroup)
+    /// <summary>
+    /// Adds a ques
+    /// </summary>
+    /// <param name="question"></param>
+    /// <param name="questionGroup"></param>
+    public async Task AddQuestionGroupToUsedQuestionAsync(UsedQuestion question, QuestionGroup questionGroup)
     {
-        _usedQuestionRepository?.AddQuestionGroupToUsedQuestion(question, questionGroup);
-    } 
-    
-    
-    public string? GetOptionTextById(Guid optionId)
-    {
-        return _optionRepository?.ReadOptionTextById(optionId);
+        question.QuestionGroup = questionGroup;
+        await usedQuestionRepository.CreateQuestionGroupToUsedQuestionAsync(question);
     }
     
-    public QuestionGroup GetExtraQuestionFromRecruitmentId(Guid result)
+    /// <summary>
+    /// gets the text from an option
+    /// </summary>
+    /// <param name="optionId"></param>
+    /// <returns>The text from an option</returns>
+    public Task<string?> GetOptionTextById(Guid optionId)
     {
-        return _questionGroupRepository?.ReadExtraQuestionFromRecruitmentId(result)!;
+        return optionRepository.ReadOptionTextByIdAsync(optionId);
+    }
+
+    /// <summary>
+    /// gets the extra questions from a recruitment
+    /// </summary>
+    /// <param name="recruitmentId"></param>
+    /// <returns></returns>
+    public Task<QuestionGroup> GetExtraQuestionFromRecruitmentId(Guid recruitmentId)
+    {
+        return questionGroupRepository.ReadExtraQuestionFromRecruitmentIdAsync(recruitmentId)!;
     }
     
-    public IEnumerable<QuestionGroup> GetAllQuestionGroupsWithQuestionAndOptions(string recruitmentGuid)
+    /// <summary>
+    /// gets all questionGroups with questions and options
+    /// </summary>
+    /// <returns>An IEnumerable of questionGroup</returns>
+    public Task<IEnumerable<QuestionGroup>> GetAllQuestionGroupsWithQuestionAndOptions()
     {
-        return _questionGroupRepository?.ReadAllQuestionGroupsWithQuestionAndOptions(recruitmentGuid)!;
+        return questionGroupRepository.ReadAllQuestionGroupsWithQuestionAndOptionsAsync();
     }
     
-    public IEnumerable<Code> GetAllQuestionGroupsWithCodes(string codes)
+    /// <summary>
+    /// gets a list of questionGroups from a recruitment
+    /// </summary>
+    /// <param name="recruitmentGuid"></param>
+    /// <returns>An IEnumerable of questionGroup</returns>
+    public Task<IEnumerable<QuestionGroup>> GetQuestionGroupsByRecruitmentId(Guid recruitmentGuid)
     {
-        return _questionGroupRepository?.ReadAllQuestionGroupsWithCodes(codes)!;
+        return questionGroupRepository.ReadQuestionGroupsByRecruitmentIdAsync(recruitmentGuid);
+    }
+    
+    /// <summary>
+    /// Gets the usedQuestions of a questionGroup
+    /// </summary>
+    /// <param name="questionGroup"></param>
+    /// <returns>An IEnumerable of usedQuestion</returns>
+    public Task<IEnumerable<UsedQuestion>> GetUsedQuestionsOfQuestionGroup(Guid questionGroup)
+    {
+        return Repository.ReadUsedQuestionsOfQuestionGroupAsync(questionGroup);
+    }
+    
+    /// <summary>
+    /// Gets the default questions
+    /// </summary>
+    /// <returns>A questionGroup (nullable)</returns>
+    public Task<QuestionGroup?> GetDefaultQuestions()
+    {
+        return Repository.ReadDefaultQuestionsAsync();
+    }
+    
+    /// <summary>
+    /// Gets a recruitment with its extra questions
+    /// </summary>
+    /// <param name="dtoRecruitmentId"></param>
+    /// <returns>A recruitment (nullable)</returns>
+    public Task<Recruitment?> GetRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId)
+    {
+        return Repository.ReadRecruitmentWithExtraQuestionGroupAsync(dtoRecruitmentId);
+    }
+    
+    /// <summary>
+    /// Gets the options from a question
+    /// </summary>
+    /// <param name="questionQuestionId"></param>
+    /// <returns>An IEnumerable of option</returns>
+    public Task<IEnumerable<Option>> GetOptionsByQuestionId(Guid questionQuestionId)
+    {
+        return Repository.ReadOptionsByQuestionIdAsync(questionQuestionId);
     }
 
-    public IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentGuid)
+    /// <summary>
+    /// Adds a new used question
+    /// </summary>
+    /// <param name="questionGroup"></param>
+    /// <param name="question"></param>
+    /// <param name="option"></param>
+    /// <param name="user"></param>
+    /// <returns>Whether the add succeeded or not</returns>
+    public async Task<bool> AddNewUsedQuestionAsync(QuestionGroup questionGroup, Question question, Option option, UserClass user)
     {
-        return _questionGroupRepository.ReadQuestionGroupsByRecruitmentId(recruitmentGuid) ;
+        var newUsedQuestion = new UsedQuestion(questionGroup, question, option, user);
+        return await Repository.CreateUsedQuestionAsync(newUsedQuestion);
     }
-
-    public IEnumerable<UsedQuestion> GetUsedQuestionsOfQuestionGroup(Guid questionGroup)
-    {
-        return Repository.ReadUsedQuestionsOfQuestionGroup(questionGroup);
-    }
-
-    public QuestionGroup? GetDefaultQuestions()
-    {
-        return Repository.ReadDefaultQuestions();
-    }
-
-    public Recruitment GetRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId)
-    {
-        return Repository.ReadRecruitmentWithExtraQuestionGroup(dtoRecruitmentId);
-    }
-
-    public IEnumerable<Option> GetOptionsByQuestionId(Guid questionQuestionId)
-    {
-        return Repository.ReadOptionsByQuestionId(questionQuestionId);
-    }
-
-    public Task AddNewUsedQuestion(UsedQuestion newUsedQuestion)
-    {
-        return Repository.CreateNewUsedQuestion(newUsedQuestion);
-    }
-
+    
+    /// <summary>
+    /// Gets the next 10 codes from a questionGroup
+    /// </summary>
+    /// <param name="questionGroupId"></param>
+    /// <param name="currentPosition"></param>
+    /// <returns></returns>
     public IEnumerable<Code> GetNextTenCodesFromQuestionGroupId(Guid questionGroupId, int currentPosition)
     {
         return Repository.ReadNextTenCodesFromQuestionGroupId(questionGroupId, currentPosition);
     }
-
-    public int GetAmountOptionChosenInEnqueteFromOptionId(Guid OptionId)
+    
+    /// <summary>
+    /// Gets the amount of chosen options in an enquete
+    /// </summary>
+    /// <param name="optionId"></param>
+    /// <returns>The amount of chosen options in an enquete</returns>
+    public Task<int> GetAmountOptionChosenInEnqueteFromOptionId(Guid optionId)
     {
-        return Repository.ReadAmountOptionChosenInEnqueteFromOptionId(OptionId);
-    }
-
-    public string? GetGeslachtFromQuestinGroup(QuestionGroup questionGroup)
-    {
-        return Repository.ReadGeslachtFromQuestinGroup(questionGroup);
+        return Repository.ReadAmountOptionChosenInEnqueteFromOptionIdAsync(optionId);
     }
     
+    /// <summary>
+    /// Gets the gender of a questionGroup
+    /// </summary>
+    /// <param name="questionGroup"></param>
+    /// <returns>The gender of a questionGroup</returns>
+    public string? GetGeslachtFromQuestionGroup(QuestionGroup questionGroup)
+    {
+        return Repository.ReadGeslachtFromQuestionGroup(questionGroup);
+    }
 }

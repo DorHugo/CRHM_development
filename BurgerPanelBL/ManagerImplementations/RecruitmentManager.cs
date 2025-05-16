@@ -7,24 +7,22 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
-public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepository>, IRecruitmentManager
+public class RecruitmentManager(
+    IRecruitmentRepository repository,
+    IEmailSender emailSender,
+    IQuestionManager questionManager,
+    IOptionRepository optionRepository,
+    ICodeManager codeManager
+    )
+    : BaseManager<Recruitment, IRecruitmentRepository>(repository), IRecruitmentManager
 {
-    private readonly ICodeManager _codeManager;
-    private readonly IEmailSender _emailSender;
-    private readonly IOptionRepository _optionRepository;
-    private readonly IQuestionManager _questionManager;
-
-    public RecruitmentManager(IRecruitmentRepository repository, IEmailSender emailSender,
-        IQuestionManager questionManager, IOptionRepository optionRepository, ICodeManager codeManager) :
-        base(repository)
-    {
-        _emailSender = emailSender;
-        _questionManager = questionManager;
-        _optionRepository = optionRepository;
-        _codeManager = codeManager;
-    }
-
-    public async Task<bool> GenerateCodes(int? amount, QuestionGroup group)
+    /// <summary>
+    /// generates a select amount of codes for a questiongroup
+    /// </summary>
+    /// <param name="amount"></param>
+    /// <param name="group"></param>
+    /// <returns>Whether the codes were successfully generated</returns>
+    public async Task<bool> GenerateCodesAsync(int? amount, QuestionGroup group)
     {
         try
         {
@@ -40,17 +38,14 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
                         $"{Guid.NewGuid().ToString("N").Substring(0, 8).ToUpper()}";
                 } while (!uniqueCodes.Add(code));
 
-                codes.Add(new Code(group, code));
-                await _codeManager.AddAsync(c =>
+                codes.Add(new Code(group, code)
                 {
-                    c.Group = group;
-                    c.Value = code;
-                    c.SignedUp = false;
-                    c.Participating = false;
-                    c.GroupId = group.QuestionGroupId;
+                    SignedUp = false,
+                    Participating = false,
+                    GroupId = group.QuestionGroupId
                 });
             }
-
+            await codeManager.AddBatchAsync(codes);
             return true;
         }
         catch (Exception)
@@ -58,35 +53,66 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
             return false;
         }
     }
-
-    public Recruitment? GetRecruitmentWithPanelFromUser(Guid userId)
+    
+    /// <summary>
+    /// Gets the recruitment with the panel for a user
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <returns>A recruitment (nullable)</returns>
+    public Task<Recruitment?> GetRecruitmentWithPanelFromUser(Guid userId)
     {
-        return Repository.ReadRecruitmentWithPanelByUser(userId);
+        return Repository.ReadRecruitmentWithPanelByUserAsync(userId);
     }
-
+    
+    /// <summary>
+    /// Sends a mail to the selected participants
+    /// </summary>
+    /// <param name="recruitment"></param>
+    /// <param name="subject"></param>
+    /// <param name="body"></param>
     public void SendMailsTooSelectedParticipants(Recruitment recruitment, string subject, string body)
     {
         foreach (var participant in recruitment.Panel.Participants)
             if (participant.User.Email != null)
-                _emailSender.SendEmailAsync(participant.User.Email,
+                emailSender.SendEmailAsync(participant.User.Email,
                     subject, body);
     }
-
+    
+    /// <summary>
+    /// Gets a recruitment with its panel
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns>A recruitment</returns>
     public Recruitment GetRecruitmentWithPanel(Guid id = default)
     {
         return Repository.ReadRecruitmentWithPanel(id);
     }
-
-    public Recruitment GetExtraQuestionFromRecruitmentId(Guid result)
+    
+    /// <summary>
+    /// Gets the extra questions for a recruitment
+    /// </summary>
+    /// <param name="result"></param>
+    /// <returns>A recruitment with the extra questions</returns>
+    public Task<Recruitment?> GetExtraQuestionFromRecruitmentId(Guid result)
     {
-        throw new NotImplementedException();
+        return Repository.ReadExtraQuestionFromRecruitmentIdAsync(result);
     }
-
+    
+    /// <summary>
+    /// Gets the questionGroups from a recruitment
+    /// </summary>
+    /// <param name="recruitmentId"></param>
+    /// <returns>An IEnumerable of questionGroup</returns>
     public IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentId)
     {
         return Repository.ReadQuestionGroupsByRecruitmentId(recruitmentId);
     }
-
+    
+    /// <summary>
+    /// Adds the answers to an extra question
+    /// </summary>
+    /// <param name="user"></param>
+    /// <param name="answers"></param>
     public async void AddAnswersTooExtraQuestion(UserClass user, Dictionary<string, string> answers)
     {
         try
@@ -95,55 +121,83 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
             {
                 var questionIdString = questionAndAnswer.Key;
                 var answerIdString = questionAndAnswer.Value;
-                var question = await _questionManager.GetByIdAsync(Guid.TryParse(questionIdString, out var questionId)
+                var question = await questionManager.GetByIdAsync(Guid.TryParse(questionIdString, out var questionId)
                     ? questionId
-                    : Guid.Empty)!;
+                    : Guid.Empty);
                 question.Choices.Add(Guid.TryParse(user.Id, out var userId) ? userId : Guid.Empty,
-                    await _optionRepository.ReadByIdAsync(Guid.TryParse(answerIdString, out var answerId)
+                    await optionRepository.ReadByIdAsync(Guid.TryParse(answerIdString, out var answerId)
                         ? answerId
-                        : Guid.Empty)!);
-                await _questionManager.ChangeAsync(question);
+                        : Guid.Empty));
+                await questionManager.ChangeAsync(question);
             }
         }
-        catch (Exception e)
+        catch (Exception)
         {
             //TODO implement logger
             // ignored
         }
     }
-
+    
+    /// <summary>
+    /// Gets the recruitment for a code
+    /// </summary>
+    /// <param name="code"></param>
+    /// <returns>A recruitment (nullable)</returns>
     public Task<Recruitment?> GetRecruitmentFromCode(string code)
     {
-        return Repository.ReadRecruitmentFromCode(code);
+        return Repository.ReadRecruitmentFromCodeAsync(code);
     }
-
+    
+    /// <summary>
+    /// Gets the current size of the recruitment
+    /// </summary>
+    /// <param name="recruitmentGuid"></param>
+    /// <returns>The current size of a recruitment</returns>
     public Task<int> GetCurrentSizeOfRecruitment(Guid recruitmentGuid)
     {
         var questiongroups = Repository.ReadQuestionGroupsByRecruitmentId(recruitmentGuid);
-        int totalCurrentSize = 0;
+        var totalCurrentSize = 0;
         foreach (var questiongroup in questiongroups)
-        {
-            totalCurrentSize += questiongroup.Codes.Where(c => c.Participating).Count();
-        }
+            totalCurrentSize += questiongroup.Codes.Count(c => c.Participating);
         return Task.FromResult(totalCurrentSize);
     }
-
-    public Recruitment? GetRecruitmentFromPanelIdWithCodes(Guid panelId)
+    
+    /// <summary>
+    /// Gets the recruitment for a panel id with codes
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns>A recruitment (nullable)</returns>
+    public Task<Recruitment?> GetRecruitmentFromPanelIdWithCodes(Guid panelId)
     {
         return Repository.ReadRecruitmentFromPanelIdWithCodes(panelId);
     }
-
-    public Recruitment GetRecruitmentWithPanelAndParticipants(Guid recruitmentId)
+    
+    /// <summary>
+    /// Gets the recruitment with its panel and its participants
+    /// </summary>
+    /// <param name="recruitmentId"></param>
+    /// <returns>A recruitment (nullable)</returns>
+    public Task<Recruitment?> GetRecruitmentWithPanelAndParticipants(Guid recruitmentId)
     {
         return Repository.ReadRecruitmentWithPanelAndParticipants(recruitmentId);
     }
-
-    public Recruitment GetRecruitmentWithQuestionGroups(Guid recruitmentId)
+    
+    /// <summary>
+    /// Gets a recruitment with its questionGroups
+    /// </summary>
+    /// <param name="recruitmentId"></param>
+    /// <returns>A recruitment (nullable)</returns>
+    public Task<Recruitment?> GetRecruitmentWithQuestionGroups(Guid recruitmentId)
     {
         return Repository.ReadRecruitmentWithQuestionGroups(recruitmentId);
     }
-
-    public Recruitment GetPanelFromRecruitmentId(Guid recruitmentGuid)
+    
+    /// <summary>
+    /// Gets the panel from the recruitment id
+    /// </summary>
+    /// <param name="recruitmentGuid"></param>
+    /// <returns>A recruitment (nullable)</returns>
+    public Task<Recruitment?> GetPanelFromRecruitmentId(Guid recruitmentGuid)
     {
         return Repository.ReadPanelFromRecruitmentId(recruitmentGuid);
     }

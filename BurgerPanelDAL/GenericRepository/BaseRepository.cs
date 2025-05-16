@@ -5,19 +5,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.GenericRepository;
 
-public abstract class BaseRepository<TEntity> : IRepository<TEntity> where TEntity : class
+public abstract class BaseRepository<TEntity>(BurgerPanelDbContext context) : IRepository<TEntity>
+    where TEntity : class
 {
-    protected readonly BurgerPanelDbContext Context;
-    protected readonly DbSet<TEntity> DbSet;
-
-    protected BaseRepository(BurgerPanelDbContext context)
-    {
-        Context = context;
-        DbSet = context.Set<TEntity>();
-    }
+    protected readonly BurgerPanelDbContext Context = context;
+    protected readonly DbSet<TEntity> DbSet = context.Set<TEntity>();
 
     public async Task<bool> DeleteByIdAsync(Guid id)
-    { 
+    {
         var entity = await DbSet.FindAsync(id);
         if (entity == null) return false;
         DbSet.Remove(entity);
