@@ -61,12 +61,20 @@
       "PackagePath": "staticwebassets\\dist\\MyPanel.entry.js.map"
     },
     {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\MyPanels.css",
+      "PackagePath": "staticwebassets\\dist\\MyPanels.css"
+    },
+    {
       "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js",
       "PackagePath": "staticwebassets\\dist\\Navbar.entry.js"
     },
     {
       "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\Navbar.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\PanelDashboard.css",
+      "PackagePath": "staticwebassets\\dist\\PanelDashboard.css"
     },
     {
       "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js",
@@ -103,6 +111,14 @@
     {
       "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\RekruteringQuestionGroup.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Rekrutingscss.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Rekrutingscss.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Rekrutingscss.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Rekrutingscss.entry.js.map"
     },
     {
       "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ResultPage.css",

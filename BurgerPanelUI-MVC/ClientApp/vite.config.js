@@ -32,6 +32,7 @@ export default defineConfig({
                 MyPanels:resolve(__dirname, 'src/scss/MyPanels.scss'),
                 QuestionnaireScss:resolve(__dirname, 'src/scss/Questionnaire.scss'),
                 ResultPage:resolve(__dirname, 'src/scss/ResultPage.scss'),
+                Rekrutingscss:resolve(__dirname, 'src/scss/Rekruting.scss'),
                 Questionaire:resolve(__dirname, 'src/ts/Entrypoints/Admin/Questionnaire.ts'),
             },
             output: {
