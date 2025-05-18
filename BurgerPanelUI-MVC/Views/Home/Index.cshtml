@@ -3,9 +3,499 @@
 }
 @using BurgerPanelDomain
 @inject Tenant tenant
+<link rel="stylesheet" href="~/dist/Rekrutingscss.css">
+<!-- Font Awesome voor iconen (als je het nog niet globaal hebt) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
 
-<div class="text-center">
-    <h1 class="display-4">Welcome at @tenant.Name</h1>
-<p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container-fluid mt-5">
+    <header class="text-center mb-5">
+        <h1>Groepsconfiguratie & Loting Criteria</h1>
+    </header>
+
+    <!-- Input Velden Sectie (Groepsinformatie) -->
+    <section class="input-section card mb-5 mx-auto" style="max-width: 900px;">
+        <!-- ... content zoals voorheen ... -->
+         <div class="card-body">
+            <h5 class="card-title mb-4">Groepsinformatie</h5>
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label for="gemeenteInput" class="form-label">Gemeente</label>
+                    <input type="text" class="form-control" id="gemeenteInput" placeholder="bv. Gent">
+                </div>
+                <div class="col-md-4">
+                    <label for="gemeenteGrootteInput" class="form-label">Grootte van gemeente</label>
+                    <input type="text" class="form-control" id="gemeenteGrootteInput" placeholder="Automatisch geladen" disabled>
+                </div>
+                <div class="col-md-4">
+                    <label for="gewensteGrootteInput" class="form-label">Gewenste groepsgrootte</label>
+                    <input type="number" class="form-control" id="gewensteGrootteInput" placeholder="bv. 5">
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <button type="button" class="btn btn-info btn-load-data">
+                    Laad ingegeven
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <hr class="my-5">
+
+        <h2 class="text-center mb-4">Vast Loting Criteria</h2>
+        <p class="lead text-center mb-5">Definieer hieronder de naam, het gewicht en de criteria voor de loting.</p>
+
+        <section class="questionnaire-details-section mb-5">
+             <!-- ... content zoals voorheen ... -->
+            <h5 class="mb-3 section-subtitle">Details Loting</h5>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="lotingNameInput" class="form-label">Naam van de loting</label>
+                    <input type="text" class="form-control" id="lotingNameInput" placeholder="bv. Loting Wijkcomité Zuid">
+                </div>
+                <div class="col-md-6">
+                    <label for="lotingWeightInput" class="form-label">Gewicht/Score voor deze criteria (%)</label>
+                    <div class="input-group">
+                        <input type="number" class="form-control" id="lotingWeightInput" placeholder="bv. 70" min="0" max="100" aria-describedby="weight-addon">
+                        <span class="input-group-text" id="weight-addon">%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <form id="criteriaForm">
+            <!-- ... Vaste Loting Criteria 1 t/m 10 zoals voorheen ... -->
+            <!-- Ik laat de criteria hier weg voor beknoptheid -->
+            <div class="row">
+                <!-- Criterium 1 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card question-card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title question-title">Criterium 1: Wat is de hoofdstad van Frankrijk?</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium1" id="c1a1" value="optie1">
+                                <label class="form-check-label" for="c1a1">Berlijn</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium1" id="c1a2" value="optie2">
+                                <label class="form-check-label" for="c1a2">Parijs</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium1" id="c1a3" value="optie3">
+                                <label class="form-check-label" for="c1a3">Madrid</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium1" id="c1a4" value="optie4">
+                                <label class="form-check-label" for="c1a4">Rome</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Criterium 2 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card question-card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title question-title">Criterium 2: Hoeveel poten heeft een spin?</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium2" id="c2a1" value="optie1">
+                                <label class="form-check-label" for="c2a1">6</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium2" id="c2a2" value="optie2">
+                                <label class="form-check-label" for="c2a2">8</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium2" id="c2a3" value="optie3">
+                                <label class="form-check-label" for="c2a3">10</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- Einde row voor criterium 1 & 2 -->
+
+            <div class="row">
+                <!-- Criterium 3 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card question-card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title question-title">Criterium 3: Welke planeet staat bekend als de 'Rode Planeet'?</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium3" id="c3a1" value="optie1">
+                                <label class="form-check-label" for="c3a1">Jupiter</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium3" id="c3a2" value="optie2">
+                                <label class="form-check-label" for="c3a2">Mars</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium3" id="c3a3" value="optie3">
+                                <label class="form-check-label" for="c3a3">Venus</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Criterium 4 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card question-card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title question-title">Criterium 4: Wat is de chemische formule voor water?</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium4" id="c4a1" value="optie1">
+                                <label class="form-check-label" for="c4a1">CO2</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium4" id="c4a2" value="optie2">
+                                <label class="form-check-label" for="c4a2">H2O</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium4" id="c4a3" value="optie3">
+                                <label class="form-check-label" for="c4a3">O2</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <!-- Criterium 5 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card question-card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title question-title">Criterium 5: Welke programmeertaal wordt vaak gebruikt voor web development frontend?</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium5" id="c5a1" value="optie1">
+                                <label class="form-check-label" for="c5a1">Python</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium5" id="c5a2" value="optie2">
+                                <label class="form-check-label" for="c5a2">JavaScript</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium5" id="c5a3" value="optie3">
+                                <label class="form-check-label" for="c5a3">C#</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Criterium 6 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card question-card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title question-title">Criterium 6: In welk jaar begon de Tweede Wereldoorlog?</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium6" id="c6a1" value="optie1">
+                                <label class="form-check-label" for="c6a1">1914</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium6" id="c6a2" value="optie2">
+                                <label class="form-check-label" for="c6a2">1939</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium6" id="c6a3" value="optie3">
+                                <label class="form-check-label" for="c6a3">1945</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <!-- Criterium 7 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card question-card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title question-title">Criterium 7: Wie schreef "Romeo en Julia"?</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium7" id="c7a1" value="optie1">
+                                <label class="form-check-label" for="c7a1">Charles Dickens</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium7" id="c7a2" value="optie2">
+                                <label class="form-check-label" for="c7a2">William Shakespeare</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium7" id="c7a3" value="optie3">
+                                <label class="form-check-label" for="c7a3">Jane Austen</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Criterium 8 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card question-card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title question-title">Criterium 8: Wat is het grootste zoogdier ter wereld?</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium8" id="c8a1" value="optie1">
+                                <label class="form-check-label" for="c8a1">Olifant</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium8" id="c8a2" value="optie2">
+                                <label class="form-check-label" for="c8a2">Blauwe Vinvis</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium8" id="c8a3" value="optie3">
+                                <label class="form-check-label" for="c8a3">Giraf</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <!-- Criterium 9 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card question-card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title question-title">Criterium 9: Welk land heeft de meeste inwoners?</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium9" id="c9a1" value="optie1">
+                                <label class="form-check-label" for="c9a1">Verenigde Staten</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium9" id="c9a2" value="optie2">
+                                <label class="form-check-label" for="c9a2">India</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium9" id="c9a3" value="optie3">
+                                <label class="form-check-label" for="c9a3">China</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Criterium 10 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card question-card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title question-title">Criterium 10: Wat is de valuta van Japan?</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium10" id="c10a1" value="optie1">
+                                <label class="form-check-label" for="c10a1">Yuan</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium10" id="c10a2" value="optie2">
+                                <label class="form-check-label" for="c10a2">Yen</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="criterium10" id="c10a3" value="optie3">
+                                <label class="form-check-label" for="c10a3">Won</label>
+                            </div>
+                            <div class="mt-auto"></div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- Einde row voor criterium 9 & 10 -->
+            <div class="text-center mt-5 mb-5">
+                <button type="button" class="btn btn-primary btn-lg btn-make-group">
+                    Voeg Loting Criteria Toe
+                </button>
+            </div>
+        </form>
+
+        <hr class="my-5">
+
+        <section class="added-criteria-groups-section">
+            <!-- ... Toegevoegde Loting Criteria Groepen (3 voorbeelden) zoals voorheen ... -->
+            <!-- Ik laat deze hier weg voor beknoptheid -->
+             <h3 class="text-center mb-4">Toegevoegde Loting Criteria</h3>
+
+            <!-- Voorbeeld Groep 1 - AANGEPASTE UITLIJNING (Items rechts) -->
+            <div class="card criteria-group-card mb-3 clickable-card">
+                <div class="card-body">
+                    <div class="row align-items-center gy-2 gy-md-0">
+                        <!-- Kolom voor Groepsnaam (links) -->
+                        <div class="col-12 col-md-auto text-start"> <!-- col-md-auto laat de kolom zo breed zijn als nodig voor de naam -->
+                            <h5 class="card-title mb-0 group-name">Loting Wijkcomité Zuid</h5>
+                        </div>
+
+                        <!-- Kolom voor de rest van de items (Gewicht, Deelnemers, Verwijder) - UITGELIJND NAAR RECHTS -->
+                        <div class="col-12 col-md"> <!-- col-md neemt de resterende ruimte -->
+                            <div class="d-flex flex-wrap justify-content-start justify-content-md-end align-items-center gy-2">
+                                <!-- flex-wrap voor mobiel, justify-content-md-end voor rechts op md+ -->
+                                <!-- gy-2 voor verticale spacing als items wrappen -->
+                                
+                                <div class="me-md-3 mt-2 mt-md-0 order-md-1"> <!-- Gewicht, me-md-3 voor ruimte rechts, order voor volgorde op md+ -->
+                                    <div class="d-flex align-items-center">
+                                        <label for="groupWeight1" class="form-label me-2 mb-0 text-nowrap">Gewicht:</label>
+                                        <div class="input-group input-group-sm" style="width: 90px;">
+                                            <input type="number" class="form-control form-control-sm" id="groupWeight1" value="70" min="0" max="100">
+                                            <span class="input-group-text">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="me-md-3 mt-2 mt-md-0 order-md-2"> <!-- Deelnemers -->
+                                    <span class="badge participants-badge">5 Deelnemers</span>
+                                </div>
+                                <div class="mt-2 mt-md-0 order-md-3"> <!-- Verwijder knop -->
+                                    <button type="button" class="btn btn-sm btn-outline-danger btn-delete-group">
+                                        <i class="fas fa-trash-alt d-md-none"></i>
+                                        <span class="d-none d-md-inline">Verwijder</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voorbeeld Groep 2 - AANGEPASTE UITLIJNING (Items rechts) -->
+            <div class="card criteria-group-card mb-3 clickable-card">
+                <div class="card-body">
+                    <div class="row align-items-center gy-2 gy-md-0">
+                        <div class="col-12 col-md-auto text-start">
+                            <h5 class="card-title mb-0 group-name">Demografische Kenmerken</h5>
+                        </div>
+                        <div class="col-12 col-md">
+                            <div class="d-flex flex-wrap justify-content-start justify-content-md-end align-items-center gy-2">
+                                <div class="me-md-3 mt-2 mt-md-0 order-md-1">
+                                     <div class="d-flex align-items-center">
+                                        <label for="groupWeight2" class="form-label me-2 mb-0 text-nowrap">Gewicht:</label>
+                                        <div class="input-group input-group-sm" style="width: 90px;">
+                                            <input type="number" class="form-control form-control-sm" id="groupWeight2" value="30" min="0" max="100">
+                                            <span class="input-group-text">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="me-md-3 mt-2 mt-md-0 order-md-2">
+                                    <span class="badge participants-badge">12 Deelnemers</span>
+                                </div>
+                                <div class="mt-2 mt-md-0 order-md-3">
+                                    <button type="button" class="btn btn-sm btn-outline-danger btn-delete-group">
+                                       <i class="fas fa-trash-alt d-md-none"></i>
+                                       <span class="d-none d-md-inline">Verwijder</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voorbeeld Groep 3 - AANGEPASTE UITLIJNING (Items rechts) -->
+            <div class="card criteria-group-card mb-3 clickable-card">
+                <div class="card-body">
+                    <div class="row align-items-center gy-2 gy-md-0">
+                        <div class="col-12 col-md-auto text-start">
+                            <h5 class="card-title mb-0 group-name">Specifieke Interessegebieden</h5>
+                        </div>
+                         <div class="col-12 col-md">
+                            <div class="d-flex flex-wrap justify-content-start justify-content-md-end align-items-center gy-2">
+                                <div class="me-md-3 mt-2 mt-md-0 order-md-1">
+                                     <div class="d-flex align-items-center">
+                                        <label for="groupWeight3" class="form-label me-2 mb-0 text-nowrap">Gewicht:</label>
+                                        <div class="input-group input-group-sm" style="width: 90px;">
+                                            <input type="number" class="form-control form-control-sm" id="groupWeight3" value="50" min="0" max="100">
+                                            <span class="input-group-text">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="me-md-3 mt-2 mt-md-0 order-md-2">
+                                    <span class="badge participants-badge">8 Deelnemers</span>
+                                </div>
+                                <div class="mt-2 mt-md-0 order-md-3">
+                                    <button type="button" class="btn btn-sm btn-outline-danger btn-delete-group">
+                                        <i class="fas fa-trash-alt d-md-none"></i>
+                                        <span class="d-none d-md-inline">Verwijder</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NIEUWE KNOP EN SECTIE VOOR EXTRA VRAGEN -->
+        <div class="text-center my-4">
+            <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#addExtraQuestionModal">
+                <i class="fas fa-plus-circle me-1"></i> Add Extra Question
+            </button>
+        </div>
+
+        <section class="extra-questions-section">
+            <h4 class="text-center mb-4">Extra Toegevoegde Vragen</h4>
+
+            <!-- Voorbeeld Extra Vraag 1 -->
+            <div class="card extra-question-card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <p class="extra-question-text mb-0 flex-grow-1 me-3">Extra Vraag 1: Wat is uw favoriete kleur en waarom speelt dit een rol in uw gemeenschapsvisie?</p>
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-delete-extra-question flex-shrink-0">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voorbeeld Extra Vraag 2 -->
+            <div class="card extra-question-card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <p class="extra-question-text mb-0 flex-grow-1 me-3">Extra Vraag 2: Hoe lang woont u al in deze gemeente?</p>
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-delete-extra-question flex-shrink-0">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voorbeeld Extra Vraag 3 -->
+            <div class="card extra-question-card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <p class="extra-question-text mb-0 flex-grow-1 me-3">Extra Vraag 3: Bent u bereid om in avonduren of weekenden deel te nemen aan bijeenkomsten?</p>
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-delete-extra-question flex-shrink-0">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Einde voorbeeld extra vragen -->
+
+        </section>
+        <!-- EINDE NIEUWE KNOP EN SECTIE -->
+
+
+        <!-- Algemene Submit/Afrond Knop (Plaatsing naar wens) -->
+        <!-- <div class="text-center mt-5 mb-5">
+            <button type="button" class="btn btn-success btn-lg">
+                Configuratie Afronden
+            </button>
+        </div> -->
+
+    </div> <!-- Einde .container -->
+</div> <!-- Einde .container-fluid -->
+
+<!-- Bootstrap Modal voor Add Extra Question -->
+<div class="modal fade" id="addExtraQuestionModal" tabindex="-1" aria-labelledby="addExtraQuestionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addExtraQuestionModalLabel">Voeg Extra Vraag Toe</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Inhoud van de modal komt hier -->
+                <p>Hier komt het formulier om een nieuwe extra vraag toe te voegen...</p>
+                <form>
+                    <div class="mb-3">
+                        <label for="extraQuestionText" class="form-label">Vraagtekst</label>
+                        <textarea class="form-control" id="extraQuestionText" rows="3" placeholder="Typ hier uw extra vraag"></textarea>
+                    </div>
+                    <!-- Voeg hier eventueel opties toe voor vraagtype (open, meerkeuze etc.) -->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button>
+                <button type="button" class="btn btn-primary">Vraag Opslaan</button> <!-- Deze knop doet nu niks zonder JS/backend -->
+            </div>
+        </div>
+    </div>
 </div>
+<!-- Einde Modal -->
+
+<!-- Bootstrap JS Bundle (Nodig voor Modal functionaliteit) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>

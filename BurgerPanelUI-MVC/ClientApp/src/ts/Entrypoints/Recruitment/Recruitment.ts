@@ -11,8 +11,7 @@
 
 import {addOptionToList, submitQuestion} from "../../Modules/Questions";
 import {GetRecruitmentId} from "../../Modules/IdModules";
-import {CheckIfGemeenteExist, loadAllGegevens} from "../../Modules/ProvincieInvoiceStadAntwerpen";
-import {GetRequest} from "../../Modules/RestApi";
+import {CheckIfGemeenteExist, GetGroteGemeente} from "../../Modules/ProvincieInvoiceStadAntwerpen";
 
 const TenantId = document.getElementById("TenantId") as HTMLInputElement;
 
@@ -25,7 +24,7 @@ GemeenteEnSize.addEventListener("click", async (e) => {
     await updateGemeenteEnGroteRecruitment(Gemeente.value,Number(AantalDeelnemers.value),TenantId.value);
     let gemeenteCode:string = await CheckIfGemeenteExist(Gemeente.value)
     if(gemeenteCode != null && gemeenteCode != ""){
-        await loadAllGegevens(gemeenteCode)
+        await GetGroteGemeente(gemeenteCode)
     }
 })
 
@@ -71,6 +70,7 @@ addQuestion.addEventListener("click", async (e) => {
 const SubmitRecruitment = document.getElementById("SubmitRecruitment") as HTMLButtonElement;
 
 SubmitRecruitment.addEventListener("click", async (e) => {
+    e.preventDefault()
     await startRecruitment(Gemeente.value,Number(AantalDeelnemers.value));
 })
 

@@ -15,7 +15,6 @@ public class AdminController : Controller
         _organizationManager = organizationManager;
     }
     
-    [HttpGet]
     [HttpGet("Questionnaire")]
     public ViewResult Questionnaire()
     {

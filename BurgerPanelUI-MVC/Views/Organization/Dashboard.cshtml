@@ -1,11 +1,13 @@
-﻿@{
+﻿@using BurgerPanelDomain.Panel
+@model BurgerPanelUI_MVC.Models.DashboardViewModel
+@{
     ViewData["Title"] = "Dashboard: Groene Stadsinitiatieven";
 }
-<partial name="_Navbar"/>
+<div id="navbar-placeholder"></div>
 <div class="panel-dashboard-page container-fluid px-md-4 py-4">
     <header class="dashboard-header row align-items-center mb-4 g-3">
         <div class="col-md">
-            <h1 class="h3 mb-0 panel-title-main">Groene Stadsinitiatieven</h1>
+            <h1 class="h3 mb-0 panel-title-main">@Model.Panel.Topic</h1>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb small bg-transparent p-0 m-0">
                     <li class="breadcrumb-item"><a href="/MyPanels">Mijn Panelen</a></li>
@@ -21,35 +23,35 @@
     </header>
 
     <section class="phases-strip mb-4 mb-md-5">
-        <div class="phase-item-dash completed">
-            <div class="phase-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="phase-item-dash @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.EndDate != null ? "completed" : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.StartDate != null ? "active" : "upcoming"))">   
             <div class="phase-details">
-                <div class="phase-name-dash">Fase 1 - StuurGroep</div>
+                <div class="phase-name-dash">Fase 1 - Rekruting</div>
                 <div class="phase-status-dash">Voltooid: 14 feb 2024</div>
             </div>
         </div>
         <div class="phase-connector-dash"></div>
-        <div class="phase-item-dash active">
+        <div class="phase-item-dash @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.EndDate != null ? "completed" : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.StartDate != null ? "active" : "upcoming"))">        
             <div class="phase-icon"><i class="fas fa-play-circle"></i></div>
             <div class="phase-details">
-                <div class="phase-name-dash">Fase 2 - Rekruting</div>
+                <div class="phase-name-dash">Fase 2 - Informatie Project</div>
                 <div class="phase-status-dash">Actief sinds 15 feb 2024</div>
             </div>
-             <a href="#" class="btn btn-primary btn-sm mt-2 manage-phase-btn">Beheer Fase</a>
         </div>
         <div class="phase-connector-dash"></div>
-        <div class="phase-item-dash upcoming">
+        <div class="phase-item-dash @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.EndDate != null ? "completed" : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.StartDate != null ? "active" : "upcoming"))">          
+            <div class="phase-icon"><i class="fas fa-play-circle"></i></div>
             <div class="phase-icon"><i class="fas fa-hourglass-half"></i></div>
             <div class="phase-details">
-                <div class="phase-name-dash">Fase 3 - Informatie Project</div>
-                <div class="phase-status-dash">Gepland: Vanaf 01 apr 2024</div>
+                <div class="phase-name-dash">Fase 3 - Faciliteiten</div>
+                <div class="phase-status-dash">Gepland</div>
             </div>
         </div>
         <div class="phase-connector-dash"></div>
-        <div class="phase-item-dash upcoming">
+        <div class="phase-item-dash @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.EndDate != null ? "completed" : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.StartDate != null ? "active" : "upcoming"))">        
+            <div class="phase-icon"><i class="fas fa-play-circle"></i></div>
             <div class="phase-icon"><i class="fas fa-hourglass-start"></i></div>
             <div class="phase-details">
-                <div class="phase-name-dash">Fase 4 - Faciliteiten</div>
+                <div class="phase-name-dash">Fase 4 - Reflecteren</div>
                 <div class="phase-status-dash">Gepland</div>
             </div>
         </div>
@@ -58,59 +60,46 @@
     <div class="row g-4">
         <div class="col-lg-7 col-xl-8">
             <section class="dashboard-section recent-activity-section">
-                <div class="section-header">
-                    <h2 class="section-title h5"><i class="fas fa-history me-2 text-primary"></i>Openstaande voor Rekruting</h2>
-                    <a href="#" class="btn btn-link btn-sm disabled" aria-disabled="true">Beeindig fasen</a>
+            <div class="section-header">
+                <h2 class="section-title h5"><i class="fas fa-history me-2 text-primary"></i>Openstaande voor Rekruting</h2>
+                @if (Model.PhaseToDoItems.Count(q => !q.IsFinished) == 1)
+                {
+                    <a href="@Url.Action("EndPhase","PanelManagement",new {panelId = Model.Panel.PanelId})" class="btn btn-link btn-sm" aria-disabled="false">Beeindig fasen</a>
+                }
+                else
+                {
+                    <a href="@Url.Action("EndPhase","PanelManagement",new {panelId = Model.Panel.PanelId})" class="btn btn-link btn-sm disabled" aria-disabled="true">Beeindig fasen</a>
+                }
+            </div>
+            <div class="tasks-list mt-3">
+                @foreach (var tasks in Model.PhaseToDoItems.OrderBy(p => p.IsFinished))
+                {
+                    if (tasks.IsFinished)
+                    {
+                        <div class="task-item completed">
+                            <div class="task-description-left">
+                                <div class="task-title">@tasks.ToDoItems.TaskText</div>
+                            </div>
+                            <div class="task-status-indicator">
+                                <i class="fas fa-check-circle text-success task-completed-icon fa-lg" title="Taak voltooid"></i>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="task-item">
+                            <div class="task-description-left">
+                                <div class="task-title">@tasks.ToDoItems.TaskText</div>
+                            </div>
+                            <div class="task-status-indicator">
+                                <button class="btn btn-sm btn-outline-success task-complete-btn" title="Taak voltooien">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                    }
+                }
                 </div>
-                
-                <div class="tasks-list mt-3">
-                    <div class="task-item completed">
-                        <div class="task-description-left">
-                            <div class="task-title">Kies Gemeente en grote van Rekruting </div>
-                            <div class="task-date-info">Voltooid: 18 feb 2024</div>
-                        </div>
-                        <div class="task-status-indicator">
-                            <i class="fas fa-check-circle text-success task-completed-icon fa-lg" title="Taak voltooid"></i>
-                        </div>
-                    </div>
-                    
-                    <div class="task-item">
-                        <div class="task-description-left">
-                            <div class="task-title">Maak Vaste loting deelgroep en extra vragen</div>
-                            <div class="task-date-info">Gestart: 15 feb 2024</div>
-                        </div>
-                        <div class="task-status-indicator">
-                            <button class="btn btn-sm btn-outline-success task-complete-btn" title="Taak voltooien">
-                                <i class="fas fa-check"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="task-item">
-                        <div class="task-description-left">
-                            <div class="task-title">Genereer Codes</div>
-                            <div class="task-date-info">Gestart: 15 feb 2024</div>
-                        </div>
-                        <div class="task-status-indicator">
-                            <button class="btn btn-sm btn-outline-success task-complete-btn" title="Taak voltooien">
-                                <i class="fas fa-check"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="task-item">
-                        <div class="task-description-left">
-                            <div class="task-title">Beeindig finale loting</div>
-                            <div class="task-date-info">Gestart: 15 feb 2024</div>
-                        </div>
-                        <div class="task-status-indicator">
-                            <button class="btn btn-sm btn-outline-success task-complete-btn" title="Taak voltooien">
-                                <i class="fas fa-check"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
             </section>
         </div>
 

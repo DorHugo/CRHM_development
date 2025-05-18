@@ -27,4 +27,8 @@ public interface IPanelManager : IManager<PanelClass>
     void DeleteRecommendation(Guid recommendationId);
     IEnumerable<Recommendation> GetRecommendationsForPanel(Guid PanelId);
     PanelClass AddRecommendationToPanel(Recommendation recommendation, PanelClass panelPanel);
+    PanelClass GetPanelWithPhasesAndTasks(Guid panelId);
+    IEnumerable<PhaseToDoItems> GetToDoItemsFromPanelPhase(PanelPhase currentPhase);
+    void ChangePanelPhase(PanelPhase currentPhase);
+    void AddPhaseToDoItem(ToDoItems todoItem, PanelPhase currentPhase);
 }

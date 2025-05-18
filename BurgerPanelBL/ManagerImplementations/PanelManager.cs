@@ -57,6 +57,33 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return panelPanel;
     }
 
+    public PanelClass GetPanelWithPhasesAndTasks(Guid panelId)
+    {
+        return Repository.ReadPanelWithPhasesAndTasks(panelId);
+    }
+
+    public IEnumerable<PhaseToDoItems> GetToDoItemsFromPanelPhase(PanelPhase currentPhase)
+    {
+        return Repository.ReadToDoItemsFromPanelPhase(currentPhase);
+    }
+
+    public void ChangePanelPhase(PanelPhase currentPhase)
+    {
+         Repository.ChangePanelPhase(currentPhase);
+    }
+
+    public void AddPhaseToDoItem(ToDoItems todoItem, PanelPhase currentPhase)
+    {
+        var phasetoDoItem = new PhaseToDoItems
+        {
+            ToDoItems = todoItem,
+            PanelPhase = currentPhase,
+            IsFinished = false
+        };
+        Repository.CreatePhaseToDoItem(phasetoDoItem);
+    }
+
+
     public IEnumerable<PanelClass> GetPanelsFromOrganizationIdWithCodes(Guid organizationId)
     {
         return Repository.ReadPanelsFromOrganizationId(organizationId);

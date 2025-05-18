@@ -3,41 +3,38 @@
     ViewData["Title"] = "Mijn Panelen";
 }
 
-<div class="container mt-4 mb-5"> @* mb-5 voor extra ruimte onderaan *@
+<div class="container mt-4 mb-5"> 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1>@ViewData["Title"]</h1>
-        @* <a asp-controller="Panel" asp-action="Create" class="btn btn-success">Nieuw Panel Aanmaken</a> *@
     </div>
     <p class="lead mb-4">Kies hieronder welk burgerpanel u op dit moment wilt beheren.</p>
 
     @if (Model.PanelClasses != null && Model.PanelClasses.Any())
     {
-        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4"> @* xl voor 3 kolommen op extra grote schermen *@
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
             @foreach (var panel in Model.PanelClasses)
             {
                 <div class="col">
-                    @* Maak de hele kaart klikbaar - pas asp-controller/action/route aan naar jouw situatie *@
-                    <a asp-controller="Organization" asp-action="Dashboard" class="panel-card-link">
+                    <a asp-controller="Organization" asp-action="Dashboard" asp-route-panelId="@panel.PanelId" class="panel-card-link">
                         <div class="card panel-interactive-card h-100">
                             <div class="card-body d-flex flex-column">
                                 <h5 class="card-title panel-title mb-3">@panel.Topic</h5>
                                 
-                                <div class="panel-phases-container mt-auto pt-3"> @* mt-auto duwt dit naar beneden, pt-3 voor ruimte erboven *@
+                                <div class="panel-phases-container mt-auto pt-3">
                                     <div class="phase-item previous-phase">
                                         <small class="phase-label">Vorige</small>
-                                        <span class="phase-name">Stuurgroepen</span> @* Dynamisch: @panel.PreviousPhase ?? "N.v.t." *@
+                                        <span class="phase-name">Stuurgroepen</span>
                                     </div>
                                     <div class="phase-item current-phase">
                                         <small class="phase-label">Huidige</small>
-                                        <span class="phase-name"><strong>Recruitment</strong></span> @* Dynamisch: @panel.CurrentPhase ?? "N.v.t." *@
+                                        <span class="phase-name"><strong>Recruitment</strong></span>
                                     </div>
                                     <div class="phase-item next-phase">
                                         <small class="phase-label">Volgende</small>
-                                        <span class="phase-name">Informeren</span> @* Dynamisch: @panel.NextPhase ?? "N.v.t." *@
+                                        <span class="phase-name">Informeren</span>
                                     </div>
                                 </div>
                                 
-                                @* Subtiele call-to-action pijl als de hele kaart klikbaar is *@
                                 <div class="text-end mt-3">
                                     <i class="fas fa-arrow-right text-primary"></i>
                                 </div>
@@ -46,6 +43,16 @@
                     </a>
                 </div>
             }
+            <div class="col">
+                <a asp-controller="PanelManagement" asp-action="CreatePanel" class="panel-card-link add-panel-card"> 
+                    <div class="card panel-interactive-card h-100">
+                        <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                            <i class="fas fa-plus fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title panel-title mb-0">Nieuw Panel Toevoegen</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
         </div>
     }
     else

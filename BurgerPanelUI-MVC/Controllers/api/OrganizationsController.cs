@@ -70,40 +70,11 @@ public class OrganizationsController : Controller
         return Ok(gemeentes);
     }
     
- [HttpGet("GetGemeentesGegevens/{gemeenteCode}")]
-public async Task<IActionResult> GetGemeentes(string gemeenteCode)
+    [HttpGet("GetGroteGemeente/{gemeenteCode}")]
+    public async Task<IActionResult> GetGemeentes(string gemeenteCode)
 {
-    var gegevens = new GemeenteGegevensDto
-    {
-        CollectiveHouseholdMember = await _apiClient.GetCollectiveHouseholdMemberByGemeenteAsync(gemeenteCode),
-        OtherPersonInHousehold = await _apiClient.GetOtherPersonInHouseholdByGemeenteAsync(gemeenteCode),
-        ResidentOtherPerson = await _apiClient.GetResidentOtherPersonByGemeenteAsync(gemeenteCode),
-        ChildWithUnmarriedCouple = await _apiClient.GetChildWithUnmarriedCoupleByGemeenteAsync(gemeenteCode),
-        UnmarriedWithoutChildren = await _apiClient.GetUnmarriedWithoutChildrenByGemeenteAsync(gemeenteCode),
-        UnmarriedWithChildren = await _apiClient.GetUnmarriedWithChildrenByGemeenteAsync(gemeenteCode),
-        ChildAtMarriedCouple = await _apiClient.GetChildAtMarriedCoupleByGemeenteAsync(gemeenteCode),
-        MarriedWithoutChildren = await _apiClient.GetMarriedWithoutChildrenByGemeenteAsync(gemeenteCode),
-        MarriedWithChildren = await _apiClient.GetMarriedWithChildrenByGemeenteAsync(gemeenteCode),
-        ChildrenWithSingleParent = await _apiClient.GetChildrenWithSingleParentByGemeenteAsync(gemeenteCode),
-        SingleParentHouseholds = await _apiClient.GetSingleParentHouseholdsByGemeenteAsync(gemeenteCode),
-        AloneLivingHouseholds = await _apiClient.GetAloneLivingHouseholdsByGemeenteAsync(gemeenteCode),
-        Age0To19 = await _apiClient.GetAge0To19ByGemeenteAsync(gemeenteCode),
-        Age20To39 = await _apiClient.GetAge20To39ByGemeenteAsync(gemeenteCode),
-        Age40To59 = await _apiClient.GetAge40To59ByGemeenteAsync(gemeenteCode),
-        Age60To79 = await _apiClient.GetAge60To79ByGemeenteAsync(gemeenteCode),
-        Age80Plus = await _apiClient.GetAge80PlusByGemeenteAsync(gemeenteCode),
-        NonEuHeritage = await _apiClient.GetNonEuHeritageByGemeenteAsync(gemeenteCode),
-        EuHeritage = await _apiClient.GetEuHeritageByGemeenteAsync(gemeenteCode),
-        BelgianHeritage = await _apiClient.GetBelgianHeritageByGemeenteAsync(gemeenteCode),
-        NietEuropeseNationaliteit = await _apiClient.GetNietEuropeseNationaliteitAsync(gemeenteCode),
-        EuropeseNationaliteit = await _apiClient.GetEuropeseNationaliteitAsync(gemeenteCode),
-        NietBelgischeNationaliteit = await _apiClient.GetNietBelgischeNationaliteitAsync(gemeenteCode),
-        BelgischeNationaliteit = await _apiClient.GetBelgischeNationaliteitAsync(gemeenteCode),
-        TotalResidents = await _apiClient.GetAmountOfResidentsInGemeente(gemeenteCode),
-        MenAndWomen = await _apiClient.GetAmountOfMenAndWomenInGemeente(gemeenteCode)
-    };
-
-    return Ok(gegevens);
+    var groteGemeete = await _apiClient.GetAmountOfResidentsInGemeente(gemeenteCode);
+    return Ok(groteGemeete);
 }
 
     
@@ -549,9 +520,7 @@ public async Task<IActionResult> GetGemeentes(string gemeenteCode)
     }
 
     #endregion
-
     
-
     [HttpPost("UpdateProjectPagine")]
     public async Task<IActionResult> UpdateProjectPagine([FromBody]ProjectPaginaDto projectPagina)
     {
@@ -577,5 +546,15 @@ public async Task<IActionResult> GetGemeentes(string gemeenteCode)
         var questionGroup = await _questionGroupManager.GetByIdAsync(questionGroupId);
         await _questionGroupManager.RemoveAsync(questionGroup);
         return Ok();
+    }
+    
+    [HttpGet("GetNavbar")]
+    public async Task<IActionResult> Navbar()
+    {
+        var selectedPanel = Request.Cookies["SelectedPanel"];
+        if (!Guid.TryParse(selectedPanel, out var selectedPanelId))
+            return BadRequest();
+        var panel = await _panelManager.GetByIdAsync(selectedPanelId);
+        return PartialView("_Navbar",panel);
     }
 }
