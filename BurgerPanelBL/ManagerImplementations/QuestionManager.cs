@@ -40,11 +40,16 @@ public class QuestionManager(
     /// </summary>
     /// <param name="recruitmentId"></param>
     /// <returns></returns>
-    public Task<QuestionGroup> GetExtraQuestionFromRecruitmentId(Guid recruitmentId)
+    public Task<QuestionGroup?> GetExtraQuestionFromRecruitmentId(Guid recruitmentId)
     {
         return questionGroupRepository.ReadExtraQuestionFromRecruitmentIdAsync(recruitmentId)!;
     }
-    
+
+    public string? GetGenderFromQuestionGroup(QuestionGroup questionGroup)
+    {
+        return Repository.ReadGeslachtFromQuestionGroup(questionGroup);
+    }
+
     /// <summary>
     /// gets all questionGroups with questions and options
     /// </summary>
@@ -111,7 +116,7 @@ public class QuestionManager(
     /// <param name="option"></param>
     /// <param name="user"></param>
     /// <returns>Whether the add succeeded or not</returns>
-    public async Task<bool> AddNewUsedQuestionAsync(QuestionGroup questionGroup, Question question, Option option, UserClass user)
+    public async Task<bool> AddNewUsedQuestionAsync(QuestionGroup? questionGroup, Question question, Option option, UserClass? user)
     {
         var newUsedQuestion = new UsedQuestion(questionGroup, question, option, user);
         return await Repository.CreateUsedQuestionAsync(newUsedQuestion);

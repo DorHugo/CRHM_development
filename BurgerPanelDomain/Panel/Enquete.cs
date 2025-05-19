@@ -11,7 +11,7 @@ public class Enquete
         Questions = new List<Question>();
     }
 
-    public Enquete(bool published, List<Question> questions, DateOnly startDate, DateOnly endDate)
+    public Enquete(bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate)
     {
         Published = published;
         Questions = questions;
@@ -23,5 +23,5 @@ public class Enquete
     public bool Published { get; set; }
     public List<Question> Questions { get; set; }
     public DateOnly StartDate { get; set; }
-    public DateOnly EndDate { get; set; }
+    public DateOnly? EndDate { get; set; }
 }

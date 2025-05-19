@@ -1,35 +1,23 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
 [Route("{tenant}/[controller]")]
-public class AccountController : Controller
+public class AccountController(
+    IRecruitmentManager recruitmentManager,
+    ICodeManager codeManager,
+    IQuestionManager questionManager,
+    UserManager userManager,
+    IOptionManager optionManager,
+    IEmailSender mailSender1)
+    : Controller
 {
-    private readonly ICodeManager _codeManager;
-    private readonly IEmailSender _mailSender;
-    private readonly IOptionManager _optionManager;
-    private readonly IQuestionManager _questionManager;
-    private readonly IRecruitmentManager _recruitmentManager;
-    private readonly UserManager _userManager;
-
-    public AccountController(IRecruitmentManager recruitmentManager, ICodeManager codeManager,
-        IQuestionManager questionManager, UserManager userManager, IOptionManager optionManager,
-        IEmailSender mailSender1)
-    {
-        _recruitmentManager = recruitmentManager;
-        _codeManager = codeManager;
-        _questionManager = questionManager;
-        _userManager = userManager;
-        _optionManager = optionManager;
-        _mailSender = mailSender1;
-    }
-
     [Route("LoginWithCode")]
     public ViewResult LoginWithCode()
     {
@@ -41,7 +29,7 @@ public class AccountController : Controller
     [Route("SignUpPanelLid/{code}")]
     public IActionResult SignUpPanelLid(string code)
     {
-        var codeResult = _codeManager.GetCodeByCodeString(code).GetAwaiter().GetResult();
+        var codeResult = codeManager.GetCodeByCodeString(code).GetAwaiter().GetResult();
 
         if (codeResult is null)
             return RedirectToAction("LoginWithCode");
@@ -49,13 +37,13 @@ public class AccountController : Controller
         if (codeResult.SignedUp)
             return RedirectToAction("LoginWithCode");
 
-        var recruitment = _recruitmentManager.GetRecruitmentFromCode(code).GetAwaiter().GetResult();
+        var recruitment = recruitmentManager.GetRecruitmentFromCode(code).GetAwaiter().GetResult();
 
         if (recruitment == null)
             return RedirectToAction("LoginWithCode");
 
-        var geslacht =
-            _questionManager.GetGeslachtFromQuestinGroup(
+        var gender =
+            questionManager.GetGenderFromQuestionGroup(
                 recruitment.DefaultQuestionsGroups.Single(q => q.isLotingGroup));
 
         var signUpModel = new SignupViewModel
@@ -64,27 +52,32 @@ public class AccountController : Controller
             RecruitmentId = recruitment.RecruitmentId.ToString(),
             Gemeente = recruitment.Gemeente,
             PanelTopic = recruitment.Panel?.Topic,
-            Geslacht = geslacht ?? "Geen Geslacht Gespecifieert",
+            Geslacht = gender ?? "Geen Geslacht Gespecifieerd",
             ExtraQuestions = recruitment.ExtraQuestions
         };
 
         return View(signUpModel);
     }
 
-    [Route("AanmakenUser")]
-    public async Task<IActionResult> AanmakenUser(SignupViewModel viewModel)
+    [Route("CreateUser")]
+    [Authorize]
+    public async Task<IActionResult> CreateUser(SignupViewModel viewModel)
     {
-        var code = await _codeManager.GetCodeByCodeString(viewModel.Code);
+        if (viewModel.Code == null || viewModel.Email == null)
+        {
+            return RedirectToAction("LoginWithCode");
+        }
+        var code = await codeManager.GetCodeByCodeString(viewModel.Code);
         if (code == null) return RedirectToAction("LoginWithCode");
 
         code.SignedUp = true;
         code.Participating = viewModel.WantsToSignup;
-        await _codeManager.ChangeAsync(code);
+        await codeManager.ChangeAsync(code);
 
         if (!viewModel.WantsToSignup) return RedirectToAction("Index", "Home");
 
         DateOnly.TryParse(viewModel.BirthDate, out var date);
-        var result = await _userManager.CreateAsync(
+        var result = await userManager.CreateAsync(
             new UserClass
             {
                 Email = viewModel.Email, EmailConfirmed = true, UserName = viewModel.Email, BirthDate = date,
@@ -93,19 +86,18 @@ public class AccountController : Controller
             $"{viewModel.Code}t&");
         if (!result.Succeeded) return BadRequest(result.Errors);
 
-        var recruitment = _recruitmentManager.GetRecruitmentFromCode(viewModel.Code).GetAwaiter().GetResult();
+        var recruitment = recruitmentManager.GetRecruitmentFromCode(viewModel.Code).GetAwaiter().GetResult();
 
         if (recruitment == null) return BadRequest();
 
-        viewModel.ExtraQuestionsAntwoorden?.ForEach(answer => _questionManager.AddNewUsedQuestionAsync(new UsedQuestion
-        {
-            Option = _optionManager.GetByIdAsync(answer.OptionId).GetAwaiter().GetResult(),
-            Question = _questionManager.GetByIdAsync(answer.QuestionId).GetAwaiter().GetResult(),
-            User = _userManager.GetUserAsync(User).GetAwaiter().GetResult(),
-            QuestionGroup = _questionManager.GetExtraQuestionFromRecruitmentId(recruitment.RecruitmentId)
-        }));
-
-        await _mailSender.SendEmailAsync(viewModel.Email, "Bevestiging van uw aanmelding – Burgerpanel",
+        viewModel.ExtraQuestionsAntwoorden?.ForEach(answer => questionManager.AddNewUsedQuestionAsync(
+            questionManager.GetExtraQuestionFromRecruitmentId(recruitment.RecruitmentId).GetAwaiter().GetResult(),
+            questionManager.GetByIdAsync(answer.QuestionId).GetAwaiter().GetResult(),
+            optionManager.GetByIdAsync(answer.OptionId).GetAwaiter().GetResult(),
+            userManager.GetUserAsync(User).GetAwaiter().GetResult() ?? throw new InvalidOperationException()
+        ));
+        
+        await mailSender1.SendEmailAsync(viewModel.Email, "Bevestiging van uw aanmelding – Burgerpanel",
             $"Geachte {viewModel.Voornaam},\n\nHartelijk dank voor uw aanmelding voor het burgerpanel.\n\nUw account is succesvol aangemaakt. U kunt inloggen met de volgende gegevens:\n\nGebruikersnaam: {viewModel.Email}\nWachtwoord: {viewModel.Code}t&\n\nLet op: deze gegevens zijn persoonlijk en vertrouwelijk.\n\nOp een later moment nemen wij contact met u op als u geselecteerd wordt om deel te nemen aan het panel. Tot die tijd hoeft u verder niets te doen.\n\nMet vriendelijke groet,\nHet Burgerpanelteam\n[Naam organisatie]");
 
 
@@ -121,7 +113,7 @@ public class AccountController : Controller
     [Route("DownloadQrCode/{qrCode}")]
     public IActionResult DownloadQrCode(string qrCode)
     {
-        var qrCodeBytes = _userManager.GenerateQrCode(qrCode);
+        var qrCodeBytes = userManager.GenerateQrCode(qrCode);
 
         return File(qrCodeBytes, "image/png", $"{qrCode}.png");
     }

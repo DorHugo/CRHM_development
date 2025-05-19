@@ -8,47 +8,42 @@ namespace BurgerPanelUI_MVC.Controllers;
 
 [Authorize]
 [Route("{tenant}/[controller]/")]
-public class PanelLidController : Controller
+public class PanelLidController(
+    UserManager userManager,
+    IPanelManager panelManager,
+    DocumentProcessor documentProcessor,
+    LoggerFactory loggerFactory)
+    : Controller
 {
-    private readonly DocumentProcessor _documentProcessor;
-    private readonly ILogger<PanelLidController> _logger;
-    private readonly IOrganizationManager _organizationManager;
-    private readonly IPanelManager _panelManager;
-    private readonly UserManager _userManager;
-
-    public PanelLidController(UserManager userManager, IOrganizationManager organizationManager,
-        IPanelManager panelManager, DocumentProcessor documentProcessor, ILogger<PanelLidController> logger)
-    {
-        _userManager = userManager;
-        _organizationManager = organizationManager;
-        _panelManager = panelManager;
-        _documentProcessor = documentProcessor;
-        _logger = logger;
-    }
+    private readonly ILogger<PanelLidController> _logger = new Logger<PanelLidController>(loggerFactory);
 
     [Route("Enquete")]
     public ViewResult Enquete()
     {
-        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
-        var panel = _panelManager.GetPanelFromPanelLidByUser(user);
+        var user = userManager.GetUserAsync(User).GetAwaiter().GetResult();
+        var panel = panelManager.GetPanelFromPanelLidByUser(user).GetAwaiter().GetResult();
 
         return View(panel.Enquete);
     }
 
     [Route("ProjectPagina")]
-    public ViewResult ProjectPagina()
+    public async Task<ViewResult> ProjectPagina()
     {
-        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
-        var panel = _panelManager.GetPanelFromPanelLidByUser(user);
+        var user = await userManager.GetUserAsync(User);
+        var panel = await panelManager.GetPanelFromPanelLidByUser(user);
 
-        var projectPagina = _panelManager.GetProjectPaginaDocumentFromPanelId(panel.PanelId);
-
-        var content = _documentProcessor.ProcessDocument(projectPagina.Data, projectPagina.FileType, false).GetAwaiter()
+        var projectPagina = await panelManager.GetProjectPaginaDocumentFromPanelId(panel.PanelId);
+        if (projectPagina == null || projectPagina.FileType == null)
+        {
+            _logger.LogWarning("No Document found. returning page without document");
+            return View(new ProjectPaginaDto());
+        }
+        var content = documentProcessor.ProcessDocument(projectPagina.Data, projectPagina.FileType, false).GetAwaiter()
             .GetResult();
         var lines = content.Split('\n');
         var title = lines[0];
         var description = string.Join('\n', lines.Skip(1));
-        var documentss = _panelManager.GetDocumentsFromPanel(panel.PanelId);
+        var documentss = await panelManager.GetDocumentsFromPanel(panel.PanelId);
 
         return View(new ProjectPaginaDto
         {
@@ -58,7 +53,7 @@ public class PanelLidController : Controller
             Documents = documentss.Select(d => new DocumentViewModel
             {
                 Title = d.Title,
-                Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult()
+                Content = documentProcessor.ProcessDocument(d.Data, d.FileType ?? throw new InvalidOperationException(), false).GetAwaiter().GetResult()
             })
         });
     }

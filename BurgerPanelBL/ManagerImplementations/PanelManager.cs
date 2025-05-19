@@ -141,10 +141,10 @@ public class PanelManager(IPanelRepository repository, IEmailSender emailSender)
     /// <param name="questions"></param>
     /// <param name="startDate"></param>
     /// <param name="endDate"></param>
-    public void AddEnquete(bool published, List<Question> questions, DateOnly startDate, DateOnly endDate)
+    public async Task AddEnquete(bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate)
     {
         var enquete = new Enquete(published, questions, startDate, endDate);
-        Repository.CreateEnqueteAsync(enquete);
+        await Repository.CreateEnqueteAsync(enquete);
     }
 
     /// <summary>

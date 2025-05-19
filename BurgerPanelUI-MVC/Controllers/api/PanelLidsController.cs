@@ -1,5 +1,4 @@
 ﻿using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.Recruitment;
 using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,17 +18,14 @@ public class PanelLidsController : Controller
     }
 
     [HttpPost("EnqueteAnswers")]
-    public async Task<IActionResult> EnqueteAnswers([FromBody] List<QuestionDto> dto)
+    public IActionResult EnqueteAnswers([FromBody] List<QuestionDto> dto)
     {
-        dto.ForEach(q =>
+        dto.ForEach(async void (q) =>
         {
-            _questionManager.AddNewUsedQuestionAsync(new UsedQuestion
-            {
-                Question = _questionManager.GetByIdAsync((Guid)q.QuestionId).GetAwaiter().GetResult(),
-                Option = _optionManager.GetByIdAsync((Guid)q.OptionIds.First().OptionIds).GetAwaiter().GetResult(),
-                QuestionGroup = null,
-                User = null
-            });
+            await _questionManager.AddNewUsedQuestionAsync(
+            
+                null, _questionManager.GetByIdAsync((Guid)q.QuestionId!).GetAwaiter().GetResult(), _optionManager.GetByIdAsync((Guid)q.OptionIds!.First().OptionIds!).GetAwaiter().GetResult(), null
+            );
         });
         return Ok();
     }

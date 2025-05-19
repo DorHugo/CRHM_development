@@ -16,7 +16,7 @@ public interface IPanelManager : IManager<PanelClass>
     Task<PanelClass> GetPanelFromPanelLidByUser(UserClass? user);
     Enquete? GetEnqueteFromPanelId(Guid panelId);
     Task<Enquete?> GetEnqueteById(Guid enqueteId);
-    void AddEnquete(bool published, List<Question> questions, DateOnly startDate, DateOnly endDate);
+    Task AddEnquete(bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate);
     void ChangeEnquete(Enquete enquete);
     Task<PanelClass?> GetPanelFromEnquete(Guid enqueteEnqueteId);
     void SendMailsTooPanelParticipantsAsync(PanelClass panel, string subject, string body);
