@@ -17,12 +17,8 @@ let prev = document.getElementById("prev") as HTMLButtonElement;
 let DownloadButton = document.getElementById("DownloadButton") as HTMLButtonElement;
 let currentCodes:number=0;
 
-PanelSelect.addEventListener("change", async (e) => {
-    e.preventDefault();
-    
-    await loadQuestionGroups(PanelSelect,questionGroupSelect);
-    questionGroupSelect.disabled = false;
-})
+loadQuestionGroups(PanelSelect,questionGroupSelect);
+questionGroupSelect.disabled = false;
 
 questionGroupSelect.addEventListener("change", async (e) => {
     e.preventDefault();

@@ -39,8 +39,8 @@ $participants-badge-text: #495057; // Iets donkerdere tekst voor contrast op lic
   color: white;
 
   &:hover {
-    background-color: darken($info-color, 10%);
-    border-color: darken($info-color, 10%);
+    background-color: ($info-color, 10%);
+    border-color: ($info-color, 10%);
   }
 }
 
@@ -159,7 +159,7 @@ $participants-badge-text: #495057; // Iets donkerdere tekst voor contrast op lic
     padding: 0.35em 0.65em;
     background-color: $participants-badge-bg; // Gebruik de nieuwe variabele
     color: $participants-badge-text;      // Gebruik de nieuwe variabele
-    border: 1px solid darken($participants-badge-bg, 10%); // Subtiele border
+    border: 1px solid ($participants-badge-bg, 10%); // Subtiele border
   }
 
   &.clickable-card {
@@ -228,20 +228,280 @@ $success-color: #198754; // Voor de "Add Extra Question" knop
     }
   }
 }
+.invalid-feedback {
+  position: absolute;
+  /* display: block; /* Bootstrap doet dit al wanneer 'is-invalid' actief is */
+  width: 100%; /* Neem de volledige breedte van de parent (de col-md-4) */
+  /* bottom: -1.5em; /* Optioneel: als je het iets lager wilt, pas waarde aan */
+  /* Bootstrap positioneert het meestal correct onder de input */
+  font-size: .875em; /* Standaard Bootstrap font-size voor feedback */
+}
+// ... (je bestaande SCSS hierboven) ...
 
-// --- MODAL STYLING (optioneel, Bootstrap's default is meestal prima) ---
-// #addExtraQuestionModal {
-//   .modal-header {
-//     background-color: $light-bg;
-//     border-bottom: 1px solid $border-color-standard;
-//     .modal-title {
-//       color: $primary-color;
-//     }
-//   }
-//   .modal-body {
-//     // ...
-//   }
-//   .modal-footer {
-//     // ...
-//   }
-// }
+// --- Recruitment Completed Page ---
+$completed-page-bg: #f0f4f7; // Een zachte, neutrale achtergrond voor de pagina
+$summary-card-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+$summary-card-radius: 0.65rem; // Iets rondere hoeken
+$summary-card-header-bg: ($primary-color, 58%); // Zeer lichte primaire kleur voor headers
+$summary-card-header-text: ($primary-color, 15%);
+$summary-list-item-border-color: #e9edf0;
+$accent-border-color: $primary-color; // Voor de linkerborder van kaarten
+
+.recruitment-completed-page-container {
+  background-color: $completed-page-bg;
+  padding: 2rem 0 3rem 0; // Boven/onder padding voor de hele pagina sectie
+}
+
+.recruitment-completed-header {
+  margin-bottom: 3rem;
+  .page-main-title {
+    font-weight: 600;
+    color: $primary-color;
+    font-size: 2.5rem; // Grotere titel
+    i {
+      font-size: 2.3rem;
+      margin-right: 0.75rem;
+      vertical-align: -0.1em; // Betere verticale uitlijning
+    }
+  }
+  .page-lead-text {
+    font-size: 1.15rem;
+    color: $secondary-color;
+    max-width: 750px; // Iets breder voor de lead tekst
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.summary-card {
+  background-color: $card-bg;
+  border: none; // Verwijder standaard border, we gebruiken box-shadow en accent border
+  border-left: 4px solid $accent-border-color; // Accentkleur aan de linkerkant
+  border-radius: $summary-card-radius;
+  box-shadow: $summary-card-shadow;
+  margin-bottom: 2.5rem;
+  overflow: hidden; // Zorgt ervoor dat de border-radius goed werkt met de header
+
+  &.info-card { // Specifieke stijl voor de "Algemene Informatie" kaart
+    border-left-color: $info-color;
+    .summary-card-header {
+      background-color: ($info-color, 40%);
+      color: ($info-color, 15%);
+    }
+  }
+
+  .summary-card-header {
+    background-color: $summary-card-header-bg;
+    color: $summary-card-header-text;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid $summary-list-item-border-color;
+    h5 {
+      margin-bottom: 0;
+      font-weight: 500;
+      font-size: 1.2rem;
+    }
+  }
+
+  .summary-card-body {
+    padding: 1.5rem 1.75rem; // Iets meer padding in de body
+
+    .summary-details-list { // Voor <dl>
+      dt {
+        font-weight: 500;
+        color: $secondary-color;
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+      }
+      dd {
+        font-size: 1.05rem;
+        color: $question-title-color;
+        margin-bottom: 1rem;
+        &:last-of-type {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    .summary-list {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+
+      .summary-list-item {
+        padding: 1rem 0.25rem;
+        border-bottom: 1px solid $summary-list-item-border-color;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start; // Start uitlijnen voor langere teksten
+        gap: 1rem; // Ruimte tussen label en waarde/badge
+
+        &:last-child {
+          border-bottom: none;
+          padding-bottom: 0.5rem; // Minder padding voor het laatste item
+        }
+
+        .item-content {
+          flex-grow: 1;
+          .item-label {
+            font-weight: 500;
+            color: $question-title-color;
+            display: block; // Voor betere structuur
+            margin-bottom: 0.15rem;
+          }
+          .item-description { // Voor type vraag bij extra vragen
+            font-size: 0.85rem;
+            color: $info-color;
+          }
+        }
+
+        .item-meta { // Voor percentage en deelnemers
+          text-align: right;
+          white-space: nowrap;
+          .item-badge {
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.4em 0.8em;
+            border-radius: 0.3rem;
+            background-color: $primary-color, 48%;
+            color: $primary-color, 5%;
+            display: block;
+          }
+          .item-sub-badge { // Voor het aantal deelnemers
+            font-size: 0.8rem;
+            color: $secondary-color;
+            display: block;
+            margin-top: 0.25rem;
+          }
+        }
+      }
+    }
+    .no-data-message {
+      color: $secondary-color;
+      font-style: italic;
+      padding: 1rem 0;
+      text-align: center;
+    }
+  }
+}
+
+.completed-page-actions {
+  border-top: 1px solid $border-color-light;
+  padding-top: 2.5rem;
+  margin-top: 1.5rem;
+
+  .btn {
+    padding: 0.85rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    border-radius: 0.4rem;
+    transition: all 0.2s ease-in-out;
+    i {
+      margin-right: 0.6rem;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba($primary-color, 0.2);
+    }
+  }
+
+  .btn-primary {
+    background-color: $primary-color;
+    border-color: $primary-color;
+    &:hover {
+      background-color: $primary-color, 7%;
+      border-color: $primary-color, 7%;
+    }
+  }
+
+  .btn-outline-secondary { // Stijl voor de dashboard knop als outline
+    color: $secondary-color;
+    border-color: $secondary-color;
+    &:hover {
+      background-color: $secondary-color;
+      color: white;
+      box-shadow: 0 4px 10px rgba($secondary-color, 0.2);
+    }
+  }
+}
+// ... (bestaande SCSS) ...
+
+// ... (bestaande SCSS) ...
+
+.summary-card {
+  // ... (bestaande .summary-card stijlen) ...
+
+  .summary-card-body {
+    // ... (bestaande .summary-card-body stijlen) ...
+
+    .summary-list {
+      // ... (bestaande .summary-list stijlen) ...
+
+      .summary-list-item {
+        padding: 1rem 0.75rem; // Geef iets meer padding links/rechts voor het transform effect
+        border-bottom: 1px solid $summary-list-item-border-color;
+        display: flex;
+        justify-content: space-between;
+        align-items: center; // Hou dit op center als je wilt dat het verticaal gecentreerd is
+        gap: 1rem;
+        transition: background-color 0.2s ease-in-out,
+        transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); // Soepelere transform transition
+
+        &:last-child {
+          border-bottom: none;
+          padding-bottom: 0.5rem;
+        }
+
+        &.is-clickable { // Klasse voor klikbare items
+          cursor: pointer; // Verandert de muiscursor naar een handje
+
+          &:hover {
+            background-color: ($primary-color, 59%); // Zeer lichte hover achtergrond
+            transform: translateX(8px); // Schuift het item 8px naar rechts bij hover
+
+            // Optioneel: een subtiele schaduw toevoegen bij hover voor diepte
+            // box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+          }
+        }
+
+        .item-content {
+          .item-label {
+            font-size: 1.05rem;
+            color: $question-title-color; // Zorg dat de kleur van de link goed is
+            font-weight: 500;
+            // Als je een <a> tag gebruikt in de HTML, wil je misschien de standaard linkstijl weghalen:
+            // a, a:hover, a:visited, a:focus {
+            //   text-decoration: none;
+            //   color: inherit;
+            // }
+          }
+        }
+
+        .item-meta {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+
+          .item-percentage {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: $primary-color;
+            min-width: 60px;
+            text-align: right;
+          }
+
+          .item-participants-count {
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.3em 0.7em;
+            background-color: $participants-badge-bg;
+            color: $participants-badge-text;
+            border: 1px solid ($participants-badge-bg, 10%);
+            border-radius: 0.3rem;
+            white-space: nowrap;
+          }
+        }
+      }
+    }
+  }
+}

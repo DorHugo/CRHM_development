@@ -329,7 +329,7 @@ public class DataSeeder
         };
         var ExtraQuestions = new QuestionGroup()
         {
-            RecruitmentId = recruitment1.RecruitmentId,
+            Recruitment = recruitment1,
             Name = "Extra Questions",
             isLotingGroup = false,
             isExtraQuestions = true,

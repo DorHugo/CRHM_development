@@ -20,4 +20,6 @@ export async function GetGroteGemeente(ExternalCode:string){
     const grote:number = await GetRequest(`/api/Organizations/GetGroteGemeente/${ExternalCode}`);
     const groteGemeente = document.getElementById("GroteGemeente") as HTMLInputElement;
     groteGemeente.value  = grote+"";
+    return grote;
 }
+

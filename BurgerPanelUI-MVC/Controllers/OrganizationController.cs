@@ -368,6 +368,8 @@ public class OrganizationController : Controller
                     Text = o.OptionText
                 }).ToList()
             }),
+            hasCodes = recruitment.DefaultQuestionsGroups.Any(q => q.Codes.Any()),
+            panelId = recruitment.Panel.PanelId.ToString(),
         });
     }
         
@@ -386,25 +388,9 @@ public class OrganizationController : Controller
     [Authorize(Roles = "Organisatie")]
     public ViewResult Codes(Guid panelId)
     {
-        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
-        var organization = _organizationManager.GetOrganizationFromUser(user);
-
-        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
-
-        List<Recruitment> recruitments = new List<Recruitment>();
-
-        foreach (var panel in panels)
-        {
-            if (panel.TenantId.Equals(user.TenantId))
-            {
-                var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panel.PanelId);
-
-                if (recruitment != null)
-                    recruitments.Add(recruitment);
-            }
-        }
-
-        return View(recruitments);
+        var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
+        
+        return View(recruitment);
     }
 
     [Route("Verslagen")]

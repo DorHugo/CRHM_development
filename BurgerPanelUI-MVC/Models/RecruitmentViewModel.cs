@@ -16,7 +16,8 @@ public class RecruitmentViewModel
     public IEnumerable<QuestionGroupInfo>? ExtraQuestionGroups { get; set; }
     public IEnumerable<QuestionDto>? DefaultQuestions {get; set;}
     public IEnumerable<QuestionDto>? ExtraQuestions {get; set;}
-
+    public bool hasCodes {get; set;} = false;
+    public string? panelId {get; set;}
 }
 
 
