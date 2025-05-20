@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Security.Claims;
+using System.Text;
 using BurgerPanelBL;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
@@ -18,7 +19,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics.Internal;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
-[Authorize] 
+[Authorize]
 [Route("{tenant}/[controller]")]
 public class OrganizationController : Controller
 {
@@ -310,39 +311,6 @@ public class OrganizationController : Controller
     #endregion
     
   
-    [Route("RekrutingDashboard")]
-    [Authorize(Roles = "Organisatie,Admin")]
-    public async Task<ViewResult> RekrutingDashboard()
-    {
-        var user = await _userManager.GetUserAsync(User);
-        if (user == null)
-        {
-            return View();
-        }
-
-        var organization = _organizationManager.GetOrganizationFromUser(user);
-        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
-
-        List<PanelRecruitmentsModel> panelRecruitments = new List<PanelRecruitmentsModel>();
-
-        foreach (var panel in panels)
-        {
-            if (panel.TenantId.Equals(user.TenantId))
-            {
-                var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panel.PanelId);
-                var dto = new PanelRecruitmentsModel()
-                {
-                    Panel = panel,
-                    Recruitments = recruitment
-                };
-                panelRecruitments.Add(dto);
-            }
-        }
-
-        return View(panelRecruitments);
-    }
-
-
     [Route("Rekruting")]
     [Authorize(Roles = "Organisatie")]
     public async Task<ViewResult> Rekruting(Guid panelId)
@@ -405,70 +373,29 @@ public class OrganizationController : Controller
                     Text = o.OptionText
                 }).ToList()
             }),
+            hasCodes = recruitment.DefaultQuestionsGroups.Any(q => q.Codes.Any()),
+            panelId = recruitment.Panel.PanelId.ToString(),
         });
     }
-        
-    [Route("Loting/{recruitmentId}")]
+    
+    [Route("Loting")]
     [Authorize(Roles = "Organisatie")]
-    public ViewResult Loting(Guid recruitmentId)
+    public ViewResult Loting(Guid panelId)
     {
-        var recruitment = _recruitmentManager.GetRecruitmentWithQuestionGroups(recruitmentId);
+        var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
+        var recruitmentFromPanelId = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
+        var recruitment = _recruitmentManager.GetRecruitmentWithQuestionGroups(recruitmentFromPanelId.RecruitmentId);
         return View(recruitment);
     }
-
-    [Route("RecruitmentOverZicht")]
-    [Authorize(Roles = "Organisatie,Admin")]
-    public ViewResult RecruitmentOverZicht()
-    {
-        var user = _userManager.GetUserAsync(User).Result;
-        if (user == null)
-        {
-            return View(new List<Recruitment>());
-        }
-
-        var organization = _organizationManager.GetOrganizationFromUser(user);
-
-        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
-
-        List<Recruitment> recruitments = new List<Recruitment>();
-
-        foreach (var panel in panels)
-        {
-            if (panel.TenantId.Equals(user.TenantId))
-            {
-                var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panel.PanelId);
-
-                if (recruitment != null)
-                    recruitments.Add(recruitment);
-            }
-        }
-
-        return View(recruitments);
-    }
+    
 
     [Route("Codes")]
     [Authorize(Roles = "Organisatie")]
-    public ViewResult Codes()
+    public ViewResult Codes(Guid panelId)
     {
-        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
-        var organization = _organizationManager.GetOrganizationFromUser(user);
-
-        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
-
-        List<Recruitment> recruitments = new List<Recruitment>();
-
-        foreach (var panel in panels)
-        {
-            if (panel.TenantId.Equals(user.TenantId))
-            {
-                var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panel.PanelId);
-
-                if (recruitment != null)
-                    recruitments.Add(recruitment);
-            }
-        }
-
-        return View(recruitments);
+        var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
+        
+        return View(recruitment);
     }
 
     [Route("Verslagen")]
@@ -490,40 +417,33 @@ public class OrganizationController : Controller
 
     [Route("Dashboard")]
     [Authorize(Roles = "Organisatie")]
-    public async Task<IActionResult> Dashboard()
+    public async Task<IActionResult> Dashboard(Guid panelId)
     {
-        var totalAdviezen = await _organizationManager.GetAmountOfDocuments();
-        var actievePanels = await _panelManager.GetAmountOfPanels();
-        var laatsteFacilitation = (await _facilitationManager.GetFacilitationsWithPanels()).Last();
-
-        var model = new DashboardViewModel
+        Response.Cookies.Append("SelectedPanel", panelId.ToString(), new CookieOptions
         {
-            ActievePanels = actievePanels,
-            LaatsteFacilitation = laatsteFacilitation,
-        };
-        return View(model);
-    }
+            Expires = DateTimeOffset.UtcNow.AddDays(30),
+            HttpOnly = true,
+            IsEssential = true,
+            Path = "/"
+        });
+        
+        var panelWithPhasesAndTasks = _panelManager.GetPanelWithPhasesAndTasks(panelId);
+        var currentPhase = panelWithPhasesAndTasks.GetCurrentPhase();
 
-    [Route("EnqueteTabel")]
-    public ViewResult EnqueteTabel()
-    {
-        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
-        var organization = _organizationManager.GetOrganizationFromUser(user);
-
-        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
-        return View(panels);
-    }
-    [Route("ProjectPaginaTable")]
-    public ViewResult ProjectPaginaTable()
-    {
-        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
-        var organization = _organizationManager.GetOrganizationFromUser(user);
-
-        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
-        return View(panels);
+        var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
+        currentPhase.UpdateRekrutingToDoItems(recruitment);
+        
+        _panelManager.ChangePanelPhase(currentPhase);
+        
+        return View(new DashboardViewModel
+        {
+            Panel = panelWithPhasesAndTasks,
+            CurrentPhase = currentPhase,
+            PhaseToDoItems = currentPhase.PhaseToDoItems
+        });
     }
     
-    [Route("Enquete")]
+    [Route("Enquete/{panelId}")]
     public ViewResult Enquete(Guid panelId)
     {
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
@@ -590,7 +510,7 @@ public class OrganizationController : Controller
     }
 
 
-    [Route("ProjectPagina")]
+    [Route("ProjectPagina/{panelId}")]
     public ViewResult ProjectPagina(Guid panelId)
     {
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
@@ -769,6 +689,14 @@ public class OrganizationController : Controller
         };
 
         return View(viewModel);
+    }
+
+    [Route("TimeLine")]
+    public IActionResult TimeLine(Guid panelId)
+    {
+        var timeLine = _panelManager.GetTimeLineFromPanelId(panelId);
+        
+        return View(timeLine);
     }
 
 

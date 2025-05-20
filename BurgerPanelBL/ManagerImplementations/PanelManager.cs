@@ -16,10 +16,20 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     {
         _emailSender = emailSender;
     }
-    
+
+    public Task<int> GetAmountOfPanels()
+    {
+        return Repository.GetAmountOfPanelsAsync();
+    }
+
     public PanelClass GetByName(string test)
     {
         return Repository.ReadByName(test);
+    }
+
+    public Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId)
+    {
+        return Repository.GetPanelsForTenantAsync(tenantId);
     }
 
     public IEnumerable<Recommendation> GetRecommendations()
@@ -30,9 +40,12 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     public PanelClass AddUserToPanel(PanelParticipant panelParticipant, PanelClass panelPanel)
     {
         Repository.AddNewPanelParticipant(panelParticipant);
-         panelPanel.Participants.Add(panelParticipant);
-         Repository.UpdateAsync(panelPanel);
-         return panelPanel;
+        panelPanel.Participants.Add(panelParticipant);
+        Repository.UpdateAsync(panelPanel);
+        return panelPanel;
+        panelPanel.Participants.Add(panelParticipant);
+        Repository.UpdateAsync(panelPanel);
+        return panelPanel;
     }
 
     public PanelClass AddRecommendationToPanel(Recommendation recommendation, PanelClass panelPanel)
@@ -50,7 +63,53 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         Repository.UpdateRecommendation(recommendation);
         return recommendation;
     }
+    
+    public PanelClass GetPanelWithPhasesAndTasks(Guid panelId)
+    {
+        return Repository.ReadPanelWithPhasesAndTasks(panelId);
+    }
 
+    public IEnumerable<PhaseToDoItems> GetToDoItemsFromPanelPhase(PanelPhase currentPhase)
+    {
+        return Repository.ReadToDoItemsFromPanelPhase(currentPhase);
+    }
+
+    public void ChangePanelPhase(PanelPhase currentPhase)
+    {
+         Repository.ChangePanelPhase(currentPhase);
+    }
+
+    public void AddPhaseToDoItem(ToDoItems todoItem, PanelPhase currentPhase)
+    {
+        var phasetoDoItem = new PhaseToDoItems
+        {
+            ToDoItems = todoItem,
+            PanelPhase = currentPhase,
+            IsFinished = false
+        };
+        Repository.CreatePhaseToDoItem(phasetoDoItem);
+    }
+
+    public IEnumerable<TimeLine>? GetTimeLineFromPanelId(Guid panelId)
+    {
+        return Repository.ReadTimeLineFromPanelId(panelId);
+    }
+
+    public void AddTimeLine(Guid panelId)
+    {
+        var panel = GetByIdAsync(panelId).GetAwaiter().GetResult();
+        var newTimeLine = new TimeLine
+        {
+            Panel = panel,
+        };
+        Repository.CreateTimeLine(newTimeLine);
+    }
+
+
+    public IEnumerable<PanelClass> GetPanelsFromOrganizationIdWithCodes(Guid organizationId)
+    {
+        return Repository.ReadPanelsFromOrganizationId(organizationId);
+    }
     public void DeleteRecommendation(Guid recommendationId)
     {
         Repository.RemoveRecommendation(recommendationId);
@@ -66,10 +125,9 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return Repository.ReadPanelsFromOrganizationId(organizationId);
     }
     
-
-    public IEnumerable<Document> GetDocumentsFromPanel(Guid PanelId)
+    public PanelClass GetPanelFromPanelLidByUser(UserClass? user)
     {
-        return Repository.ReadDocumentsFromPanel(PanelId);
+        return Repository.ReadPanelFromPanelLidByUser(user);
     }
 
     public Document GetProjectPaginaDocumentFromPanelId(Guid PanelId)
@@ -110,7 +168,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     {
         return Repository.ReadPanelFromEnquete(enqueteEnqueteId);
     }
-    
+
     public async void SendMailsTooPanelParticipants(PanelClass panel, string subject, string body)
     {
         foreach (var person in panel.Participants)
@@ -126,19 +184,18 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return Repository.GetAmountOfPanelsAsync();
     }
 
-    public PanelClass GetPanelFromPanelLidByUser(UserClass? user)
+    public IEnumerable<Document> GetDocumentsFromPanel(Guid PanelId)
     {
-        return Repository.ReadPanelFromPanelLidByUser(user);
+        return Repository.ReadDocumentsFromPanel(PanelId);
     }
-    
-    public Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId)
+
+    public Document GetProjectPaginaDocumentFromPanelId(Guid PanelId)
     {
-        return Repository.GetPanelsForTenantAsync(tenantId);
+        return Repository.ReadProjectPaginaDocumentFromPanelId(PanelId);
     }
-    
-    public IEnumerable<PanelClass> GetPanelsFromOrganizationIdWithCodes(Guid organizationId)
+
+    public IEnumerable<Recommendation> GetRecommendationsForPanel(Guid PanelId)
     {
-        return Repository.ReadPanelsFromOrganizationId(organizationId);
+        return Repository.ReadRecommendationsFromPanel(PanelId);
     }
 }
-

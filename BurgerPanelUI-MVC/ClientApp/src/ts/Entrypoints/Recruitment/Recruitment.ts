@@ -4,40 +4,102 @@
     addPercentageChangeTOexisting,
     addQuestionGroup,
     addQuestionGroupInfoToExisting,
-    berekenPercentageWaarde,
-    changePercentageQuestionGroup,
-    deleteQuestionGroup,
     resetQuestionGroup,
     startRecruitment,
     updateGemeenteEnGroteRecruitment
 } from "../../Modules/RecruitmentModule";
+
 import {addOptionToList, submitQuestion} from "../../Modules/Questions";
 import {GetRecruitmentId} from "../../Modules/IdModules";
-import {CheckIfGemeenteExist} from "../../Modules/ProvincieInvoiceStadAntwerpen";
+import {CheckIfGemeenteExist, GetGroteGemeente} from "../../Modules/ProvincieInvoiceStadAntwerpen";
+
 const TenantId = document.getElementById("TenantId") as HTMLInputElement;
 
+
+//#region Gemeente, Gemeente Grote en Aantal deelnemers
 const Gemeente = document.getElementById("Gemeente") as HTMLInputElement;
 const AantalDeelnemers = document.getElementById("AantalDeelnemers") as HTMLInputElement;
 const GemeenteEnSize = document.getElementById("GemeenteEnSize") as HTMLInputElement;
+const gemeenteErrorDiv = document.getElementById('gemeenteError') as HTMLDivElement;
+const aantalDeelnemersError = document.getElementById("AantalDeelnemerError") as HTMLDivElement;
 
 GemeenteEnSize.addEventListener("click", async (e) => {
     e.preventDefault();
-    await updateGemeenteEnGroteRecruitment(Gemeente.value,Number(AantalDeelnemers.value),TenantId.value);
-    await CheckIfGemeenteExist(Gemeente.value,TenantId.value);
-})
+    let gemeenteCode:string = await CheckIfGemeenteExist(Gemeente.value)
+    if(gemeenteCode != null && gemeenteCode != ""){
+        Gemeente.classList.remove('is-invalid');
+        Gemeente.classList.add('is-valid');
+        gemeenteErrorDiv.textContent = '';
+        
+        if(await GetGroteGemeente(gemeenteCode) < Number(AantalDeelnemers.value)){
+            AantalDeelnemers.classList.remove('is-valid');
+            AantalDeelnemers.classList.add('is-invalid');
+            aantalDeelnemersError.textContent = 'Je kan niet meer mensen loten dan de grote van de gemeente!';
 
+            AantalDeelnemers.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            AantalDeelnemers.focus()
+        }else{
+            AantalDeelnemers.classList.remove('is-invalid');
+            AantalDeelnemers.classList.add('is-valid');
+            aantalDeelnemersError.textContent = '';
+            await updateGemeenteEnGroteRecruitment(Gemeente.value.trim(),Number(AantalDeelnemers.value));   
+        }
+    }
+    else
+    {
+        Gemeente.classList.remove('is-valid');
+        Gemeente.classList.add('is-invalid');
+        gemeenteErrorDiv.textContent = 'Gemeente niet gevonden!';
+
+        Gemeente.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        Gemeente.focus()
+    }
+})
+//#endregion
+
+//#region QuestionGroup toevoegen
 const PercentageQuestionGroup = document.getElementById("PercentageQuestionGroup") as HTMLInputElement;
 const NaamQuestionGroup = document.getElementById("NaamQuestionGroup") as HTMLInputElement;
 const addQuestionGroupButton = document.getElementById("addQuestionGroup") as HTMLInputElement;
 const QuestionGroups = document.getElementById("QuestionGroups") as HTMLElement;
+const PercentageQuestionGroupError = document.getElementById("PercentageQuestionGroupError") as HTMLInputElement;
+const NaamQuestionGroupError = document.getElementById("NaamQuestionGroupError") as HTMLInputElement;
 
 addQuestionGroupButton.addEventListener("click", async (e) => {
     e.preventDefault();
-    
-    let id:string = await addQuestionGroup(NaamQuestionGroup.value,Number(PercentageQuestionGroup.value),Number(AantalDeelnemers.value),QuestionGroups)
-    await resetQuestionGroup(NaamQuestionGroup,PercentageQuestionGroup)
+    console.log((NaamQuestionGroup.value.length));
+    if(NaamQuestionGroup.value.length > 0){
+        NaamQuestionGroup.classList.remove('is-invalid');
+        NaamQuestionGroup.classList.add('is-valid');
+        NaamQuestionGroupError.textContent = '';
+        if(PercentageQuestionGroup.value.length < 0 || Number.isNaN(PercentageQuestionGroup.value) || Number(PercentageQuestionGroup.value)>100) {
+            PercentageQuestionGroup.classList.remove('is-valid');
+            PercentageQuestionGroup.classList.add('is-invalid');
+            PercentageQuestionGroupError.textContent = 'Voor een geldig aantal in!';
+            PercentageQuestionGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            PercentageQuestionGroup.focus()
+        }else{
+            PercentageQuestionGroup.classList.remove('is-invalid');
+            PercentageQuestionGroup.classList.add('is-valid');
+            PercentageQuestionGroupError.textContent = '';
+            let id: string = await addQuestionGroup(NaamQuestionGroup.value, Number(PercentageQuestionGroup.value), Number(AantalDeelnemers.value), QuestionGroups)
+            await resetQuestionGroup(NaamQuestionGroup, PercentageQuestionGroup)
+        }
+    }
+    else
+    {
+        NaamQuestionGroup.classList.remove('is-valid');
+        NaamQuestionGroup.classList.add('is-invalid');
+        NaamQuestionGroupError.textContent = 'Je moet een naam invullen!';
+        NaamQuestionGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        NaamQuestionGroup.focus()
+    }
 })
+//#endregion
 
+//#region ExtraQuestions beheer
 //options
 const addOptionBtn = document.getElementById("addOptionBtn") as HTMLButtonElement;
 const optionInput = document.getElementById("optionInput") as HTMLInputElement;
@@ -64,10 +126,13 @@ addQuestion.addEventListener("click", async (e) => {
     optionInput.value = "";
     questionInput.value = "";
 })
+//#endregion
+
 
 const SubmitRecruitment = document.getElementById("SubmitRecruitment") as HTMLButtonElement;
 
 SubmitRecruitment.addEventListener("click", async (e) => {
+    e.preventDefault()
     await startRecruitment(Gemeente.value,Number(AantalDeelnemers.value));
 })
 
@@ -78,7 +143,7 @@ const listOfDelete = document.querySelectorAll(".deleteQuestionGroup") as NodeLi
 
 addDeleteQuestionGroup(listOfDelete)
 
-addDeleteButtonToExisting(`/${TenantId.value}/api/Organizations/DeleteExtraQuestion`)
+addDeleteButtonToExisting(`/api/Organizations/DeleteExtraQuestion`)
 addQuestionGroupInfoToExisting()
 
 const optionsPlaceholder = optionsContainer.querySelector('.options-placeholder') as HTMLElement;

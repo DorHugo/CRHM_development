@@ -12,7 +12,7 @@ namespace BurgerPanelDomain.Panel;
 public class PanelClass : ITenanted
 {
     public PanelClass(Guid panelId, string topic, OrganizationClass organization, List<PanelParticipant> participants,
-        List<Phase> phases, List<Recommendation> recommendations, Phase currentPhase)
+        List<PanelPhase> phases, List<Recommendation> recommendations)
     {
         PanelId = panelId;
         Topic = topic;
@@ -20,33 +20,55 @@ public class PanelClass : ITenanted
         Participants = participants;
         Phases = phases;
         Recommendations = recommendations;
-        CurrentPhase = currentPhase;
     }
 
-    public PanelClass(string topic, OrganizationClass organization, List<Phase> phases)
+    public PanelClass(string topic, OrganizationClass organization)
     {
         PanelId = Guid.NewGuid();
         Topic = topic;
         Organization = organization;
-        Phases = phases;
         Recommendations = new List<Recommendation>();
         Participants = new List<PanelParticipant>();
-        CurrentPhase = Phases.First();
+        Phases = new List<PanelPhase>();
     }
 
     public PanelClass(string topic, OrganizationClass organization, List<PanelParticipant> participants,
-        List<Phase> phases, List<Recommendation> recommendations)
+        List<PanelPhase> phases, List<Recommendation> recommendations)
     {
         Topic = topic;
         Organization = organization;
         Participants = participants;
         Phases = phases;
         Recommendations = recommendations;
-        CurrentPhase = Phases.First();
     }
 
     public PanelClass()
     {
+    }
+
+    public PanelPhase GetCurrentPhase()
+    {
+        foreach (var panelPhase in Phases.OrderBy(p => p.Phase.PhaseType))
+        {
+            if(panelPhase.EndDate == null)
+                return panelPhase;
+        }
+        return null;
+    }
+    public PanelPhase StartNextPhase()
+    {
+        var orderedPhases = Phases.OrderBy(p => p.Phase.PhaseType).ToList();
+        
+        for (int i = 0; i < orderedPhases.Count; i++)
+        {
+            if (orderedPhases[i].EndDate == null)
+            {
+                orderedPhases[i].EndDate = DateTime.UtcNow;
+                orderedPhases[i+1].StartDate = DateTime.UtcNow;
+                return orderedPhases[i];
+            }
+        }
+        return null;
     }
 
     [Key] [Required] public Guid PanelId { get; set; }
@@ -57,18 +79,15 @@ public class PanelClass : ITenanted
 
     [Required] public OrganizationClass Organization { get; set; }
     [Required] public List<PanelParticipant> Participants { get; set; }
-    [Required] [Column(Order = 0)] public List<Phase> Phases { get; set; }
+    [Required] [Column(Order = 0)] public List<PanelPhase> Phases { get; set; }
     public List<Recommendation> Recommendations { get; set; }
     public IEnumerable<Facilitation>? Facilitations { get; set; }
-    [Column(Order = 1)] public Phase? CurrentPhase { get; private set; }
     public Enquete? Enquete { get; set; }
-
-    public void NextPhase()
-    {
-        if (CurrentPhase != null) CurrentPhase = Phases.ElementAt(Phases.IndexOf(CurrentPhase) + 1);
-    }
+    
 
     [Required]
     [StringLength(255)]
     public string TenantId { get; set; }
+
+   
 }

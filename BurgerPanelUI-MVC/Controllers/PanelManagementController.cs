@@ -1,8 +1,6 @@
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
-using BurgerPanelUI_MVC.Models;
-using DocumentFormat.OpenXml.Office2010.ExcelAc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Xunit.Sdk;
@@ -129,5 +127,40 @@ public class PanelManagementController : Controller
         }).ToList();
 
         return View(viewModel);
+    }
+    
+    [Route("addNewPanel")]
+    public RedirectToActionResult CreatePanel()
+    {
+        var user = _userManager.GetUserAsync(User).Result;
+        var organization = _organizationManager.GetOrganizationFromUser(user);
+
+        var panelManager = _panelManager.AddAsync(p =>
+        {
+            p.Topic = "NewPanel";
+            p.Organization = organization;
+            p.TenantId = organization.TenantId;
+        }).GetAwaiter().GetResult();
+        
+        return RedirectToAction("Dashboard","Organization",new {panelid = panelManager.PanelId});
+    }
+
+    [Route("EndPhase")]
+    public RedirectToActionResult EndPhase(Guid panelId)
+    {
+        var panel = _panelManager.GetPanelWithPhasesAndTasks(panelId);
+        var pastPhase = panel.StartNextPhase();
+        var currentPhase = panel.GetCurrentPhase();
+        _panelManager.ChangePanelPhase(pastPhase);
+        _panelManager.ChangePanelPhase(currentPhase);
+        
+        foreach (var todoItem in currentPhase.Phase.PhaseTasks)
+        {
+            _panelManager.AddPhaseToDoItem(todoItem,currentPhase);
+        }
+        
+        
+
+        return RedirectToAction("Dashboard","Organization",new {panelid = panel.PanelId});
     }
 }

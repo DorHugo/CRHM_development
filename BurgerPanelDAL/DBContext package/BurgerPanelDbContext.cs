@@ -31,7 +31,9 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
     public DbSet<Phase> Phases { get; set; }
     public DbSet<Draw> Draws { get; set; }
     public DbSet<Enquete> Enquetes { get; set; }
-
+    public DbSet<PanelPhase> PanelPhases { get; set; }
+    public DbSet<PhaseToDoItems> PhaseToDoItems { get; set; }
+    public DbSet<TimeLine> TimeLines { get; set; }
     public DbSet<OrganizationOption> OrganizationOptions { get; set; }
     public DbSet<Document> Documents { get; set; }
     public DbSet<PanelClass> Panels { get; set; }
@@ -92,6 +94,14 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
                 .IsRequired();
         });
 
+
+        builder.Entity<TimeLine>().HasKey(td => td.TimeLineId);
+        builder.Entity<TimeLine>().Property<Guid>("PanelId");
+        builder.Entity<TimeLine>().HasOne(td => td.Panel)
+            .WithMany()
+            .HasForeignKey("PanelId");
+
+        
         builder.Entity<OrganizationAnswerQuestion>(entity =>
         {
             // Configure composite primary key using shadow properties
@@ -110,6 +120,24 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
                 .IsRequired(false);
 
         });
+        
+        builder.Entity<PanelPhase>(builder =>
+        {
+            builder.Property<Guid>("PanelId");
+            builder.Property<Guid>("PhaseId");
+            builder.HasKey("PanelId", "PhaseId");
+
+            builder.HasOne(pp => pp.Panel)
+                .WithMany(p => p.Phases)
+                .HasForeignKey("PanelId");
+
+            builder.HasOne(pp => pp.Phase)
+                .WithMany(p => p.Panels)
+                .HasForeignKey("PhaseId");
+        });
+
+    
+
         
         builder.Entity<Option>(opt =>
         {
@@ -158,19 +186,8 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
         {
             // Primary key
             entity.HasKey(p => p.PanelId);
-
-            // Relatie tussen PanelClass en Phase (CurrentPhase)
-            entity.HasOne(p => p.CurrentPhase)
-                .WithMany() // Geen inverse navigatie
-                .HasForeignKey("CurrentPhaseId") // Foreign key property
-                .OnDelete(DeleteBehavior.Restrict) // Voorkom cascade delete
-                .IsRequired(false); // Maak de relatie optioneel
-
-            // Relatie tussen PanelClass en Phase (Phases)
-            entity.HasMany(p => p.Phases)
-                .WithOne() // Geen inverse navigatie
-                .HasForeignKey("PanelId") // Foreign key property
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete voor Phases
+            
+            
             
             entity.HasOne(p => p.Enquete)
                 .WithOne()
@@ -195,13 +212,29 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
         {
             // Primary key
             entity.HasKey(ph => ph.PhaseId);
-
-            // Relatie tussen Phase en PanelClass
-            entity.HasOne<PanelClass>() // Geen inverse navigatie
-                .WithMany(p => p.Phases)
-                .HasForeignKey("PanelId") // Foreign key property
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete voor Phases
+            
         });
+        builder.Entity<PhaseToDoItems>(entity =>
+        {
+            // Define shadow properties for the composite foreign key
+            entity.Property<Guid>("PanelId");
+            entity.Property<Guid>("PhaseId");
+            entity.Property<Guid>("ToDoItemsId");
+
+            // Set composite primary key
+            entity.HasKey("PanelId", "PhaseId", "ToDoItemsId");
+
+            // Configure relationship with PanelPhase
+            entity.HasOne(e => e.PanelPhase)
+                .WithMany(p => p.PhaseToDoItems)
+                .HasForeignKey("PanelId", "PhaseId"); // Reference both parts of the composite key
+
+            // If there's a relationship with ToDoItems, configure it here
+            entity.HasOne(e => e.ToDoItems)
+                .WithMany()
+                .HasForeignKey("ToDoItemsId");
+        });
+
 
         builder.Entity<OrganizationUser>().Property<Guid>("fkOrganizationId");
         builder.Entity<OrganizationUser>().Property<string>("fkUserId");

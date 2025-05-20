@@ -143,7 +143,6 @@ public class PanelManagementController : Controller
             p.Organization = _organizationManager.GetByIdAsync(organizationId).GetAwaiter().GetResult();
             p.TenantId = user.TenantId;
             p.Participants = new List<PanelParticipant>();
-            p.Phases = new List<Phase>();
         });
         
         return Created(); 

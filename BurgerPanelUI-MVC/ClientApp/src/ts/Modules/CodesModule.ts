@@ -11,12 +11,13 @@ export async function showNextOrPreviousTenCode(chosenQuestionGroup:HTMLSelectEl
     codesList.innerHTML = "";
     codes.forEach((code) => {
         codesList.insertAdjacentHTML("beforeend", `
-            <div class="mb-2 p-2 bg-light rounded d-flex align-items-center">
-                <span class="badge bg-primary me-2">Code</span>
-                <span class="font-monospace">${code.code}</span>
-                <span class="badge bg-primary me-2">Used</span>
-                <span class="font-monospace">${code.used}</span>
-            </div>
+             <div class="code-item">
+                                <span class="code-value-text">${code.code}</span>
+                                <div class="code-status-wrapper">
+                                    <span class="code-status-label">Used:</span>
+                                    <span class="code-status-value status-false">${code.used}</span>
+                                </div>
+                            </div>
         `)
     })
 }

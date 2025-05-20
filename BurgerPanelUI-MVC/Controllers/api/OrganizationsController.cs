@@ -2,6 +2,7 @@ using System.Text;
 using BurgerPanelBL;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelBL.ProvinciesInCijfersApi;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
@@ -25,12 +26,13 @@ public class OrganizationsController : Controller
     private readonly IQuestionGroupManager _questionGroupManager;
     private readonly IQuestionManager _questionManager;
     private readonly IRecruitmentManager _recruitmentManager;
+    private readonly IProvincieInCijfersApiClient _apiClient;
     private readonly UserManager _userManager;
 
     public OrganizationsController(IRecruitmentManager recruitmentManager,
         IOptionManager optionManager, IQuestionGroupManager questionGroupManager,
         IQuestionManager questionManager, ICodeManager codeManager, IPanelManager panelManager,
-        UserManager userManager, IOrganizationManager organizationManager)
+        UserManager userManager, IOrganizationManager organizationManager, IProvincieInCijfersApiClient apiClient)
     {
         _recruitmentManager = recruitmentManager;
         _optionManager = optionManager;
@@ -40,10 +42,12 @@ public class OrganizationsController : Controller
         _panelManager = panelManager;
         _userManager = userManager;
         _organizationManager = organizationManager;
+        _apiClient = apiClient;
     }
 
     private async Task<UnauthorizedResult?> ValidateTenant(Guid recruitmentId)
     {
+        
         var recruitment = _recruitmentManager.GetRecruitmentWithPanel(recruitmentId);
         var user = await _userManager.GetUserAsync(User);
         if (user == null || recruitment.Panel == null)
@@ -58,6 +62,21 @@ public class OrganizationsController : Controller
 
         return null;
     }
+
+    [HttpGet("GetGemeentes")]
+    public async Task<IActionResult> GetGemeentes()
+    {
+        var gemeentes = await _apiClient.GetGemeentes();
+        return Ok(gemeentes);
+    }
+    
+    [HttpGet("GetGroteGemeente/{gemeenteCode}")]
+    public async Task<IActionResult> GetGemeentes(string gemeenteCode)
+{
+    var groteGemeete = await _apiClient.GetAmountOfResidentsInGemeente(gemeenteCode);
+    return Ok(groteGemeete);
+}
+
     
     [HttpPost("AddDocument/{panelId}")]
     public async Task<IActionResult> AddDocument(Guid panelId, DocumentDto dto)
@@ -118,7 +137,7 @@ public class OrganizationsController : Controller
         {
             return Unauthorized();
         }
-
+        
         var tenantId = user.TenantId;
         var newQuestionGroupName = dto.QuestionGroupName;
         var newQuestionGroupPercentage = dto.QuestionGroupPercentage;
@@ -501,9 +520,7 @@ public class OrganizationsController : Controller
     }
 
     #endregion
-
     
-
     [HttpPost("UpdateProjectPagine")]
     public async Task<IActionResult> UpdateProjectPagine([FromBody]ProjectPaginaDto projectPagina)
     {
@@ -529,5 +546,15 @@ public class OrganizationsController : Controller
         var questionGroup = await _questionGroupManager.GetByIdAsync(questionGroupId);
         await _questionGroupManager.RemoveAsync(questionGroup);
         return Ok();
+    }
+    
+    [HttpGet("GetNavbar")]
+    public async Task<IActionResult> Navbar()
+    {
+        var selectedPanel = Request.Cookies["SelectedPanel"];
+        if (!Guid.TryParse(selectedPanel, out var selectedPanelId))
+            return BadRequest();
+        var panel = await _panelManager.GetByIdAsync(selectedPanelId);
+        return PartialView("_Navbar",panel);
     }
 }

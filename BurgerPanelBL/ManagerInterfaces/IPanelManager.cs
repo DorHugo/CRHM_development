@@ -30,4 +30,10 @@ public interface IPanelManager : IManager<PanelClass>
     Recommendation AddVoteToRecommendation(Vote vote, Recommendation recommendation);
     IEnumerable<Vote> GetVotesForRecommendation(Recommendation recommendation);
     PanelClass AddRecommendationToPanel(Recommendation recommendation, PanelClass panelPanel);
+    PanelClass GetPanelWithPhasesAndTasks(Guid panelId);
+    IEnumerable<PhaseToDoItems> GetToDoItemsFromPanelPhase(PanelPhase currentPhase);
+    void ChangePanelPhase(PanelPhase currentPhase);
+    void AddPhaseToDoItem(ToDoItems todoItem, PanelPhase currentPhase);
+    IEnumerable<TimeLine>? GetTimeLineFromPanelId(Guid panelId);
+    void AddTimeLine(Guid panelId);
 }
