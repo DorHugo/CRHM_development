@@ -16,12 +16,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     {
         _emailSender = emailSender;
     }
-
-    public Task<int> GetAmountOfPanels()
-    {
-        return Repository.GetAmountOfPanelsAsync();
-    }
-
+    
     public PanelClass GetByName(string test)
     {
         return Repository.ReadByName(test);
@@ -187,15 +182,5 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     public IEnumerable<Document> GetDocumentsFromPanel(Guid PanelId)
     {
         return Repository.ReadDocumentsFromPanel(PanelId);
-    }
-
-    public Document GetProjectPaginaDocumentFromPanelId(Guid PanelId)
-    {
-        return Repository.ReadProjectPaginaDocumentFromPanelId(PanelId);
-    }
-
-    public IEnumerable<Recommendation> GetRecommendationsForPanel(Guid PanelId)
-    {
-        return Repository.ReadRecommendationsFromPanel(PanelId);
     }
 }
