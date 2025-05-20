@@ -1,56 +1,19 @@
-import{M as h}from"./assets/bootstrap.esm-B0YAJBZY.js";let x=document.getElementById("Gemeente"),w=document.getElementById("AantalDeelnemers"),E=document.getElementById("recruitmentId"),G=document.getElementById("GemeenteEnSize");G.addEventListener("click",async a=>{a.preventDefault();let e={recruitmentId:E.value,gemeente:x.value,sizeOfRecruitment:Number(w.value)};await fetch("/api/Organizations/UpdateGemeenteEnSizeOfRecruitment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(e)})});let b=document.getElementById("FormId"),v=document.getElementById("PercentageQuestionGroup");v.addEventListener("change",async a=>{const e=document.getElementById("percentageError"),i=parseFloat(v.value)||0;i>100||i<0?(e.classList.remove("d-none"),v.classList.add("is-invalid")):(e.classList.add("d-none"),v.classList.remove("is-invalid"))});b.addEventListener("submit",async a=>{a.preventDefault();let e={defaultQuestions:[]},i=document.getElementById("NaamQuestionGroup");e.questionGroupName=i.value,e.questionGroupPercentage=Number(v.value),e.recruitmentId=E.value,document.querySelectorAll('input[type="radio"]:checked').forEach(s=>{var d;let r={questionId:s.id,optionIds:[{optionIds:s.value}]};(d=e.defaultQuestions)==null||d.push(r)});const n=await fetch("/api/Organizations/AddQuestionGroup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(e)});if(!n.ok){const s=await n.text();throw new Error(`Fout bij het toevoegen van QuestionGroup: ${n.status} - ${s}`)}let o=await n.json();document.getElementById("QuestionGroups").insertAdjacentHTML("beforebegin",`
-     <div class="d-flex align-items-center border rounded p-2 gap-3 mt-3">
-        <a id="${o}" 
-           class="fw-bold flex-grow-1 text-decoration-none text-dark question-group-link">${e.questionGroupName}</a>
-        <label for="GroupsPercentage" class="mb-0 small">Percentage:</label>
-        <input type="number" id="GroupsPercentage" value="${e.questionGroupPercentage}" class="form-control form-control-sm text-center" style="width: 70px;">
-    </div>
-    `);let p=document.getElementById(`${o}`);p.addEventListener("click",async s=>{const d=await(await fetch(`/api/Organizations/GetQuestionGroupInformation/${p.id}`,{method:"GET"})).json();let y=document.getElementById("modalContent");y.innerHTML=`
-             <div class="card">
-                 <div class="card-body">
-                    <ul class="list-group list-group-flush">
-                      ${d.map(f=>`
-                      <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>${(f.defaultQuestions??[]).map(m=>m.questionText)}</span>
-                        <span class="badge bg-primary rounded-pill">${(f.defaultQuestions??[]).map(m=>(m.optionIds??[]).map(I=>I.text))}</span>
-                      </li>
-                     `).join("")}
-                    </ul>
-                </div>
-             </div>
-        `,new h(document.getElementById("questionGroupModal")).show()}),document.querySelectorAll('input[type="radio"]').forEach(s=>s.checked=!1),i.value="",v.value="",b.reset()});let Q=document.getElementById("addOptionBtn"),u=[];Q.addEventListener("click",async a=>{var n;a.preventDefault();let e=document.getElementById("optionInput");u.push({text:e.value});let i=document.getElementById("optionsContainer"),t=document.createElement("div");t.className="d-flex align-items-center mb-2",t.id=`${e.value}`,t.innerHTML=`
-        <span class="flex-grow-1">${e.value}</span>
-        <button type="button" class="btn btn-sm btn-outline-danger ms-2 remove-option" id="${e.value}">
-            <i class="bi bi-x"></i>
-        </button>
-    `,i.appendChild(t),e.value="",(n=t.querySelector(".remove-option"))==null||n.addEventListener("click",function(){t.remove(),u=u.filter(o=>o.text!==t.id)}),console.log(u)});let $=document.getElementById("addExtraQuestion");$.addEventListener("click",async a=>{var d,y;a.preventDefault(),u.length<=1;let e=document.getElementById("questionInput"),i={recruitmentId:E.value,extraQuestions:[]},t={questionId:null,questionText:e.value,optionIds:u};(d=i.extraQuestions)==null||d.push(t);const n=await fetch("/api/Organizations/addExtraQuestion",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(i)});if(!n.ok){const c=await n.text();throw new Error(`Fout bij het toevoegen van QuestionGroup: ${n.status} - ${c}`)}const o=await n.json(),g=e.value,p=document.getElementById("ExtraQuestionsList"),l=document.createElement("div");l.className="card mb-3",l.id=`${o}`,l.innerHTML=`
-    <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="card-title mb-0">${g}</h5>
-            <button class="btn btn-sm btn-outline-danger delete-question" id="${o}">
-                <i class="bi bi-trash"></i> Delete
-            </button>
-        </div>
-        <div class="options-container" id="options-${o}">
-        </div>
-    </div>
-`,p.appendChild(l);const s=document.getElementById(`options-${o}`);u.forEach((c,f)=>{const m=document.createElement("div");m.className="form-check mb-2",m.innerHTML=`
-        <input class="form-check-input" type="radio" name="question-${o}">
-        <label class="form-check-label" for="${o}">
-            ${c.text}
+import{G as p}from"./assets/IdModules-CbmCjpdC.js";import{P as $,a as S,b as E}from"./assets/RestApi-CZo6FOS-.js";import{s as L}from"./assets/CodesModule-BFC48ZfX.js";import{d as N,a as O,s as A}from"./assets/Questions-Cxw4kS6M.js";import{M as R}from"./assets/bootstrap.esm-DwOKKX6j.js";import"./assets/LotingModule-CERjH-1U.js";async function z(e,t,n){let o={recruitmentId:p(),gemeente:e,sizeOfRecruitment:t};await $(`/${n}/api/Organizations/UpdateGemeenteEnSizeOfRecruitment`,o)}async function T(e,t,n,o){var b;let r={recruitmentId:p(),questionGroupName:e,questionGroupPercentage:t,defaultQuestions:[]};await M(r);let a=await S("/api/Organizations/AddQuestionGroup",r);await F(r,a,o,n),document.getElementById(`${a}`).addEventListener("click",async y=>{y.preventDefault(),await L(a)});let u=document.getElementById(`perc-${a}`);const C=document.getElementById(`totalPercentage-${a}`);u.addEventListener("change",async y=>{await P(a,u.value),C.textContent=`(${h(n,Number(u.value))} Deelnemers)`});const f=(b=document.getElementById(a))==null?void 0:b.closest(".d-flex"),c=f==null?void 0:f.querySelector(".deleteQuestionGroup");return c?(c.id=`delete-${a}`,c.addEventListener("click",async y=>{var G;await D(a),(G=c.closest(".d-flex"))==null||G.remove()})):console.error("Could not find delete button for new group:",a),a}function h(e,t){return isNaN(e)||isNaN(t)||e<=0?0:Math.round(t/100*e)}async function M(e){e.defaultQuestions=[],document.querySelectorAll(".question-card").forEach(n=>{var s;const o=n.querySelector("label[id]");if(!o)return;const r=o.id,a=n.querySelector(`input[name="${r}"]:checked`);if(a&&a.value){let u={questionId:r,optionIds:[{optionIds:a.value}]};(s=e.defaultQuestions)==null||s.push(u)}})}async function F(e,t,n,o){const r=h(o,e.questionGroupPercentage??0);n.insertAdjacentHTML("beforeend",`
+    <div class="d-flex align-items-center border rounded p-2 gap-3 mt-2 bg-white">
+        <a id="${t}"
+           href="#"
+           class="fw-bold flex-grow-1 link-primary question-group-link"
+           data-bs-toggle="modal"
+           data-bs-target="#questionGroupModal">
+            ${e.questionGroupName}
+        </a>
+        <label for="perc-${t}" class="mb-0 small text-nowrap">Percentage:</label>
+        <input type="number" id="perc-${t}" value="${e.questionGroupPercentage??0}" class="form-control form-control-sm text-center percentageGroups" style="width: 75px;" min="0" max="100" step="any">
+        <label for="" id="totalPercentage-${t}" class="mb-0 small text-muted text-nowrap">
+            (${r} Deelnemers)
         </label>
-    `,s.appendChild(m)}),(y=l.querySelector(".delete-question"))==null||y.addEventListener("click",async function(){const c=await fetch(`/api/Organizations/DeleteExtraQuestion/${l.id}`,{method:"POST",headers:{"Content-Type":"application/json"}});c.ok||await c.text(),l.remove()});let r=document.getElementById("optionsContainer");u=[],e.value="",r.innerHTML=""});addEventListener("DOMContentLoaded",async a=>{a.preventDefault(),document.querySelectorAll(".delete-question").forEach(t=>{t.addEventListener("click",async n=>{n.preventDefault();const o=await fetch(`/api/Organizations/DeleteExtraQuestion/${t.id}`,{method:"POST",headers:{"Content-Type":"application/json"}});o.ok||await o.text(),document.getElementById(`${t.id}`).remove()})}),document.querySelectorAll(".question-group-link").forEach(t=>{t.addEventListener("click",async n=>{const g=await(await fetch(`/api/Organizations/GetQuestionGroupInformation/${t.id}`,{method:"GET"})).json();let p=document.getElementById("modalContent");p.innerHTML=`
-    <div class="card">
-        <div class="card-body">
-            <ul class="list-group list-group-flush">
-                ${g.map(s=>`
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>${(s.defaultQuestions??[]).map(r=>r.questionText)}</span>
-                        <span class="badge bg-primary rounded-pill">${(s.defaultQuestions??[]).map(r=>(r.optionIds??[]).map(d=>d.text))}</span>
-                    </li>
-                `).join("")}
-            </ul>
-        </div>
-    </div>
-`,new h(document.getElementById("questionGroupModal")).show()})})});
+        <button id="delete-${t}" type="button" class="btn btn-sm btn-outline-danger deleteQuestionGroup" title="Verwijder Groep">
+             <i class="bi bi-trash"></i>
+        </button>
+    </div>`)}function W(){document.querySelectorAll(".question-group-link").forEach(t=>{t.removeEventListener("click",I),t.addEventListener("click",I)})}async function I(e){e.preventDefault();const t=e.currentTarget;await L(t.id)}function j(e){document.querySelectorAll(".delete-question").forEach(n=>{n.addEventListener("click",async o=>{o.preventDefault();const r=o.currentTarget;await N(r,e)})})}async function V(e,t){document.querySelectorAll(".question-card").forEach(o=>{const r=o.querySelector('input[type="radio"][value=""]');r?r.checked=!0:o.querySelectorAll('input[type="radio"]').forEach(s=>s.checked=!1)}),e.value="",t.value=""}async function H(e,t){const n=document.getElementById("loadingModal");if(!n){console.error("Loading modal not found!");return}const o=new R(n);o.show();let r={gemeente:e,sizeOfRecruitment:t,recruitmentId:p()};try{await $("/api/Organizations/finishRekruitment",r),window.location.href="../Codes"}catch(a){console.error("Failed to finish recruitment:",a),o.hide(),alert("Er is een fout opgetreden bij het starten van de rekrutering.")}}async function P(e,t){const n=parseFloat(t);if(isNaN(n)||n<0||n>100){console.error("Invalid percentage value:",t);return}await E(`/api/Organizations/changePercentageQuestionGroup/${e}/${n}`)}function U(e,t){e.forEach(n=>{n.removeEventListener("change",w),n.addEventListener("change",w)})}async function w(e){const t=e.currentTarget,n=t.id.replace("perc-",""),o=document.getElementById(`totalPercentage-${n}`),r=document.getElementById("AantalDeelnemers"),a=r?parseInt(r.value,10):0;await P(n,t.value),o?o.textContent=`(${h(a,Number(t.value))} Deelnemers)`:console.warn("Could not find total percentage label for:",n)}async function D(e){var t,n;try{await E(`/api/Organizations/deleteQuestionGroup/${e}`);const o=((t=document.getElementById(e))==null?void 0:t.closest(".d-flex"))??((n=document.getElementById(`delete-${e}`))==null?void 0:n.closest(".d-flex"));o?o.remove():console.warn("Could not find the group div to remove for:",e)}catch(o){console.error("Failed to delete question group:",o),alert("Verwijderen van de groep is mislukt.")}}function J(e){e.forEach(t=>{t.removeEventListener("click",q),t.addEventListener("click",q)})}async function q(e){const t=e.currentTarget,n=t.id.startsWith("delete-")?t.id.replace("delete-",""):t.id;await D(n)}async function K(e,t){const n=await E(`/${t}/api/ProvincieCijfers/CheckAlsGemeenteBestaat/${e}`);console.log(n)}const l=document.getElementById("TenantId"),v=document.getElementById("Gemeente"),g=document.getElementById("AantalDeelnemers"),X=document.getElementById("GemeenteEnSize");X.addEventListener("click",async e=>{e.preventDefault(),await z(v.value,Number(g.value),l.value),await K(v.value,l.value)});const B=document.getElementById("PercentageQuestionGroup"),Q=document.getElementById("NaamQuestionGroup"),Y=document.getElementById("addQuestionGroup"),Z=document.getElementById("QuestionGroups");Y.addEventListener("click",async e=>{e.preventDefault(),await T(Q.value,Number(B.value),Number(g.value),Z),await V(Q,B)});const x=document.getElementById("addOptionBtn"),m=document.getElementById("optionInput"),i=document.getElementById("optionsContainer"),_=document.getElementById("addQuestion"),k=document.getElementById("questionInput"),ee=document.getElementById("questionList");x.addEventListener("click",async e=>{e.preventDefault(),await O(m.value,i),m.value=""});_.addEventListener("click",async e=>{e.preventDefault(),await A(k.value,`/${l.value}/api/Organizations/AddExtraQuestion/${p()}`,ee,i,`/${l.value}/api/Organizations/DeleteExtraQuestion`),m.value="",k.value=""});const te=document.getElementById("SubmitRecruitment");te.addEventListener("click",async e=>{await H(v.value,Number(g.value))});const ne=document.querySelectorAll(".percentageGroups");U(ne,Number(g.value));const oe=document.querySelectorAll(".deleteQuestionGroup");J(oe);j(`/${l.value}/api/Organizations/DeleteExtraQuestion`);W();const d=i.querySelector(".options-placeholder");x&&m&&i&&d&&new MutationObserver(function(t){Array.from(i.children).some(n=>n!==d)?d.style.display="none":d.style.display="block"}).observe(i,{childList:!0});
 //# sourceMappingURL=RekruteringQuestionGroup.entry.js.map

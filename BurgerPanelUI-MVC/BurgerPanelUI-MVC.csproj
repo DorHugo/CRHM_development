@@ -27,6 +27,7 @@
         <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.0" />
         <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.13" />
         <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.13" />
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="8.0.10" />
         <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.10" />
         <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.13" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.13" />
@@ -68,6 +69,8 @@
         <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
         <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
         <_ContentIncludedByDefault Remove="Views\SignUpPanelLid\SignUpPanelLid.cshtml" />
+        <_ContentIncludedByDefault Remove="wwwroot\lib\jquery.min.js" />
+        <_ContentIncludedByDefault Remove="Views\Accounts\SignUpPanelLid.cshtml" />
     </ItemGroup>
 
     <ItemGroup>

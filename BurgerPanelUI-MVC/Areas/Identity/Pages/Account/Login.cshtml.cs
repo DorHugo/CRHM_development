@@ -4,7 +4,9 @@
 #nullable disable
 
 using System.ComponentModel.DataAnnotations;
-using BurgerPanelDomain.User;
+using BurgerPanelBL;
+using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -17,39 +19,31 @@ namespace BurgerPanelUI_MVC.Areas.Identity.Pages.Account;
 public class LoginModel : PageModel
 {
     private readonly ILogger<LoginModel> _logger;
-    private readonly SignInManager<UserClass> _signInManager;
+    private readonly MultiTenantSigninManager _signInManager;
+    private readonly TenantContext _tenantContext;
+    private readonly ITenantManager _tenantManager;
+    private readonly UserManager _userManager;
 
-    public LoginModel(SignInManager<UserClass> signInManager, ILogger<LoginModel> logger)
+    public LoginModel(
+        MultiTenantSigninManager signInManager,
+        ILogger<LoginModel> logger,
+        UserManager userManager,
+        TenantContext tenantContext, ITenantManager tenantManager)
     {
         _signInManager = signInManager;
         _logger = logger;
+        _userManager = userManager;
+        _tenantContext = tenantContext;
+        _tenantManager = tenantManager;
     }
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
-    [BindProperty]
-    public InputModel Input { get; set; }
+    [BindProperty] public InputModel Input { get; set; }
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
     public IList<AuthenticationScheme> ExternalLogins { get; set; }
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
     public string ReturnUrl { get; set; }
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
-    [TempData]
-    public string ErrorMessage { get; set; }
+    [TempData] public string ErrorMessage { get; set; }
 
     public async Task OnGetAsync(string returnUrl = null)
     {
@@ -68,7 +62,6 @@ public class LoginModel : PageModel
     public async Task<IActionResult> OnPostAsync(string returnUrl = null)
     {
         returnUrl ??= Url.Content("~/");
-
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
 
         if (ModelState.IsValid)
@@ -80,6 +73,33 @@ public class LoginModel : PageModel
             if (result.Succeeded)
             {
                 _logger.LogInformation("User logged in.");
+                var user = await _userManager.FindByEmailAsync(Input.Email);
+                if (user == null)
+                {
+                    ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                    return Page();
+                }
+
+                var tenantId = user.TenantId;
+                _logger.LogInformation($"User {user.Email} has tenantId: {tenantId}");
+
+                var matchingTenant = await _tenantManager.FindByTenantIdAsync(tenantId);
+
+                if (matchingTenant == null)
+                {
+                    _logger.LogWarning($"User {user.Email} has invalid tenantId: {tenantId}, falling back to Default");
+                    tenantId = "Default";
+                    matchingTenant = await _tenantManager.FindByTenantIdAsync(tenantId);
+                }
+
+                // Set both session and tenant context
+                HttpContext.Session.SetString("CurrentTenantId", tenantId);
+                _tenantContext.Tenant = matchingTenant;
+                _logger.LogInformation($"Set tenant context to: {tenantId}");
+
+                returnUrl = EnsureTenantIdInPath(returnUrl, tenantId);
+                _logger.LogInformation($"Redirecting to: {returnUrl}");
+
                 return LocalRedirect(returnUrl);
             }
 
@@ -101,33 +121,62 @@ public class LoginModel : PageModel
         return Page();
     }
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
+    private string EnsureTenantIdInPath(string returnUrl, string tenantId)
+    {
+        if (string.IsNullOrWhiteSpace(returnUrl)) return $"/{tenantId}";
+
+        var path = returnUrl.TrimStart('/');
+        var segments = path.Split('/');
+
+        if (returnUrl.StartsWith("http://") || returnUrl.StartsWith("https://"))
+        {
+            var uri = new Uri(returnUrl);
+            segments = uri.AbsolutePath.Trim('/').Split('/');
+            return EnsureTenantInSegments(uri, segments, tenantId);
+        }
+
+        if (string.IsNullOrWhiteSpace(path)) return $"/{tenantId}";
+
+        var existingTenantInPath = _tenantManager.FindByTenantIdAsync(segments[0]).GetAwaiter().GetResult() != null;
+
+        if (existingTenantInPath)
+            segments[0] = tenantId;
+        else
+            segments = new[] { tenantId }.Concat(segments).ToArray();
+
+        return $"/{string.Join("/", segments)}";
+    }
+
+    private string EnsureTenantInSegments(Uri uri, string[] segments, string tenantId)
+    {
+        if (segments.Length == 0 || string.IsNullOrEmpty(segments[0]))
+        {
+            return new Uri(uri, $"/{tenantId}/").ToString();
+        }
+
+        var existingTenantInPath = _tenantManager.FindByTenantIdAsync(segments[0]).GetAwaiter().GetResult() != null;
+
+        if (existingTenantInPath)
+        {
+            segments[0] = tenantId;
+        }
+        else
+        {
+            segments = new[] { tenantId }.Concat(segments).ToArray();
+        }
+
+        var newPath = $"/{string.Join("/", segments)}";
+        return new Uri(uri, newPath).ToString();
+    }
+
     public class InputModel
     {
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        [Required]
-        [EmailAddress]
-        public string Email { get; set; }
+        [Required] [EmailAddress] public string Email { get; set; }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
         [Required]
         [DataType(DataType.Password)]
         public string Password { get; set; }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        [Display(Name = "Remember me?")]
-        public bool RememberMe { get; set; }
+        [Display(Name = "Remember me?")] public bool RememberMe { get; set; }
     }
 }

@@ -18,7 +18,7 @@ public class DocumentProcessor
         _aiManager = new AiManager(configuration,  httpClientFactory, logger);
     }
 
-    public async Task<string> ProcessDocument(byte[] fileContent, string fileExtension)
+    public async Task<string> ProcessDocument(byte[] fileContent, string fileExtension,bool summarize)
     {
         string text;
         switch (fileExtension.ToLower())
@@ -35,8 +35,10 @@ public class DocumentProcessor
             default:
                 throw new NotSupportedException("Unsupported file format");
         }
-
-        return await SummarizeContent(text);
+          if(summarize)
+              return await SummarizeContent(text);
+          
+          return text;
     }
 
     private string ReadTextFile(byte[] fileContent)

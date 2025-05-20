@@ -1,4 +1,4 @@
-﻿using BurgerPanelBL.ManagerInterfaces;
+﻿﻿using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain;
 
 namespace BurgerPanelUI_MVC.Middleware;
@@ -22,10 +22,19 @@ public class TenantMiddleware : IMiddleware
     public async Task InvokeAsync(HttpContext context, RequestDelegate next)
     {
         var path = context.Request.Path.Value ?? string.Empty;
+        _logger.LogDebug($">>> RAW PATH: '{path}'");
 
+        // Skip health check endpoint early
+        if (path.TrimEnd('/').Equals("/_health", StringComparison.OrdinalIgnoreCase))
+        {
+            _logger.LogDebug(">>> Skipping /health!");
+            await next(context);
+            return;
+        }
+        
         // Skip static resources
         if (path.StartsWith("/dist/") || path.StartsWith("/lib/") ||
-            path.StartsWith("/css/") || path.StartsWith("/js/") || path.StartsWith("/health"))
+            path.StartsWith("/css/") || path.StartsWith("/js/"))
         {
             await next(context);
             return;
@@ -134,8 +143,8 @@ public class TenantMiddleware : IMiddleware
                 return;
                 }
 
-                var redirectPath = "/" + tenantId + path;
-                _logger.LogInformation($"Redirecting GET to include tenant: {redirectPath}");
+                var queryString = context.Request.QueryString.Value;
+                var redirectPath = $"/{tenantId}{path}{queryString}";
                 context.Response.Redirect(redirectPath);
                 return;
             }

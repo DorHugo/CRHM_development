@@ -1,5 +1,6 @@
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.Panel;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -45,6 +46,8 @@ public class PanelManagementController : Controller
     [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> AddFacilitation(String organizationId, FacilitationDto dto)
     {
+        var panel = _panelManager.GetByName(dto.PanelName);
+
         if (!Guid.TryParse(organizationId, out Guid organizationGuid))
         {
             return BadRequest("Ongeldige OrganizationId.");
@@ -58,13 +61,18 @@ public class PanelManagementController : Controller
 
         var facilitation = await _facilitationManager.AddAsync(async f =>
         {
-            f.Organization = await _organizationManager.GetByIdAsync(organizationGuid);
-            f.Panel = _panelManager.GetByName(dto.PanelName);
+            f.Organization =  await _organizationManager.GetByIdAsync(organizationGuid);
+            f.Panel = panel;
             f.Date = dto.Date;
             f.Duration = dto.Duration;
             f.Meeting = dto.MeetingType;
         });
-
+        
+        _panelManager.SendMailsTooPanelParticipants(
+            panel,
+            $"Nieuwe Facilitation voor {panel.Topic}",
+            $"Er is een nieuwe Facilitation toegevoegd aan {panel.Topic}. Deze zal zich plaatse vinden {facilitation.Date}," +
+            $"en zal {facilitation.Duration} minuten duren. En zal zich {facilitation.Meeting} plaast vinden.");
 
         return CreatedAtAction(nameof(AddFacilitation), new { id = facilitation.FacilitationId }, facilitation);
     }
@@ -79,13 +87,56 @@ public class PanelManagementController : Controller
         {
             return Unauthorized();
         }
-
         if (!facilitation.TenantId.Equals(user.TenantId))
         {
             return Unauthorized();
         }
-
         _facilitationManager.DeleteFacilitationById(id);
         return NoContent();
     }
+    
+    [HttpPost("AddRecommendation/{panelId}")]
+    public async Task<IActionResult> AddRecommendation(String panelId, RecommendationDto dto)
+    {
+        if (!Guid.TryParse(panelId, out Guid panelGuid))
+        {
+            return BadRequest("Ongeldige panelId.");
+        }
+        var recommendation = new Recommendation()
+        {
+            PanelId = panelGuid,
+            Panel = _panelManager.GetByName(dto.PanelName),
+            Title = dto.Title,
+            Description = dto.Description,
+            DueDate = dto.DueDate
+        };
+
+        _panelManager.AddRecommendationToPanel(recommendation,_panelManager.GetByName(dto.PanelName));
+        return CreatedAtAction(nameof(AddRecommendation), new { id = recommendation.RecommendationId }, recommendation);
+    }
+    
+    [HttpDelete("DeleteRecommendation/{id}")]
+    public async Task<IActionResult> DeleteRecommendation(Guid id)
+    {
+        _panelManager.DeleteRecommendation(id);
+        return NoContent(); 
+    }
+    
+    [HttpPost("addPanel/{OrganizationId}")]
+    public async Task<IActionResult> AddPanel(Guid organizationId,[FromBody]string topic)
+    {
+        var user = await _userManager.GetUserAsync(User);
+
+        await _panelManager.AddAsync(p =>
+        {
+            p.Topic = topic;
+            p.Organization = _organizationManager.GetByIdAsync(organizationId).GetAwaiter().GetResult();
+            p.TenantId = user.TenantId;
+            p.Participants = new List<PanelParticipant>();
+            p.Phases = new List<Phase>();
+        });
+        
+        return Created(); 
+    }
+    
 }

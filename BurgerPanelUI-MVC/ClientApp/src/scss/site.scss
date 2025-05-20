@@ -1,62 +1,93 @@
-﻿$button-bg-color: #1b6ec2;
+﻿// Behouden: Variabelen
+$button-bg-color: #1b6ec2; // Als je dit nog gebruikt voor andere buttons
 
+// Behouden: Basis body en html stijlen (als ze algemeen zijn en niet specifiek voor de oude sidebar layout)
 html, body {
-  height: 100%;
+  height: 100%; // Kan nuttig zijn voor full-height layouts, maar evalueer of het nodig is
   margin: 0;
 }
 
 body {
-  display: flex;
-  flex-direction: column;
-  font-size: 14px;
+  display: flex;          // Dit impliceert een flex-gebaseerde hoofdlayout.
+  flex-direction: column; // Typisch voor header-content-footer.
+  font-size: 14px;        // Algemene font-size.
+  // LET OP: De body als flex container kan invloed hebben op hoe de offcanvas backdrop zich gedraagt
+  // of hoe andere full-screen elementen werken. Als je problemen ziet, overweeg dan body niet flex te maken.
 }
 
 @media (min-width: 768px) {
   body {
-    font-size: 16px;
+    font-size: 16px; // Algemene responsive font-size.
   }
 }
 
+// Behouden: Navbar styling (als dit je hoofdnavbar is, niet de sidebar)
+.navbar { // Gaat er vanuit dat dit je MDB top navbar is
+  z-index: 1040;     // Standaard Bootstrap z-index voor navbars
+  position: fixed;   // Als je hoofdnavbar fixed is
+  width: 100%;
+  top: 0;
+}
+
+// VERWIJDERD: .main-wrapper (was waarschijnlijk voor oude sidebar layout)
+/*
 .main-wrapper {
   flex: 1;
   display: flex;
   flex-direction: row;
-  margin-top: 56px; 
+  margin-top: 56px;
+}
+*/
+
+// AANGEPAST: #main-content / .main-content
+// We verwijderen de margin-left die voor de oude sidebar was.
+// De margin-top is alleen nodig als je een fixed top navbar hebt.
+#main-content, // Als je deze ID nog gebruikt voor je hoofd content area
+.main-content { // Als je deze class nog gebruikt
+  flex: 1; // Als body display:flex is, neemt dit de resterende ruimte in.
+  padding: 1rem; // Algemene padding voor content.
+
+  // Margin-top alleen als .navbar fixed is:
+  // Als .navbar de class 'fixed-top' heeft, of position:fixed,
+  // dan heb je hier margin-top nodig om content eronder te laten beginnen.
+  // De waarde (56px) moet overeenkomen met de hoogte van je .navbar.
+  // Als je .navbar niet fixed is, kan dit weg.
+  margin-top: 56px;
+
+  // VERWIJDERD: margin-left en media query voor margin-left
+  // @media (max-width: 767.98px) { margin-left: 0; }
+  // @media (min-width: 768px) { margin-left: 250px; }
+  // &.expanded { margin-left: 0; }
 }
 
-#main-content {
-  flex: 1;
-  padding: 1rem;
-  margin-left: 250px;
-
-  @media (max-width: 767.98px) {
-    margin-left: 0;
-  }
-}
-
-a.navbar-brand {
+// Behouden: Algemene link en button stijlen
+a.navbar-brand { // Voor je MDB navbar brand
   white-space: normal;
   text-align: center;
   word-break: break-word;
 }
 
 a {
-  color: #0077cc;
+  color: #0077cc; // Algemene link kleur
 }
 
-.btn-primary {
+.btn-primary { // Als je deze class nog gebruikt naast MDB buttons
   color: #fff;
   background-color: $button-bg-color;
   border-color: #1861ac;
 }
 
+// Behouden: Styling voor actieve nav-pills (kan ook nuttig zijn buiten de sidebar)
 .nav-pills .nav-link.active,
 .nav-pills .show > .nav-link {
-  color: #fff;
-  background-color: $button-bg-color;
-  border-color: #1861ac;
+  // Deze kleuren worden mogelijk al door MDB of je offcanvas specifieke CSS bepaald.
+  // Evalueer of deze algemene regel nodig is of conflicteert.
+  // color: #fff;
+  // background-color: $button-bg-color;
+  // border-color: #1861ac;
 }
 
+// Behouden: Algemene utility classes
 .border-top {
   border-top: 1px solid #e5e5e5;
 }
@@ -69,95 +100,58 @@ a {
   box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
 }
 
-button.accept-policy {
+button.accept-policy { // Specifieke button, behouden als je hem gebruikt
   font-size: 1rem;
   line-height: inherit;
 }
 
-.footer {
+// Behouden: Basis footer styling
+.footer { // Algemene footer
   background-color: #f8f9fa;
   border-top: 1px solid #ddd;
   padding: 1rem;
   text-align: center;
+  position: relative; // Kan nuttig zijn, maar 'relative' zonder top/left/etc. doet niet veel.
+  // Als de footer aan de onderkant moet plakken, overweeg `margin-top: auto;` als body flex is.
+  z-index: 1020;
+  // VERWIJDERD: margin-left en media query voor margin-left gerelateerd aan oude sidebar
+  // @media (min-width: 768px) { margin-left: 250px; ... }
+  // &.expanded { margin-left: 0; }
 }
 
-body {
-  display: flex;
-  min-height: 100vh;
-  flex-direction: column;
-  margin: 0;
-}
 
+// Behouden: .layout-container (als dit de hoofd wrapper is onder de body)
 .layout-container {
-  display: flex;
-  flex: 1;
+  display: flex; // Als dit een flex container is
+  flex: 1;       // Om ruimte op te vullen als body ook flex is
   width: 100%;
 }
 
+// VERWIJDERD: .sidebar (oude sidebar styling)
+/*
 .sidebar {
-  width: 200px;
-  background-color: #f8f9fa;
-  padding-top: 80px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  border-right: 1px solid #dee2e6;
-  transition: transform 0.3s ease;
-  z-index: 1050;
+  // ... alle oude sidebar regels ...
 }
+*/
 
-.sidebar.hidden {
-  transform: translateX(-100%);
-}
-
-.main-content {
-  margin-top: 80px; 
-  margin-left: 250px;
-  padding: 1rem;
-  flex: 1;
-  transition: margin-left 0.3s ease;
-}
-
-.main-content.expanded {
-  margin-left: 0;
-}
-
+// VERWIJDERD: .toggle-sidebar-btn (oude toggle knop styling)
+/*
 .toggle-sidebar-btn {
-  position: fixed;
-  top: 57px;
-  left: 200px;
-  z-index: 1100;
-  transition: left 0.3s ease, top 0.3s ease; 
-
-  &.moved {
-    left: 0;
-  }
-
-  &.pushed-down {
-    top: 315px;
-  }
+  // ... alle oude toggle knop regels ...
 }
+*/
 
-footer.footer {
-  margin-left: 250px;
-  transition: margin-left 0.3s ease;
-}
-
-footer.footer.expanded {
-  margin-left: 0;
-}
+// VERWIJDERD: #sidebar ul en #sidebar ul li (oude sidebar specifieke list styling)
+/*
+#sidebar ul { ... }
+#sidebar ul li { ... }
+*/
 
 #sidebar ul{
   font-family: Calibri, ui-serif;
 }
 
-#sidebar ul li{
-  margin-left: 5px;
-  font-family: Calibri, serif;
-  font-size: 0.8rem;
-}
-
+// Behouden: Algemene hover effecten en component-specifieke stijlen (als ze los staan van de oude sidebar)
 .btn-outline-danger:hover,
 .btn-outline-primary:hover {
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
@@ -169,7 +163,6 @@ footer.footer.expanded {
 .stat-card {
   background-color: #f8f9fa;
   border-radius: 0.75rem;
-  padding: 1.40rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   transition: transform 0.2s ease;
   text-align: center;
@@ -212,10 +205,75 @@ footer.footer.expanded {
   border-radius: 4px;
   padding: 2px;
   background: white;
-}
-.qr-mini:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
 }
 
+// In je hoofd SCSS bestand (bijv. site.scss)
 
+.navbar {
+  .navbar-nav .nav-link {
+    position: relative; // Nodig voor de absolute positionering van de pseudo-element pseudo-element
+    text-decoration: none; // Verwijder eventuele standaard onderlijning
+    transition: color 0.2s ease-in-out; // Behoud de kleurovergang
+
+    &:not(.disabled):not(.dropdown-toggle) { // Niet toepassen op disabled links of dropdown toggles
+      &::after { // Dit wordt onze onderlijn
+        content: '';
+        position: absolute;
+        width: 100%;
+        transform: scaleX(0); // Begin onzichtbaar (0 breedte)
+        height: 2px;          // Dikte van de lijn
+        bottom: -4px;         // Positie onder de tekst (pas aan voor gewenste afstand)
+        left: 0;
+        background-color: #0056b3; // Kleur van de lijn (pas aan naar je accentkleur)
+        transform-origin: bottom right; // Animatie start van rechts
+        transition: transform 0.25s ease-out; // Animatie snelheid
+      }
+
+      &:hover::after,
+      &:focus::after { // Ook op focus voor toegankelijkheid
+        transform: scaleX(1); // Maak lijn zichtbaar (volledige breedte)
+        transform-origin: bottom left; // Animatie eindigt links
+      }
+
+      &:hover,
+      &:focus {
+        color: #0056b3; // Kleurverandering van tekst bij hover/focus
+      }
+    }
+  }
+
+  // Optioneel: Onderlijning voor dropdown items (iets subtieler)
+  .dropdown-menu .dropdown-item {
+    position: relative;
+    text-decoration: none;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      transform: scaleX(0);
+      height: 1px; // Dunnere lijn voor dropdown items
+      bottom: 2px; // Iets dichterbij voor dropdown
+      left: 0;
+      background-color: currentColor; // Gebruik de huidige tekstkleur voor de lijn
+      transform-origin: bottom right;
+      transition: transform 0.25s ease-out;
+    }
+
+    &:hover, &:focus {
+      background-color: #e9ecef;
+      color: #0056b3;
+
+      &::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+      }
+    }
+  }
+}

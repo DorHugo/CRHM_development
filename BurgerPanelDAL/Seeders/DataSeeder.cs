@@ -126,6 +126,7 @@ public class DataSeeder
         {
             Questions = defaultQuestions,
             Codes = new List<Code>(),
+            Name = "DefaultQuestions",
             isLotingGroup = false,
             isExtraQuestions = false,
             TenantId = tenantId
@@ -190,11 +191,45 @@ public class DataSeeder
 
         #endregion
 
-        #region Recruitments
-
+        #region Recruitments Test
         Recruitment recruitment1 = new Recruitment()
         {
             Panel = panel,
+            Gemeente = "Antwerpen",
+            SizeOfRecruitment = 10
+        };
+        #region QuestionGroup+usedQuestions
+
+        QuestionGroup questionGroup = new QuestionGroup()
+        {
+            Recruitment = recruitment1,
+            Name = "Test Groep 1",
+            isLotingGroup = true,
+            isExtraQuestions = false,
+            Percentage = 50
+        };
+        UsedQuestion used1 = new UsedQuestion()
+        {
+            Option = defaultQuestion1.Options.FirstOrDefault(),
+            Question = defaultQuestion1,
+            QuestionGroup = questionGroup
+
+        };
+        UsedQuestion used2 = new UsedQuestion()
+        {
+            Option = defaultQuestion2.Options.FirstOrDefault(),
+            Question = defaultQuestion2,
+            QuestionGroup = questionGroup
+
+        };
+        
+        QuestionGroup questionGroup2 = new QuestionGroup()
+        {
+            Recruitment = recruitment1,
+            Name = "Test Groep 2",
+            isLotingGroup = true,
+            isExtraQuestions = false,
+            Percentage = 50
         };
         var ExtraQuestions = new QuestionGroup()
         {
@@ -205,8 +240,33 @@ public class DataSeeder
             TenantId = tenantId
         };
         recruitment1.ExtraQuestions = ExtraQuestions;
+        UsedQuestion used3 = new UsedQuestion()
+        {
+            Option = defaultQuestion1.Options.FirstOrDefault(),
+            Question = defaultQuestion1,
+            QuestionGroup = questionGroup2
+
+        };
+        UsedQuestion used4 = new UsedQuestion()
+        {
+            Option = defaultQuestion4.Options.FirstOrDefault(),
+            Question = defaultQuestion4,
+            QuestionGroup = questionGroup2
+
+        };
+        #endregion
+
+        
+        recruitment1.DefaultQuestionsGroups.Add(questionGroup);
+        recruitment1.DefaultQuestionsGroups.Add(questionGroup2);
         recruitment1.Draws.Add(draw);
         _context.Recruitments.Add(recruitment1);
+        _context.QuestionGroups.Add(questionGroup);
+        _context.QuestionGroups.Add(questionGroup2);
+        _context.UsedQuestions.Add(used1);
+        _context.UsedQuestions.Add(used2);
+        _context.UsedQuestions.Add(used3);
+        _context.UsedQuestions.Add(used4);
         _context.SaveChanges();
 
         #endregion
@@ -241,6 +301,189 @@ public class DataSeeder
 
         _context.Documents.AddRange(documents);
         _context.SaveChanges();
+
+        #endregion
+
+        #region Enquete
+        
+        
+        var enquete = new Enquete()
+        {
+            Published = false,
+        };
+
+        var question1 = new Question
+        {
+            Enquete = enquete,
+            QuestionText = "Hoe vond u het verloop van de burgerpanel?",
+        };
+        var question2 = new Question
+        {
+            Enquete = enquete,
+            QuestionText = "Hoe was de ervaring met bijeenkomsten online?",
+        };
+        var question3 = new Question
+        {
+            Enquete = enquete,
+            QuestionText = "Hoe was de ervaring met bijeenkomsten in persoon?",
+        };
+
+        #region options
+
+        question1.Options.Add(new Option("Zeer tevreden", 1));
+        question1.Options.Add(new Option("tevreden", 2));
+        question1.Options.Add(new Option("Neutraal", 3));
+        question1.Options.Add(new Option("Ontevreden", 4));
+        question1.Options.Add(new Option("Zeer Ontevreden", 5));
+
+        question2.Options.Add(new Option("Zeer tevreden", 1));
+        question2.Options.Add(new Option("tevreden", 2));
+        question2.Options.Add(new Option("Neutraal", 3));
+        question2.Options.Add(new Option("Ontevreden", 4));
+        question2.Options.Add(new Option("Zeer Ontevreden", 5));
+
+        question3.Options.Add(new Option("Zeer tevreden", 1));
+        question3.Options.Add(new Option("tevreden", 2));
+        question3.Options.Add(new Option("Neutraal", 3));
+        question3.Options.Add(new Option("Ontevreden", 4));
+        question3.Options.Add(new Option("Zeer Ontevreden", 5));
+
+        #endregion
+        
+        enquete.Questions.Add(question1);
+        enquete.Questions.Add(question2);
+        enquete.Questions.Add(question3);
+
+        _context.Enquetes.Add(enquete);
+        panel.Enquete = enquete;
+        _context.Panels.Update(panel);
+        _context.SaveChanges();
+        
+        #endregion
+
+        #region DefaultQuestionsForOrganizationWhenMakingPanel
+
+        List<OrganizationQuestion> defaultQuestionsForOrganization = new List<OrganizationQuestion>();
+        List<OrganizationOption> defaultOptionsForOrganization = new List<OrganizationOption>();
+
+        var questionForOrganization =
+            new OrganizationQuestion("Hoeveel tijd heb je nog voor de resultaten nodig zijn voor besluitvorming?");
+        var optA = new OrganizationOption("Meer dan 6 maanden", 3);
+        var optB = new OrganizationOption("Tussen 3 en 6 maanden", 2);
+        var optC = new OrganizationOption("Minder dan 3 maanden", 1);
+        var optD = new OrganizationOption("Minder dan 1 maand", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion(
+                "Hoe belangrijk is het voor de opdrachtgever om representativiteit te garanderen?");
+        optA = new OrganizationOption("Essentieel – een doorsnede van de bevolking", 3);
+        optB = new OrganizationOption("Belangrijk, maar niet strikt nodig", 2);
+        optC = new OrganizationOption("Nice-to-have, maar geen prioriteit", 1);
+        optD = new OrganizationOption("Niet belangrijk", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization = new OrganizationQuestion("Wat is het doel van het participatieproces?");
+        optA = new OrganizationOption("Iedereen die wil mag input geven", 3);
+        optB = new OrganizationOption("Vooral vaak ongehoorde stemmen bereiken", 2);
+        optC = new OrganizationOption("Kwalitatieve input van een beperkte groep", 1);
+        optD = new OrganizationOption("Een representatief oordeel van gewone burgers verkrijgen", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion(
+                "Is er budget voorzien voor participatie met begeleiding, vergoedingen, organisatie, enz.?");
+        optA = new OrganizationOption("Ja, ruim voldoende", 3);
+        optB = new OrganizationOption("Ja, beperkt maar voldoende", 2);
+        optC = new OrganizationOption("Nee, slechts symbolisch budget", 1);
+        optD = new OrganizationOption("Nee, geen budget beschikbaar", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion("Hoe complex is het onderwerp waarvoor participatie wordt gezocht?");
+        optA = new OrganizationOption("Erg complex en technisch", 3);
+        optB = new OrganizationOption("Complex, maar met maatschappelijke impact", 2);
+        optC = new OrganizationOption("Eerder eenvoudig, met heldere opties", 1);
+        optD = new OrganizationOption("Erg eenvoudig en al breed gekend", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion("In welke mate is de politieke besluitvorming al in beweging of vastgelegd?");
+        optA = new OrganizationOption("Er is nog volledige openheid", 3);
+        optB = new OrganizationOption("Er zijn contouren, maar veel ligt nog open", 2);
+        optC = new OrganizationOption("Er is een duidelijke richting", 1);
+        optD = new OrganizationOption("De beslissing is in de praktijk al genomen", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion(
+                "In welke mate is er bereidheid om de voorstellen van het panel ernstig te nemen?");
+        optA = new OrganizationOption("Integraal over te nemen tenzij gemotiveerd", 3);
+        optB = new OrganizationOption("In overweging nemen bij besluitvorming", 2);
+        optC = new OrganizationOption("Dienen als inspiratie voor het beleid", 1);
+        optD = new OrganizationOption("Symbolisch, zonder verplichting tot opvolging", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion("Hoe belangrijk is deliberatie (samen overleggen en afwegen) in dit proces?");
+        optA = new OrganizationOption("Heel belangrijk – we willen goed doordachte voorstellen", 3);
+        optB = new OrganizationOption("Belangrijk, maar niet essentieel", 2);
+        optC = new OrganizationOption("Niet zo belangrijk – we willen vooral meningen verzamelen", 1);
+        optD = new OrganizationOption("Onbelangrijk – we zoeken snelle input", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion(
+                "Is er nood aan legitimiteit en vertrouwen bij het publiek voor dit beleidsthema?");
+        optA = new OrganizationOption("Ja, vertrouwen is laag en moet versterkt worden", 3);
+        optB = new OrganizationOption("Enigszins – het is een gevoelig thema", 2);
+        optC = new OrganizationOption("Nee, er is al redelijk vertrouwen", 1);
+        optD = new OrganizationOption("Geen idee of dit meespeelt", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion("Wat voor participatiemethode is al eerder toegepast op dit beleidsthema?");
+        optA = new OrganizationOption("Nog niets – dit is een eerste stap", 3);
+        optB = new OrganizationOption("Open inspraak of bevragingen", 2);
+        optC = new OrganizationOption("Stakeholderoverleg of expertgroepen", 1);
+        optD = new OrganizationOption("Allerlei vormen, inclusief al een burgerpanel", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        _context.OrganizationQuestions.AddRange(defaultQuestionsForOrganization);
+        _context.OrganizationOptions.AddRange(defaultOptionsForOrganization);
+        await _context.SaveChangesAsync();
+        
+        var defaultAnswerQuestions = defaultQuestionsForOrganization
+            .Select(q => new OrganizationAnswerQuestion
+            {
+                Question     = q,
+                Option       = null,               
+                Organization = organization
+            })
+            .ToList();
+
+        _context.OrganizationAnswerQuestions.AddRange(defaultAnswerQuestions);
+        await _context.SaveChangesAsync();
 
         #endregion
 

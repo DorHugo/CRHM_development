@@ -8,67 +8,71 @@
     <link rel="stylesheet" href="~/dist/site.css">
 </head>
 <body>
-<div id="sidebar" class="sidebar">
-    <ul class="nav flex-column">
-        <li class="nav-item"><strong>Fase 1 - planningsgroep samenstellen</strong></li>
-        <li class="nav-item"><a class="nav-link" href="#">Stuurgroep</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">Rollen en Belangheden</a></li>
-    </ul>
-    <ul class="nav flex-column">
-        <li class="nav-item"><strong>Fase 2 - Rekrutering van Deelnemers</strong></li>
-        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="RekrutingDashboard">Dashboard</a></li>
-        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="RecruitmentOverZicht">Rekrutering</a></li>
-        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Organization" asp-action="Codes">Codes en URL's</a></li>
-    </ul>
-    <ul class="nav flex-column">
-        <li class="nav-item"><strong>Fase 3 - Informatie Project</strong></li>
-        <li class="nav-item"><a class="nav-link" href="#">Project pagina</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">Posts</a></li>
-        <li class="nav-item"><a class="nav-link" asp-controller="Organization" asp-action="Verslagen">Verslagen</a></li>
-    </ul>
-    <ul class="nav flex-column">
-        <li class="nav-item"><strong>Fase 4 - Faciliteren van bijeenkomst</strong></li>
-        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="PanelManagement" asp-action="Index">Tijdlijn</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">Voting</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">Resultaten</a></li>
-    </ul>
-    <ul class="nav flex-column">
-        <li class="nav-item"><strong>Fase 5 - Reflecteren en Evalueren</strong></li>
-        <li class="nav-item"><a class="nav-link" href="#">Enquete</a></li>
-    </ul>
-</div>
-
-<button id="toggleSidebarBtn" class="btn btn-outline-secondary toggle-sidebar-btn">☰</button>
-
-
 <header>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-0 fixed-top">
-        <div class="container-fluid">
-            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">BurgerPanel</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
-                    aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation" id="toggleNavbarBtn">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Organization" asp-action="Dashboard">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Accounts"
-                           asp-action="LoginWithCode">Login with a code</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Files" asp-action="Upload">Upload</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Organization" asp-action="Dashboard">Dasboard</a>
-                    </li>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand me-3" asp-area="" asp-controller="Home" asp-action="Index">
+                <img
+                    src="~/Logosamenbeslissen_AlleenLogo.png"
+                    height="35" 
+                    alt="BurgerPanel Logo" 
+                    loading="lazy" 
+                    class="d-inline-block align-text-top rounded-circle" />
+                <span class="ms-1 fw-bold align-text-top ">Samen Beslissen</span>
+            </a>
 
+            <!-- Toggle button -->
+            <button
+                data-mdb-collapse-init
+                class="navbar-toggler"
+                type="button"
+                data-mdb-target="#navbarContent"
+                aria-controls="navbarContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
+                    @* Nav items zoals voorheen *@
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                    </li>
+                    <li>
+                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Questionnaire">Is een Burgerpanel Iets voor mij</a>
+                    </li>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Admin Beheer
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Organization" asp-action="Pending">Goedkeuren Organisaties</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Organization" asp-action="ManageAdmins">Beheer Admins</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Admin" asp-action="Questionnaire">Questionnaire</a></li>
+
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole("PanelLid"))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="panellidDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Panellid Acties
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="panellidDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Organization" asp-action="Dashboard">Dashboard</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="PanelLid" asp-action="ProjectPagina">Project Pagina</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="PanelLid" asp-action="Enquete">Enquête</a></li>
+                            </ul>
+                        </li>
+                    }
                 </ul>
                 <partial name="_LoginPartial"/>
             </div>

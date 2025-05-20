@@ -1,0 +1,59 @@
+﻿@model BurgerPanelUI_MVC.Models.MyPanelsViewModel
+@{
+    ViewData["Title"] = "Mijn Panelen";
+}
+
+<div class="container mt-4 mb-5"> @* mb-5 voor extra ruimte onderaan *@
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>@ViewData["Title"]</h1>
+        @* <a asp-controller="Panel" asp-action="Create" class="btn btn-success">Nieuw Panel Aanmaken</a> *@
+    </div>
+    <p class="lead mb-4">Kies hieronder welk burgerpanel u op dit moment wilt beheren.</p>
+
+    @if (Model.PanelClasses != null && Model.PanelClasses.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4"> @* xl voor 3 kolommen op extra grote schermen *@
+            @foreach (var panel in Model.PanelClasses)
+            {
+                <div class="col">
+                    @* Maak de hele kaart klikbaar - pas asp-controller/action/route aan naar jouw situatie *@
+                    <a asp-controller="Organization" asp-action="Dashboard" class="panel-card-link">
+                        <div class="card panel-interactive-card h-100">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title panel-title mb-3">@panel.Topic</h5>
+                                
+                                <div class="panel-phases-container mt-auto pt-3"> @* mt-auto duwt dit naar beneden, pt-3 voor ruimte erboven *@
+                                    <div class="phase-item previous-phase">
+                                        <small class="phase-label">Vorige</small>
+                                        <span class="phase-name">Stuurgroepen</span> @* Dynamisch: @panel.PreviousPhase ?? "N.v.t." *@
+                                    </div>
+                                    <div class="phase-item current-phase">
+                                        <small class="phase-label">Huidige</small>
+                                        <span class="phase-name"><strong>Recruitment</strong></span> @* Dynamisch: @panel.CurrentPhase ?? "N.v.t." *@
+                                    </div>
+                                    <div class="phase-item next-phase">
+                                        <small class="phase-label">Volgende</small>
+                                        <span class="phase-name">Informeren</span> @* Dynamisch: @panel.NextPhase ?? "N.v.t." *@
+                                    </div>
+                                </div>
+                                
+                                @* Subtiele call-to-action pijl als de hele kaart klikbaar is *@
+                                <div class="text-end mt-3">
+                                    <i class="fas fa-arrow-right text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info" role="alert">
+            Er zijn momenteel geen panelen om te beheren.
+        </div>
+    }
+</div>
+
+<link rel="stylesheet" href="~/dist/MyPanels.css"/>

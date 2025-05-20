@@ -1,6 +1,8 @@
-﻿using BurgerPanelDAL.DBContext_package;
+﻿using System.Collections;
+using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
+using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Recruitment;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,7 +13,7 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
     public QuestionRepository(BurgerPanelDbContext context) : base(context)
     {
     }
-
+    
 
     public IEnumerable<UsedQuestion> ReadUsedQuestionsOfQuestionGroup(Guid questionGroup)
     {
@@ -31,7 +33,8 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
             .ThenInclude(o => o.Options
                 .OrderBy(op => op.Order)
             )
-            .FirstOrDefault(q => !(q.isLotingGroup) && !(q.isExtraQuestions));
+            .IgnoreQueryFilters()
+            .FirstOrDefault(q => !(q.isLotingGroup) && !(q.isExtraQuestions) && q.Name == "DefaultQuestions");
     }
 
     public Recruitment ReadRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId)
@@ -59,5 +62,22 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
             .OrderBy(c => c.Value)
             .Skip(currentPosition)
             .Take(10);
+    }
+
+    public int ReadAmountOptionChosenInEnqueteFromOptionId(Guid optionId)
+    {
+        return _context.UsedQuestions.Count(o => o.Option.OptionId == optionId);
+    }
+
+    public string? ReadGeslachtFromQuestinGroup(QuestionGroup questionGroup)
+    {
+        return _context.UsedQuestions
+            .Include(q => q.QuestionGroup)
+            .Include(q => q.Question)
+            .Include(o => o.Option)
+            .FirstOrDefault(q => q.QuestionGroup == questionGroup && q.Question.QuestionText.ToLower().Equals("geslacht"))
+            ?.Option.OptionText;
+         
+
     }
 }

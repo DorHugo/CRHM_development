@@ -393,7 +393,6 @@ C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/Syst
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Composition.Runtime.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Composition.TypedParts.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Configuration.ConfigurationManager.dll
-C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Formats.Asn1.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Memory.Data.dll
 C:/Users/ftlbv/RiderProjects/development/BurgerPanelUI-MVC/bin/Debug/net8.0/System.Reflection.MetadataLoadContext.dll
@@ -4737,7 +4736,6 @@ C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\Syst
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Composition.TypedParts.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Diagnostics.EventLog.dll
-C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Formats.Asn1.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Memory.Data.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Reflection.MetadataLoadContext.dll
@@ -5740,7 +5738,6 @@ C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\
 C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Diagnostics.EventLog.dll
 C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Diagnostics.PerformanceCounter.dll
 C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\System.DirectoryServices.Protocols.dll
-C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Formats.Asn1.dll
 C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
 C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\System.IO.Packaging.dll
 C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Linq.Async.dll
@@ -5993,3 +5990,31 @@ C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\obj\Debug\net8.0\
 C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.pdb
 C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.genruntimeconfig.cache
 C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\obj\Debug\net8.0\ref\BurgerPanelUI-MVC.dll
+C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.FileProviders.Embedded.dll
+C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Core.dll
+C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Stores.dll
+C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\ftlbv\RiderProjects\developmentTest\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Formats.Asn1.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.FileProviders.Embedded.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Core.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Stores.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Formats.Asn1.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\DotNetEnv.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Api.CommonProtos.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Api.Gax.Grpc.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Cloud.Iam.V1.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Cloud.Location.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Cloud.SecretManager.V1.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Google.Protobuf.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Auth.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Core.Api.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Net.Client.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Grpc.Net.Common.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Sprache.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation.dll

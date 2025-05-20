@@ -1,0 +1,128 @@
+﻿// Variabelen (hergebruik van questionnaire of definieer opnieuw)
+$primary-color: #007bff;
+$secondary-color: #6c757d;
+$light-gray: #f8f9fa;
+$border-color: #dee2e6;
+$text-color: #212529;
+$form-bg: #ffffff; // Witte achtergrond voor de content area
+$form-padding: 2rem; // Padding binnen de content area
+$section-spacing: 2.5rem; // Ruimte tussen secties
+$border-radius: 0.5rem; // Standaard border radius
+
+// Bootstrap kleuren (handig om direct te gebruiken)
+$success: #198754;
+$warning: #ffc107;
+$danger: #dc3545;
+$info: #0dcaf0;
+
+
+.results-main-title {
+  color: $text-color; // Of $primary-color
+  font-weight: 600;
+}
+
+.results-page-content {
+  background-color: $form-bg;
+  padding: $form-padding;
+  border-radius: $border-radius;
+  box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.08); // Zelfde schaduw als formulier
+  color: $text-color;
+
+  section {
+    padding-bottom: $section-spacing;
+    margin-bottom: $section-spacing;
+    border-bottom: 1px solid $light-gray;
+
+    &:last-of-type {
+      margin-bottom: 0;
+      padding-bottom: 0; // Geen extra padding na de laatste sectie
+      border-bottom: none;
+    }
+  }
+
+  .section-title {
+    font-size: 1.75rem; // Duidelijke sectiekoppen
+    font-weight: 500;
+    color: $primary-color; // Of $text-color
+    margin-bottom: 1.5rem; // Ruimte onder de sectiekop
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid $primary-color; // Subtiele lijn onder de titel
+    display: inline-block; // Zodat de border alleen onder de tekst is
+  }
+
+  .results-summary-section {
+    .results-score-display {
+      .score-gauge {
+        .gauge-value {
+          // De inline styles bepalen de basis, hier kun je overrides doen
+          // De bg-@Model.RecommendationClass regelt de kleur al
+        }
+      }
+      .score-range {
+        small { // Tekst onder progress bar
+          font-size: 0.85em;
+        }
+      }
+    }
+
+    .results-recommendation-area {
+      .recommendation-box {
+        // De p-4, rounded, border, border-2, border-@Model.RecommendationClass,
+        // bg-@Model.RecommendationClass, bg-opacity-10 klassen van Bootstrap
+        // doen al veel van het werk.
+        // Je kunt hier specifieke overrides of aanvullingen doen.
+        .recommendation-title {
+          font-weight: 600; // Maak de titel wat zwaarder
+          // text-@Model.RecommendationClass regelt de kleur
+          i.bi { // Bootstrap Icoon
+            font-size: 1.2em; // Maak icoon iets groter
+            vertical-align: middle;
+          }
+        }
+        .recommendation-text {
+          font-size: 1rem;
+          line-height: 1.6;
+        }
+      }
+
+      .results-actions {
+        // text-center text-lg-end regelt de uitlijning al.
+        .btn {
+          // Algemene styling voor knoppen in deze sectie indien nodig
+        }
+      }
+    }
+  }
+
+  .results-details-section {
+    .results-table {
+      // De tabel zou er al redelijk goed moeten uitzien met Bootstrap's .table en .table-hover
+      // Hier kun je specifieke overrides doen
+      th {
+        font-weight: 500; // Iets lichtere header voor de tabel
+      }
+      .badge { // Score badge
+        padding: 0.5em 0.8em; // Maak de badge iets groter
+      }
+    }
+  }
+
+  .results-explanation-section {
+    .explanation-item {
+      // De p-3, rounded, h-100, border, border-2, border-X, bg-X, bg-opacity-10
+      // klassen van Bootstrap doen hier het meeste werk.
+      // Deze blokken lijken nu op de 'option-label' van het formulier.
+      .item-title {
+        font-weight: 500;
+        i.bi {
+          font-size: 1.1em;
+          vertical-align: middle;
+        }
+      }
+      .item-text {
+        // small class maakt het al kleiner.
+        color: $secondary-color, 10%; // Maak de tekst iets donkerder grijs
+      }
+    }
+  }
+}

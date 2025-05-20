@@ -59,9 +59,9 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         }
     }
 
-    public Recruitment? GetRecruitmentWithPanel(Guid userId)
+    public Recruitment? GetRecruitmentWithPanelFromUser(Guid userId)
     {
-        return Repository.ReadRecruitmentWithPanel(userId);
+        return Repository.ReadRecruitmentWithPanelByUser(userId);
     }
 
     public void SendMailsTooSelectedParticipants(Recruitment recruitment, string subject, string body)
@@ -72,9 +72,9 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
                     subject, body);
     }
 
-    public Recruitment GetRecruitment()
+    public Recruitment GetRecruitmentWithPanel(Guid id = default)
     {
-        return Repository.ReadRecruitment();
+        return Repository.ReadRecruitmentWithPanel(id);
     }
 
     public Recruitment GetExtraQuestionFromRecruitmentId(Guid result)
@@ -112,7 +112,7 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         }
     }
 
-    public Task<Recruitment> GetRecruitmentFromCode(string code)
+    public Task<Recruitment?> GetRecruitmentFromCode(string code)
     {
         return Repository.ReadRecruitmentFromCode(code);
     }
@@ -125,7 +125,6 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         {
             totalCurrentSize += questiongroup.Codes.Where(c => c.Participating).Count();
         }
-
         return Task.FromResult(totalCurrentSize);
     }
 
@@ -139,6 +138,10 @@ public class RecruitmentManager : BaseManager<Recruitment, IRecruitmentRepositor
         return Repository.ReadRecruitmentWithPanelAndParticipants(recruitmentId);
     }
 
+    public Recruitment GetRecruitmentWithQuestionGroups(Guid recruitmentId)
+    {
+        return Repository.ReadRecruitmentWithQuestionGroups(recruitmentId);
+    }
 
     public Recruitment GetPanelFromRecruitmentId(Guid recruitmentGuid)
     {

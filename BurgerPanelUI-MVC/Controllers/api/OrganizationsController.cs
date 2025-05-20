@@ -1,7 +1,11 @@
-﻿using BurgerPanelBL;
+using System.Text;
+using BurgerPanelBL;
+using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
@@ -54,20 +58,7 @@ public class OrganizationsController : Controller
 
         return null;
     }
-
-
-    #region Codes
-
-    [HttpPost("GetNextTenCodes/{questionGroupId}")]
-    public async Task<ActionResult> GetNextTenCodes(Guid questionGroupId, [FromBody] int currentPosition)
-    {
-        var codes = _questionManager.GetNextTenCodesFromQuestionGroupId(questionGroupId, currentPosition);
-
-        return Ok(codes.Select(c => c.Value));
-    }
-
-    #endregion
-
+    
     [HttpPost("AddDocument/{panelId}")]
     public async Task<IActionResult> AddDocument(Guid panelId, DocumentDto dto)
     {
@@ -160,29 +151,33 @@ public class OrganizationsController : Controller
         return Ok(newQuestionGroup.QuestionGroupId);
     }
 
-    [HttpPost("AddExtraQuestion")]
+
+    [HttpPost("AddExtraQuestion/{recruitmentId}")]
     [Authorize(Roles = ("Organisatie"))]
-    public async Task<ActionResult<Guid>> AddExtraQuestions([FromBody] RecruitmentViewModel dto)
+    public async Task<ActionResult<Guid>> AddExtraQuestions(Guid recruitmentId,[FromBody] QuestionDto dto)
     {
         if (!ModelState.IsValid)
             return BadRequest();
 
-        var result = await ValidateTenant(dto.RecruitmentId);
+        var result = await ValidateTenant(recruitmentId);
         if (result != null)
         {
             return result;
         }
 
-        var ExtraQuestions = _questionManager.GetExtraQuestionFromRecruitmentId(dto.RecruitmentId);
+        var ExtraQuestions = _questionManager.GetExtraQuestionFromRecruitmentId(recruitmentId);
 
         await _questionGroupManager.ChangeAsync(ExtraQuestions);
 
+        if(dto.QuestionText is null || dto.OptionIds is null)
+            return BadRequest();
+        
         var addedQuestion = await _questionManager.AddAsync(q =>
         {
-            q.QuestionText = dto.ExtraQuestions.First().QuestionText;
+            q.QuestionText = dto.QuestionText;
             q.QuestionGroup = ExtraQuestions;
 
-            foreach (var optDto in dto.ExtraQuestions.First().OptionIds)
+            foreach (var optDto in dto.OptionIds)
                 q.Options.Add(new Option
                 {
                     OptionId = Guid.NewGuid(),
@@ -193,19 +188,19 @@ public class OrganizationsController : Controller
         return Ok(addedQuestion.QuestionId);
     }
 
-    [HttpPost("DeleteExtraQuestion/{questionId}")]
+
+    [HttpDelete("DeleteExtraQuestion/{questionId}")]
     public async Task<ActionResult> DeleteExtraQuestion(string questionId)
     {
         if (!Guid.TryParse(questionId, out Guid questionGuid))
             return BadRequest("Invalid question ID format");
-
+           
         var question = await _questionManager.GetByIdAsync(questionGuid);
         var options = _questionManager.GetOptionsByQuestionId(question.QuestionId);
         foreach (var option in options)
         {
             await _optionManager.RemoveAsync(option);
         }
-
         await _questionManager.RemoveAsync(question);
 
         return Ok();
@@ -214,6 +209,7 @@ public class OrganizationsController : Controller
     [HttpPost("UpdateGemeenteEnSizeOfRecruitment")]
     public async Task<ActionResult> UpdateGemeenteEnSizeOfRecruitment([FromBody] RecruitmentViewModel dto)
     {
+        
         var recruitment = await _recruitmentManager.GetByIdAsync(dto.RecruitmentId);
         recruitment.Gemeente = dto.Gemeente;
         recruitment.SizeOfRecruitment = dto.SizeOfRecruitment;
@@ -231,14 +227,14 @@ public class OrganizationsController : Controller
             QuestionGroupName = b.QuestionGroup.Name,
             DefaultQuestions = new[]
             {
-                new QuestionInfo
+                new QuestionDto()
                 {
                     QuestionText = b.Question.QuestionText,
                     OptionIds = new[]
                     {
-                        new OptionsInfo
+                        new OptionsDto()
                         {
-                            Text = b.Question.Options.First().OptionText
+                            Text = b.Question.Options.First().OptionText,
                         }
                     }
                 }
@@ -252,22 +248,20 @@ public class OrganizationsController : Controller
         if (!ModelState.IsValid)
             return BadRequest();
 
-        var result = await ValidateTenant(dto.RecruitmentId);
-        if (result != null) return result;
-
-        var recruitment = _recruitmentManager.GetRecruitmentWithPanelFromUser(dto.RecruitmentId);
+        var recruitment = _recruitmentManager.GetRecruitmentWithPanel(dto.RecruitmentId);
         recruitment.SizeOfRecruitment = dto.SizeOfRecruitment * 10;
         recruitment.Gemeente = dto.Gemeente;
 
-        foreach (var defaultQuestion in recruitment.DefaultQuestions)
+        foreach (var defaultQuestion in recruitment.DefaultQuestionsGroups){
             if (defaultQuestion.isLotingGroup)
             {
                 var amount = recruitment.SizeOfRecruitment * (defaultQuestion.Percentage / 100.0);
                 var succeeded = await _recruitmentManager.GenerateCodes((int)amount, defaultQuestion);
                 if (succeeded == false) return BadRequest();
             }
+    }
 
-        await _recruitmentManager.ChangeAsync(recruitment);
+    await _recruitmentManager.ChangeAsync(recruitment);
         return Ok();
     }
 
@@ -277,6 +271,50 @@ public class OrganizationsController : Controller
         var defaultQuestionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitmentId);
         var extraQuestionsGroup = _recruitmentManager.GetExtraQuestionFromRecruitmentId(recruitmentId);
         return Ok();
+    }
+     
+    #endregion
+
+    #region Codes
+
+    [HttpGet("GetNextOrPreviousTenCodes/{questionGroupId}/{currentPosition}")]
+    public async Task<ActionResult> GetNextTenCodes(Guid questionGroupId,int currentPosition)
+    {
+        var codes = _questionManager.GetNextTenCodesFromQuestionGroupId(questionGroupId, currentPosition);
+        return Ok(codes.Select(c => new CodesDto()
+        {
+            Code = c.Value,
+            Used = c.SignedUp
+        }));
+    }
+    
+    [HttpGet("DownloadCSVCodes/{questionGroupId}")]
+    public FileContentResult DownloadCsvCodes(Guid questionGroupId)
+    {
+        
+        var codes = _codeManager.GetCodesFromQuestionGroup(questionGroupId);
+        var usedQuestions = _questionManager.GetUsedQuestionsOfQuestionGroup(questionGroupId);
+        var csv = new StringBuilder();
+        var questions = "";
+        var options = "";
+        var loginWithCodeLink = _userManager.GetUrlForView("Account/SignUpPanelLid");
+        var downLoadQrCodeLink = _userManager.GetUrlForView("Account/QrCode");
+        foreach (var question in usedQuestions)
+        {
+            questions += "," + question.Question.QuestionText;
+            options += "," + question.Option.OptionText;
+        }
+
+        csv.AppendLine("Code,Used,Login_URL,DownloadQrCode_URL" + questions);
+
+        foreach (var code in codes)
+        {
+            csv.AppendLine($"{code.Value},{code.SignedUp},{loginWithCodeLink}/{code.Value},{downLoadQrCodeLink}/{code.Value}" + options);
+        }
+
+        var buffer = Encoding.UTF8.GetBytes(csv.ToString());
+
+        return File(buffer, "text/csv", usedQuestions.First().QuestionGroup.Name + ".csv");
     }
 
     #endregion
@@ -299,17 +337,12 @@ public class OrganizationsController : Controller
     }
 
     [HttpPost("startFinalLoting/{recruitmentId}")]
-    public async Task<IActionResult> StartFinalLoting(string recruitmentId)
+    public async Task<IActionResult> StartFinalLoting(Guid recruitmentId)
     {
-        if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
-        {
-            return BadRequest("Ongeldige RecruitmentId.");
-        }
-
         List<string> questionGroupIds = new List<string>();
 
-        var questiongroups = _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
-        var recruitmentSize = await _recruitmentManager.GetByIdAsync(recruitmentGuid);
+        var questiongroups = _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentId);
+        var recruitmentSize = await _recruitmentManager.GetByIdAsync(recruitmentId);
 
         foreach (var questionGroup in questiongroups)
         {
@@ -318,10 +351,12 @@ public class OrganizationsController : Controller
             if (amountParticipating < amountForThatgroup)
                 questionGroupIds.Add(questionGroup.QuestionGroupId.ToString());
         }
-
-        if (!questionGroupIds.IsNullOrEmpty())
-            return BadRequest(questionGroupIds);
-
+        
+        //TODO wanneer finale oplevering dit uitcommenten
+        /*if (!questionGroupIds.IsNullOrEmpty())
+            return BadRequest(questionGroupIds);*/
+        
+        var panel = _recruitmentManager.GetPanelFromRecruitmentId(recruitmentId);
         foreach (var codes in questiongroups)
         {
             var amountForThatgroup = (recruitmentSize.SizeOfRecruitment * (codes.Percentage / 100.0)) / 10;
@@ -337,16 +372,16 @@ public class OrganizationsController : Controller
                 var panelLidRole = await _userManager.GetRoleByNameAsync("PanelLid");
                 user.Roles = panelLidRole;
                 await _userManager.UpdateAsync(user);
-                var panel = _recruitmentManager.GetPanelFromRecruitmentId(recruitmentGuid);
-                var PanelParticipant = new PanelParticipant(false, user, panel.Panel);
-                var panels = _panelManager.AddUserToPanel(PanelParticipant, panel.Panel);
+                var panelParticipant = new PanelParticipant(false, user, panel.Panel);
+                var panels = _panelManager.AddUserToPanel(panelParticipant, panel.Panel);
             }
         }
-
-
+        _panelManager.SendMailsTooPanelParticipants(panel.Panel,
+            "Bevestiging deelname aan het burgerpanel",
+            "Geachte [Naam],\n\nMet plezier informeren wij u dat u bent geselecteerd om deel te nemen aan ons burgerpanel. Wij heten u van harte welkom en danken u voor uw bereidheid om bij te dragen aan een representatieve en betrokken samenleving.\n\nAls panellid krijgt u de kans om uw mening te geven over uiteenlopende maatschappelijke thema’s. Uw deelname helpt ons beleid en besluitvorming beter af te stemmen op de wensen en behoeften van inwoners zoals uzelf.\n\nOp uw persoonlijke dashboard vindt u meer informatie over het burgerpanel en de eerstvolgende stappen:\n[userManager.GetUrlForView(\"PanelLid/Dashboard\")]\n\nWij kijken uit naar uw betrokken inbreng en danken u nogmaals voor uw deelname.\n\nMet vriendelijke groet,\nHet Burgerpanelteam\n[Naam organisatie]");
         return Ok();
     }
-
+    
     [HttpPost("ForceFinalLoting/{recruitmentId}")]
     public async Task<IActionResult> ForceFinalLoting(string recruitmentId)
     {
@@ -381,4 +416,118 @@ public class OrganizationsController : Controller
     }
 
     #endregion
+
+    [HttpPost("AddQuestion/{questionGroupId}")]
+    public async Task<IActionResult> AddQuestion(Guid questionGroupId, [FromBody] QuestionDto dto)
+    {
+        var newQuestion = await _questionManager.AddAsync(q =>
+        {
+            q.QuestionGroupId = questionGroupId;
+            q.QuestionText = dto.QuestionText;
+            q.Options = dto.OptionIds.Select(o => new Option { OptionText = o.Text }).ToList();
+        });
+
+        return Ok(newQuestion.QuestionId);
+    }
+
+    #region Enquete
+
+    [HttpPost("AddEnqueteQuestion/{EnqueteId}")]
+    public async Task<ActionResult<Guid>> AddEnqueteQuestion(Guid EnqueteId,[FromBody] QuestionDto dto)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest();
+
+        var enquete = _panelManager.GetEnqueteById(EnqueteId);
+        var question = await _questionManager.AddAsync(q =>
+        {
+            q.QuestionText    = dto.QuestionText;
+            q.Options         = dto.OptionIds.Select(o => new Option
+            {
+                OptionText = o.Text
+            }).ToList();
+            q.Enquete = enquete;
+        });
+
+        return Ok(question.QuestionId);
+    }
+
+    [HttpDelete("DeleteEnqueteQuestion/{QuestionId}")]
+    public async Task<ActionResult<Guid>> DeleteEnqueteQuestion(Guid QuestionId)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest();
+
+        var question = await _questionManager.GetByIdAsync(QuestionId);
+        var option = _questionManager.GetOptionsByQuestionId(QuestionId);
+        foreach (var option1 in option)
+        {
+            await _optionManager.RemoveAsync(option1);
+        }
+
+        await _questionManager.RemoveAsync(question);
+        return Ok();
+    }
+
+    [HttpGet("GetEnqueteQuestionStats/{EnqueteId}")]
+    public async Task<IActionResult> GetEnqueteQuestionStats(Guid enqueteId)
+    {
+        var enquete = _panelManager.GetEnqueteById(enqueteId);
+
+        List<QuestionStatsDto> questionStats = new List<QuestionStatsDto>();
+
+        enquete?.Questions.ForEach(q =>
+        {
+            var questionStat = new QuestionStatsDto
+            {
+                QuestionText = q.QuestionText,
+                QuestionId = q.QuestionId
+            };
+            foreach (var o in q.Options)
+            {
+                var option = new OptionStatsDto
+                {
+                    OptionText = o.OptionText,
+                    AmountChosen = _questionManager.GetAmountOptionChosenInEnqueteFromOptionId(o.OptionId)
+                };
+                questionStat.Options.Add(option);
+                questionStat.TotalAnswers += option.AmountChosen;
+            }
+
+            questionStats.Add(questionStat);
+        });
+
+        return Ok(questionStats);
+    }
+
+    #endregion
+
+    
+
+    [HttpPost("UpdateProjectPagine")]
+    public async Task<IActionResult> UpdateProjectPagine([FromBody]ProjectPaginaDto projectPagina)
+    {
+        var document = _panelManager.GetProjectPaginaDocumentFromPanelId(projectPagina.PanelId);
+        document.Data = Encoding.UTF8.GetBytes($"{projectPagina.Title}\n{projectPagina.Description}");
+        _organizationManager.ChangeDocument(document);
+
+        return Ok();
+    }
+
+    [HttpPost("changePercentageQuestionGroup/{questionGroupId}/{Percentage}")]
+    public async Task<IActionResult> ChangePercentageQuestionGroup(Guid questionGroupId, int percentage)
+    {
+        var questionGroup = await _questionGroupManager.GetByIdAsync(questionGroupId);
+        questionGroup.Percentage = percentage;
+        await _questionGroupManager.ChangeAsync(questionGroup);
+        return Ok();
+    }
+    
+    [HttpPost("deleteQuestionGroup/{questionGroupId}")]
+    public async Task<IActionResult> DeleteQuestionGroup(Guid questionGroupId)
+    {
+        var questionGroup = await _questionGroupManager.GetByIdAsync(questionGroupId);
+        await _questionGroupManager.RemoveAsync(questionGroup);
+        return Ok();
+    }
 }

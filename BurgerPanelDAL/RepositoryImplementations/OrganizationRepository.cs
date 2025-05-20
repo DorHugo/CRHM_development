@@ -13,7 +13,35 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
     public OrganizationRepository(BurgerPanelDbContext context) : base(context)
     {
     }
+    
+    public async Task<OrganizationQuestion> ReadOrganizationQuestionByGuidAsync(Guid id)
+    {
+        return await _context.OrganizationQuestions.SingleAsync(oq => oq.Id.Equals(id));
+    }
 
+    public async Task<OrganizationClass?> ReadOrganizationClassByIdWithAnswerQuestionsAsync(Guid id)
+    {
+        return await _dbSet.Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Question)
+            .Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Option)
+            .SingleOrDefaultAsync(o => o.OrganizationId.Equals(id));
+    }
+    
+    public async Task<bool> CreateOrganizationAnswerQuestion(OrganizationAnswerQuestion organizationAnswerQuestion)
+    {
+        await _context.OrganizationAnswerQuestions.AddAsync(organizationAnswerQuestion);
+        return await _context.SaveChangesAsync() > 0;
+    }
+    
+    public async Task<bool> ClearOrganizationAnswerQuestionsFromOrganization(Guid organizationId)
+    {
+        _context.OrganizationAnswerQuestions.RemoveRange(_context.OrganizationAnswerQuestions.Where(oaq => oaq.Organization.OrganizationId.Equals(organizationId)));
+        return await _context.SaveChangesAsync() > 0;
+    }
+    
+    public async Task<IEnumerable<OrganizationQuestion>> ReadOrganizationQuestionsWithOptionsAsync()
+    {
+        return await _context.OrganizationQuestions.Include(oq => oq.Options).ToListAsync();
+    }
 
     public async Task<List<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId)
     {
@@ -40,6 +68,7 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
             .Where(doc => doc.Panel.TenantId.Equals(tenantId)).ToListAsync();
     }
 
+    
     public async Task<Document> CreateDocumentToPanel(Document document)
     {
         var result = await _context.Documents.AddAsync(document);
@@ -67,5 +96,18 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
     public OrganizationClass ReadOrganizationFromUser(UserClass user)
     {
         return _context.Organizations.SingleOrDefault(OrgUser => OrgUser.OrganizationUsers.Any(a => a.User == user));
+    }
+
+    public void UpdateDocument(Document document)
+    {
+        _context.Documents.Update(document);
+        _context.SaveChanges();
+    }
+
+    public void UpdateOrganizationQuestion(OrganizationQuestion organizationQuestion)
+    {
+        _context.OrganizationQuestions.Update(organizationQuestion);
+        _context.SaveChanges();
+        _context.ChangeTracker.Clear();
     }
 }

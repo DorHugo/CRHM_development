@@ -1,0 +1,20 @@
+﻿@{
+    ViewBag.Title = "Login with Code";
+    Layout = "_Layout";
+}
+<article class="d-flex justify-content-center align-items-start min-vh-100 pt-5">
+    <div class="text-center border p-4 rounded shadow w-60 mt-5">
+        <h1 class="mb-3">Login met een code</h1>
+        <p>Voordat je je kunt aanmelden voor dit burgerpanel, moet je eerst je persoonlijke code invoeren.</p>
+        <p>Je vindt deze code in de brief of e-mail die je van ons hebt ontvangen.</p>
+
+        <form asp-action="SignUpPanelLid">
+            <div class="mb-3 text-start">
+                <label for="code" class="form-label" ><strong>Code</strong></label>
+                <input type="text" name="code" id="code" class="form-control" required/>
+            </div>
+            <div asp-validation-summary="All" class="text-danger text-start"></div>
+            <input type="submit" class="btn btn-outline-info btn-lg" value="Verzenden">
+        </form>
+    </div>
+</article>
