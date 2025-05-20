@@ -25,4 +25,10 @@ public interface IPanelRepository : IRepository<PanelClass>
     Document ReadProjectPaginaDocumentFromPanelId(Guid panelId);
     IEnumerable<Recommendation> ReadRecommendationsFromPanel(Guid PanelId);
     void AddNewPanelRecommendation(Recommendation recommendation);
+    PanelClass ReadPanelWithPhasesAndTasks(Guid panelId);
+    IEnumerable<PhaseToDoItems> ReadToDoItemsFromPanelPhase(PanelPhase currentPhase);
+    void ChangePanelPhase(PanelPhase currentPhase);
+    void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem);
+    IEnumerable<TimeLine>? ReadTimeLineFromPanelId(Guid panelId);
+    void CreateTimeLine(TimeLine newTimeLine);
 }

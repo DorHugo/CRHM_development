@@ -1,0 +1,124 @@
+﻿$home-primary-color: #0056b3;
+$home-secondary-color: #495057;
+$home-success-color: #198754;
+$home-light-color: #f8f9fa;
+$home-white-color: #ffffff;
+$home-text-muted-color: #6c757d;
+
+$home-hero-bg-image: url('../images/hero_background_placeholder.jpg');
+$home-hero-overlay-color: rgba(0, 50, 100, 0.65);
+
+$home-card-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+$home-card-hover-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.10);
+
+@keyframes pulse-light-animation {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba($home-white-color, 0.7);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 15px rgba($home-white-color, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba($home-white-color, 0);
+  }
+}
+
+@keyframes pulse-success-animation {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba($home-success-color, 0.7);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 15px rgba($home-success-color, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba($home-success-color, 0);
+  }
+}
+
+.btn-pulse {
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+}
+
+.home-hero-section {
+  background-image: linear-gradient($home-hero-overlay-color, $home-hero-overlay-color), $home-hero-bg-image;
+  background-color: $home-primary-color;
+  background-size: cover;
+  background-position: center center;
+  color: $home-white-color;
+
+  .btn-light.btn-pulse {
+    font-weight: 500;
+    animation-name: pulse-light-animation;
+  }
+}
+
+#ontdek-meer {
+  .lead.text-muted {
+    color: $home-text-muted-color !important;
+  }
+}
+
+.bg-light.py-5 {
+  background-color: $home-light-color !important;
+
+  .lead.text-muted {
+    color: $home-text-muted-color !important;
+  }
+}
+
+.home-feature-card {
+  background-color: $home-white-color;
+  border: none;
+  box-shadow: $home-card-shadow;
+  transition: transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+  height: 100%;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: $home-card-hover-shadow !important;
+  }
+
+  .feature-icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    font-size: 2.25rem;
+  }
+
+  .h4.fw-semibold {
+    color: $home-secondary-color;
+  }
+
+  .text-muted {
+    color: $home-text-muted-color !important;
+  }
+
+  .btn-outline-secondary,
+  .btn-success {
+    font-weight: 500;
+  }
+
+  .btn-success.btn-pulse {
+    animation-name: pulse-success-animation;
+  }
+}
+
+.py-5 .container.text-center {
+  .lead.text-muted {
+    color: $home-text-muted-color !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}

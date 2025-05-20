@@ -4,6 +4,7 @@ namespace BurgerPanelUI_MVC.Models;
 
 public class DashboardViewModel
 {
-    public int ActievePanels { get; set; }
-    public Facilitation LaatsteFacilitation { get; set; }
+    public PanelClass Panel { get; set;}
+    public IEnumerable<PhaseToDoItems> PhaseToDoItems { get; set;}
+    public PanelPhase CurrentPhase { get; set; }
 }
