@@ -1,0 +1,72 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model BurgerPanelUI_MVC.Models.RecommendationSettingsViewModel
+
+@{
+ViewData["Title"] = "Aanbeveling Instellingen";
+var currentTenant = ViewContext.RouteData.Values["tenant"]?.ToString() ?? "Default";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4"><i class="bi bi-gear-fill me-2"></i>Instellingen aanpassen</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Sluiten"></button>
+        </div>
+    }
+
+    <form id="settingsForm" asp-action="Settings" asp-route-recId="@Model.RecommendationId" asp-route-tenant="Default" method="post">
+        <input type="hidden" name="RecommendationId" value="@Model.RecommendationId" />
+
+        <div class="mb-3">
+            <label for="Visibility" class="form-label">Zichtbaarheid</label>
+            <select class="form-select" name="Visibility" id="Visibility" required>
+                <option value="Prive">Privé</option>
+                <option value="PanelLeden">Panelleden</option>
+                <option value="Publiek">Publiek</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="dueDate" class="form-label">Deadline</label>
+            <input type="date" class="form-control" id="dueDate" name="DueDate" required />
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-primary" id="btnUpdateSettings">
+                <i class="bi bi-save"></i> Instellingen opslaan
+            </button>
+            <button type="button" id="btnViewVotes" class="btn btn-secondary" data-rec-id="@Model.RecommendationId">
+                <i class="bi bi-eye"></i> Bekijk stemmen
+            </button>
+            <button type="button" id="btnFinishRec" class="btn btn-outline-danger" data-rec-id="@Model.RecommendationId" data-tenant="@currentTenant">
+                <i class="bi bi-circle"></i> Beeïndig stemmen
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="modal fade" id="votesModal" tabindex="-1" aria-labelledby="votesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="votesModalLabel">Stemmen voor aanbeveling</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
+            </div>
+            <div class="modal-body" id="votesModalBody">
+                <p>Laden...</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script src="~/dist/Results.entry.js" type="module"></script>
+}

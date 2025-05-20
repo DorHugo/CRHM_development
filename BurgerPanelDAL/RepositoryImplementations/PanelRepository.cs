@@ -1,11 +1,7 @@
-﻿using System.Reflection.Metadata;
-using BurgerPanelDAL.DBContext_package;
+﻿using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
-using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
-using Microsoft.EntityFrameworkCore;
-using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.EntityFrameworkCore;
 using Document = BurgerPanelDomain.ContentManagement.Document;
@@ -93,6 +89,19 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
             .SingleOrDefault(e => e.EnqueteId == enqueteId);
     }
 
+    public async Task<bool> UpdateRecommendation(Recommendation recommendation)
+    {
+        _context.Recommendations.Update(recommendation);
+        return await _context.SaveChangesAsync() > 0;
+    }
+
+    public void AddVote(Vote vote)
+    {
+        _context.Votes.Add(vote);
+        _context.SaveChanges();
+    }
+
+    
     public void CreateEnquete(Enquete enquete)
     {
         _context.Enquetes.Add(enquete);
@@ -118,7 +127,12 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
             .Include(r => r.Enquete)
             .SingleOrDefault(e => e.Enquete.EnqueteId == enqueteEnqueteId);
     }
-
+    
+    public IEnumerable<Vote> ReadVotesForRecommendation(Recommendation recommendation)
+    {
+        return _context.Votes.Where(v => v.RecommendationId == recommendation.RecommendationId);
+    }
+    
     public IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId)
     {
         return _context.Documents.Where(p => p.PanelId == panelId && p.Title!="ProjectPagina").ToList();

@@ -1,6 +1,8 @@
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
+using BurgerPanelUI_MVC.Models;
+using DocumentFormat.OpenXml.Office2010.ExcelAc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Xunit.Sdk;
@@ -46,25 +48,86 @@ public class PanelManagementController : Controller
         return View(facilitations);
     }
     
-    [Route("RecommendationPage")]  
-    public  async Task<ViewResult> RecommendationPage()
+    [Route("RecommendationPage/{recId?}")]
+    public async Task<ViewResult> RecommendationPage(Guid? recId)
     {
+        ViewBag.HighlightedRecommendationId = recId;
+
         ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
-        var aanbevelingen = _panelManager.GetRecommendations().ToList();
+        var aanbevelingen = _panelManager.GetRecommendations().Where(r => r.IsFinished == false).ToList();
+
+        var voteCounts = new Dictionary<Guid, int>();
+        foreach (var aanbeveling in aanbevelingen)
+        {
+            var votes = _panelManager.GetVotesForRecommendation(aanbeveling);
+            voteCounts[aanbeveling.RecommendationId] = votes.Count();
+        }
+
+        ViewBag.VoteCounts = voteCounts;
         return View(aanbevelingen);
     }
+
+
+    [Route("Settings/{recId}")]  
+    public ViewResult Settings(Guid recId)
+    {
+        var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
+        if (recommendation != null)
+        {
+            var model = new RecommendationSettingsViewModel
+            {
+                RecommendationId = recommendation.RecommendationId,
+                Visibility = recommendation.Visibility,
+                DueDate = recommendation.DueDate,
+            };
+            return View(model);
+        }
+        throw new Exception("Recommendation not found");
+    }
+
     
     [Route("Details/{recId}")]  
     public ViewResult Details(Guid recId)
     {
+        ViewBag.Panels = _panelManager.GetAllAsync().ToListAsync();
+        var voteCounts = new Dictionary<Guid, int>();
+        if (voteCounts == null) throw new ArgumentNullException(nameof(voteCounts));
         var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
+        var votes = _panelManager.GetVotesForRecommendation(recommendation ?? throw new InvalidOperationException());
+        voteCounts[recommendation.RecommendationId] = votes.Count();
         return View(recommendation);
     }
     
     [Route("Voting/{recId}")]  
     public ViewResult Voting(Guid recId)
     {
+        ViewBag.Panels = _panelManager.GetAllAsync().ToListAsync();
         var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
         return View(recommendation);
+    }
+    
+    [HttpGet("GetAllResults")]
+    public IActionResult GetAllResults()
+    {
+        var finishedRecs = _panelManager.GetRecommendations()
+            .Where(r => r.IsFinished)
+            .ToList();
+        foreach (var finishedRec in finishedRecs)
+        {
+            foreach (var vote in _panelManager.GetVotesForRecommendation(finishedRec))
+            {
+                finishedRec.Votes.Add(vote);
+            }
+        } 
+        var viewModel = finishedRecs.Select(r => new RecommendationResultViewModel
+        {
+            Recommendation = r,
+            TotalVotes = r.Votes.Count/2,
+            YesVotes = r.Votes.Count(v => v.Voted == VoteType.Akkoord)/2,
+            NoVotes = r.Votes.Count(v => v.Voted == VoteType.NietAkkoord)/2,
+            AbstainVotes = r.Votes.Count(v => v.Voted == VoteType.Onthouden)/2
+        }).ToList();
+
+        return View(viewModel);
     }
 }

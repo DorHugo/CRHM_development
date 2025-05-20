@@ -10,7 +10,6 @@ public interface IPanelRepository : IRepository<PanelClass>
     Task<int> GetAmountOfPanelsAsync();
     Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId);
     PanelClass ReadByName(string test);
-    void AddNewPanelParticipant(PanelParticipant panelParticipant);
     IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId);
     IEnumerable<Recommendation> ReadRecommendations();
     void RemoveRecommendation(Guid recommendationId);
@@ -23,6 +22,11 @@ public interface IPanelRepository : IRepository<PanelClass>
     IEnumerable<Document> ReadAllDocumentsFromPanel(Guid panelId);
     IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId);
     Document ReadProjectPaginaDocumentFromPanelId(Guid panelId);
-    IEnumerable<Recommendation> ReadRecommendationsFromPanel(Guid PanelId);
+    IEnumerable<Recommendation> ReadRecommendationsFromPanel(Guid panelId);
+    void AddVote(Vote vote);
+    IEnumerable<Vote> ReadVotesForRecommendation(Recommendation recommendation);
+    Task<bool> UpdateRecommendation(Recommendation recommendation);
+    void AddNewPanelParticipant(PanelParticipant panelParticipant);
     void AddNewPanelRecommendation(Recommendation recommendation);
+
 }

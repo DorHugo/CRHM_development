@@ -37,6 +37,8 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
     public DbSet<PanelClass> Panels { get; set; }
     public DbSet<PanelParticipant> PanelParticipants { get; set; }
     public DbSet<Recommendation> Recommendations { get; set; }
+
+    public DbSet<Vote> Votes { get; set; }
     public DbSet<OrganizationAnswerQuestion> OrganizationAnswerQuestions { get; set; }
     public DbSet<Option> Options { get; set; }
     public DbSet<Facilitation> Facilitations { get; set; }
@@ -69,8 +71,12 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
                 .HasValueGenerator<TenantIdValueGenerator>()
                 ;
         }
-        
+
+
         builder.ApplyConfigurationsFromAssembly(typeof(BurgerPanelDbContext).Assembly);
+
+        // builder.Entity<HealingPod>().HasQueryFilter(e => e.TenantId == TenantId);
+        // builder.Entity<PokemonAdmission>().HasQueryFilter(e => e.TenantId == TenantId);
 
         base.OnModelCreating(builder);
         

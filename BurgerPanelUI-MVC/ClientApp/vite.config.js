@@ -28,6 +28,7 @@ export default defineConfig({
                 EnquetePanelLid:resolve(__dirname, 'src/ts/PanelLid.ts'),
                 Navbar:resolve(__dirname, 'src/ts/Organization/Navbar.ts'),
                 Recommendation:resolve(__dirname, 'src/ts/PanelManagement/Recommendation.ts'),
+                Results:resolve(__dirname, 'src/ts/PanelManagement/Results.ts'),
                 PanelDashboard:resolve(__dirname, 'src/scss/PanelDashboard.scss'),
                 MyPanels:resolve(__dirname, 'src/scss/MyPanels.scss'),
                 QuestionnaireScss:resolve(__dirname, 'src/scss/Questionnaire.scss'),

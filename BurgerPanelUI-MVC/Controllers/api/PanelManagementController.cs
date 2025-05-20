@@ -1,8 +1,11 @@
+using System.Security.Claims;
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
+using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
@@ -96,24 +99,31 @@ public class PanelManagementController : Controller
     }
     
     [HttpPost("AddRecommendation/{panelId}")]
-    public async Task<IActionResult> AddRecommendation(String panelId, RecommendationDto dto)
+    public async Task<IActionResult> AddRecommendation(string panelId, RecommendationDto dto)
     {
         if (!Guid.TryParse(panelId, out Guid panelGuid))
         {
             return BadRequest("Ongeldige panelId.");
         }
+
+        var panel = _panelManager.GetByName(dto.PanelName);
+
+
         var recommendation = new Recommendation()
         {
             PanelId = panelGuid,
-            Panel = _panelManager.GetByName(dto.PanelName),
+            Panel = panel,
             Title = dto.Title,
             Description = dto.Description,
+            Visibility = dto.Visibility,
             DueDate = dto.DueDate
         };
 
-        _panelManager.AddRecommendationToPanel(recommendation,_panelManager.GetByName(dto.PanelName));
-        return CreatedAtAction(nameof(AddRecommendation), new { id = recommendation.RecommendationId }, recommendation);
+        _panelManager.AddRecommendationToPanel(recommendation, panel);
+
+        return Ok();
     }
+
     
     [HttpDelete("DeleteRecommendation/{id}")]
     public async Task<IActionResult> DeleteRecommendation(Guid id)
@@ -122,7 +132,7 @@ public class PanelManagementController : Controller
         return NoContent(); 
     }
     
-    [HttpPost("addPanel/{OrganizationId}")]
+    [HttpPost("addPanel")]
     public async Task<IActionResult> AddPanel(Guid organizationId,[FromBody]string topic)
     {
         var user = await _userManager.GetUserAsync(User);
@@ -139,4 +149,99 @@ public class PanelManagementController : Controller
         return Created(); 
     }
     
+    [HttpPost("AddVote/{recId}")]
+    public async Task<IActionResult> AddVote(string recId, VoteDto dto)
+    {
+        if (!Guid.TryParse(recId, out Guid recGuid))
+        {
+            return BadRequest("Ongeldige RecommendationId.");
+        }
+
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (userIdClaim == null)
+        {
+            return Unauthorized(); 
+        }
+
+        var vote = new Vote
+        {
+            Voted = dto.Voted,
+            Comment = dto.Comment,  
+            RecommendationId = recGuid,
+            UserId = Guid.Parse(userIdClaim)
+        };
+
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == recGuid);
+
+        if (recommendation == null)
+        {
+            return NotFound("Recommendation niet gevonden.");
+        }
+
+        _panelManager.AddVoteToRecommendation(vote, recommendation);
+        return CreatedAtAction(nameof(AddVote), new { id = vote.VoteId }, vote);
+    }
+    
+    [HttpPost("UpdateSettings")]
+    public IActionResult UpdateSettings(RecommendationSettingsViewModel model)
+    {
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == model.RecommendationId);
+
+        if (recommendation == null) return NotFound();
+
+        recommendation.Visibility = model.Visibility;
+        recommendation.DueDate = model.DueDate;
+
+        _panelManager.UpdateRecommendation(recommendation);
+
+        TempData["SuccessMessage"] = "Instellingen succesvol opgeslagen.";
+        return RedirectToAction("RecommendationPage", new { id = model.RecommendationId });
+    }
+
+    [HttpGet("GetVotes/{recId}")]
+    public async Task<IActionResult> GetVotes(string recId)
+    {
+        if (!Guid.TryParse(recId, out Guid recGuid))
+        {
+            return BadRequest("Ongeldige RecommendationId.");
+        }
+
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == recGuid) ?? throw new InvalidOperationException();
+
+        var votes = _panelManager.GetVotesForRecommendation(recommendation).ToList();
+
+        var voteDisplayList = votes.Select(vote => new VoteDisplayViewModel
+        {
+            UserName = _userManager.GetUserById(vote.UserId.ToString())?.UserName ?? "Onbekend",
+            Voted = vote.Voted.ToString(),
+            Comment = vote.Comment ?? null,
+        }).ToList();
+
+        return PartialView("_VoteListPartial", voteDisplayList);
+    }
+
+    [HttpGet("Endvoting/{recId}")]
+    public IActionResult EndVoting(string recId)
+    {
+        if (!Guid.TryParse(recId, out Guid recGuid))
+        {
+            return BadRequest("Invalid recommendation ID format."); 
+        }
+
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == recGuid);
+
+        if (recommendation == null)
+        {
+            return NotFound("Recommendation not found."); 
+        }
+
+        recommendation.IsFinished = true;
+        _panelManager.UpdateRecommendation(recommendation);
+
+        return RedirectToAction("RecommendationPage");
+    }
 }

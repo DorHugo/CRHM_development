@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using BurgerPanelBL;
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
@@ -18,7 +18,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics.Internal;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
-[Authorize]
+[Authorize] 
 [Route("{tenant}/[controller]")]
 public class OrganizationController : Controller
 {
@@ -343,7 +343,7 @@ public class OrganizationController : Controller
     }
 
 
-    [Route("Rekruting/{panelId}")]
+    [Route("Rekruting")]
     [Authorize(Roles = "Organisatie")]
     public async Task<ViewResult> Rekruting(Guid panelId)
     {
@@ -482,7 +482,7 @@ public class OrganizationController : Controller
             return View(new List<Document>());
         }
 
-        var documenten = await _organizationManager.GetDocumentsForTenant(user.TenantId);
+        var documenten = _organizationManager.GetDocumentsForTenant(user.TenantId).GetAwaiter().GetResult().ToList();
         ViewBag.Panels = await _panelManager.GetPanelsForTenantAsync(user.TenantId);
 
         return View(documenten);
@@ -523,7 +523,7 @@ public class OrganizationController : Controller
         return View(panels);
     }
     
-    [Route("Enquete/{panelId}")]
+    [Route("Enquete")]
     public ViewResult Enquete(Guid panelId)
     {
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
@@ -590,7 +590,7 @@ public class OrganizationController : Controller
     }
 
 
-    [Route("ProjectPagina/{panelId}")]
+    [Route("ProjectPagina")]
     public ViewResult ProjectPagina(Guid panelId)
     {
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
