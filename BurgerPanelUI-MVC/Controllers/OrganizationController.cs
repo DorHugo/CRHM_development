@@ -270,30 +270,17 @@ public class OrganizationController : Controller
     [Route("Enquete/{panelId}")]
     public async Task<ViewResult> Enquete(Guid panelId)
     {
-        var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
-        var enquete = _panelManager.GetEnqueteFromPanelId(panelId);
-
-        if (enquete is null)
-        {
-            var newEnquete = new Enquete
-            {
-                Published = false
-            };
-            panel.Enquete = newEnquete;
-            await _panelManager.ChangeAsync(panel);
-            await _panelManager.AddEnquete(false, new List<Question>(), DateOnly.FromDateTime(DateTime.UtcNow), null);
-            enquete = newEnquete;
-        }
+        var panel = await _panelManager.GetPanelWithAllAndEnquete(panelId, false, new List<Question>(), DateOnly.FromDateTime(DateTime.UtcNow), null);
 
         return View(new EnqueteViewModel
         {
-            EnqueteId = enquete.EnqueteId.ToString(),
-            Published = enquete.Published,
+            EnqueteId = panel.Enquete.EnqueteId.ToString(),
+            Published = panel.Enquete.Published,
             AantalIngevulde = 1,
             AntalDoorgestuurt = 1,
-            EndDate = enquete.EndDate ?? DateOnly.FromDateTime(DateTime.UtcNow),
-            StartDate = enquete.StartDate,
-            Questions = enquete.Questions
+            EndDate = panel.Enquete.EndDate ?? DateOnly.FromDateTime(DateTime.UtcNow),
+            StartDate = panel.Enquete.StartDate,
+            Questions = panel.Enquete.Questions
         });
     }
 

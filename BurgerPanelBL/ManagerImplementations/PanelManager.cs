@@ -21,14 +21,19 @@ public class PanelManager(IPanelRepository repository, IEmailSender emailSender)
         return Repository.GetAmountOfPanelsAsync();
     }
 
+    public Task<PanelClass?> GetPanelWithAllById(Guid panelId)
+    {
+        return Repository.ReadPanelWithAllByIdAsync(panelId);
+    }
+
     /// <summary>
     /// returns the panel that has the topic
     /// </summary>
     /// <param name="test"></param>
     /// <returns></returns>
-    public Task<PanelClass?> GetPanelByTopic(string test)
+    public Task<PanelClass?> GetPanelWithParticipantsByTopic(string test)
     {
-        return Repository.ReadByTopicAsync(test);
+        return Repository.ReadByTopicWithParticipantsAsync(test);
     }
 
     /// <summary>
@@ -48,6 +53,11 @@ public class PanelManager(IPanelRepository repository, IEmailSender emailSender)
     public Task<IEnumerable<Recommendation>> GetRecommendations()
     {
         return Repository.ReadRecommendationsAsync();
+    }
+
+    public Task<Recommendation?> GetRecommendationWithPanelById(Guid recommendationId)
+    {
+        return Repository.ReadRecommendationWithPanelById(recommendationId);
     }
 
     /// <summary>
@@ -135,16 +145,30 @@ public class PanelManager(IPanelRepository repository, IEmailSender emailSender)
     }
 
     /// <summary>
-    /// creates an enquete
+    /// Adds an enquete (seeds with default if null) too panel and fetches the entire panel from the database
     /// </summary>
     /// <param name="published"></param>
     /// <param name="questions"></param>
     /// <param name="startDate"></param>
     /// <param name="endDate"></param>
-    public async Task AddEnquete(bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate)
+    public async Task<PanelClass?> GetPanelWithAllAndEnquete(Guid panelId, bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate)
     {
-        var enquete = new Enquete(published, questions, startDate, endDate);
-        await Repository.CreateEnqueteAsync(enquete);
+        var panel = await GetPanelWithAllById(panelId);
+
+        if (panel is null)
+        {
+            return null;
+        }
+        
+        if (panel.Enquete is null)
+        {
+            var enquete = new Enquete(published, questions, startDate, endDate);
+            await Repository.CreateEnqueteAsync(enquete);
+            panel.Enquete = enquete;
+            await ChangeAsync(panel);
+        }
+
+        return panel;
     }
 
     /// <summary>

@@ -13,6 +13,7 @@ public class Enquete
 
     public Enquete(bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate)
     {
+        EnqueteId = Guid.NewGuid();
         Published = published;
         Questions = questions;
         StartDate = startDate;

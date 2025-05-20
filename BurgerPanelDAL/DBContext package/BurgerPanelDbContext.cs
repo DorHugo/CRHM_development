@@ -107,12 +107,7 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
 
         builder.Entity<Enquete>()
             .HasMany(q => q.Questions)
-            .WithOne(q => q.Enquete)
-            .HasForeignKey("EnqueteId")
-            .IsRequired(false);
-
-        builder.Entity<Enquete>()
-            .Property<Guid>("PanelId");
+            .WithOne(q => q.Enquete);
 
         builder.Entity<Phase>(entity =>
         {

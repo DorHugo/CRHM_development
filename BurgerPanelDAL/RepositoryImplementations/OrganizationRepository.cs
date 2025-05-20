@@ -106,7 +106,7 @@ public class OrganizationRepository(BurgerPanelDbContext context)
     /// <returns>The organization that the user is assigned too</returns>
     public OrganizationClass? ReadOrganizationFromUser(UserClass user)
     {
-        return Context.Organizations.SingleOrDefault(orgUser => orgUser.OrganizationUsers.Any(a => a.User == user));
+        return Context.Organizations.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User).SingleOrDefault(orgUser => orgUser.OrganizationUsers.Any(a => a.User == user));
     }
     
     /// <summary>

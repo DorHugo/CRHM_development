@@ -25,7 +25,7 @@ public class PanelManagementController(
         if (organizationClasses.FirstOrDefault() == null) return View(new List<Facilitation>());
 
         ViewBag.OrganizationId = organizationClasses.First().OrganizationId;
-        ViewBag.Panels = panelManager.GetPanelsFromOrganizationIdWithCodes(organizationClasses.First().OrganizationId);
+        ViewBag.Panels = await panelManager.GetPanelsFromOrganizationIdWithCodes(organizationClasses.First().OrganizationId);
         var facilitations = new List<Facilitation>();
 
         await foreach (var facilitation in facilitationManager.GetAllAsync())
@@ -49,7 +49,7 @@ public class PanelManagementController(
     [Route("Details/{recId}")]
     public ViewResult Details(Guid recId)
     {
-        var recommendation = panelManager.GetRecommendations().GetAwaiter().GetResult().FirstOrDefault(r => r.RecommendationId == recId);
+        var recommendation = panelManager.GetRecommendationWithPanelById(recId).GetAwaiter().GetResult();
         return View(recommendation);
     }
 

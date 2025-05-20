@@ -31,7 +31,7 @@ public class PanelManagementController(
     [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> AddFacilitation(string organizationId, FacilitationDto dto)
     {
-        var panel = await panelManager.GetPanelByTopic(dto.PanelName);
+        var panel = await panelManager.GetPanelWithParticipantsByTopic(dto.PanelName);
 
         if (panel == null)
         {

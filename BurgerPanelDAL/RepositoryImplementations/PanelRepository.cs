@@ -10,6 +10,13 @@ namespace BurgerPanelDAL.RepositoryImplementations;
 
 public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<PanelClass>(context), IPanelRepository
 {
+    public async Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId)
+    {
+        return await DbSet.Include(p => p.Participants).Include(p => p.Recommendations).Include(p => p.Enquete)
+            .Include(p => p.Organization).Include(p => p.CurrentPhase).Include(p => p.Phases)
+            .SingleOrDefaultAsync(p => p.PanelId.Equals(panelId));
+    }
+
     /// <summary>
     /// Returns the amount of panels in a tenant.
     /// </summary>
@@ -26,8 +33,8 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     /// <returns>Returns all the documents in a panel</returns>
     public IEnumerable<Document> ReadAllDocumentsFromPanel(Guid panelId)
     {
-        return DbSet.Include(p => p.CurrentPhase).ThenInclude(p => p.Documents)
-            .SingleOrDefault(p => p.PanelId.Equals(panelId)).CurrentPhase.Documents;
+        return DbSet.Include(p => p.CurrentPhase).ThenInclude(p => p!.Documents)
+            .Single(p => p.PanelId.Equals(panelId)).CurrentPhase!.Documents;
     }
     
     /// <summary>
@@ -45,9 +52,9 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     /// </summary>
     /// <param name="topic"></param>
     /// <returns>A single Panel (nullable)</returns>
-    public async Task<PanelClass?> ReadByTopicAsync(string topic)
+    public async Task<PanelClass?> ReadByTopicWithParticipantsAsync(string topic)
     {
-        return await Context.Panels.FirstOrDefaultAsync(p => p.Topic == topic);
+        return await Context.Panels.Include(p => p.Participants).FirstOrDefaultAsync(p => p.Topic == topic);
     }
     
     /// <summary>
@@ -58,7 +65,12 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     {
         return await Context.Recommendations.ToListAsync();
     }
-    
+
+    public Task<Recommendation?> ReadRecommendationWithPanelById(Guid recommendationId)
+    {
+        return Context.Recommendations.Include(r => r.Panel).SingleOrDefaultAsync(r => r.RecommendationId.Equals(recommendationId));
+    }
+
     /// <summary>
     /// Adds a new PanelParticipant
     /// </summary>
@@ -148,8 +160,8 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     /// <returns>Whether the add operation succeeded</returns>
     public async Task<bool> CreateEnqueteAsync(Enquete enquete)
     {
-        Context.Enquetes.Add(enquete);
-        return await Context.SaveChangesAsync() > 0;
+        var entity = Context.Enquetes.Add(enquete);
+        return (await Context.SaveChangesAsync()) > 0;
     }
 
     /// <summary>
