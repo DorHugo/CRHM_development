@@ -29,4 +29,6 @@ public interface IPanelRepository : IRepository<PanelClass>
     IEnumerable<PhaseToDoItems> ReadToDoItemsFromPanelPhase(PanelPhase currentPhase);
     void ChangePanelPhase(PanelPhase currentPhase);
     void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem);
+    IEnumerable<TimeLine>? ReadTimeLineFromPanelId(Guid panelId);
+    void CreateTimeLine(TimeLine newTimeLine);
 }

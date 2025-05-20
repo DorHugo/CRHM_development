@@ -83,6 +83,21 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         Repository.CreatePhaseToDoItem(phasetoDoItem);
     }
 
+    public IEnumerable<TimeLine>? GetTimeLineFromPanelId(Guid panelId)
+    {
+        return Repository.ReadTimeLineFromPanelId(panelId);
+    }
+
+    public void AddTimeLine(Guid panelId)
+    {
+        var panel = GetByIdAsync(panelId).GetAwaiter().GetResult();
+        var newTimeLine = new TimeLine
+        {
+            Panel = panel,
+        };
+        Repository.CreateTimeLine(newTimeLine);
+    }
+
 
     public IEnumerable<PanelClass> GetPanelsFromOrganizationIdWithCodes(Guid organizationId)
     {

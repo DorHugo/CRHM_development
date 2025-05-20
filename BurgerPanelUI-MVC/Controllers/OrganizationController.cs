@@ -687,6 +687,14 @@ public class OrganizationController : Controller
         return View(viewModel);
     }
 
+    [Route("TimeLine")]
+    public IActionResult TimeLine(Guid panelId)
+    {
+        var timeLine = _panelManager.GetTimeLineFromPanelId(panelId);
+        
+        return View(timeLine);
+    }
+
 
     [Route("Mails/{RecruitmentId}")]
     public ViewResult Mails(Guid RecruitmentId)

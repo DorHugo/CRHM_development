@@ -89,6 +89,17 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         _context.SaveChanges();
     }
 
+    public IEnumerable<TimeLine>? ReadTimeLineFromPanelId(Guid panelId)
+    {
+        return _context.TimeLines.Where(tl => tl.Panel.PanelId == panelId).ToList();
+    }
+
+    public void CreateTimeLine(TimeLine newTimeLine)
+    {
+        _context.TimeLines.Add(newTimeLine);
+        _context.SaveChanges();
+    }
+
     public void RemoveRecommendation(Guid recommendationId)
     {
         _context.Recommendations.Remove(_context.Recommendations.Find(recommendationId)!);

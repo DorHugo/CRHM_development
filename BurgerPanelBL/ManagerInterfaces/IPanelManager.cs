@@ -31,4 +31,6 @@ public interface IPanelManager : IManager<PanelClass>
     IEnumerable<PhaseToDoItems> GetToDoItemsFromPanelPhase(PanelPhase currentPhase);
     void ChangePanelPhase(PanelPhase currentPhase);
     void AddPhaseToDoItem(ToDoItems todoItem, PanelPhase currentPhase);
+    IEnumerable<TimeLine>? GetTimeLineFromPanelId(Guid panelId);
+    void AddTimeLine(Guid panelId);
 }

@@ -33,7 +33,7 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
     public DbSet<Enquete> Enquetes { get; set; }
     public DbSet<PanelPhase> PanelPhases { get; set; }
     public DbSet<PhaseToDoItems> PhaseToDoItems { get; set; }
-
+    public DbSet<TimeLine> TimeLines { get; set; }
     public DbSet<OrganizationOption> OrganizationOptions { get; set; }
     public DbSet<Document> Documents { get; set; }
     public DbSet<PanelClass> Panels { get; set; }
@@ -88,6 +88,14 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
                 .IsRequired();
         });
 
+
+        builder.Entity<TimeLine>().HasKey(td => td.TimeLineId);
+        builder.Entity<TimeLine>().Property<Guid>("PanelId");
+        builder.Entity<TimeLine>().HasOne(td => td.Panel)
+            .WithMany()
+            .HasForeignKey("PanelId");
+
+        
         builder.Entity<OrganizationAnswerQuestion>(entity =>
         {
             // Configure composite primary key using shadow properties

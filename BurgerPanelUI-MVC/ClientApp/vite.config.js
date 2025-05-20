@@ -36,6 +36,8 @@ export default defineConfig({
                 CodesScss:resolve(__dirname, 'src/scss/Codes.scss'),
                 HomePaginaScss:resolve(__dirname, 'src/scss/HomePagina.scss'),
                 Questionaire:resolve(__dirname, 'src/ts/Entrypoints/Admin/Questionnaire.ts'),
+                TimeLineScss:resolve(__dirname, 'src/scss/TimeLine.scss'),
+                TimeLine:resolve(__dirname, 'src/ts/Entrypoints/InformationProject/TimeLine.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',
