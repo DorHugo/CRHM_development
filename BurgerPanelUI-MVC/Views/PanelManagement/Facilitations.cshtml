@@ -5,7 +5,7 @@
 @inject BurgerPanelDomain.TenantContext TenantContext
 
 @{
-ViewData["Title"] = "Facilitations Beheer";
+ViewData["Title"] = "Bijeenkomsten Beheer";
 }
 <div id="navbar-placeholder"></div>
 
@@ -24,17 +24,17 @@ ViewData["Title"] = "Facilitations Beheer";
 
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Facilitations Overzicht</h2>
+        <h2>Bijeenkomsten Overzicht</h2>
         <button class="btn btn-primary btn-lg d-flex align-items-center gap-2"
                 data-bs-toggle="modal" data-bs-target="#addFacilitationModal">
-            <i class="bi bi-plus-circle"></i> Nieuwe Facilitation
+            <i class="bi bi-plus-circle"></i> Nieuwe Bijeenkomst
         </button>
     </div>
 
     @if (!Model.Any())
     {
     <div class="alert alert-info mt-4">
-        Er zijn nog geen faciliteiten gepland.
+        Er zijn nog geen Bijeenkomsten gepland.
     </div>
     }
     else
@@ -85,7 +85,7 @@ ViewData["Title"] = "Facilitations Beheer";
         <div class="modal-content shadow-lg rounded-3">
             <form id="addFacilitationForm">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="addFacilitationModalLabel">Nieuwe Facilitation Toevoegen</h5>
+                    <h5 class="modal-title" id="addFacilitationModalLabel">Nieuwe Bijeenkomst Toevoegen</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
                 </div>
                 <div class="modal-body">
@@ -105,11 +105,26 @@ ViewData["Title"] = "Facilitations Beheer";
 
                     <div class="mb-3">
                         <label class="form-label">Meeting Type</label>
-                        <select class="form-select" name="MeetingType" required>
+                        <select class="form-select" name="MeetingType" id="meetingType" required>
                             <option value="Hybride">Hybride</option>
                             <option value="Fysiek">Fysiek</option>
                             <option value="Online">Online</option>
                         </select>
+                    </div>
+                    
+                    <div id="physicalFields" style="display:none; margin-top:1rem;">
+                        <div class="mb-3">
+                            <label class="form-label">Naam vergaderzaal</label>
+                            <input type="text" class="form-control" name="RoomName" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Capaciteit</label>
+                            <input type="number" class="form-control" name="Capacity" min="1" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Complexnaam</label>
+                            <input type="text" class="form-control" name="ComplexName" />
+                        </div>
                     </div>
 
                     <div class="mb-3">

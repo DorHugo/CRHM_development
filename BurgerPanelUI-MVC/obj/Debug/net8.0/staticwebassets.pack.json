@@ -1,6 +1,10 @@
 {
   "Files": [
     {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\HomePagina.png",
+      "PackagePath": "staticwebassets\\HomePagina.png"
+    },
+    {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\Logosamenbeslissen_AlleenLogo.png",
       "PackagePath": "staticwebassets\\Logosamenbeslissen_AlleenLogo.png"
     },
@@ -11,6 +15,10 @@
     {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\Codes.entry.js.map"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\CodesScss.css",
+      "PackagePath": "staticwebassets\\dist\\CodesScss.css"
     },
     {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js",
@@ -43,6 +51,10 @@
     {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\Facilitation.entry.js.map"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\HomePaginaScss.css",
+      "PackagePath": "staticwebassets\\dist\\HomePaginaScss.css"
     },
     {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js",
@@ -113,6 +125,10 @@
       "PackagePath": "staticwebassets\\dist\\RekruteringQuestionGroup.entry.js.map"
     },
     {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Rekrutingscss.css",
+      "PackagePath": "staticwebassets\\dist\\Rekrutingscss.css"
+    },
+    {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\ResultPage.css",
       "PackagePath": "staticwebassets\\dist\\ResultPage.css"
     },
@@ -125,6 +141,18 @@
       "PackagePath": "staticwebassets\\dist\\Results.entry.js.map"
     },
     {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\TimeLine.entry.js",
+      "PackagePath": "staticwebassets\\dist\\TimeLine.entry.js"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\TimeLine.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\TimeLine.entry.js.map"
+    },
+    {
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\TimeLineScss.css",
+      "PackagePath": "staticwebassets\\dist\\TimeLineScss.css"
+    },
+    {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js",
       "PackagePath": "staticwebassets\\dist\\Verslag.entry.js"
     },
@@ -133,12 +161,12 @@
       "PackagePath": "staticwebassets\\dist\\Verslag.entry.js.map"
     },
     {
-      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-BFC48ZfX.js",
-      "PackagePath": "staticwebassets\\dist\\assets\\CodesModule-BFC48ZfX.js"
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-DOr2jj4W.js",
+      "PackagePath": "staticwebassets\\dist\\assets\\CodesModule-DOr2jj4W.js"
     },
     {
-      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-BFC48ZfX.js.map",
-      "PackagePath": "staticwebassets\\dist\\assets\\CodesModule-BFC48ZfX.js.map"
+      "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-DOr2jj4W.js.map",
+      "PackagePath": "staticwebassets\\dist\\assets\\CodesModule-DOr2jj4W.js.map"
     },
     {
       "Id": "C:\\localDataKdg\\development IP\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\IdModules-CbmCjpdC.js",

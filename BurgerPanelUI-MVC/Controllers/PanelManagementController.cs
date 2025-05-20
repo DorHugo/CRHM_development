@@ -24,8 +24,9 @@ public class PanelManagementController : Controller
         _panelManager = panelManager;
         _userManager = userManager;
     }
-
-    public async Task<ViewResult> Index()
+    
+    [Route("Facilitations")]
+    public async Task<ViewResult> Facilitations()
     {
         var user = await _userManager.GetUserAsync(User);
         if (user == null) return View(new List<Facilitation>());
