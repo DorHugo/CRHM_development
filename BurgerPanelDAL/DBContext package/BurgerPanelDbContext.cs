@@ -91,9 +91,30 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
 
         builder.Entity<TimeLine>().HasKey(td => td.TimeLineId);
         builder.Entity<TimeLine>().Property<Guid>("PanelId");
+        builder.Entity<TimeLine>().Property<Guid?>("DocumentId");
+        builder.Entity<TimeLine>().Property<Guid?>("PhaseId");
+        builder.Entity<TimeLine>().Property<Guid?>("PhasePanelId");
+        builder.Entity<TimeLine>().Property<Guid?>("FacilitationId");
+
+
         builder.Entity<TimeLine>().HasOne(td => td.Panel)
             .WithMany()
             .HasForeignKey("PanelId");
+        
+        builder.Entity<TimeLine>().HasOne(td => td.Document)
+            .WithMany()
+            .HasForeignKey("DocumentId")
+            .IsRequired(false);
+
+        builder.Entity<TimeLine>().HasOne(td => td.PanelPhase)
+            .WithMany()
+            .HasForeignKey("PhaseId","PhasePanelId")
+            .IsRequired(false);
+
+        builder.Entity<TimeLine>().HasOne(td => td.Facilitation)
+            .WithMany()
+            .HasForeignKey("FacilitationId")
+            .IsRequired(false);
 
         
         builder.Entity<OrganizationAnswerQuestion>(entity =>

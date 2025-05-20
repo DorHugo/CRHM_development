@@ -110,4 +110,9 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
         _context.SaveChanges();
         _context.ChangeTracker.Clear();
     }
+
+    public async Task<IEnumerable<Document>> ReadDocumentsForPanel(Guid panelId)
+    {
+        return await _context.Documents.Include(d => d.Panel).Where(p => p.Panel.PanelId == panelId).ToListAsync();
+    }
 }

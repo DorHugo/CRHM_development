@@ -395,17 +395,10 @@ public class OrganizationController : Controller
 
     [Route("Verslagen")]
     [Authorize(Roles = "Organisatie,Admin")]
-    public async Task<ViewResult> Verslagen()
+    public async Task<ViewResult> Verslagen(Guid panelId)
     {
-        ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
-        var user = await _userManager.GetUserAsync(User);
-        if (user == null)
-        {
-            return View(new List<Document>());
-        }
-
-        var documenten = await _organizationManager.GetDocumentsForTenant(user.TenantId);
-        ViewBag.Panels = await _panelManager.GetPanelsForTenantAsync(user.TenantId);
+        var documenten = await _organizationManager.GetDocumentsForPanel(panelId);
+        ViewBag.Panel = await _panelManager.GetByIdAsync(panelId);
 
         return View(documenten);
     }

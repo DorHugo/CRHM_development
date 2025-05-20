@@ -557,4 +557,12 @@ public class OrganizationsController : Controller
         var panel = await _panelManager.GetByIdAsync(selectedPanelId);
         return PartialView("_Navbar",panel);
     }
+
+    [HttpPost("AddTimeLine/{panelId}")]
+    public async Task<IActionResult> AddTimeLine(Guid panelId,[FromBody]TimeLineDto dto)
+    {
+        _panelManager.AddTimeLine(panelId,dto.title,dto.context,dto.postTime,dto.bindingId,dto.bindingName);
+        return Created();
+    }
+   
 }

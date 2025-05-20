@@ -31,7 +31,7 @@ body {
     top: 0;
     bottom: 0;
     left: 50%;
-    margin-left: -($timeline-line-width / 2);
+    margin-left: ($timeline-line-width / 2);
   }
 }
 
@@ -92,7 +92,7 @@ body {
   &::before {
     content: " ";
     position: absolute;
-    top: 20px + (($timeline-dot-size - ($timeline-arrow-size * 2)) / 2);
+    top: 20px +  calc(($timeline-dot-size - ($timeline-arrow-size * 2)) / 2);
     z-index: 1;
     right: $timeline-arrow-size * 2;
     border: medium solid $timeline-item-bg;
@@ -101,7 +101,7 @@ body {
   }
 
   &::after {
-    right: -($timeline-dot-size / 2);
+    right: ($timeline-dot-size / 2);
   }
 }
 
@@ -151,7 +151,7 @@ body {
     position: relative;
     z-index: 2;
     display: inline-block;
-    margin-top: $timeline-dot-size / 2 + 10px;
+    margin-top: calc($timeline-dot-size / 2) + 10px;
     border: none;
     border-radius: $card-border-radius;
     box-shadow: $card-shadow;

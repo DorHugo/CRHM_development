@@ -23,4 +23,9 @@ public class FacilitationRepository : BaseRepository<Facilitation>, IFaciliation
     {
         return await _dbSet.Include(f => f.Panel).ToListAsync();
     }
+
+    public IEnumerable<Facilitation> ReadFacilitationsFromPanelId(Guid panelId)
+    {
+        return _context.Facilitations.Where(f => f.PanelId == panelId);
+    }
 }

@@ -138,4 +138,36 @@ public class PanelManagementController : Controller
         return Created(); 
     }
     
+    [HttpGet("GetDocumenten/{panelId}")]
+    public async Task<IActionResult> GetDocumenten(Guid panelId)
+    {
+        var documenten = _panelManager.GetDocumentsFromPanel(panelId);
+        return Ok(documenten.Select(d => new 
+        {
+            SelectId = d.DocumentId.ToString(),
+            SelectName = d.Title
+        }));
+    }
+    
+    [HttpGet("GetFacilitations/{panelId}")]
+    public async Task<IActionResult> GetFacilitations(Guid panelId)
+    {
+        var faciliteiten = _facilitationManager.GetFacilitationsFromPanelId(panelId);
+        return Ok(faciliteiten.Select(f => new 
+        {
+            SelectId = f.FacilitationId.ToString(),
+            SelectName = f.Date.ToString("dd/MM/yyyy"),
+        }));
+    }
+    [HttpGet("GetPhases/{panelId}")]
+    public async Task<IActionResult> GetPhases(Guid panelId)
+    {
+        var documenten = _panelManager.GetPanelWithPhasesAndTasks(panelId);
+        return Ok(documenten.Phases.Select(d => new 
+        {
+            SelectId = d.Phase.PhaseId,
+            SelectName = d.Phase.PhaseType.ToString()
+        }));
+    }
+    
 }

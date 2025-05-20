@@ -88,12 +88,30 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return Repository.ReadTimeLineFromPanelId(panelId);
     }
 
-    public void AddTimeLine(Guid panelId)
+    public void AddTimeLine(Guid panelId,string title, string context, DateTime posttime,Guid? bindingId,string bindingName)
     {
+        PanelPhase phase = null;
+        Facilitation facilitation = null;
+        Document document = null;
         var panel = GetByIdAsync(panelId).GetAwaiter().GetResult();
+        if (bindingId != null)
+        {
+            switch (bindingName)
+            {
+                case "Faciliteiten":facilitation = Repository.GetFacilitationById((Guid)bindingId); break; 
+                case "Verslag":document = Repository.GetDocumentById((Guid)bindingId); break;
+                case "fasen":phase = Repository.GetPanelPhaseById((Guid)bindingId,panel.PanelId); break;
+            }
+        }
         var newTimeLine = new TimeLine
         {
             Panel = panel,
+            Title = title,
+            Contect = context,
+            PosTime = posttime,
+            PanelPhase = phase,
+            Facilitation = facilitation,
+            Document = document
         };
         Repository.CreateTimeLine(newTimeLine);
     }

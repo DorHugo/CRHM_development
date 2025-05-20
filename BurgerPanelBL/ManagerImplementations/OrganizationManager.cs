@@ -100,6 +100,12 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
         Repository.UpdateOrganizationQuestion(organizationQuestion);
     }
 
+    public Task<IEnumerable<Document>> GetDocumentsForPanel(Guid panelId)
+    {
+        return Repository.ReadDocumentsForPanel(panelId);
+ 
+    }
+
     public Task<int> GetAmountOfDocuments()
     {
         return Repository.ReadAmountOfDocuments();

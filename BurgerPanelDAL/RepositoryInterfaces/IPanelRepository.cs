@@ -31,4 +31,7 @@ public interface IPanelRepository : IRepository<PanelClass>
     void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem);
     IEnumerable<TimeLine>? ReadTimeLineFromPanelId(Guid panelId);
     void CreateTimeLine(TimeLine newTimeLine);
+    Facilitation? GetFacilitationById(Guid bindingId);
+    Document? GetDocumentById(Guid bindingId);
+    PanelPhase? GetPanelPhaseById(Guid bindingId, Guid panelPanelId);
 }
