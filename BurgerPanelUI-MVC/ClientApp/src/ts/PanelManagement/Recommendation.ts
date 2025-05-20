@@ -5,8 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const recommendationForm = document.getElementById("addRecommendationForm") as HTMLFormElement;
     const voteForm = document.getElementById("voteForm") as HTMLFormElement;
     const settingsForm = document.getElementById("settingsForm") as HTMLFormElement;
-    const btnViewVotes = document.getElementById("btnViewVotes");
-    const btnSaveSettings = document.getElementById("btnUpdateSettings");
+    const btnViewVotes = document.getElementById("btnViewVotes") as HTMLButtonElement;
+    const btnSaveSettings = document.getElementById("btnUpdateSettings") as HTMLButtonElement;
 
     recommendationForm?.addEventListener("submit", async function (e: SubmitEvent) {
         e.preventDefault();

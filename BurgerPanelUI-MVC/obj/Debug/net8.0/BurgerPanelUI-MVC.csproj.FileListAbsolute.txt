@@ -3175,8 +3175,6 @@ C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft
 C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.WebUtilities.dll
 C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.CSharp.dll
 C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Caching.Abstractions.dll
-C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Configuration.Abstractions.dll
-C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Configuration.Binder.dll
 C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Configuration.CommandLine.dll
 C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Configuration.dll
 C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Configuration.EnvironmentVariables.dll
@@ -3198,7 +3196,6 @@ C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft
 C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Options.ConfigurationExtensions.dll
 C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Options.DataAnnotations.dll
 C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Options.dll
-C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Primitives.dll
 C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.WebEncoders.dll
 C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.JSInterop.dll
 C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Net.Http.Headers.dll
@@ -6018,3 +6015,7 @@ C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Sprache.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation.dll
+C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.dll
+C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation.dll
+C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\localDataKdg\development IP\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
