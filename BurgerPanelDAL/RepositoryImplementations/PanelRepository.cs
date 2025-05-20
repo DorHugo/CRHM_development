@@ -25,7 +25,7 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     
     public IEnumerable<Document> ReadAllDocumentsFromPanel(Guid panelId)
     {
-        return _dbSet.Include(p => p.CurrentPhase).ThenInclude(p => p.Documents).SingleOrDefault(p => p.PanelId.Equals(panelId)).CurrentPhase.Documents;
+        return _context.Documents.Where(doc => doc.PanelId == panelId);
     }
     
     public async Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId)
@@ -55,6 +55,49 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         _context.Recommendations.Add(recommendation);
         _context.SaveChanges();
           
+    }
+
+    public PanelClass ReadPanelWithPhasesAndTasks(Guid panelId)
+    {
+        return _context.Panels.Include(ph => ph.Phases)
+            .ThenInclude(p => p.PhaseToDoItems)
+            .ThenInclude(p => p.ToDoItems)
+            .Include(ph => ph.Phases)
+            .ThenInclude(p => p.Phase)
+            .ThenInclude(p => p.PhaseTasks)
+            .SingleOrDefault(p => p.PanelId == panelId);
+    }
+
+    public IEnumerable<PhaseToDoItems> ReadToDoItemsFromPanelPhase(PanelPhase currentPhase)
+    {
+        return _context.PhaseToDoItems
+            .Include(td => td.ToDoItems)
+            .Where(p => p.PanelPhase.Phase.PhaseId == currentPhase.Phase.PhaseId && 
+                        p.PanelPhase.Panel.PanelId == currentPhase.Panel.PanelId)
+            .ToList();
+    }
+
+    public void ChangePanelPhase(PanelPhase currentPhase)
+    {
+        _context.Update(currentPhase);
+        _context.SaveChanges();
+    }
+
+    public void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem)
+    {
+        _context.PhaseToDoItems.Add(phasetoDoItem);
+        _context.SaveChanges();
+    }
+
+    public IEnumerable<TimeLine>? ReadTimeLineFromPanelId(Guid panelId)
+    {
+        return _context.TimeLines.Where(tl => tl.Panel.PanelId == panelId).ToList();
+    }
+
+    public void CreateTimeLine(TimeLine newTimeLine)
+    {
+        _context.TimeLines.Add(newTimeLine);
+        _context.SaveChanges();
     }
 
     public void RemoveRecommendation(Guid recommendationId)

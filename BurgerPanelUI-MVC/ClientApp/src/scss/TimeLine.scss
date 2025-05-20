@@ -1,0 +1,212 @@
+﻿$timeline-line-color: rgba(0, 123, 255, 0.6);
+$timeline-line-width: 3px;
+
+$timeline-item-bg: #ffffff;
+$timeline-dot-size: 18px;
+$timeline-dot-color: $timeline-line-color;
+$timeline-dot-border-color: #ffffff;
+
+$timeline-arrow-size: 10px;
+
+$card-padding: 1.25rem;
+$card-border-radius: 0.5rem;
+$card-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+$breakpoint-md: 768px;
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-timeline-5 {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: $timeline-line-width;
+    background-color: $timeline-line-color;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -($timeline-line-width / 2);
+  }
+}
+
+.timeline-5 {
+  position: relative;
+  background-color: inherit;
+  width: 50%;
+  padding-bottom: 30px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: $timeline-dot-size;
+    height: $timeline-dot-size;
+    background-color : $timeline-dot-color;
+    border: 3px solid $timeline-dot-border-color;
+    top: 20px;
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .card {
+    border: none;
+    border-radius: $card-border-radius;
+    box-shadow: $card-shadow;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-body {
+      padding: $card-padding;
+      h5 {
+        margin-top: 0;
+        font-weight: 600;
+        color: #333;
+      }
+      .small.text-muted {
+        font-size: 0.85em;
+        display: block;
+        margin-bottom: 0.75rem;
+      }
+      p {
+        font-size: 0.95em;
+        line-height: 1.6;
+        color: #555;
+      }
+    }
+  }
+}
+
+.left-5 {
+  left: 0;
+  padding: 0px $timeline-arrow-size * 3 20px 0px;
+
+  &::before {
+    content: " ";
+    position: absolute;
+    top: 20px + (($timeline-dot-size - ($timeline-arrow-size * 2)) / 2);
+    z-index: 1;
+    right: $timeline-arrow-size * 2;
+    border: medium solid $timeline-item-bg;
+    border-width: $timeline-arrow-size 0 $timeline-arrow-size $timeline-arrow-size;
+    border-color: transparent transparent transparent $timeline-item-bg;
+  }
+
+  &::after {
+    right: -($timeline-dot-size / 2);
+  }
+}
+
+.right-5 {
+  left: 50%;
+  padding: 0px 0px 20px $timeline-arrow-size * 3;
+
+  &::before {
+    content: " ";
+    position: absolute;
+    top: 20px + (($timeline-dot-size - ($timeline-arrow-size * 2)) / 2);
+    z-index: 1;
+    left: $timeline-arrow-size * 2;
+    border: medium solid $timeline-item-bg;
+    border-width: $timeline-arrow-size $timeline-arrow-size $timeline-arrow-size 0;
+    border-color: transparent $timeline-item-bg transparent transparent;
+  }
+
+  &::after {
+    left: -($timeline-dot-size / 2);
+  }
+}
+
+.timeline-add-item {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 15px;
+  padding-bottom: 30px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    width: $timeline-dot-size;
+    height: $timeline-dot-size;
+    background-color: $timeline-dot-color;
+    border: 3px solid $timeline-dot-border-color;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .card {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    margin-top: $timeline-dot-size / 2 + 10px;
+    border: none;
+    border-radius: $card-border-radius;
+    box-shadow: $card-shadow;
+    background-color: $timeline-item-bg;
+    min-width: 0;
+
+    .card-body {
+      padding: 0.5rem;
+      button {
+        line-height: 1;
+      }
+    }
+  }
+}
+
+@media (max-width: $breakpoint-md - 1px) {
+  .main-timeline-5 {
+    max-width: 100%;
+
+    &::after {
+      left: $timeline-dot-size;
+      margin-left: 0;
+    }
+  }
+
+  .timeline-5 {
+    width: 100%;
+    padding-left: $timeline-dot-size + $timeline-arrow-size * 2.5;
+    padding-right: 15px;
+
+    &.left-5, &.right-5 {
+      left: 0;
+    }
+
+    &::before {
+      left: $timeline-dot-size + $timeline-arrow-size * 0.8;
+      right: auto;
+      border-width: $timeline-arrow-size $timeline-arrow-size $timeline-arrow-size 0;
+      border-color: transparent $timeline-item-bg transparent transparent;
+    }
+
+    &::after {
+      left: $timeline-dot-size - ($timeline-dot-size / 2);
+      right: auto;
+    }
+  }
+
+  .timeline-add-item {
+    justify-content: flex-start;
+    padding-left: $timeline-dot-size + $timeline-arrow-size * 2.5 - ($timeline-dot-size / 2) - 1.5px;
+    padding-right: 15px;
+
+    &::before {
+      left: $timeline-dot-size - ($timeline-dot-size / 2);
+      transform: none;
+    }
+  }
+}

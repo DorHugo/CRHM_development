@@ -6,8 +6,7 @@
     Layout = "_Layout";
     var tenant = ViewContext.RouteData.Values["tenant"]?.ToString();
 }
-<partial name="_Navbar"/>
-
+<div id="navbar-placeholder"></div>
 <div class="container my-4">
 
     <input type="hidden" value="@Model.EnqueteId" id="EnqueteId"/>
