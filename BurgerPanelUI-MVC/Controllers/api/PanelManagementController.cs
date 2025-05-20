@@ -5,6 +5,7 @@ using BurgerPanelDomain.Panel;
 using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
@@ -97,26 +98,32 @@ public class PanelManagementController : Controller
         return NoContent();
     }
     
-    [HttpPost("AddRecommendation")]
-    public async Task<IActionResult> AddRecommendation(String panelId, RecommendationDto dto)
+    [HttpPost("AddRecommendation/{panelId}")]
+    public async Task<IActionResult> AddRecommendation(string panelId, RecommendationDto dto)
     {
         if (!Guid.TryParse(panelId, out Guid panelGuid))
         {
             return BadRequest("Ongeldige panelId.");
         }
+
+        var panel = _panelManager.GetByName(dto.PanelName);
+
+
         var recommendation = new Recommendation()
         {
             PanelId = panelGuid,
-            Panel = _panelManager.GetByName(dto.PanelName),
+            Panel = panel,
             Title = dto.Title,
             Description = dto.Description,
             Visibility = dto.Visibility,
             DueDate = dto.DueDate
         };
 
-        _panelManager.AddRecommendationToPanel(recommendation,_panelManager.GetByName(dto.PanelName));
-        return CreatedAtAction(nameof(AddRecommendation), new { id = recommendation.RecommendationId }, recommendation);
+        _panelManager.AddRecommendationToPanel(recommendation, panel);
+
+        return Ok();
     }
+
     
     [HttpDelete("DeleteRecommendation/{id}")]
     public async Task<IActionResult> DeleteRecommendation(Guid id)
@@ -175,7 +182,6 @@ public class PanelManagementController : Controller
         _panelManager.AddVoteToRecommendation(vote, recommendation);
         return CreatedAtAction(nameof(AddVote), new { id = vote.VoteId }, vote);
     }
-
     
     [HttpPost("UpdateSettings")]
     public IActionResult UpdateSettings(RecommendationSettingsViewModel model)

@@ -29,7 +29,7 @@ public class Recommendation
     public string Visibility { get; set; }
     
     public Boolean IsFinished { get; set; }
-    public List<Vote> Votes { get; set; }
+    public List<Vote> Votes { get; set; } = new();
     [Required]
     public PanelClass Panel { get; set; }
     [Required]

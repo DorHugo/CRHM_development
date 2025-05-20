@@ -9,7 +9,12 @@ public class RecommendationResultViewModel
     public int YesVotes { get; set; }
     public int NoVotes { get; set; }
     public int AbstainVotes { get; set; }
-    public double YesPercentage => TotalVotes > 0 ? Math.Round((YesVotes / (double)TotalVotes) * 100, 1) : 0;
-    public double NoPercentage => TotalVotes > 0 ? Math.Round((NoVotes / (double)TotalVotes) * 100, 1) : 0;
-    public double AbstainPercentage => TotalVotes > 0 ? Math.Round((AbstainVotes / (double)TotalVotes) * 100, 1) : 0;
+    public double YesPercentage
+        => TotalVotes == 0 ? 0 : Math.Round(YesVotes * 100.0 / TotalVotes, 1);
+
+    public double NoPercentage
+        => TotalVotes == 0 ? 0 : Math.Round(NoVotes * 100.0 / TotalVotes, 1);
+
+    public double AbstainPercentage
+        => TotalVotes == 0 ? 0 : Math.Round(AbstainVotes * 100.0 / TotalVotes, 1);
 }

@@ -2,6 +2,7 @@ using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelUI_MVC.Models;
+using DocumentFormat.OpenXml.Office2010.ExcelAc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Xunit.Sdk;
@@ -106,24 +107,25 @@ public class PanelManagementController : Controller
     }
     
     [HttpGet("GetAllResults")]
-    public IActionResult GetAllResults(string panelId)
+    public IActionResult GetAllResults()
     {
-        if (!Guid.TryParse(panelId, out Guid panelGuid))
-        {
-            return BadRequest("Invalid Panel ID format.");
-        }
-
-        var finishedRecs = _panelManager.GetRecommendationsForPanel(panelGuid)
+        var finishedRecs = _panelManager.GetRecommendations()
             .Where(r => r.IsFinished)
             .ToList();
-    
+        foreach (var finishedRec in finishedRecs)
+        {
+            foreach (var vote in _panelManager.GetVotesForRecommendation(finishedRec))
+            {
+                finishedRec.Votes.Add(vote);
+            }
+        } 
         var viewModel = finishedRecs.Select(r => new RecommendationResultViewModel
         {
             Recommendation = r,
-            TotalVotes = r.Votes.Count,
-            YesVotes = r.Votes.Count(v => v.Voted == VoteType.Akkoord),
-            NoVotes = r.Votes.Count(v => v.Voted == VoteType.NietAkkoord),
-            AbstainVotes = r.Votes.Count(v => v.Voted == VoteType.Onthouden)
+            TotalVotes = r.Votes.Count/2,
+            YesVotes = r.Votes.Count(v => v.Voted == VoteType.Akkoord)/2,
+            NoVotes = r.Votes.Count(v => v.Voted == VoteType.NietAkkoord)/2,
+            AbstainVotes = r.Votes.Count(v => v.Voted == VoteType.Onthouden)/2
         }).ToList();
 
         return View(viewModel);
