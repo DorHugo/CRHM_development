@@ -1,0 +1,129 @@
+﻿@model IEnumerable<BurgerPanelDomain.WebTextStorage>
+@{
+    ViewBag.Title = "Uitleg Fasen Burgerpanel Platform";
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet" href="~/dist/PhaseScss.css" />
+
+<div class="container py-5">
+    <!-- Introductie Sectie -->
+    <section class="mb-5 text-center">
+        <h1 class="display-5 fw-bold">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.intro.Title")?.Tekst ?? "Starten met uw Burgerpanel")</h1>
+        <p class="lead col-lg-10 mx-auto">
+            @(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.intro.Body")?.Tekst ?? "Voordat u de diepte in duikt met de specifieke fasen van een burgerpanel, is het essentieel om een solide basis te leggen. Dit betekent het helder definiëren van de doelstellingen van uw panel, het vaststellen van de scope, het budget, en het samenstellen van een kernteam dat het proces zal begeleiden. Een goede voorbereiding van uw organisatie en het panelontwerp is de sleutel tot succes. Pas daarna kunt u effectief door de onderstaande fasen navigeren.")
+        </p>
+    </section>
+
+    <!-- Fases Timeline Sectie -->
+    <section>
+        <h2 class="display-6 fw-bold text-center mb-5">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phases.MainTitle")?.Tekst ?? "De Fases van een Burgerpanel")</h2>
+
+        <div class="timeline-container">
+            <!-- Fase 1: Rekrutering -->
+            <div class="timeline-item phase-1">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content card shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h4 fw-semibold mb-3">
+                            <i class="bi bi-people-fill me-2"></i>@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase1.Title")?.Tekst ?? "Fase 1: Rekrutering")
+                        </h3>
+                        <p class="text-muted">
+                            @(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase1.Body")?.Tekst ?? "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.")
+                        </p>
+                        <p class="text-muted">
+                            @(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase1.Body.Extra")?.Tekst ?? "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.")
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fase 2: Informatie Project -->
+            <div class="timeline-item phase-2">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content card shadow-sm">
+                     <div class="card-body">
+                        <h3 class="h4 fw-semibold mb-3">
+                            <i class="bi bi-info-circle-fill me-2"></i>@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase2.Title")?.Tekst ?? "Fase 2: Informatievoorziening Project")
+                        </h3>
+                        <p class="text-muted">
+                            @(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase2.Body")?.Tekst ?? "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Pharetra diam sit amet nisl suscipit.")
+                        </p>
+                        <p class="text-muted">
+                            @(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase2.Body.Extra")?.Tekst ?? "Viverra maecenas accumsan lacus vel facilisis volutpat est. Mauris commodo quis imperdiet massa tincidunt nunc pulvinar.")
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fase 3: Faciliteren van Bijeenkomsten -->
+            <div class="timeline-item phase-3">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content card shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h4 fw-semibold mb-3">
+                            <i class="bi bi-easel2-fill me-2"></i>@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase3.Title")?.Tekst ?? "Fase 3: Faciliteren van Bijeenkomsten")
+                        </h3>
+                        <p class="text-muted">
+                            @(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase3.Body")?.Tekst ?? "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Nibh mauris cursus mattis molestie a iaculis at erat.")
+                        </p>
+                        <p class="text-muted">
+                            @(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase3.Body.Extra")?.Tekst ?? "Amet tellus cras adipiscing enim eu turpis. Ut pharetra sit amet aliquam id diam maecenas ultricies.")
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fase 4: Reflecteren en Opvolging -->
+            <div class="timeline-item phase-4">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content card shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h4 fw-semibold mb-3">
+                            <i class="bi bi-arrow-repeat me-2"></i>@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase4.Title")?.Tekst ?? "Fase 4: Reflecteren en Opvolging")
+                        </h3>
+                        <p class="text-muted">
+                            @(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase4.Body")?.Tekst ?? "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Id aliquet risus feugiat in ante metus dictum at.")
+                        </p>
+                         <p class="text-muted">
+                            @(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase4.Body.Extra")?.Tekst ?? "Eu sem integer vitae justo eget magna fermentum. Adipiscing vitae proin sagittis nisl rhoncus mattis rhoncus urna.")
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="text-center mt-5 mb-5">
+        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-primary btn-lg">
+            <i class="bi bi-house-fill me-2"></i>Terug naar Home
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+
+            const observerOptions = {
+                root: null, // ten opzichte van viewport
+                rootMargin: '0px',
+                threshold: 0.1 // 10% van item zichtbaar
+            };
+
+            const observer = new IntersectionObserver((entries, observerInstance) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observerInstance.unobserve(entry.target); // Stop met observeren na eerste keer
+                    }
+                });
+            }, observerOptions);
+
+            timelineItems.forEach(item => {
+                observer.observe(item);
+            });
+        });
+    </script>
+}

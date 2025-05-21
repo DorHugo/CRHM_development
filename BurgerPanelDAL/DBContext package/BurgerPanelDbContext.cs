@@ -31,6 +31,7 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
     public DbSet<Phase> Phases { get; set; }
     public DbSet<Draw> Draws { get; set; }
     public DbSet<Enquete> Enquetes { get; set; }
+    public DbSet<WebTextStorage> WebTextStorages { get; set; }
     public DbSet<PanelPhase> PanelPhases { get; set; }
     public DbSet<PhaseToDoItems> PhaseToDoItems { get; set; }
     public DbSet<TimeLine> TimeLines { get; set; }
@@ -96,6 +97,8 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
         builder.Entity<TimeLine>().Property<Guid?>("PhasePanelId");
         builder.Entity<TimeLine>().Property<Guid?>("FacilitationId");
 
+        builder.Entity<WebTextStorage>().HasKey(td => td.WebTextStorageId);
+        
 
         builder.Entity<TimeLine>().HasOne(td => td.Panel)
             .WithMany()
