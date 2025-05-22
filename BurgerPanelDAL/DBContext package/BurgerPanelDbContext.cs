@@ -29,7 +29,6 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
     public DbSet<UsedQuestion> UsedQuestions { get; set; }
     public DbSet<QuestionGroup> QuestionGroups { get; set; }
     public DbSet<Phase> Phases { get; set; }
-    public DbSet<Draw> Draws { get; set; }
     public DbSet<Enquete> Enquetes { get; set; }
     public DbSet<WebTextStorage> WebTextStorages { get; set; }
     public DbSet<PanelPhase> PanelPhases { get; set; }

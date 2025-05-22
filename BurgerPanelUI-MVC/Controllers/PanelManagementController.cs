@@ -1,6 +1,7 @@
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
+using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Xunit.Sdk;
@@ -69,19 +70,32 @@ public class PanelManagementController : Controller
     }
 
     [Route("addNewPanel")]
-    public RedirectToActionResult CreatePanel()
+    public RedirectToActionResult CreatePanel(/*[FromBody] CreatePanelDto dto*/)
     {
         var user = _userManager.GetUserAsync(User).Result;
         var organization = _organizationManager.GetOrganizationFromUser(user);
 
-        var panelManager = _panelManager.AddAsync(p =>
+       // var panel = _panelManager.AddPanel(dto.Topic, dto.Objective, dto.StartDate,dto.EndDate,organization);
+       var panel = _panelManager.AddPanel("PLS", "WERK", DateOnly.FromDateTime(DateTime.UtcNow), DateOnly.FromDateTime(DateTime.UtcNow),organization);
+
+        var phases = _panelManager.GetAllPhases();
+
+        foreach (var phase in phases)
         {
-            p.Topic = "NewPanel";
-            p.Organization = organization;
-            p.TenantId = organization.TenantId;
-        }).GetAwaiter().GetResult();
+            _panelManager.AddPanelPhase(phase,panel);
+        }
+        panel.StartNextPhase();
+        _panelManager.ChangeAsync(panel);
+        var panelwithTasks = _panelManager.GetPanelWithPhasesAndTasks(panel.PanelId);
+        var currentPhase = panelwithTasks.GetCurrentPhase();
+        _panelManager.ChangePanelPhase(currentPhase);
         
-        return RedirectToAction("Dashboard","Organization",new {panelid = panelManager.PanelId});
+        foreach (var todoItem in currentPhase.Phase.PhaseTasks)
+        {
+            _panelManager.AddPhaseToDoItem(todoItem,currentPhase);
+        }
+        
+        return RedirectToAction("Dashboard","Organization",new {panelid = panel.PanelId});
     }
 
     [Route("EndPhase")]

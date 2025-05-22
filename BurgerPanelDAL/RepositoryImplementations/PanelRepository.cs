@@ -119,6 +119,17 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         return _context.PanelPhases.SingleOrDefault(f => f.Phase.PhaseId == bindingId && f.Panel.PanelId == panelPanelId);
     }
 
+    public IEnumerable<Phase> ReadAllPhases()
+    {
+        return _context.Phases.ToList();
+    }
+
+    public void CreatePanelPhase(PanelPhase phaseToAdd)
+    {
+        _context.PanelPhases.Add(phaseToAdd);
+        _context.SaveChanges();
+    }
+
     public void RemoveRecommendation(Guid recommendationId)
     {
         _context.Recommendations.Remove(_context.Recommendations.Find(recommendationId)!);

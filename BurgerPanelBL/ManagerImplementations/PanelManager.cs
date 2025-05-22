@@ -2,6 +2,7 @@
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.ContentManagement;
+using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
@@ -114,6 +115,35 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
             Document = document
         };
         Repository.CreateTimeLine(newTimeLine);
+    }
+
+    public PanelClass AddPanel(string topic, string objective, DateOnly startDate, DateOnly endDate,OrganizationClass org)
+    {
+        PanelClass panel = new PanelClass
+        {
+            Topic = topic,
+            Objective = objective,
+            StartDate = startDate,
+            EndDate = endDate,
+            Organization = org
+        };
+        
+        return Repository.CreateAsync(panel).GetAwaiter().GetResult();
+    }
+
+    public IEnumerable<Phase> GetAllPhases()
+    {
+        return Repository.ReadAllPhases();
+    }
+
+    public void AddPanelPhase(Phase phase, PanelClass panel)
+    {
+        PanelPhase phaseToAdd = new PanelPhase
+        {
+            Panel = panel,
+            Phase = phase
+        };
+        Repository.CreatePanelPhase(phaseToAdd);
     }
 
 

@@ -34,4 +34,6 @@ public interface IPanelRepository : IRepository<PanelClass>
     Facilitation? GetFacilitationById(Guid bindingId);
     Document? GetDocumentById(Guid bindingId);
     PanelPhase? GetPanelPhaseById(Guid bindingId, Guid panelPanelId);
+    IEnumerable<Phase> ReadAllPhases();
+    void CreatePanelPhase(PanelPhase phaseToAdd);
 }

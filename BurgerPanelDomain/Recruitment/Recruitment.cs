@@ -9,17 +9,15 @@ public class Recruitment
     {
         RecruitmentId = Guid.NewGuid();
         DefaultQuestionsGroups = new ();
-        Draws = new ();
     }
 
     public Recruitment(Guid recruitmentId, PanelClass panel, List<QuestionGroup> defaultQuestionsGroups,
-        QuestionGroup extraQuestions, List<Draw> draws)
+        QuestionGroup extraQuestions)
     {
         RecruitmentId = recruitmentId;
         Panel = panel;
         DefaultQuestionsGroups = defaultQuestionsGroups;
         ExtraQuestions = extraQuestions;
-        Draws = draws;
     }
 
     public Recruitment(PanelClass panel, List<QuestionGroup> defaultQuestionsGroups)
@@ -27,7 +25,6 @@ public class Recruitment
         RecruitmentId = Guid.NewGuid();
         Panel = panel;
         DefaultQuestionsGroups = defaultQuestionsGroups;
-        Draws = new List<Draw>();
     }
 
     [Key] [Required] public Guid RecruitmentId { get; set; }
@@ -36,5 +33,4 @@ public class Recruitment
     public int? SizeOfRecruitment {get; set;}
     public List<QuestionGroup> DefaultQuestionsGroups { get; set; }
     public QuestionGroup? ExtraQuestions { get; set; }
-    public List<Draw> Draws { get; set; }
 }
