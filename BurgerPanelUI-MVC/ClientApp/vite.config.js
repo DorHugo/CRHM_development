@@ -35,6 +35,7 @@ export default defineConfig({
                 Rekrutingscss:resolve(__dirname, 'src/scss/Rekruting.scss'),
                 CodesScss:resolve(__dirname, 'src/scss/Codes.scss'),
                 HomePaginaScss:resolve(__dirname, 'src/scss/HomePagina.scss'),
+                SaveTekst:resolve(__dirname, 'src/ts/Entrypoints/Admin/SaveTekst.ts'),
                 PhaseScss:resolve(__dirname, 'src/scss/Phase.scss'),
                 Questionaire:resolve(__dirname, 'src/ts/Entrypoints/Admin/Questionnaire.ts'),
                 TimeLineScss:resolve(__dirname, 'src/scss/TimeLine.scss'),

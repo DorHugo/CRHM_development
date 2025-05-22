@@ -15,4 +15,9 @@ public class WebTextStorageRepository : BaseRepository<WebTextStorage>, IWebText
     {
         return _context.WebTextStorages.Where(wts => wts.WebPageType == WebPage.HomePage);
     }
+
+    public IEnumerable<WebTextStorage> ReadPhasePageText()
+    {
+        return _context.WebTextStorages.Where(wts => wts.WebPageType == WebPage.PhasePage);
+    }
 }

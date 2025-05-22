@@ -27,7 +27,7 @@ public class HomeController : Controller
     
     public IActionResult Phase()
     {
-        var webText = _webTextStorageManager.GetHomePageText();
+        var webText = _webTextStorageManager.GetPhasePageText();
         return View(webText);
     }
 

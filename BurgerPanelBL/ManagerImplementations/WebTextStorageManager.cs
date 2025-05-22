@@ -15,4 +15,9 @@ public class WebTextStorageManager : BaseManager<WebTextStorage,IWebTextStorageR
     {
         return Repository.ReadHomePageText();
     }
+
+    public IEnumerable<WebTextStorage> GetPhasePageText()
+    {
+        return Repository.ReadPhasePageText();
+    }
 }
