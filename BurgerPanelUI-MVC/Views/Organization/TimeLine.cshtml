@@ -1,5 +1,4 @@
-﻿
-@model IEnumerable<BurgerPanelDomain.Panel.TimeLine>
+﻿@model IEnumerable<BurgerPanelDomain.Panel.TimeLine>
 @{
     ViewBag.Title = "Tijdlijn";
     Layout = "_Layout";
@@ -8,8 +7,13 @@
 <div id="navbar-placeholder"></div>
 <link rel="stylesheet" href="~/dist/TimeLineScss.css">
 
-<section class="gradient-custom-5">
+<section class="timeline-section">
   <div class="container py-5">
+    <div class="timeline-header">
+      <h1 class="timeline-main-title"><i class="fas fa-calendar-alt me-3"></i>Tijdlijn</h1>
+      <p class="timeline-description">Het burgerpanel doorliep een zorgvuldig proces van 5 maanden, van selectie tot aanbevelingen.</p>
+    </div>
+    
     <div class="main-timeline-5" id="timeline">
       @if (Model != null && Model.Any())
       {
@@ -17,50 +21,73 @@
         {
           itemCount++;
           var sideClass = itemCount % 2 == 0 ? "left-5" : "right-5";
+          var dotColorClass = "";
+          var iconClass = "";
+          
+          if (item.PanelPhase != null)
+          {
+              dotColorClass = "phase-dot";
+              iconClass = "fas fa-layer-group";
+          }
+          else if (item.Document != null)
+          {
+              dotColorClass = "document-dot";
+              iconClass = "fas fa-file-alt";
+          }
+          else if (item.Facilitation != null)
+          {
+              dotColorClass = "facilitation-dot";
+              iconClass = "fas fa-cogs";
+          }
 
           <div class="timeline-5 @sideClass">
-            <div class="card">
+            <div class="timeline-card">
               <div class="card-body p-4">
-                <h5>@item.Title</h5>
-                <span class="small text-muted">
-                  <i class="fas fa-clock me-1"></i>
-                  @item.PosTime.ToString("dd MMMM, yyyy")
-                </span>
+                <div class="timeline-item-header">
+                  <h5 class="timeline-title">@item.Title</h5>
+                  <span class="timeline-date">
+                    <i class="fas fa-clock me-2"></i>
+                    @item.PosTime.ToString("dd MMMM, yyyy")
+                  </span>
+                </div>
 
-                <div class="mt-2"> @* Voeg wat marge toe voor de tags *@
+                <div class="timeline-badges">
                   @if (item.PanelPhase != null)
                   {
-                    <span class="badge bg-primary">
-                      <i class="fas fa-layer-group me-1"></i>Fase: @(item.PanelPhase.Phase.PhaseType.ToString() ?? "Onbekend") @* Vervang .Name door de daadwerkelijke propertynaam *@
+                    <span class="badge phase-badge">
+                      <i class="@iconClass me-2"></i>Fase: @(item.PanelPhase.Phase.PhaseType.ToString() ?? "Onbekend")
                     </span>
                   }
                   else if (item.Document != null)
                   {
-                    <span class="badge bg-success">
-                      <i class="fas fa-file-alt me-1"></i>Verslag: @(item.Document.Title ?? "Onbekend") @* Vervang .Title door de daadwerkelijke propertynaam *@
+                    <span class="badge document-badge">
+                      <i class="@iconClass me-2"></i>Verslag: @(item.Document.Title ?? "Onbekend")
                     </span>
                   }
                   else if (item.Facilitation != null)
                   {
-                    <span class="badge bg-info">
-                      <i class="fas fa-cogs me-1"></i>Faciliteit: @(item.Facilitation.Date.ToLongDateString()) @* Vervang .Name door de daadwerkelijke propertynaam *@
+                    <span class="badge facilitation-badge">
+                      <i class="@iconClass me-2"></i>Faciliteit: @(item.Facilitation.Date.ToLongDateString())
                     </span>
                   }
                 </div>
-                @* --- EINDE NIEUWE CODE VOOR TAGS --- *@
 
-                <p class="mt-2 mb-0">@Html.Raw(item.Contect)</p>
+                <div class="timeline-content">
+                  @Html.Raw(item.Contect)
+                </div>
               </div>
             </div>
+            <div class="timeline-dot @dotColorClass"></div>
           </div>
         }
       }
     </div>
+    
     <div class="timeline-add-item">
-      <div class="card">
+      <div class="add-item-card">
         <div class="card-body">
-          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addTimeLineItemModal" title="Nieuw item toevoegen">
-            <i class="fas fa-plus"></i>Voeg nieuwe tijdlijn post toe
+          <button type="button" class="btn btn-primary add-item-btn" data-bs-toggle="modal" data-bs-target="#addTimeLineItemModal" title="Nieuw item toevoegen">
+            <i class="fas fa-plus-circle me-2"></i>Voeg nieuwe tijdlijn post toe
           </button>
         </div>
       </div>
@@ -68,52 +95,61 @@
   </div>
 </section>
 
-@* Rest van je modal en scripts... *@
 <div class="modal fade" id="addTimeLineItemModal" tabindex="-1" aria-labelledby="addTimeLineItemModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="addTimeLineItemModalLabel">Nieuw Tijdlijn Item Toevoegen</h5>
+        <h5 class="modal-title" id="addTimeLineItemModalLabel"><i class="fas fa-plus-circle me-2"></i>Nieuw Tijdlijn Item</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <p>Formulier velden voor Titel, Datum, Inhoud etc. komen hier.</p>
-        <form>
-          <div class="mb-3">
-            <label for="newItemTitle" class="form-label">Titel</label>
-            <input type="text" class="form-control" id="newItemTitle">
+        <form class="timeline-form">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="newItemTitle" class="form-label">Titel *</label>
+                <input type="text" class="form-control" id="newItemTitle" required>
+              </div>
+              <div class="mb-3">
+                <label for="newItemDate" class="form-label">Datum *</label>
+                <input type="date" class="form-control" id="newItemDate" required>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="gekozenVerbinding" class="form-label">Koppeling</label>
+                <select class="form-select" name="verbinding" id="gekozenVerbinding">
+                  <option value="">Geen koppeling</option>
+                  <option value="Faciliteiten">Faciliteit</option>
+                  <option value="Verslag">Verslag</option>
+                  <option value="fasen">Fase</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="teVerbindenId" class="form-label">Selectie</label>
+                <select class="form-select" name="teVerbindenId" id="teVerbindenId" disabled>
+                  <option value="">Selecteer eerst een type</option>
+                </select>
+              </div>
+            </div>
           </div>
           <div class="mb-3">
-            <label for="newItemDate" class="form-label">Datum</label>
-            <input type="date" class="form-control" id="newItemDate">
-          </div>
-          <div class="mb-3">
-            <label for="newItemContent" class="form-label">Inhoud</label>
-            <textarea class="form-control" id="newItemContent" rows="3"></textarea>
-          </div>
-          <div class="mb-3">
-            <label for="gekozenVerbinding" class="form-label">Verbind een verslag/Faciliteit of fasen aan post</label>
-            <select class="form-select" name="verbinding" id="gekozenVerbinding">
-              <option value="">Geen</option>
-              <option value="Faciliteiten">Faciliteit</option>
-              <option value="Verslag">Verslag</option>
-              <option value="fasen">Fasen</option>
-            </select>
-            <label for="teVerbindenId" class="form-label">Selecteer hier wat je wil verbinden</label>
-            <select class="form-select" name="teVerbindenId" id="teVerbindenId" disabled>
-
-            </select>
+            <label for="newItemContent" class="form-label">Inhoud *</label>
+            <textarea class="form-control" id="newItemContent" rows="5" required></textarea>
           </div>
         </form>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
-        <button type="button" class="btn btn-primary" id="createPost">Opslaan</button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+          <i class="fas fa-times me-2"></i>Annuleren
+        </button>
+        <button type="button" class="btn btn-primary" id="createPost">
+          <i class="fas fa-save me-2"></i>Opslaan
+        </button>
       </div>
     </div>
   </div>
 </div>
-
 
 @section Scripts {
   <script src="~/dist/TimeLine.entry.js" type="module"></script>

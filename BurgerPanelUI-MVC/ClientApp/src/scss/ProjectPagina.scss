@@ -1,0 +1,738 @@
+﻿
+// Kleuren (pas deze aan naar de huisstijl)
+$primary-color: #007bff; // Bootstrap's default primary, kan aangepast
+$secondary-color: #6c757d; // Bootstrap's default secondary
+$light-gray: #f8f9fa;
+$medium-gray: #e9ecef;
+$dark-gray: #343a40;
+$text-color: #212529;
+$link-color: $primary-color;
+$link-hover-color: ($primary-color, 10%);
+
+// Panel specifieke kleuren
+$panel-header-bg: $light-gray;
+$panel-name-highlight-color: $primary-color; // Of een andere accentkleur
+
+// Timeline kleuren
+$timeline-line-color: $medium-gray;
+$timeline-icon-default-bg: $secondary-color;
+$timeline-content-bg: #fff;
+
+// Documenten kleuren
+$document-pdf-color: #e74c3c;
+$document-video-color: #2ecc71;
+$document-presentation-color: #e67e22;
+$document-excel-color: #27ae60;
+$document-word-color: #3498db;
+
+// Spacing
+$default-spacing: 1rem; // 16px
+$card-border-radius: .35rem;
+
+// Document card specifieke variabelen
+$document-card-border-width: 4px;
+$document-card-hover-elevation: 0.5rem;
+$document-icon-size: 2rem;
+$document-excerpt-lines: 3;
+
+// Fonts (als je Bootstrap's default wilt overschrijven)
+// $font-family-sans-serif: "Open Sans", sans-serif;
+
+// -----------------------------------------------------------------------------
+// !BASIS & HELPERS (optioneel, Bootstrap dekt veel)
+// -----------------------------------------------------------------------------
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  color: $text-color;
+  line-height: 1.6;
+}
+
+a {
+  color: $link-color;
+  &:hover {
+    color: $link-hover-color;
+    text-decoration: none; // Bootstrap doet dit al, maar voor de zekerheid
+  }
+}
+
+// -----------------------------------------------------------------------------
+// !PANEL SPECIFIEKE STIJLEN
+// -----------------------------------------------------------------------------
+
+.panel-public-page {
+  // Extra padding of margin indien nodig
+}
+
+// Header van het panel
+.panel-header {
+  background-color: $panel-header-bg;
+  border-bottom: 3px solid $primary-color;
+  border-radius: $card-border-radius $card-border-radius 0 0; // Afgeronde bovenhoeken
+
+  h1.display-4 {
+    font-weight: 300; // Maak de grote titel iets lichter
+    color: $dark-gray;
+  }
+
+  .panel-name-highlight {
+    color: $panel-name-highlight-color;
+    font-weight: 500; // Maak de naam iets vetter
+  }
+
+  .lead {
+    font-size: 1.1rem;
+    color: ($text-color, 20%);
+  }
+
+  .panel-status {
+    .badge {
+      font-size: 0.9rem;
+      // Bootstrap badge-info is prima, anders hier aanpassen
+    }
+  }
+}
+
+// Navigatie binnen de panelpagina
+.panel-nav {
+  &.nav-pills {
+    .nav-link {
+      color: $primary-color;
+      border-radius: $card-border-radius; // Consistent afronden
+      margin-right: 5px; // Kleine ruimte tussen tabs
+      margin-bottom: 5px; // Voor mobiele weergave (flex-column)
+      transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+
+      &:hover {
+        background-color: ($primary-color, 35%);
+        color: ($primary-color, 5%);
+      }
+
+      &.active {
+        background-color: $primary-color;
+        color: #fff;
+        font-weight: 500;
+      }
+    }
+    // Responsive aanpassing voor row layout
+    &.flex-sm-row .nav-link {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Algemene panel secties (cards)
+.panel-section {
+  &.card {
+    border: 1px solid $medium-gray;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border-radius: $card-border-radius;
+
+    .card-title {
+      color: $primary-color;
+      font-weight: 500;
+      margin-bottom: $default-spacing * 1.2;
+
+      i {
+        margin-right: $default-spacing * 0.5;
+      }
+    }
+  }
+}
+
+// Sectie: Tijdlijn & Proces
+#tijdlijn {
+  .timeline {
+    position: relative;
+    padding: $default-spacing 0;
+
+    // De verticale lijn
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20px; // Positie van de lijn
+      height: 100%;
+      width: 3px;
+      background-color: $timeline-line-color;
+      border-radius: 3px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: $default-spacing * 2;
+      padding-left: $default-spacing * 3.5; // Ruimte voor icoon en lijn
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .timeline-icon {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+        // Achtergrondkleur wordt door Bootstrap .bg-* klassen bepaald
+        // Fallback als geen .bg-* klasse aanwezig is
+        background-color: $timeline-icon-default-bg;
+        box-shadow: 0 0 0 3px #fff, inset 0 2px 0 rgba(0,0,0,.08), 0 3px 0 4px rgba(0,0,0,.05);
+
+        i {
+          font-size: 1.1rem;
+          // Kleur wordt door .text-white bepaald
+        }
+      }
+
+      .timeline-content {
+        background-color: $timeline-content-bg;
+        padding: $default-spacing * 0.8 $default-spacing;
+        border-radius: $card-border-radius;
+        border: 1px solid $medium-gray;
+        position: relative; // Voor potentiele pijl
+
+        h5 {
+          font-weight: 500;
+          color: $dark-gray;
+        }
+        span.text-muted {
+          font-size: 0.85rem;
+          display: block;
+          margin-bottom: $default-spacing * 0.5;
+        }
+        p {
+          margin-bottom: $default-spacing * 0.75;
+          font-size: 0.95rem;
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+        .btn {
+          margin-top: $default-spacing * 0.5;
+        }
+      }
+    }
+  }
+}
+
+// Sectie: Documenten & Informatie
+#documenten {
+  .documenten-sectie {
+    .card-title {
+      margin-bottom: 1.5rem;
+
+      i {
+        margin-right: 0.75rem;
+      }
+    }
+
+    .intro-text {
+      margin-bottom: 2rem;
+      color: $dark-gray;
+      font-size: 1.05rem;
+    }
+
+    .document-card {
+      border-left: $document-card-border-width solid $medium-gray;
+      transition: all 0.3s ease;
+      margin-bottom: 1.5rem;
+      background-color: white;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 $document-card-hover-elevation 1.5rem rgba(0, 0, 0, 0.1) !important;
+        border-left-color: $primary-color;
+
+        .document-title {
+          color: $primary-color;
+        }
+      }
+
+      .card-body {
+        padding: 1.5rem;
+      }
+
+      .document-header {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+
+        .document-icon {
+          font-size: $document-icon-size;
+          margin-right: 1rem;
+          flex-shrink: 0;
+
+          &.pdf {
+            color: $document-pdf-color;
+          }
+
+          &.video {
+            color: $document-video-color;
+          }
+
+          &.presentation {
+            color: $document-presentation-color;
+          }
+
+          &.excel {
+            color: $document-excel-color;
+          }
+
+          &.word {
+            color: $document-word-color;
+          }
+        }
+
+        .document-title {
+          font-size: 1.25rem;
+          font-weight: 600;
+          margin-bottom: 0.25rem;
+          transition: color 0.2s ease;
+          color: $dark-gray;
+        }
+      }
+
+      .document-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+
+        .meta-badge {
+          font-size: 0.8rem;
+          font-weight: normal;
+          padding: 0.35em 0.65em;
+          background-color: $light-gray;
+          color: $dark-gray;
+          border-radius: 4px;
+
+          i {
+            margin-right: 0.25em;
+          }
+        }
+      }
+
+      .document-excerpt {
+        color: $text-color;
+        display: -webkit-box;
+        -webkit-line-clamp: $document-excerpt-lines;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+        opacity: 0.8;
+
+        .read-more {
+          color: $primary-color;
+          cursor: pointer;
+          font-weight: 500;
+          white-space: nowrap;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+
+      .document-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 160px;
+
+        .btn {
+          padding: 0.5rem 1rem;
+          font-weight: 500;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.2s ease;
+
+          i {
+            margin-right: 0.5rem;
+          }
+
+          &:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+          }
+        }
+      }
+    }
+
+    .login-notice {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid $medium-gray;
+      text-align: center;
+      font-style: italic;
+      color: ($text-color, 30%);
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Sectie: Resultaten & Aanbevelingen
+#resultaten {
+  .aanbeveling-item {
+    &.card {
+      border-left: 4px solid $primary-color; // Accent aan de linkerkant
+    }
+    .card-header {
+      background-color: $light-gray;
+      border-bottom: 1px solid $medium-gray;
+      h5 {
+        font-weight: 500;
+        color: $dark-gray;
+      }
+    }
+    .card-body {
+      p strong { // Stemresultaat
+        font-weight: 500;
+      }
+    }
+    .card-footer {
+      background-color: transparent;
+      border-top: 1px solid $medium-gray;
+      .badge {
+        font-size: 0.85rem;
+      }
+      small {
+        color: ($text-color, 30%);
+        display: block; // Zorgt dat de <p> met small goed toont
+      }
+    }
+  }
+}
+
+// Sectie: Nieuws & Updates
+#nieuws {
+  .news-item {
+    &:not(:last-child) { // Voegt alleen border toe als het niet de laatste is
+      border-bottom: 1px solid $medium-gray;
+    }
+    .news-title {
+      font-weight: 500;
+      color: $primary-color;
+      &:hover {
+        color: $link-hover-color;
+      }
+    }
+    .news-date {
+      font-size: 0.85rem;
+      i {
+        margin-right: 4px;
+      }
+    }
+    .share-buttons {
+      .btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.8rem;
+        margin-right: 5px;
+      }
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// !RESPONSIVE AANPASSINGEN (naast Bootstrap's eigen)
+// -----------------------------------------------------------------------------
+
+@media (max-width: 575.98px) { // sm breakpoint
+  .panel-nav.nav-pills {
+    .nav-link {
+      margin-right: 0; // Geen rechter marge op mobiel
+    }
+  }
+
+  #tijdlijn {
+    .timeline {
+      &::before {
+        left: 15px; // Lijn iets dichterbij op mobiel
+      }
+
+      .timeline-item {
+        padding-left: 45px; // Minder padding voor content
+
+        .timeline-icon {
+          width: 30px;
+          height: 30px;
+
+          i {
+            font-size: 0.9rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+// _variables.scss (could be in a separate file)
+//------------------------------------------------
+$primary-color: #007bff; // Bootstrap primary blue
+$secondary-color: #6c757d; // Bootstrap secondary gray
+$success-color: #28a745; // Bootstrap success green
+$warning-color: #ffc107; // Bootstrap warning yellow
+$danger-color: #dc3545; // For PDF icon
+$info-color: #17a2b8; // For video icon (example)
+$presentation-color: #fd7e14; // For presentation icon (example)
+
+$white: #fff;
+$light-gray: #f8f9fa;
+$medium-gray: #e9ecef;
+$dark-gray: #343a40;
+$text-color: #212529;
+$text-muted: #6c757d;
+
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+$base-spacing: 1rem; // 16px
+$border-radius: 0.25rem;
+$border-width: 1px;
+$card-border-left-width: 4px;
+
+$transition-base: all 0.2s ease-in-out;
+
+// _mixins.scss (could be in a separate file)
+//------------------------------------------------
+@mixin flex-center($direction: row, $justify: center, $align: center) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+// main.scss
+//------------------------------------------------
+
+body {
+  font-family: $font-family-sans-serif;
+  color: $text-color;
+  background-color: #f4f7f6; // A slightly off-white background for the page
+}
+
+.panel-section {
+  // General panel styling if needed, Bootstrap .card handles much of this
+  &.documenten-sectie {
+    background-color: $white;
+    border-radius: $border-radius * 2; // Slightly larger radius for main section card
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.05);
+
+    > .card-body {
+      padding: $base-spacing * 1.5 $base-spacing * 2; // More padding for the overall section
+    }
+  }
+}
+
+.card-title {
+  font-size: $base-spacing * 1.75;
+  font-weight: 600;
+  margin-bottom: $base-spacing * 0.75;
+  color: $dark-gray;
+
+  i {
+    margin-right: $base-spacing * 0.5;
+    color: $primary-color;
+  }
+}
+
+.intro-text {
+  font-size: $base-spacing * 1.05;
+  color: $text-muted;
+  margin-bottom: $base-spacing * 2;
+}
+
+.document-card {
+  border: $border-width solid $medium-gray;
+  border-left-width: $card-border-left-width;
+  border-left-color: $secondary-color; // Default border color
+  margin-bottom: $base-spacing * 1.5;
+  transition: $transition-base;
+  border-radius: $border-radius;
+  background-color: $white;
+
+  &:hover {
+    box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.075);
+    transform: translateY(-2px);
+    border-left-color: $primary-color; // Highlight on hover
+  }
+
+  // Specific border colors based on type (can be added via JS or more specific classes if needed)
+  // For now, let's assume the icon class can drive this for demo purposes
+  &--pdf {
+    border-left-color: $danger-color;
+    &:hover { border-left-color: darken($danger-color, 10%); }
+    .document-icon.pdf { color: $danger-color; }
+  }
+  &--video {
+    border-left-color: $info-color;
+    &:hover { border-left-color: darken($info-color, 10%); }
+    .document-icon.video { color: $info-color; }
+  }
+  &--presentation {
+    border-left-color: $presentation-color;
+    &:hover { border-left-color: darken($presentation-color, 10%); }
+    .document-icon.presentation { color: $presentation-color; }
+  }
+
+
+  .card-body { // Inner card body
+    padding: $base-spacing * 1.25;
+  }
+}
+
+.document-header {
+  display: flex;
+  align-items: flex-start; // Align icon with top of text block
+  margin-bottom: $base-spacing * 0.75;
+}
+
+.document-icon {
+  font-size: $base-spacing * 2.5; // Larger icon
+  margin-right: $base-spacing;
+  margin-top: $base-spacing * 0.25; // Align better with title
+  flex-shrink: 0; // Prevent icon from shrinking
+
+  &.pdf { color: $danger-color; }
+  &.video { color: $info-color; }
+  &.presentation { color: $presentation-color; }
+}
+
+.document-title {
+  font-size: $base-spacing * 1.25;
+  font-weight: 600;
+  color: $dark-gray;
+  margin-bottom: $base-spacing * 0.25;
+  transition: color 0.15s ease-in-out;
+
+  &:hover {
+    color: $primary-color;
+    text-decoration: none; // Assuming it's not a link itself yet
+  }
+}
+
+.document-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $base-spacing * 0.75;
+  margin-bottom: $base-spacing * 0.75;
+  font-size: $base-spacing * 0.875;
+  color: $text-muted;
+}
+
+.meta-badge {
+  @include flex-center(row, flex-start, center);
+  padding: $base-spacing * 0.2 $base-spacing * 0.5;
+  background-color: $light-gray;
+  border-radius: $border-radius * 2; // Pill shape
+  // border: 1px solid $medium-gray; // Optional border
+
+  i {
+    margin-right: $base-spacing * 0.35;
+    font-size: $base-spacing * 0.8; // Slightly smaller icon in badge
+  }
+}
+
+.document-excerpt {
+  font-size: $base-spacing * 0.95;
+  color: lighten($text-color, 20%);
+  line-height: 1.6;
+  margin-top: $base-spacing * 0.5;
+  margin-bottom: 0; // No margin if read-more is directly after
+
+  // Basic line clamping - for more robust, JS or -webkit-line-clamp might be needed
+  // display: -webkit-box;
+  // -webkit-line-clamp: 3;
+  // -webkit-box-orient: vertical;
+  // overflow: hidden;
+  // text-overflow: ellipsis;
+}
+
+.read-more {
+  display: inline-block; // To allow margin-top if needed
+  margin-left: $base-spacing * 0.25;
+  font-weight: 500;
+  color: $primary-color;
+  cursor: pointer;
+  font-size: $base-spacing * 0.9;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.document-actions {
+  // Buttons stack vertically by default due to .flex-column on parent for xs
+  // On sm+, parent uses .flex-sm-row, so actions are to the side
+  // Bootstrap button classes already handle most styling.
+  // We can add spacing for the stacked view if needed.
+  .btn {
+    display: flex; // To align icon and text
+    align-items: center;
+    justify-content: center;
+    width: 100%; // Make buttons full width of their column on mobile
+    margin-bottom: $base-spacing * 0.5; // Spacing when stacked
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    i {
+      margin-right: $base-spacing * 0.5;
+    }
+  }
+
+  // When actions are in a row (sm+)
+  @media (min-width: 576px) { // Bootstrap's sm breakpoint
+    .btn {
+      width: auto; // Revert to auto width
+      margin-bottom: 0; // Remove bottom margin
+      margin-left: $base-spacing * 0.5; // Add left margin for spacing
+
+      &:first-child {
+        margin-left: 0;
+      }
+    }
+  }
+
+  // Specific button color consistency (some Bootstrap default outlines might not use the exact same hue)
+  .btn-outline-secondary { &:hover { color: $white; } } // Ensure text is white on hover for outline
+  .btn-outline-success { &:hover { color: $white; } }
+  .btn-outline-warning {
+    color: darken($warning-color, 25%);
+    border-color: $warning-color;
+    &:hover {
+      color: $dark-gray; // Warning hover text color
+      background-color: $warning-color;
+      border-color: $warning-color;
+    }
+  }
+  .btn-warning.text-white { // ensure this specific combo works
+    color: $white !important; // if text-white class is used
+    &:hover {
+      color: $white !important;
+      background-color: darken($warning-color, 10%);
+      border-color: darken($warning-color, 12%);
+    }
+  }
+}
+
+
+.login-notice {
+  margin-top: $base-spacing * 2;
+  padding: $base-spacing;
+  background-color: lighten($primary-color, 45%);
+  border-left: $card-border-left-width solid $primary-color;
+  border-radius: $border-radius;
+  font-size: $base-spacing * 0.9;
+  color: darken($primary-color, 10%);
+}
+
+// Ensure Font Awesome is loaded for icons
+// @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css");
+// Or ensure it's linked in your HTML

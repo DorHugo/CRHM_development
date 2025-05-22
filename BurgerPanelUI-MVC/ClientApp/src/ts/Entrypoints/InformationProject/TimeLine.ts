@@ -17,30 +17,8 @@ makeNewTimeLine.addEventListener("click", async (e) => {
 
     const lastItem = timeline.lastElementChild as HTMLDivElement;
     const PanelId = document.getElementById("PanelId") as HTMLInputElement;
-    let newPosition
-    if (lastItem) {
-        const hasLeftClass = lastItem.classList.contains('left-5');
-        newPosition = hasLeftClass ? 'right-5' : 'left-5';
-    }else{
-         newPosition = 'right-5';
-    }
         const date = datum.valueAsDate as Date
-        mainTimeline.insertAdjacentHTML("beforeend", `
-         <div class="timeline-5 ${newPosition}">
-            <div class="card">
-              <div class="card-body p-4">
-                <h5>${title.value}</h5>
-                <span class="small text-muted"><i class="fas fa-clock me-1"></i>${date.toLocaleDateString('nl-NL', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric'
-        })}</span>
-                <p class="mt-2 mb-0">${context.value}</p>
-              </div>
-            </div>
-          </div>
-        `)
-        console.log(teVerbindenId.value)
+       
         const newTimeLine: ITimeLineDto = {
             title: title.value,
             context: context.value,
@@ -50,6 +28,7 @@ bindingId: teVerbindenId.value              ,
         }
         console.log(PanelId.value);
         await PostRequestWithBody(`/api/Organizations/AddTimeLine/${PanelId.value}`, newTimeLine);
+        window.location.reload();
     
 })
 

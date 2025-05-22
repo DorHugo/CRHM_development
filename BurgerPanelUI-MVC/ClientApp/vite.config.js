@@ -40,6 +40,7 @@ export default defineConfig({
                 Questionaire:resolve(__dirname, 'src/ts/Entrypoints/Admin/Questionnaire.ts'),
                 TimeLineScss:resolve(__dirname, 'src/scss/TimeLine.scss'),
                 TimeLine:resolve(__dirname, 'src/ts/Entrypoints/InformationProject/TimeLine.ts'),
+                ProjectPaginaScss:resolve(__dirname, 'src/scss/ProjectPagina.scss'),
             },
             output: {
                 entryFileNames: '[name].entry.js',

@@ -697,6 +697,6 @@ public class OrganizationController : Controller
             RecruitmentId = RecruitmentId,
         });
     }
-
+    
    
 }
