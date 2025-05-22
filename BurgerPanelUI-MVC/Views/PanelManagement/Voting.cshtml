@@ -1,21 +1,43 @@
 @model BurgerPanelDomain.Panel.Recommendation
 
-<h1 class="text-xl font-bold mb-4">Vote on: @Model.Title</h1>
-<p class="mb-2">@Model.Description</p>
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="card-title mb-3 text-success">Stem op: @Model.Title</h2>
+            <p class="card-text">@Model.Description</p>
+            <form id="voteForm">
+                <input type="hidden" name="RecommendationId" value="@Model.RecommendationId" />
 
-<form asp-action="SubmitVote" asp-controller="PanelManagement" method="post">
-    <input type="hidden" name="RecommendationId" value="@Model.RecommendationId"/>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Uw keuze:</label>
+                    <div class="btn-group d-flex" role="group">
+                        <input type="radio" class="btn-check" name="Voted" id="Akkoord" value="Akkoord" autocomplete="off">
+                        <label class="btn btn-outline-success" for="Akkoord">Akkoord</label>
 
-    <div>
-        <label>
-            <input type="radio" name="Voted" value="Agree"/> Agree
-        </label>
-        <label class="ml-4">
-            <input type="radio" name="Voted" value="Disagree"/> Disagree
-        </label>
+                        <input type="radio" class="btn-check" name="Voted" id="Onthouden" value="Onthouden" autocomplete="off">
+                        <label class="btn btn-outline-secondary" for="Onthouden">Onthouden</label>
+
+                        <input type="radio" class="btn-check" name="Voted" id="NietAkkoord" value="NietAkkoord" autocomplete="off">
+                        <label class="btn btn-outline-danger" for="NietAkkoord">NietAkkoord</label>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="Commentaar" class="form-label fw-bold">Commentaar (optioneel) max 65 karakters:</label>
+                    <textarea class="form-control" id="Commentaar" name="Commentaar" rows="3" placeholder="Voeg hier je commentaar toe..." maxlength="65"></textarea>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-success btn-lg" id="addVote">
+                        <i class="bi bi-check-circle me-1"></i> Bevestig stem
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
+</div>
 
-    <button type="submit" class="mt-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
-        Submit Vote
-    </button>
-</form>
+@section Scripts {
+    <script src="~/dist/Recommendation.entry.js" type="module"></script>
+}
+

@@ -8,8 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class OrganizationRepository(BurgerPanelDbContext context)
-    : BaseRepository<OrganizationClass>(context), IOrganizationRepository
+public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrganizationRepository
 {
     /// <summary>
     /// Reads an organization from the current logged in 
@@ -21,6 +20,41 @@ public class OrganizationRepository(BurgerPanelDbContext context)
     {
         return await DbSet.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User).Where(tenant =>
                 tenant.TenantId.Equals(tenantId) && tenant.OrganizationUsers.Any(ou => ou.User.Id.Equals(userId.ToString())))
+    }
+    
+    public async Task<OrganizationQuestion> ReadOrganizationQuestionByGuidAsync(Guid id)
+    {
+        return await _context.OrganizationQuestions.SingleAsync(oq => oq.Id.Equals(id));
+    }
+
+    public async Task<OrganizationClass?> ReadOrganizationClassByIdWithAnswerQuestionsAsync(Guid id)
+    {
+        return await _dbSet.Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Question)
+            .Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Option)
+            .SingleOrDefaultAsync(o => o.OrganizationId.Equals(id));
+    }
+    
+    public async Task<bool> CreateOrganizationAnswerQuestion(OrganizationAnswerQuestion organizationAnswerQuestion)
+    {
+        await _context.OrganizationAnswerQuestions.AddAsync(organizationAnswerQuestion);
+        return await _context.SaveChangesAsync() > 0;
+    }
+    
+    public async Task<bool> ClearOrganizationAnswerQuestionsFromOrganization(Guid organizationId)
+    {
+        _context.OrganizationAnswerQuestions.RemoveRange(_context.OrganizationAnswerQuestions.Where(oaq => oaq.Organization.OrganizationId.Equals(organizationId)));
+        return await _context.SaveChangesAsync() > 0;
+    }
+    
+    public async Task<IEnumerable<OrganizationQuestion>> ReadOrganizationQuestionsWithOptionsAsync()
+    {
+        return await _context.OrganizationQuestions.Include(oq => oq.Options).ToListAsync();
+    }
+
+    public async Task<List<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId)
+    {
+        return await _dbSet.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User).Where(tenant =>
+                tenant.TenantId == tenantId && tenant.OrganizationUsers.Any(ou => ou.User.Id.Equals(userId.ToString())))
             .ToListAsync();
     }
 
@@ -62,6 +96,8 @@ public class OrganizationRepository(BurgerPanelDbContext context)
     /// <param name="document"></param>
     /// <returns>The newly created Document</returns>
     public async Task<Document> CreateDocumentToPanelAsync(Document document)
+    
+    public async Task<Document> CreateDocumentToPanel(Document document)
     {
         var result = await Context.Documents.AddAsync(document);
         await Context.SaveChangesAsync();
@@ -73,6 +109,15 @@ public class OrganizationRepository(BurgerPanelDbContext context)
     /// </summary>
     /// <returns>The amount of documents</returns>
     public async Task<int> ReadAmountOfDocumentsAsync()
+
+    public async Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId)
+    {
+        return await _context.Documents.Include(document => document.Panel)
+            .Where(doc => doc.Panel.TenantId.Equals(tenantId)).ToListAsync();
+    }
+
+    
+    public Task<int> ReadAmountOfDocuments()
     {
         return await Context.Documents.CountAsync();
     }
@@ -118,5 +163,12 @@ public class OrganizationRepository(BurgerPanelDbContext context)
     {
         Context.Documents.Update(document);
         return await Context.SaveChangesAsync() > 0;
+    }
+
+    public void UpdateOrganizationQuestion(OrganizationQuestion organizationQuestion)
+    {
+        _context.OrganizationQuestions.Update(organizationQuestion);
+        _context.SaveChanges();
+        _context.ChangeTracker.Clear();
     }
 }

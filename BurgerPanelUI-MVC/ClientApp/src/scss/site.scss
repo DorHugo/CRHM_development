@@ -1,12 +1,21 @@
 ﻿// Behouden: Variabelen
 $button-bg-color: #1b6ec2; // Als je dit nog gebruikt voor andere buttons
+$light-bg-darker-1-5: #f2f3f4;    // Benadering van darken($light-bg, 1.5%)
 
 // Behouden: Basis body en html stijlen (als ze algemeen zijn en niet specifiek voor de oude sidebar layout)
 html, body {
+  background-color: $light-bg-darker-1-5;
   height: 100%; // Kan nuttig zijn voor full-height layouts, maar evalueer of het nodig is
   margin: 0;
 }
-
+.progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  white-space: nowrap;
+  padding-left: 8px;
+}
 body {
   display: flex; // Dit impliceert een flex-gebaseerde hoofdlayout.
   flex-direction: column; // Typisch voor header-content-footer.

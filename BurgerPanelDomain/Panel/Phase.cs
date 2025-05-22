@@ -6,32 +6,31 @@ namespace BurgerPanelDomain.Panel;
 
 public class Phase
 {
-    public Phase(Guid phaseId, string phaseName, DateTime startDate, DateTime endDate, PhaseType phaseType)
+    public Phase(Guid phaseId,PhaseType phaseType)
     {
         PhaseId = phaseId;
-        PhaseName = phaseName;
-        StartDate = startDate;
-        EndDate = endDate;
+   
         PhaseType = phaseType;
-        Documents = new List<Document>();
+        PhaseTasks = new List<ToDoItems>();
     }
 
-    public Phase(string phaseName, PhaseType phaseType)
+    public Phase(PhaseType phaseType)
     {
         PhaseId = Guid.NewGuid();
-        PhaseName = phaseName;
         PhaseType = phaseType;
-        Documents = new List<Document>();
+        PhaseTasks = new List<ToDoItems>();
+    }
+
+    public Phase()
+    {
     }
 
     [Key] [Column(Order = 0)] [Required] public Guid PhaseId { get; set; }
+    
 
-    [Required(AllowEmptyStrings = false)] public string PhaseName { get; set; }
-
-    public DateTime StartDate { get; set; }
-    public DateTime EndDate { get; set; }
 
     [Required] public PhaseType PhaseType { get; set; }
-
-    public List<Document> Documents { get; set; }
+    public List<ToDoItems> PhaseTasks { get; set; }
+    public List<PanelPhase> Panels { get; set; } = new List<PanelPhase>();
+    
 }

@@ -13,13 +13,13 @@ using BurgerPanelDomain;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Middleware;
 using BurgerPanelUI_MVC.Services;
-using DotNetEnv;
+/*using DotNetEnv;*/
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 
-Env.Load("/etc/burgerpanel/.env");
+/*Env.Load("/etc/burgerpanel/.env");*/
 
 
 var builder = WebApplication.CreateBuilder(args);

@@ -1,8 +1,6 @@
-﻿@* _SidebarPartial.cshtml *@
+﻿@model BurgerPanelDomain.Panel.PanelClass
 
-<!-- Offcanvas Sidebar - Links -->
-<nav class="offcanvas offcanvas-start text-bg-light shadow" tabindex="-1" id="appSidebar"
-     aria-labelledby="appSidebarLabel">
+<nav class="offcanvas offcanvas-start text-bg-light shadow" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
     <div class="offcanvas-header border-bottom">
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
@@ -10,32 +8,31 @@
         <ul class="nav nav-pills flex-column mb-auto py-3 px-2"> @* Horizontale padding van ul verkleind *@
             <li class="nav-item-header">Fase 1 - Planningsgroep</li>
             <li class="nav-item">
-                <a class="nav-link link-dark" asp-area="" asp-controller="Organization"
-                   asp-action="ManageOrganizationUsers"> Stuurgroep</a>
+                <a class="nav-link link-dark" asp-area="" asp-controller="Organization" asp-action="ManageOrganizationUsers"> Stuurgroep</a>
             </li>
         </ul>
         <ul class="nav nav-pills flex-column mb-auto py-3 px-2"> @* Horizontale padding van ul verkleind *@
             <li class="nav-item-header">Fase 2 - Rekrutering</li>
             <li class="nav-item">
-                <a class="nav-link link-dark" asp-area="" asp-controller="Organization" asp-action="RekrutingDashboard">Dashboard</a>
+                <a class="nav-link link-dark" asp-area="" asp-controller="Organization" asp-action="Loting" asp-route-panelId="@Model.PanelId">Dashboard</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link link-dark" asp-area="" asp-controller="Organization"
-                   asp-action="RecruitmentOverZicht">Rekrutering</a>
+                <a class="nav-link link-dark" asp-area="" asp-controller="Organization" asp-action="Rekruting" asp-route-panelId="@Model.PanelId">Rekrutering</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link link-dark" asp-area="" asp-controller="Organization" asp-action="Codes">Codes en
-                    URL's</a>
+                <a class="nav-link link-dark" asp-area="" asp-controller="Organization" asp-action="Codes" asp-route-panelId="@Model.PanelId">Codes en URL's</a>
             </li>
         </ul>
         <ul class="nav nav-pills flex-column mb-auto py-3 px-2"> @* Horizontale padding van ul verkleind *@
             <li class="nav-item-header">Fase 3 - Informatie Project</li>
             <li class="nav-item">
-                <a class="nav-link link-dark" asp-area="" asp-controller="Organization" asp-action="ProjectPaginaTable">Project
-                    pagina</a>
+                <a class="nav-link link-dark" asp-area="" asp-controller="Organization" asp-action="ProjectPagina" asp-route-panelId="@Model.PanelId">Project pagina</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link link-dark" href="#">Posts</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link link-dark" asp-area="" asp-controller="Organization" asp-action="TimeLine" asp-route-panelId="@Model.PanelId">Tijdlijn</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link link-dark" asp-controller="Organization" asp-action="Verslagen">Verslagen</a>
@@ -44,29 +41,26 @@
         <ul class="nav nav-pills flex-column mb-auto py-3 px-2"> @* Horizontale padding van ul verkleind *@
             <li class="nav-item-header">Fase 4 - Faciliteren</li>
             <li class="nav-item">
-                <a class="nav-link link-dark" asp-area="" asp-controller="PanelManagement"
-                   asp-action="Index">Tijdlijn</a>
+                <a class="nav-link link-dark" asp-area="" asp-controller="PanelManagement" asp-action="Index">Tijdlijn</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link link-dark" asp-area="" asp-controller="PanelManagement"
-                   asp-action="RecommendationPage">Voting</a>
+                <a class="nav-link link-dark" asp-area="" asp-controller="PanelManagement" asp-action="RecommendationPage">Voting</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link link-dark" href="#">Resultaten</a>
+                <a class="nav-link link-dark"asp-area="" asp-controller="PanelManagement" asp-action="GetAllResults">Resultaten</a>
             </li>
         </ul>
         <ul class="nav nav-pills flex-column py-3 px-2"> @* Horizontale padding van ul verkleind *@
             <li class="nav-item-header">Fase 5 - Reflecteren</li>
             <li class="nav-item">
-                <a class="nav-link link-dark" asp-area="" asp-controller="Organization" asp-action="EnqueteTabel">Enquête</a>
+                <a class="nav-link link-dark" asp-area="" asp-controller="Organization" asp-action="Enquete" asp-route-panelId="@Model.PanelId">Enquête</a>
             </li>
         </ul>
     </div>
 </nav>
 
 <!-- Knop om de sidebar te togglen - Linksboven (zwevend) -->
-<button id="toggleSidebarBtn" class="btn btn-outline-primary position-fixed top-0 start-0 m-3" type="button"
-        data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar" style="z-index: 1051;">
+<button id="toggleSidebarBtn" class="btn btn-outline-primary position-fixed top-0 start-0 m-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar" style="z-index: 1051;">
     Menu
 </button>
 <script src="~/dist/Navbar.entry.js" type="module"></script>

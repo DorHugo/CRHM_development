@@ -8,6 +8,12 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 public interface IOrganizationRepository : IRepository<OrganizationClass>
 {
     Task<IEnumerable<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId);
+    Task<OrganizationClass?> ReadOrganizationClassByIdWithAnswerQuestionsAsync(Guid id);
+    Task<OrganizationQuestion> ReadOrganizationQuestionByGuidAsync(Guid id);
+    Task<bool> CreateOrganizationAnswerQuestion(OrganizationAnswerQuestion organizationAnswerQuestion);
+    Task<bool> ClearOrganizationAnswerQuestionsFromOrganization(Guid organizationId);
+    Task<IEnumerable<OrganizationQuestion>> ReadOrganizationQuestionsWithOptionsAsync();
+    Task<List<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId);
     Task<OrganizationClass?> ReadOrganizationThatIsNotActiveWithContactPersonAsync(Guid id);
     Task<IEnumerable<OrganizationClass>> ReadOrganizationsThatAreNotActiveWithContactPerson();
     Task<IEnumerable<Document>> ReadDocumentsForTenantAsync(string tenantId);
@@ -17,4 +23,12 @@ public interface IOrganizationRepository : IRepository<OrganizationClass>
     Task<bool> RemoveDocumentById(Guid documentId);
     OrganizationClass? ReadOrganizationFromUser(UserClass user);
     Task<bool> UpdateDocumentAsync(Document document);
+    Task<Document> CreateDocumentToPanel(Document document);
+    Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId);
+    Task<int> ReadAmountOfDocuments();
+    Document ReadDocumentById(Guid documentId);
+    void RemoveDocumentById(Guid documentId);
+    OrganizationClass ReadOrganizationFromUser(UserClass user);
+    void UpdateDocument(Document document);
+    void UpdateOrganizationQuestion(OrganizationQuestion organizationQuestion);
 }

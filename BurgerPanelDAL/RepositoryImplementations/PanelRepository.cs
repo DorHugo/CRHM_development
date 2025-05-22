@@ -8,9 +8,9 @@ using Document = BurgerPanelDomain.ContentManagement.Document;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<PanelClass>(context), IPanelRepository
+public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 {
-    public async Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId)
+    public PanelRepository(BurgerPanelDbContext context) : base(context)
     {
         return await DbSet.Include(p => p.Participants).Include(p => p.Recommendations).Include(p => p.Enquete)
             .Include(p => p.Organization).Include(p => p.CurrentPhase).Include(p => p.Phases)
@@ -99,6 +99,50 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     /// <param name="recommendationId"></param>
     /// <returns>Returns whether the delete operation succeeded</returns>
     public async Task<bool> DeleteRecommendationAsync(Guid recommendationId)
+    public PanelClass ReadPanelWithPhasesAndTasks(Guid panelId)
+    {
+        return _context.Panels.Include(ph => ph.Phases)
+            .ThenInclude(p => p.PhaseToDoItems)
+            .ThenInclude(p => p.ToDoItems)
+            .Include(ph => ph.Phases)
+            .ThenInclude(p => p.Phase)
+            .ThenInclude(p => p.PhaseTasks)
+            .SingleOrDefault(p => p.PanelId == panelId);
+    }
+
+    public IEnumerable<PhaseToDoItems> ReadToDoItemsFromPanelPhase(PanelPhase currentPhase)
+    {
+        return _context.PhaseToDoItems
+            .Include(td => td.ToDoItems)
+            .Where(p => p.PanelPhase.Phase.PhaseId == currentPhase.Phase.PhaseId && 
+                        p.PanelPhase.Panel.PanelId == currentPhase.Panel.PanelId)
+            .ToList();
+    }
+
+    public void ChangePanelPhase(PanelPhase currentPhase)
+    {
+        _context.Update(currentPhase);
+        _context.SaveChanges();
+    }
+
+    public void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem)
+    {
+        _context.PhaseToDoItems.Add(phasetoDoItem);
+        _context.SaveChanges();
+    }
+
+    public IEnumerable<TimeLine>? ReadTimeLineFromPanelId(Guid panelId)
+    {
+        return _context.TimeLines.Where(tl => tl.Panel.PanelId == panelId).ToList();
+    }
+
+    public void CreateTimeLine(TimeLine newTimeLine)
+    {
+        _context.TimeLines.Add(newTimeLine);
+        _context.SaveChanges();
+    }
+
+    public void RemoveRecommendation(Guid recommendationId)
     {
         Context.Recommendations.Remove((await Context.Recommendations.FindAsync(recommendationId))!);
         return await Context.SaveChangesAsync() > 0;
@@ -159,6 +203,20 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     /// <param name="enquete"></param>
     /// <returns>Whether the add operation succeeded</returns>
     public async Task<bool> CreateEnqueteAsync(Enquete enquete)
+    public async Task<bool> UpdateRecommendation(Recommendation recommendation)
+    {
+        _context.Recommendations.Update(recommendation);
+        return await _context.SaveChangesAsync() > 0;
+    }
+
+    public void AddVote(Vote vote)
+    {
+        _context.Votes.Add(vote);
+        _context.SaveChanges();
+    }
+
+    
+    public void CreateEnquete(Enquete enquete)
     {
         var entity = Context.Enquetes.Add(enquete);
         return (await Context.SaveChangesAsync()) > 0;
@@ -198,6 +256,13 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
             .Include(r => r.Enquete)
             .SingleOrDefaultAsync(e => e.Enquete.EnqueteId == enqueteId);
     }
+    
+    public IEnumerable<Vote> ReadVotesForRecommendation(Recommendation recommendation)
+    {
+        return _context.Votes.Where(v => v.RecommendationId == recommendation.RecommendationId);
+    }
+    
+    public IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId)
 
     /// <summary>
     /// Returns all the documents for a panel

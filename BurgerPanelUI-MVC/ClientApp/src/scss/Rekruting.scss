@@ -1,0 +1,507 @@
+﻿// Importeer eventueel Bootstrap variabelen/mixins als je die wilt overschrijven of gebruiken.
+// Voor dit voorbeeld houden we het simpel en stylen we direct.
+// @import "~bootstrap/scss/functions";
+// @import "~bootstrap/scss/variables";
+// @import "~bootstrap/scss/mixins";
+
+// Eigen variabelen
+$primary-color: #007bff;
+$secondary-color: #6c757d;
+$info-color: #17a2b8;
+$danger-color: #dc3545;
+$light-bg: #f8f9fa; // Algemene lichte achtergrond
+$card-bg: #ffffff;
+$question-title-color: #333;
+$hover-bg-color: #e9ecef;
+$border-color-light: #e0e0e0;
+$border-color-standard: #ced4da;
+$participants-badge-bg: #e9ecef; // Nog lichtere achtergrond voor de badge
+$participants-badge-text: #495057; // Iets donkerdere tekst voor contrast op lichte badge
+
+// --- Groepsinformatie Sectie ---
+.input-section {
+  &.card {
+    border: 1px solid $border-color-standard;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    // max-width en mx-auto worden nu in HTML inline style of via een utility class gedaan
+  }
+  .card-title {
+    color: $primary-color;
+  }
+  .form-label {
+    font-weight: 500;
+  }
+}
+
+.btn-load-data {
+  background-color: $info-color;
+  border-color: $info-color;
+  color: white;
+
+  &:hover {
+    background-color: ($info-color, 10%);
+    border-color: ($info-color, 10%);
+  }
+}
+
+// --- Details Loting Sectie ---
+.questionnaire-details-section {
+  .section-subtitle {
+    color: $primary-color;
+    font-weight: 500;
+    font-size: 1.25rem;
+  }
+  .form-label {
+    font-weight: 500;
+  }
+}
+
+// --- Vast Loting Criteria (individuele kaarten) ---
+.question-card {
+  background-color: $card-bg;
+  border: 1px solid $border-color-light;
+  border-radius: .5rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  height: 100%;
+
+  .card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .question-title {
+    color: $question-title-color;
+    margin-bottom: 1rem;
+    font-size: 1.10rem;
+  }
+  .form-check {
+    padding: 0.4rem 0.75rem;
+    margin-bottom: 0.25rem;
+    border-radius: .25rem;
+    transition: background-color 0.2s ease-in-out;
+    &:hover {
+      background-color: $hover-bg-color;
+    }
+    .form-check-input {
+      margin-top: 0.35em;
+    }
+    .form-check-label {
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+  }
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  }
+}
+
+// --- Knop "Voeg Loting Criteria Toe" ---
+.btn-make-group {
+  padding: 0.75rem 2rem;
+  font-size: 1.1rem;
+}
+
+// --- Sectie voor Toegevoegde Loting Criteria Groepen ---
+.added-criteria-groups-section {
+  margin-top: 2.5rem;
+  h3 {
+    color: $secondary-color;
+    font-weight: 400;
+  }
+}
+
+.criteria-group-card {
+  background-color: $card-bg;
+  border: 1px solid $border-color-light;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.07);
+  border-radius: .5rem;
+  transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
+
+  .card-body {
+    padding: 0.8rem 1rem; // Iets compactere padding in de card-body
+  }
+
+  .group-name {
+    color: $primary-color;
+    font-weight: 500;
+    font-size: 1.05rem; // Iets kleiner
+    margin-bottom: 0 !important; // Verwijder bottom margin om beter uit te lijnen in de row
+  }
+
+  .btn-delete-group {
+    font-size: 0.8rem; // Nog iets kleiner voor compactheid
+    padding: 0.2rem 0.5rem;
+    i {
+      // margin-right: 0.3rem; // Alleen relevant als tekst en icoon altijd samen zijn
+    }
+  }
+
+  .form-label { // Voor "Gewicht:"
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: $secondary-color;
+    white-space: nowrap; // Verzeker dat "Gewicht:" niet afbreekt
+  }
+
+  .input-group-sm {
+    .form-control-sm,
+    .input-group-text {
+      font-size: 0.8rem;
+      padding: 0.2rem 0.4rem;
+    }
+  }
+
+  .participants-badge {
+    font-size: 0.75rem; // Kleiner voor compactheid
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+    background-color: $participants-badge-bg; // Gebruik de nieuwe variabele
+    color: $participants-badge-text;      // Gebruik de nieuwe variabele
+    border: 1px solid ($participants-badge-bg, 10%); // Subtiele border
+  }
+
+  &.clickable-card {
+    cursor: pointer;
+    &:hover {
+      box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+      transform: translateY(-3px);
+      border-left: 3px solid $primary-color;
+      // Pas padding aan als je border-left toevoegt en de content niet wilt laten shiften
+      // padding-left: calc(1rem - 3px); // Voorbeeld als card-body padding 1rem was
+    }
+  }
+}
+// ... (al je bestaande SCSS bovenaan) ...
+
+// Eigen variabelen (herhaling voor context)
+// ...
+$success-color: #198754; // Voor de "Add Extra Question" knop
+
+// --- Sectie voor Toegevoegde Loting Criteria Groepen ---
+// ... (ongewijzigd) ...
+
+// --- KNOP EN SECTIE VOOR EXTRA TOEGEVOEGDE VRAGEN ---
+.btn-outline-success { // Stijl voor de "Add Extra Question" knop
+  // Je kunt hier de standaard Bootstrap outline button verder aanpassen indien nodig
+  // bijv. font-weight: 500;
+  i {
+    // vertical-align: middle; // Kan helpen icoon uit te lijnen
+  }
+}
+
+.extra-questions-section {
+  margin-top: 2rem;
+  border-top: 1px solid $border-color-light; // Optionele scheidingslijn
+  padding-top: 1.5rem; // Ruimte boven de titel als er een lijn is
+
+  h4 {
+    color: $secondary-color;
+    font-weight: 400;
+    margin-bottom: 1.5rem !important; // Bootstrap's mb-4 is soms te veel
+  }
+}
+
+.extra-question-card {
+  background-color: $card-bg;
+  border: 1px solid $border-color-light;
+  // box-shadow: 0 1px 3px rgba(0,0,0,0.04); // Subtielere schaduw dan andere kaarten
+  border-left: 3px solid $info-color; // Een accentkleur aan de linkerkant
+
+  .card-body {
+    padding: 0.8rem 1.25rem;
+  }
+
+  .extra-question-text {
+    font-size: 0.95rem;
+    color: $question-title-color;
+    line-height: 1.5;
+  }
+
+  .btn-delete-extra-question {
+    font-size: 0.75rem; // Kleinere delete knop
+    padding: 0.15rem 0.4rem; // Compacte padding
+    // Zorg dat het icoon niet te groot is voor de knop padding
+    i.fas.fa-trash-alt {
+      font-size: 0.9em; // Maak icoon relatief aan knop font-size
+    }
+  }
+}
+.invalid-feedback {
+  position: absolute;
+  /* display: block; /* Bootstrap doet dit al wanneer 'is-invalid' actief is */
+  width: 100%; /* Neem de volledige breedte van de parent (de col-md-4) */
+  /* bottom: -1.5em; /* Optioneel: als je het iets lager wilt, pas waarde aan */
+  /* Bootstrap positioneert het meestal correct onder de input */
+  font-size: .875em; /* Standaard Bootstrap font-size voor feedback */
+}
+// ... (je bestaande SCSS hierboven) ...
+
+// --- Recruitment Completed Page ---
+$completed-page-bg: #f0f4f7; // Een zachte, neutrale achtergrond voor de pagina
+$summary-card-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+$summary-card-radius: 0.65rem; // Iets rondere hoeken
+$summary-card-header-bg: ($primary-color, 58%); // Zeer lichte primaire kleur voor headers
+$summary-card-header-text: ($primary-color, 15%);
+$summary-list-item-border-color: #e9edf0;
+$accent-border-color: $primary-color; // Voor de linkerborder van kaarten
+
+.recruitment-completed-page-container {
+  background-color: $completed-page-bg;
+  padding: 2rem 0 3rem 0; // Boven/onder padding voor de hele pagina sectie
+}
+
+.recruitment-completed-header {
+  margin-bottom: 3rem;
+  .page-main-title {
+    font-weight: 600;
+    color: $primary-color;
+    font-size: 2.5rem; // Grotere titel
+    i {
+      font-size: 2.3rem;
+      margin-right: 0.75rem;
+      vertical-align: -0.1em; // Betere verticale uitlijning
+    }
+  }
+  .page-lead-text {
+    font-size: 1.15rem;
+    color: $secondary-color;
+    max-width: 750px; // Iets breder voor de lead tekst
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.summary-card {
+  background-color: $card-bg;
+  border: none; // Verwijder standaard border, we gebruiken box-shadow en accent border
+  border-left: 4px solid $accent-border-color; // Accentkleur aan de linkerkant
+  border-radius: $summary-card-radius;
+  box-shadow: $summary-card-shadow;
+  margin-bottom: 2.5rem;
+  overflow: hidden; // Zorgt ervoor dat de border-radius goed werkt met de header
+
+  &.info-card { // Specifieke stijl voor de "Algemene Informatie" kaart
+    border-left-color: $info-color;
+    .summary-card-header {
+      background-color: ($info-color, 40%);
+      color: ($info-color, 15%);
+    }
+  }
+
+  .summary-card-header {
+    background-color: $summary-card-header-bg;
+    color: $summary-card-header-text;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid $summary-list-item-border-color;
+    h5 {
+      margin-bottom: 0;
+      font-weight: 500;
+      font-size: 1.2rem;
+    }
+  }
+
+  .summary-card-body {
+    padding: 1.5rem 1.75rem; // Iets meer padding in de body
+
+    .summary-details-list { // Voor <dl>
+      dt {
+        font-weight: 500;
+        color: $secondary-color;
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+      }
+      dd {
+        font-size: 1.05rem;
+        color: $question-title-color;
+        margin-bottom: 1rem;
+        &:last-of-type {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    .summary-list {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+
+      .summary-list-item {
+        padding: 1rem 0.25rem;
+        border-bottom: 1px solid $summary-list-item-border-color;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start; // Start uitlijnen voor langere teksten
+        gap: 1rem; // Ruimte tussen label en waarde/badge
+
+        &:last-child {
+          border-bottom: none;
+          padding-bottom: 0.5rem; // Minder padding voor het laatste item
+        }
+
+        .item-content {
+          flex-grow: 1;
+          .item-label {
+            font-weight: 500;
+            color: $question-title-color;
+            display: block; // Voor betere structuur
+            margin-bottom: 0.15rem;
+          }
+          .item-description { // Voor type vraag bij extra vragen
+            font-size: 0.85rem;
+            color: $info-color;
+          }
+        }
+
+        .item-meta { // Voor percentage en deelnemers
+          text-align: right;
+          white-space: nowrap;
+          .item-badge {
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.4em 0.8em;
+            border-radius: 0.3rem;
+            background-color: $primary-color, 48%;
+            color: $primary-color, 5%;
+            display: block;
+          }
+          .item-sub-badge { // Voor het aantal deelnemers
+            font-size: 0.8rem;
+            color: $secondary-color;
+            display: block;
+            margin-top: 0.25rem;
+          }
+        }
+      }
+    }
+    .no-data-message {
+      color: $secondary-color;
+      font-style: italic;
+      padding: 1rem 0;
+      text-align: center;
+    }
+  }
+}
+
+.completed-page-actions {
+  border-top: 1px solid $border-color-light;
+  padding-top: 2.5rem;
+  margin-top: 1.5rem;
+
+  .btn {
+    padding: 0.85rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    border-radius: 0.4rem;
+    transition: all 0.2s ease-in-out;
+    i {
+      margin-right: 0.6rem;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba($primary-color, 0.2);
+    }
+  }
+
+  .btn-primary {
+    background-color: $primary-color;
+    border-color: $primary-color;
+    &:hover {
+      background-color: $primary-color, 7%;
+      border-color: $primary-color, 7%;
+    }
+  }
+
+  .btn-outline-secondary { // Stijl voor de dashboard knop als outline
+    color: $secondary-color;
+    border-color: $secondary-color;
+    &:hover {
+      background-color: $secondary-color;
+      color: white;
+      box-shadow: 0 4px 10px rgba($secondary-color, 0.2);
+    }
+  }
+}
+// ... (bestaande SCSS) ...
+
+// ... (bestaande SCSS) ...
+
+.summary-card {
+  // ... (bestaande .summary-card stijlen) ...
+
+  .summary-card-body {
+    // ... (bestaande .summary-card-body stijlen) ...
+
+    .summary-list {
+      // ... (bestaande .summary-list stijlen) ...
+
+      .summary-list-item {
+        padding: 1rem 0.75rem; // Geef iets meer padding links/rechts voor het transform effect
+        border-bottom: 1px solid $summary-list-item-border-color;
+        display: flex;
+        justify-content: space-between;
+        align-items: center; // Hou dit op center als je wilt dat het verticaal gecentreerd is
+        gap: 1rem;
+        transition: background-color 0.2s ease-in-out,
+        transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); // Soepelere transform transition
+
+        &:last-child {
+          border-bottom: none;
+          padding-bottom: 0.5rem;
+        }
+
+        &.is-clickable { // Klasse voor klikbare items
+          cursor: pointer; // Verandert de muiscursor naar een handje
+
+          &:hover {
+            background-color: ($primary-color, 59%); // Zeer lichte hover achtergrond
+            transform: translateX(8px); // Schuift het item 8px naar rechts bij hover
+
+            // Optioneel: een subtiele schaduw toevoegen bij hover voor diepte
+            // box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+          }
+        }
+
+        .item-content {
+          .item-label {
+            font-size: 1.05rem;
+            color: $question-title-color; // Zorg dat de kleur van de link goed is
+            font-weight: 500;
+            // Als je een <a> tag gebruikt in de HTML, wil je misschien de standaard linkstijl weghalen:
+            // a, a:hover, a:visited, a:focus {
+            //   text-decoration: none;
+            //   color: inherit;
+            // }
+          }
+        }
+
+        .item-meta {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+
+          .item-percentage {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: $primary-color;
+            min-width: 60px;
+            text-align: right;
+          }
+
+          .item-participants-count {
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.3em 0.7em;
+            background-color: $participants-badge-bg;
+            color: $participants-badge-text;
+            border: 1px solid ($participants-badge-bg, 10%);
+            border-radius: 0.3rem;
+            white-space: nowrap;
+          }
+        }
+      }
+    }
+  }
+}

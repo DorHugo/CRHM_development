@@ -1,0 +1,116 @@
+﻿@model IEnumerable<BurgerPanelDomain.Panel.TimeLine>
+@{
+    ViewBag.Title = "Tijdlijn";
+    Layout = "_Layout";
+    int itemCount = 0;
+}
+<div id="navbar-placeholder"></div>
+<link rel="stylesheet" href="~/dist/TimeLineScss.css">
+
+<section class="gradient-custom-5">
+  <div class="container py-5">
+    <div class="main-timeline-5" id="timeline">
+      @if (Model != null && Model.Any())
+      {
+        foreach (var item in Model)
+        {
+          itemCount++;
+          var sideClass = itemCount % 2 == 0 ? "left-5" : "right-5";
+
+          <div class="timeline-5 @sideClass">
+            <div class="card">
+              <div class="card-body p-4">
+                <h5>@item.Title</h5>
+                <span class="small text-muted">
+                  <i class="fas fa-clock me-1"></i>
+                  @item.PosTime.ToString("dd MMMM, yyyy")
+                </span>
+                <p class="mt-2 mb-0">@Html.Raw(item.Contect)</p>
+              </div>
+            </div>
+          </div>
+        }
+      }
+      else
+      {
+          <!-- Voorbeeld data als Model leeg is, of een melding -->
+          <div class="timeline-5 right-5">
+            <div class="card">
+              <div class="card-body p-4">
+                <h5>Voorbeeld Titel 1</h5>
+                <span class="small text-muted"><i class="fas fa-clock me-1"></i>21 Maart, 2023</span>
+                <p class="mt-2 mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque scelerisque
+                  diam non nisi semper, et elementum lorem ornare.</p>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-5 left-5">
+            <div class="card">
+              <div class="card-body p-4">
+                <h5>Voorbeeld Titel 2</h5>
+                <span class="small text-muted"><i class="fas fa-clock me-1"></i>5 April, 2023</span>
+                <p class="mt-2">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque scelerisque diam
+                  non nisi semper.</p>
+              </div>
+            </div>
+          </div>
+           <div class="timeline-5 right-5">
+            <div class="card">
+              <div class="card-body p-4">
+                <h5>Voorbeeld Titel 3</h5>
+                <span class="small text-muted"><i class="fas fa-clock me-1"></i>18 Augustus, 2023</span>
+                <p class="mt-2 mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque scelerisque
+                  diam non nisi semper, et elementum lorem ornare.</p>
+              </div>
+            </div>
+          </div>
+      }
+    </div>
+    <div class="timeline-add-item">
+      <div class="card">
+        <div class="card-body"> <!-- Verwijder p-2 hier als test, we doen het in SCSS -->
+          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addTimeLineItemModal" title="Nieuw item toevoegen">
+            <i class="fas fa-plus"></i>Voeg nieuwe tijdlijn post toe
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal fade" id="addTimeLineItemModal" tabindex="-1" aria-labelledby="addTimeLineItemModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addTimeLineItemModalLabel">Nieuw Tijdlijn Item Toevoegen</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Formulier velden voor Titel, Datum, Inhoud etc. komen hier.</p>
+        <form>
+          <div class="mb-3">
+            <label for="newItemTitle" class="form-label">Titel</label>
+            <input type="text" class="form-control" id="newItemTitle">
+          </div>
+          <div class="mb-3">
+            <label for="newItemDate" class="form-label">Datum</label>
+            <input type="date" class="form-control" id="newItemDate">
+          </div>
+          <div class="mb-3">
+            <label for="newItemContent" class="form-label">Inhoud</label>
+            <textarea class="form-control" id="newItemContent" rows="3"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+        <button type="button" class="btn btn-primary" id="createPost">Opslaan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+@section Scripts {
+  <script src="~/dist/TimeLine.entry.js" type="module"></script>
+}

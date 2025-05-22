@@ -1,0 +1,107 @@
+﻿// Variabelen (optioneel, pas aan naar je thema)
+$panel-card-border-color: #e0e0e0;
+$panel-card-bg: #ffffff;
+$panel-card-shadow: 0 4px 8px rgba(0,0,0,0.05);
+$panel-card-hover-shadow: 0 8px 20px rgba(0,0,0,0.1);
+$panel-card-hover-scale: 1.03;
+$phase-label-color: #6c757d; // Bootstrap's $gray-600
+$phase-name-color: #212529;  // Bootstrap's $gray-900
+$phase-inactive-opacity: 0.65;
+$phase-current-color: var(--bs-primary); // Gebruik Bootstrap primary kleur
+
+// Stijl voor de link die de kaart omhult
+.panel-card-link {
+  text-decoration: none;
+  color: inherit; // Neemt kleur over van parent, voorkomt standaard blauwe link kleur
+  display: block; // Zorgt dat de link de volledige ruimte van de col inneemt
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+
+  &:hover,
+  &:focus {
+    text-decoration: none;
+    color: inherit;
+    transform: scale($panel-card-hover-scale);
+    .panel-interactive-card { // Schaduw op de kaart zelf bij hoveren over de link
+      box-shadow: $panel-card-hover-shadow;
+    }
+  }
+}
+
+// Stijl voor de interactieve kaart
+.panel-interactive-card {
+  background-color: $panel-card-bg;
+  border: 1px solid $panel-card-border-color;
+  border-radius: 0.5rem; // Iets rondere hoeken
+  box-shadow: $panel-card-shadow;
+  transition: box-shadow 0.2s ease-out; // Alleen schaduw transitie hier, scale op de link
+
+  .panel-title {
+    font-weight: 600; // Iets dikker dan normaal
+    color: var(--bs-dark); // Of een specifieke titelkleur
+  }
+
+  .card-body {
+    padding: 1.25rem; // Standaard Bootstrap padding, kan aangepast
+  }
+}
+
+// Container voor de fasen
+.panel-phases-container {
+  display: flex;
+  justify-content: space-between; // Verdeelt ruimte tussen de items
+  align-items: stretch; // Zorgt dat items even hoog worden als ze verschillende content hebben
+  border-top: 1px solid $panel-card-border-color; // Scheidingslijn
+  // margin-top: auto; // Duwt de fasen naar de bodem van de flexibele card-body
+  // padding-top: 1rem; // Ruimte boven de fasen, na de lijn
+}
+
+// Individueel fase-item
+.phase-item {
+  text-align: center;
+  padding: 0.5rem 0.25rem; // Wat padding binnen elk item
+  flex: 1; // Geeft elk item evenveel ruimte
+
+  .phase-label {
+    display: block;
+    font-size: 0.75em;
+    color: $phase-label-color;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .phase-name {
+    display: block;
+    font-size: 0.9em;
+    color: $phase-name-color;
+    line-height: 1.2;
+  }
+
+  // Stijlen voor vorige en volgende fase
+  &.previous-phase .phase-name,
+  &.next-phase .phase-name {
+    opacity: $phase-inactive-opacity;
+  }
+
+  // Stijl voor huidige fase (als je het extra wilt benadrukken)
+  &.current-phase {
+    .phase-name strong { // Als je de strong tag gebruikt in de HTML
+      color: $phase-current-color;
+      font-weight: 600; // Of bold
+    }
+    // Als je geen strong tag gebruikt, kun je de .phase-name direct stijlen:
+    // .phase-name {
+    //    color: $phase-current-color;
+    //    font-weight: 600;
+    // }
+  }
+
+  // Optioneel: verticale scheidingslijnen tussen fasen (behalve na de laatste)
+  &:not(:last-child) {
+    // border-right: 1px solid darken($panel-card-border-color, 5%);
+  }
+}
+
+// Als je FontAwesome gebruikt voor de pijl
+.fa-arrow-right {
+  font-size: 1.2em;
+}

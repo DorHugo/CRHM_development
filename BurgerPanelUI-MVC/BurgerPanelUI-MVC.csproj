@@ -9,93 +9,86 @@
         <MpaRoot>ClientApp\</MpaRoot>
         <WWWRoot>wwwroot\</WWWRoot>
         <DefaultItemExcludes>$(DefaultItemExcludes);$(MpaRoot)node_modules\**</DefaultItemExcludes>
-        <UserSecretsId>a70b9d46-d36b-4622-bb6a-8a4c4e573b4d</UserSecretsId>
-    </PropertyGroup>
+      <UserSecretsId>a70b9d46-d36b-4622-bb6a-8a4c4e573b4d</UserSecretsId>
+  </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\BurgerPanelBL\BurgerPanelBL.csproj"/>
-        <ProjectReference Include="..\BurgerPanelDAL\BurgerPanelDAL.csproj"/>
-        <ProjectReference Include="..\BurgerPanelDomain\BurgerPanelDomain.csproj"/>
+        <ProjectReference Include="..\BurgerPanelBL\BurgerPanelBL.csproj" />
+        <ProjectReference Include="..\BurgerPanelDAL\BurgerPanelDAL.csproj" />
+        <ProjectReference Include="..\BurgerPanelDomain\BurgerPanelDomain.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="DotNetEnv" Version="3.1.1"/>
-        <PackageReference Include="EFCore.BulkExtensions" Version="8.1.3"/>
-        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.11.0"/>
-        <PackageReference Include="Google.Cloud.SecretManager.V1" Version="2.5.0"/>
-        <PackageReference Include="DotNetEnv" Version="3.1.1"/>
-        <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.0"/>
-        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.13"/>
-        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.13"/>
-        <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="8.0.10"/>
-        <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.10"/>
-        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.13"/>
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.13"/>
-        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.13"/>
-        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.13"/>
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.13"/>
+        <PackageReference Include="EFCore.BulkExtensions" Version="8.1.3" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.11.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.13" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.13" />
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="8.0.10" />
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.10" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.13" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.13" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.13">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="8.0.15"/>
-        <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7"/>
-        <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="6.0.3"/>
-        <PackageReference Include="Moq" Version="4.20.72"/>
-        <PackageReference Include="System.Linq.Async" Version="6.0.1"/>
-        <PackageReference Include="xunit" Version="2.9.3"/>
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="8.0.15" />
+        <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
+        <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="6.0.3" />
+        <PackageReference Include="Moq" Version="4.20.72" />
+        <PackageReference Include="System.Linq.Async" Version="6.0.1" />
+        <PackageReference Include="xunit" Version="2.9.3" />
         <PackageReference Include="xunit.runner.visualstudio" Version="3.0.2">
-            <PrivateAssets>all</PrivateAssets>
-            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
     </ItemGroup>
 
     <ItemGroup>
         <!-- Don't publish the MPA source files, but do show them in the project files list -->
-        <Content Remove="$(MpaRoot)**"/>
-        <None Remove="$(MpaRoot)**"/>
-        <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**"/>
+        <Content Remove="$(MpaRoot)**" />
+        <None Remove="$(MpaRoot)**" />
+        <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**" />
     </ItemGroup>
 
     <ItemGroup>
-        <_ContentIncludedByDefault Remove="wwwroot\css\site.css"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff2"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\site.css"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map"/>
-        <_ContentIncludedByDefault Remove="Views\SignUpPanelLid\SignUpPanelLid.cshtml"/>
-        <_ContentIncludedByDefault Remove="wwwroot\lib\jquery.min.js"/>
-        <_ContentIncludedByDefault Remove="Views\Accounts\SignUpPanelLid.cshtml"/>
+        <_ContentIncludedByDefault Remove="wwwroot\css\site.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff2" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
+        <_ContentIncludedByDefault Remove="Views\SignUpPanelLid\SignUpPanelLid.cshtml" />
+        <_ContentIncludedByDefault Remove="wwwroot\lib\jquery.min.js" />
     </ItemGroup>
 
     <ItemGroup>
-        <Folder Include="wwwroot\dist\heyµ\"/>
+      <Folder Include="wwwroot\dist\heyµ\" />
     </ItemGroup>
 
     <Target Name="NpmInstall" BeforeTargets="Build" Condition=" !Exists('$(MpaRoot)node_modules') ">
         <Exec Command="node --version" ContinueOnError="true">
-            <Output TaskParameter="ExitCode" PropertyName="ErrorCode"/>
+            <Output TaskParameter="ExitCode" PropertyName="ErrorCode" />
         </Exec>
-        <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE."/>
-        <Message Importance="high" Text="Restoring dependencies using 'npm'. This may take several minutes..."/>
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install"/>
+        <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE." />
+        <Message Importance="high" Text="Restoring dependencies using 'npm'. This may take several minutes..." />
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install" />
     </Target>
 
     <Target Name="NpmRunBuild" BeforeTargets="Build" DependsOnTargets="NpmInstall">
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build"/>
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build" />
     </Target>
 
     <Target Name="PublishRunWebpack" AfterTargets="ComputeFilesToPublish">
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install"/>
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build"/>
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install" />
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build" />
         <ItemGroup>
-            <DistFiles Include="$(WWWRoot)dist\**"/>
-            <ResolvedFileToPublish Include="@(DistFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
+            <DistFiles Include="$(WWWRoot)dist\**" />
+            <ResolvedFileToPublish Include="@(DistFiles-&gt;'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
                 <RelativePath>%(DistFiles.Identity)</RelativePath>
                 <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
                 <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
@@ -104,8 +97,8 @@
     </Target>
 
     <Target Name="NpmClean" BeforeTargets="Clean">
-        <RemoveDir Directories="$(WWWRoot)dist"/>
-        <RemoveDir Directories="$(MpaRoot)node_modules"/>
+        <RemoveDir Directories="$(WWWRoot)dist" />
+        <RemoveDir Directories="$(MpaRoot)node_modules" />
     </Target>
 
 </Project>

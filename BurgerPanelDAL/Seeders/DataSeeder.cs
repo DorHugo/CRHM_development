@@ -8,14 +8,23 @@ using Microsoft.Extensions.Configuration;
 
 namespace BurgerPanelDAL.Seeders;
 
-public class DataSeeder(BurgerPanelDbContext context)
+public class DataSeeder
 {
+    private readonly BurgerPanelDbContext _context;
+
+
+    public DataSeeder(BurgerPanelDbContext context)
+    {
+        _context = context;
+    }
+
+
     //TODO implement criteria
     public async Task Seed(IConfiguration config)
     {
-        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException(nameof(config));
+        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException("TenantId is null");
 
-        await context.Tenants.AddAsync(new Tenant(tenantId, tenantId));
+        await _context.Tenants.AddAsync(new Tenant(tenantId, tenantId));
 
         #region DefaultQuestions
 
@@ -23,103 +32,91 @@ public class DataSeeder(BurgerPanelDbContext context)
 
         #region Geslacht
 
-        var options = new List<Option>
-        {
-            new Option("Man", 1),
-            new Option("Vrouw", 2)
-        };
+        var options = new List<Option>();
+        options.Add(new Option("Man", 1));
+        options.Add(new Option("Vrouw", 2));
         var defaultQuestion1 = new Question("Geslacht", options, null);
-        context.Questions.Add(defaultQuestion1);
+        _context.Questions.Add(defaultQuestion1);
         defaultQuestions.Add(defaultQuestion1);
 
         #endregion
 
         #region Huidige nationaliteit
 
-        options =
-        [
-            new Option("Belgische", 1),
-            new Option("niet-belgische(EU nationaliteit)", 2),
-            new Option("niet-belgische(niet EU nationaliteit)", 3)
-        ];
+        options = new List<Option>();
+        options.Add(new Option("Belgische", 1));
+        options.Add(new Option("niet-belgische(EU nationaliteit)", 2));
+        options.Add(new Option("niet-belgische(niet EU nationaliteit)", 3));
 
         var defaultQuestion2 = new Question("Huidige nationaliteit", options, null);
-        context.Questions.Add(defaultQuestion2);
+        _context.Questions.Add(defaultQuestion2);
         defaultQuestions.Add(defaultQuestion2);
 
         #endregion
 
         #region Geboorte nationaliteit
 
-        options =
-        [
-            new Option("Belgische", 1),
-            new Option("niet-belgische(EU nationaliteit)", 2),
-            new Option("niet-belgische(niet EU nationaliteit)", 3)
-        ];
+        options = new List<Option>();
+        options.Add(new Option("Belgische", 1));
+        options.Add(new Option("niet-belgische(EU nationaliteit)", 2));
+        options.Add(new Option("niet-belgische(niet EU nationaliteit)", 3));
         var defaultQuestion3 = new Question("Geboorte nationaliteit", options, null);
-        context.Questions.Add(defaultQuestion3);
+        _context.Questions.Add(defaultQuestion3);
         defaultQuestions.Add(defaultQuestion3);
 
         #endregion
 
         #region Herkomst
 
-        options =
-        [
-            new Option("Belgische", 1),
-            new Option("niet-belgische(EU nationaliteit)", 2),
-            new Option("niet-belgische(niet EU nationaliteit)", 3)
-        ];
+        options = new List<Option>();
+        options.Add(new Option("Belgische", 1));
+        options.Add(new Option("niet-belgische(EU nationaliteit)", 2));
+        options.Add(new Option("niet-belgische(niet EU nationaliteit)", 3));
 
         var defaultQuestion4 = new Question("Herkomst", options, null);
-        context.Questions.Add(defaultQuestion4);
+        _context.Questions.Add(defaultQuestion4);
         defaultQuestions.Add(defaultQuestion4);
 
         #endregion
 
         #region Positie in huishouden
 
-        options =
-        [
-            new Option("alleenwoned", 1),
-            new Option("alleenstaande ouder kind bij alleenstaande", 2),
-            new Option("ouder gehuwd zonder kinderen", 3),
-            new Option("kind bij gehuwd paar", 4),
-            new Option("ongehuwd samenwonend met kind(eren)", 4),
-            new Option("ongehuwd samenwonend zonder kind(eren)", 5),
-            new Option("kind bij ongehuwd samenwonend paar", 6),
-            new Option("inwonende andere persoon andere persoon", 7)
-        ];
+        options = new List<Option>();
+        options.Add(new Option("alleenwoned", 1));
+        options.Add(new Option("aleenstaande ouder kind bij alleenstaande", 2));
+        options.Add(new Option("ouder gehuwd zonder kinderen", 3));
+        options.Add(new Option("kind bij gehuwd paar", 4));
+        options.Add(new Option("ongehuwd samenwonend met kind(eren)", 4));
+        options.Add(new Option("ongehuwd samenwonend zonder kind(eren)", 5));
+        options.Add(new Option("kind bij ongehuwd samenwonend paar", 6));
+        options.Add(new Option("inwonende andere persoon andere persoon", 7));
 
         var defaultQuestion5 = new Question("Positie in huishouden", options, null);
-        context.Questions.Add(defaultQuestion5);
+        _context.Questions.Add(defaultQuestion5);
         defaultQuestions.Add(defaultQuestion5);
 
         #endregion
 
         #region Leeftijd
 
-        options =
-        [
-            new Option("0-11", 1),
-            new Option("12-17", 2),
-            new Option("18-24", 3),
-            new Option("25-49", 4),
-            new Option("50-64", 5),
-            new Option("65+", 6)
-        ];
+        options = new List<Option>();
+        options.Add(new Option("0-11", 1));
+        options.Add(new Option("12-17", 2));
+        options.Add(new Option("18-24", 3));
+        options.Add(new Option("25-49", 4));
+        options.Add(new Option("50-64", 5));
+        options.Add(new Option("65+", 6));
 
 
         var defaultQuestion6 = new Question("Leeftijd", options, null);
-        context.Questions.Add(defaultQuestion6);
+        _context.Questions.Add(defaultQuestion6);
         defaultQuestions.Add(defaultQuestion6);
 
         #endregion
 
         defaultQuestions.Reverse();
 
-        await context.SaveChangesAsync();
+        _context.SaveChanges();
 
         #endregion
 
@@ -135,7 +132,7 @@ public class DataSeeder(BurgerPanelDbContext context)
             TenantId = tenantId
         };
 
-        context.QuestionGroups.Add(recruitmentQuestionGroup);
+        _context.QuestionGroups.Add(recruitmentQuestionGroup);
 
         #endregion
 
@@ -143,20 +140,92 @@ public class DataSeeder(BurgerPanelDbContext context)
 
         var organization = new OrganizationClass("TestOrganization")
             { TenantId = tenantId, IsActive = true };
-        var boss = context.Users.SingleOrDefault(a => a.UserName == "Test@gmail.com");
-        organization.ContactPersoon = boss ?? throw new NullReferenceException();
+        var boss = _context.Users.SingleOrDefault(a => a.UserName == "Test@gmail.com");
+        organization.ContactPersoon = boss;
         var organizationUser = new OrganizationUser(organization, boss) { TenantId = tenantId };
         organization.OrganizationUsers.Add(organizationUser);
-        context.Organizations.Add(organization);
-        await context.SaveChangesAsync();
+        _context.Organizations.Add(organization);
+        _context.SaveChanges();
 
         #endregion
 
         #region Phases
 
-        var phases = new List<Phase> { new Phase("Rekrutering", PhaseType.Rekrutering) };
-        context.Phases.AddRange(phases);
-        await context.SaveChangesAsync();
+        #region Rekruting
+
+        var rekrutingPhaseTask = new List<ToDoItems>
+        {
+            new ToDoItems("Kies een gemeente voor je Panel", true),
+            new ToDoItems("Maak je eerste vaste Loting groepen aan", true),
+            new ToDoItems("Start de 2de loting", true),
+            new ToDoItems("Be eindig de 2de loting", true),
+        };
+        var rekrutingPhase = new Phase
+        {
+            PhaseType = PhaseType.Rekrutering,
+            PhaseTasks = rekrutingPhaseTask,
+        };
+
+        _context.Phases.Add(rekrutingPhase);
+        _context.SaveChanges();
+
+        #endregion
+
+        #region InformatieProject
+
+        var informatePhaseTask = new List<ToDoItems>
+        {
+            new ToDoItems("Maak je project Pagina aan", true),
+            new ToDoItems("Publish je project Pagina", true),
+            new ToDoItems("Maak je eerste Posts", true),
+            new ToDoItems("Maak je eerste verslagen", true),
+        };
+        var projectpaginaPhase = new Phase
+        {
+            PhaseType = PhaseType.InformatieProject,
+            PhaseTasks = informatePhaseTask,
+        };
+
+        _context.Phases.Add(projectpaginaPhase);
+        _context.SaveChanges();
+
+        #endregion
+
+        #region Faciliteren
+
+        var faciliterenPhaseTask = new List<ToDoItems>
+        {
+            new ToDoItems("Plan je eerste bij eenkomst ", true),
+            new ToDoItems("Hou je eerste voting", true),
+            new ToDoItems("Publiceer de eerste resultaten van een voting", true),
+        };
+        var faciliterenPhase = new Phase
+        {
+            PhaseType = PhaseType.Faciliteren,
+            PhaseTasks = faciliterenPhaseTask,
+        };
+
+        _context.Phases.Add(faciliterenPhase);
+        _context.SaveChanges();
+
+        #endregion
+
+        #region Reflecteren
+
+        var reflecterenPhaseTask = new List<ToDoItems>
+        {
+            new ToDoItems("Maak je enquete aan", true),
+            new ToDoItems("Voeg je eerst enquete vragen toe", true),
+            new ToDoItems("Stuur je enquete naar je Panel leden", true),
+        };
+        var reflecterenPhase = new Phase
+        {
+            PhaseType = PhaseType.Reflecteren,
+            PhaseTasks = reflecterenPhaseTask,
+        };
+
+        _context.Phases.Add(reflecterenPhase);
+        _context.SaveChanges();
 
         #endregion
 
@@ -170,26 +239,16 @@ public class DataSeeder(BurgerPanelDbContext context)
         {
             TenantId = tenantId
         };
-        var panel3 = new PanelClass("Woonbeleid", organization, phases)
-        {
-            TenantId = tenantId
-        };
-
-        var panelss = new PanelClass("Test", organization, phases)
-        {
-            TenantId = tenantId
-        };
-        context.Panels.Add(panelss);
-        context.Panels.Add(panel2);
-        context.Panels.Add(panel3);
-        await context.SaveChangesAsync();
+        _context.Panels.Add(panel);
+        _context.Panels.Add(panel2);
+        _context.SaveChanges();
 
         #endregion
 
         #region Draw
 
-        var draw = new Draw(true, 1);
-        draw.Users.Add(context.Users.First());
+        Draw draw = new Draw(true, 1);
+        draw.Users.Add(_context.Users.FirstOrDefault());
 
         #endregion
 
@@ -201,10 +260,9 @@ public class DataSeeder(BurgerPanelDbContext context)
             Gemeente = "Antwerpen",
             SizeOfRecruitment = 10
         };
-
         #region QuestionGroup+usedQuestions
 
-        var questionGroup = new QuestionGroup
+        QuestionGroup questionGroup = new QuestionGroup()
         {
             Recruitment = recruitment1,
             Name = "Test Groep 1",
@@ -212,17 +270,19 @@ public class DataSeeder(BurgerPanelDbContext context)
             isExtraQuestions = false,
             Percentage = 50
         };
-        var used1 = new UsedQuestion
+        UsedQuestion used1 = new UsedQuestion()
         {
-            Option = defaultQuestion1.Options.First(),
+            Option = defaultQuestion1.Options.FirstOrDefault(),
             Question = defaultQuestion1,
             QuestionGroup = questionGroup
+
         };
-        var used2 = new UsedQuestion
+        UsedQuestion used2 = new UsedQuestion()
         {
-            Option = defaultQuestion2.Options.First(),
+            Option = defaultQuestion2.Options.FirstOrDefault(),
             Question = defaultQuestion2,
             QuestionGroup = questionGroup
+
         };
 
         var questionGroup2 = new QuestionGroup
@@ -233,7 +293,7 @@ public class DataSeeder(BurgerPanelDbContext context)
             isExtraQuestions = false,
             Percentage = 50
         };
-        var extraQuestions = new QuestionGroup
+        var ExtraQuestions = new QuestionGroup()
         {
             RecruitmentId = recruitment1.RecruitmentId,
             Name = "Extra Questions",
@@ -241,34 +301,35 @@ public class DataSeeder(BurgerPanelDbContext context)
             isExtraQuestions = true,
             TenantId = tenantId
         };
-        recruitment1.ExtraQuestions = extraQuestions;
-        var used3 = new UsedQuestion
+        recruitment1.ExtraQuestions = ExtraQuestions;
+        UsedQuestion used3 = new UsedQuestion()
         {
-            Option = defaultQuestion1.Options.First(),
+            Option = defaultQuestion1.Options.FirstOrDefault(),
             Question = defaultQuestion1,
             QuestionGroup = questionGroup2
+
         };
-        var used4 = new UsedQuestion
+        UsedQuestion used4 = new UsedQuestion()
         {
-            Option = defaultQuestion4.Options.First(),
+            Option = defaultQuestion4.Options.FirstOrDefault(),
             Question = defaultQuestion4,
             QuestionGroup = questionGroup2
-        };
 
+        };
         #endregion
 
-
+        
         recruitment1.DefaultQuestionsGroups.Add(questionGroup);
         recruitment1.DefaultQuestionsGroups.Add(questionGroup2);
         recruitment1.Draws.Add(draw);
-        context.Recruitments.Add(recruitment1);
-        context.QuestionGroups.Add(questionGroup);
-        context.QuestionGroups.Add(questionGroup2);
-        context.UsedQuestions.Add(used1);
-        context.UsedQuestions.Add(used2);
-        context.UsedQuestions.Add(used3);
-        context.UsedQuestions.Add(used4);
-        await context.SaveChangesAsync();
+        _context.Recruitments.Add(recruitment1);
+        _context.QuestionGroups.Add(questionGroup);
+        _context.QuestionGroups.Add(questionGroup2);
+        _context.UsedQuestions.Add(used1);
+        _context.UsedQuestions.Add(used2);
+        _context.UsedQuestions.Add(used3);
+        _context.UsedQuestions.Add(used4);
+        _context.SaveChanges();
 
         #endregion
 
@@ -277,8 +338,8 @@ public class DataSeeder(BurgerPanelDbContext context)
         var facilitation =
             new Facilitation(organization, panel, DateTime.UtcNow.AddDays(12), 20, Facilitation.MeetingType.Fysiek)
                 { TenantId = tenantId };
-        context.Facilitations.Add(facilitation);
-        await context.SaveChangesAsync();
+        _context.Facilitations.Add(facilitation);
+        _context.SaveChanges();
 
         #endregion
 
@@ -289,19 +350,19 @@ public class DataSeeder(BurgerPanelDbContext context)
         var documents = new List<Document>
         {
             new(Guid.NewGuid(), "Advies Mobiliteit", panel, panel.PanelId, Visibility.Publiek,
-                await File.ReadAllBytesAsync("wwwroot/dummy1.pdf"), now.AddDays(-30), ".pdf"),
+                File.ReadAllBytes("wwwroot/dummy1.pdf"), now.AddDays(-30), ".pdf"),
             new(Guid.NewGuid(), "Klimaatplan Burgerideeën", panel, panel.PanelId, Visibility.PanelLeden,
-                await File.ReadAllBytesAsync("wwwroot/dummy2.pdf"), now.AddDays(-20), ".pdf"),
+                File.ReadAllBytes("wwwroot/dummy2.pdf"), now.AddDays(-20), ".pdf"),
             new(Guid.NewGuid(), "Advies Jeugdbeleid", panel, panel.PanelId, Visibility.Publiek,
-                await File.ReadAllBytesAsync("wwwroot/dummy3.pdf"), now.AddDays(-15), ".pdf"),
+                File.ReadAllBytes("wwwroot/dummy3.pdf"), now.AddDays(-15), ".pdf"),
             new(Guid.NewGuid(), "Voorstel Groene Ruimte", panel, panel.PanelId, Visibility.Prive,
-                await File.ReadAllBytesAsync("wwwroot/dummy4.pdf"), now.AddDays(-10), ".pdf"),
+                File.ReadAllBytes("wwwroot/dummy4.pdf"), now.AddDays(-10), ".pdf"),
             new(Guid.NewGuid(), "Burgerbevraging Mobiliteit", panel, panel.PanelId, Visibility.Publiek,
-                await File.ReadAllBytesAsync("wwwroot/dummy5.pdf"), now.AddDays(-5), ".pdf")
+                File.ReadAllBytes("wwwroot/dummy5.pdf"), now.AddDays(-5), ".pdf")
         };
 
-        context.Documents.AddRange(documents);
-        await context.SaveChangesAsync();
+        _context.Documents.AddRange(documents);
+        _context.SaveChanges();
 
         #endregion
 
@@ -309,55 +370,189 @@ public class DataSeeder(BurgerPanelDbContext context)
 
         var enquete = new Enquete
         {
-            Published = false
+            Published = false,
         };
 
         var question1 = new Question
         {
             Enquete = enquete,
-            QuestionText = "Hoe vond u het verloop van de burgerpanel?"
+            QuestionText = "Hoe vond u het verloop van de burgerpanel?",
         };
         var question2 = new Question
         {
             Enquete = enquete,
-            QuestionText = "Hoe was de ervaring met bijeenkomsten online?"
+            QuestionText = "Hoe was de ervaring met bijeenkomsten online?",
         };
         var question3 = new Question
         {
             Enquete = enquete,
-            QuestionText = "Hoe was de ervaring met bijeenkomsten in persoon?"
+            QuestionText = "Hoe was de ervaring met bijeenkomsten in persoon?",
         };
 
         #region options
-
-        question1.Options.Add(new Option("Zeer tevreden", 1));
-        question1.Options.Add(new Option("tevreden", 2));
-        question1.Options.Add(new Option("Neutraal", 3));
-        question1.Options.Add(new Option("Ontevreden", 4));
-        question1.Options.Add(new Option("Zeer Ontevreden", 5));
-
-        question2.Options.Add(new Option("Zeer tevreden", 1));
-        question2.Options.Add(new Option("tevreden", 2));
-        question2.Options.Add(new Option("Neutraal", 3));
-        question2.Options.Add(new Option("Ontevreden", 4));
-        question2.Options.Add(new Option("Zeer Ontevreden", 5));
-
-        question3.Options.Add(new Option("Zeer tevreden", 1));
-        question3.Options.Add(new Option("tevreden", 2));
-        question3.Options.Add(new Option("Neutraal", 3));
-        question3.Options.Add(new Option("Ontevreden", 4));
-        question3.Options.Add(new Option("Zeer Ontevreden", 5));
-
+        question1.Options.Add(new Option("Zeer tevreden",1));
+        question1.Options.Add(new Option("tevreden",2));
+        question1.Options.Add(new Option("Neutraal",3));
+        question1.Options.Add(new Option("Ontevreden",4));
+        question1.Options.Add(new Option("Zeer Ontevreden",5));
+        
+        question2.Options.Add(new Option("Zeer tevreden",1));
+        question2.Options.Add(new Option("tevreden",2));
+        question2.Options.Add(new Option("Neutraal",3));
+        question2.Options.Add(new Option("Ontevreden",4));
+        question2.Options.Add(new Option("Zeer Ontevreden",5));
+        
+        question3.Options.Add(new Option("Zeer tevreden",1));
+        question3.Options.Add(new Option("tevreden",2));
+        question3.Options.Add(new Option("Neutraal",3));
+        question3.Options.Add(new Option("Ontevreden",4));
+        question3.Options.Add(new Option("Zeer Ontevreden",5));
         #endregion
-
+        
         enquete.Questions.Add(question1);
         enquete.Questions.Add(question2);
         enquete.Questions.Add(question3);
 
-        context.Enquetes.Add(enquete);
+        _context.Enquetes.Add(enquete);
         panel.Enquete = enquete;
         context.Panels.Update(panel);
         await context.SaveChangesAsync();
+
+        _context.Panels.Update(panel);
+        _context.SaveChanges();
+
+        #endregion
+        
+        #region Aanbevelingen
+        
+        Recommendation recommendation = new Recommendation("Nieuw Jeugdbeleid", "Dit gaat over een aanpassing van het beleid binnen de organisatie",DateTime.Now.AddDays(5),new List<Vote>(), panel, panel.PanelId,"Publiek",false);
+        _context.Recommendations.Add(recommendation);
+        _context.SaveChanges();
+        #endregion
+
+        #region DefaultQuestionsForOrganizationWhenMakingPanel
+
+        List<OrganizationQuestion> defaultQuestionsForOrganization = new List<OrganizationQuestion>();
+        List<OrganizationOption> defaultOptionsForOrganization = new List<OrganizationOption>();
+
+        var questionForOrganization =
+            new OrganizationQuestion("Hoeveel tijd heb je nog voor de resultaten nodig zijn voor besluitvorming?");
+        var optA = new OrganizationOption("Meer dan 6 maanden", 3);
+        var optB = new OrganizationOption("Tussen 3 en 6 maanden", 2);
+        var optC = new OrganizationOption("Minder dan 3 maanden", 1);
+        var optD = new OrganizationOption("Minder dan 1 maand", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion(
+                "Hoe belangrijk is het voor de opdrachtgever om representativiteit te garanderen?");
+        optA = new OrganizationOption("Essentieel – een doorsnede van de bevolking", 3);
+        optB = new OrganizationOption("Belangrijk, maar niet strikt nodig", 2);
+        optC = new OrganizationOption("Nice-to-have, maar geen prioriteit", 1);
+        optD = new OrganizationOption("Niet belangrijk", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization = new OrganizationQuestion("Wat is het doel van het participatieproces?");
+        optA = new OrganizationOption("Iedereen die wil mag input geven", 3);
+        optB = new OrganizationOption("Vooral vaak ongehoorde stemmen bereiken", 2);
+        optC = new OrganizationOption("Kwalitatieve input van een beperkte groep", 1);
+        optD = new OrganizationOption("Een representatief oordeel van gewone burgers verkrijgen", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion(
+                "Is er budget voorzien voor participatie met begeleiding, vergoedingen, organisatie, enz.?");
+        optA = new OrganizationOption("Ja, ruim voldoende", 3);
+        optB = new OrganizationOption("Ja, beperkt maar voldoende", 2);
+        optC = new OrganizationOption("Nee, slechts symbolisch budget", 1);
+        optD = new OrganizationOption("Nee, geen budget beschikbaar", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion("Hoe complex is het onderwerp waarvoor participatie wordt gezocht?");
+        optA = new OrganizationOption("Erg complex en technisch", 3);
+        optB = new OrganizationOption("Complex, maar met maatschappelijke impact", 2);
+        optC = new OrganizationOption("Eerder eenvoudig, met heldere opties", 1);
+        optD = new OrganizationOption("Erg eenvoudig en al breed gekend", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion("In welke mate is de politieke besluitvorming al in beweging of vastgelegd?");
+        optA = new OrganizationOption("Er is nog volledige openheid", 3);
+        optB = new OrganizationOption("Er zijn contouren, maar veel ligt nog open", 2);
+        optC = new OrganizationOption("Er is een duidelijke richting", 1);
+        optD = new OrganizationOption("De beslissing is in de praktijk al genomen", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion(
+                "In welke mate is er bereidheid om de voorstellen van het panel ernstig te nemen?");
+        optA = new OrganizationOption("Integraal over te nemen tenzij gemotiveerd", 3);
+        optB = new OrganizationOption("In overweging nemen bij besluitvorming", 2);
+        optC = new OrganizationOption("Dienen als inspiratie voor het beleid", 1);
+        optD = new OrganizationOption("Symbolisch, zonder verplichting tot opvolging", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion("Hoe belangrijk is deliberatie (samen overleggen en afwegen) in dit proces?");
+        optA = new OrganizationOption("Heel belangrijk – we willen goed doordachte voorstellen", 3);
+        optB = new OrganizationOption("Belangrijk, maar niet essentieel", 2);
+        optC = new OrganizationOption("Niet zo belangrijk – we willen vooral meningen verzamelen", 1);
+        optD = new OrganizationOption("Onbelangrijk – we zoeken snelle input", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion(
+                "Is er nood aan legitimiteit en vertrouwen bij het publiek voor dit beleidsthema?");
+        optA = new OrganizationOption("Ja, vertrouwen is laag en moet versterkt worden", 3);
+        optB = new OrganizationOption("Enigszins – het is een gevoelig thema", 2);
+        optC = new OrganizationOption("Nee, er is al redelijk vertrouwen", 1);
+        optD = new OrganizationOption("Geen idee of dit meespeelt", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        questionForOrganization =
+            new OrganizationQuestion("Wat voor participatiemethode is al eerder toegepast op dit beleidsthema?");
+        optA = new OrganizationOption("Nog niets – dit is een eerste stap", 3);
+        optB = new OrganizationOption("Open inspraak of bevragingen", 2);
+        optC = new OrganizationOption("Stakeholderoverleg of expertgroepen", 1);
+        optD = new OrganizationOption("Allerlei vormen, inclusief al een burgerpanel", 0);
+        questionForOrganization.Options.AddRange(new[] { optA, optB, optC, optD });
+        defaultQuestionsForOrganization.Add(questionForOrganization);
+        defaultOptionsForOrganization.AddRange(new[] { optA, optB, optC, optD });
+
+        _context.OrganizationQuestions.AddRange(defaultQuestionsForOrganization);
+        _context.OrganizationOptions.AddRange(defaultOptionsForOrganization);
+        await _context.SaveChangesAsync();
+
+        var defaultAnswerQuestions = defaultQuestionsForOrganization
+            .Select(q => new OrganizationAnswerQuestion
+            {
+                Question = q,
+                Option = null,
+                Organization = organization
+            })
+            .ToList();
+
+        _context.OrganizationAnswerQuestions.AddRange(defaultAnswerQuestions);
+        await _context.SaveChangesAsync();
 
         #endregion
 

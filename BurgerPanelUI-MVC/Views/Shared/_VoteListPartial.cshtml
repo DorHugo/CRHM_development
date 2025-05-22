@@ -1,0 +1,32 @@
+@model List<BurgerPanelUI_MVC.Models.VoteDisplayViewModel>
+
+@if (!Model.Any())
+{
+    <p>Er zijn nog geen stemmen voor deze aanbeveling.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>Naam</th>
+            <th>Stem</th>
+            <th>Opmerking</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var vote in Model)
+        {
+            <tr>
+                <td>@vote.UserName</td>
+                <td>@(vote.Voted)</td>
+                <td>@(vote.Comment)</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@section Scripts {
+    <script src="~/dist/Recommendation.entry.js" type="module"></script>
+}

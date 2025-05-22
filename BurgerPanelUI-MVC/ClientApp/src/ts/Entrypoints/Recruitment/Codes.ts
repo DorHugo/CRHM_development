@@ -15,22 +15,18 @@ let next = document.getElementById("next") as HTMLButtonElement;
 let prev = document.getElementById("prev") as HTMLButtonElement;
 
 let DownloadButton = document.getElementById("DownloadButton") as HTMLButtonElement;
-let currentCodes: number = 0;
+let currentCodes:number=0;
 
-PanelSelect.addEventListener("change", async (e) => {
-    e.preventDefault();
-
-    await loadQuestionGroups(PanelSelect, questionGroupSelect);
-    questionGroupSelect.disabled = false;
-})
+loadQuestionGroups(PanelSelect,questionGroupSelect);
+questionGroupSelect.disabled = false;
 
 questionGroupSelect.addEventListener("change", async (e) => {
     e.preventDefault();
-
+    
     currentCodes = 0;
     await insertLoadingCircle(CodesList)
-    await showNextOrPreviousTenCode(questionGroupSelect, currentCodes, CodesList)
-
+    await showNextOrPreviousTenCode(questionGroupSelect,currentCodes,CodesList)
+    
     InfoButton.disabled = false;
     next.disabled = false;
     prev.disabled = true;
@@ -39,7 +35,7 @@ questionGroupSelect.addEventListener("change", async (e) => {
 
 InfoButton.addEventListener("click", async (e) => {
     e.preventDefault();
-
+    
     await showQuestionGroupInfo(questionGroupSelect.value);
 })
 
@@ -51,22 +47,22 @@ DownloadButton.addEventListener("click", async (e) => {
 
 next.addEventListener("click", async (e) => {
     e.preventDefault();
-
-    currentCodes += 10;
+    
+    currentCodes+=10;
     await insertLoadingCircle(CodesList)
-    await showNextOrPreviousTenCode(questionGroupSelect, currentCodes, CodesList)
-
+    await showNextOrPreviousTenCode(questionGroupSelect,currentCodes,CodesList)
+    
     prev.disabled = false
 })
 
 prev.addEventListener("click", async (e) => {
     e.preventDefault();
 
-    currentCodes -= 10;
-    if (currentCodes - 10 < 0) {
+    currentCodes-=10;
+    if(currentCodes-10<0){
         prev.disabled = true;
     }
-
+    
     await insertLoadingCircle(CodesList)
-    await showNextOrPreviousTenCode(questionGroupSelect, currentCodes, CodesList)
+    await showNextOrPreviousTenCode(questionGroupSelect,currentCodes,CodesList)
 })

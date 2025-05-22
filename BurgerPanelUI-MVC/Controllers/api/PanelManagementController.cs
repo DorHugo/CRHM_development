@@ -9,110 +9,70 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 
 [ApiController]
 [Route("{tenant}/api/[controller]")]
-public class PanelManagementController(
-    IFacilitationManager facilitationManager,
-    IOrganizationManager organizationManager,
-    IPanelManager panelManager,
-    UserManager userManager)
-    : Controller
+public class PanelManagementController : Controller
 {
+    private readonly IFacilitationManager _facilitationManager;
+    private readonly IOrganizationManager _organizationManager;
+    private readonly IPanelManager _panelManager;
+    private readonly UserManager _userManager;
+
+    public PanelManagementController(IFacilitationManager facilitationManager, IOrganizationManager organizationManager,
+        IPanelManager panelManager, UserManager userManager)
+    {
+        _facilitationManager = facilitationManager;
+        _organizationManager = organizationManager;
+        _panelManager = panelManager;
+        _userManager = userManager;
+    }
+
     private async Task<IActionResult?> ValidateTenant(Guid organizationId)
     {
-        var organization = await organizationManager.GetByIdAsync(organizationId);
-        var user = await userManager.GetUserAsync(User);
-        if (user == null) return Unauthorized();
+        var organization = await _organizationManager.GetByIdAsync(organizationId);
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null)
+        {
+            return Unauthorized();
+        }
 
-        if (!organization.TenantId.Equals(user.TenantId)) return Unauthorized();
+        if (!organization.TenantId.Equals(user.TenantId))
+        {
+            return Unauthorized();
+        }
 
         return null;
     }
 
     [HttpPost("AddFacilitation/{organizationId}")]
     [Authorize(Roles = "Organisatie")]
-    public async Task<IActionResult> AddFacilitation(string organizationId, FacilitationDto dto)
+    public async Task<IActionResult> AddFacilitation(String organizationId, FacilitationDto dto)
     {
-        var panel = await panelManager.GetPanelWithParticipantsByTopic(dto.PanelName);
+        var panel = _panelManager.GetByName(dto.PanelName);
 
-        if (panel == null)
+        if (!Guid.TryParse(organizationId, out Guid organizationGuid))
         {
-            return BadRequest();
+            return BadRequest("Ongeldige OrganizationId.");
         }
-        
-        if (!Guid.TryParse(organizationId, out var organizationGuid)) return BadRequest("Ongeldige OrganizationId.");
 
         var resultValidation = await ValidateTenant(organizationGuid);
-        if (resultValidation != null) return resultValidation;
-
-        var facilitation = await facilitationManager.AddAsync(async void (f) =>
+        if (resultValidation != null)
         {
-            f.Organization = await organizationManager.GetByIdAsync(organizationGuid);
+            return resultValidation;
+        }
+
+        var facilitation = await _facilitationManager.AddAsync(async f =>
+        {
+            f.Organization =  await _organizationManager.GetByIdAsync(organizationGuid);
             f.Panel = panel;
             f.Date = dto.Date;
             f.Duration = dto.Duration;
             f.Meeting = dto.MeetingType;
         });
-
-        panelManager.SendMailsTooPanelParticipantsAsync(
+        
+        _panelManager.SendMailsTooPanelParticipants(
             panel,
             $"Nieuwe Facilitation voor {panel.Topic}",
-            $@"
-<!DOCTYPE html>
-<html lang=""nl"">
-<head>
-  <meta charset=""UTF-8"">
-  <title>Nieuwe Facilitation toegevoegd</title>
-</head>
-<body style=""margin:0; padding:20px; font-family:Arial, sans-serif; background-color:#f9f9f9;"">
-  <table width=""100%"" cellpadding=""0"" cellspacing=""0"" style=""background-color:#f9f9f9;"">
-    <tr>
-      <td align=""center"">
-        <table width=""600"" cellpadding=""0"" cellspacing=""0"" style=""background-color:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 2px 5px rgba(0,0,0,0.1);"">
-          <!-- Header -->
-          <tr>
-            <td style=""background-color:#007acc; padding:20px; text-align:center; color:#ffffff;"">
-              <h2 style=""margin:0; font-size:20px;"">Nieuwe Facilitation in uw panel</h2>
-            </td>
-          </tr>
-
-          <!-- Body -->
-          <tr>
-            <td style=""padding:30px; color:#333333; line-height:1.5;"">
-              <p>
-                Er is een nieuwe <strong>Facilitation</strong> toegevoegd aan het onderwerp:
-                <em>{panel.Topic}</em>.
-              </p>
-
-              <p>
-                <strong>Datum:</strong> {facilitation.Date}<br>
-                <strong>Duur:</strong> {facilitation.Duration} minuten<br>
-                <strong>Locatie/Meeting:</strong> {facilitation.Meeting}
-              </p>
-
-              <p>
-                We nodigen u van harte uit om deel te nemen. Mocht u vragen hebben over
-                deze bijeenkomst, neem dan gerust contact met ons op.
-              </p>
-
-              <p style=""margin-top:30px;"">
-                Met vriendelijke groet,<br>
-                Het Panelteam<br>
-                <em>[Naam organisatie]</em>
-              </p>
-            </td>
-          </tr>
-
-          <!-- Footer -->
-          <tr>
-            <td style=""background-color:#f1f1f1; padding:15px; text-align:center; font-size:12px; color:#777777;"">
-              © {DateTime.Now.Year} [Naam organisatie]. Alle rechten voorbehouden.
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>");
+            $"Er is een nieuwe Facilitation toegevoegd aan {panel.Topic}. Deze zal zich plaatse vinden {facilitation.Date}," +
+            $"en zal {facilitation.Duration} minuten duren. En zal zich {facilitation.Meeting} plaast vinden.");
 
         return CreatedAtAction(nameof(AddFacilitation), new { id = facilitation.FacilitationId }, facilitation);
     }
@@ -121,45 +81,163 @@ public class PanelManagementController(
     [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> DeleteFacilitation(Guid id)
     {
-        var facilitation = await facilitationManager.GetByIdAsync(id);
-        var user = await userManager.GetUserAsync(User);
-        if (user == null) return Unauthorized();
-        if (!facilitation.TenantId.Equals(user.TenantId)) return Unauthorized();
-        await facilitationManager.DeleteFacilitationByIdAsync(id);
+        var facilitation = await _facilitationManager.GetByIdAsync(id);
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null)
+        {
+            return Unauthorized();
+        }
+        if (!facilitation.TenantId.Equals(user.TenantId))
+        {
+            return Unauthorized();
+        }
+        _facilitationManager.DeleteFacilitationById(id);
         return NoContent();
     }
-
+    
     [HttpPost("AddRecommendation/{panelId}")]
-    public async Task<IActionResult> AddRecommendation(string panelId, RecommendationDto dto)
+    public async Task<IActionResult> AddRecommendation(String panelId, RecommendationDto dto)
     {
-        var panelWithoutRecommendation = await panelManager.GetByIdAsync(Guid.Parse(panelId));
-        var panel = await panelManager.AddRecommendationToPanelAsync(dto.Title, dto.Description, dto.DueDate, new List<Vote>(), panelWithoutRecommendation);
-        return CreatedAtAction(nameof(AddRecommendation), new { id = panel.Recommendations.Last().RecommendationId }, panel);
+        if (!Guid.TryParse(panelId, out Guid panelGuid))
+        {
+            return BadRequest("Ongeldige panelId.");
+        }
+
+        var panel = _panelManager.GetByName(dto.PanelName);
+
+
+        var recommendation = new Recommendation()
+        {
+            PanelId = panelGuid,
+            Panel = panel,
+            Title = dto.Title,
+            Description = dto.Description,
+            Visibility = dto.Visibility,
+            DueDate = dto.DueDate
+        };
+
+        _panelManager.AddRecommendationToPanel(recommendation, panel);
+
+        return Ok();
     }
 
     [HttpDelete("RemoveRecommendationAsync/{id}")]
     public async Task<IActionResult> DeleteRecommendation(Guid id)
     {
-        await panelManager.RemoveRecommendationAsync(id);
-        return NoContent();
+        _panelManager.DeleteRecommendation(id);
+        return NoContent(); 
     }
-
-    [HttpPost("addPanel/{OrganizationId}")]
-    public async Task<IActionResult> AddPanel(Guid organizationId, [FromBody] string topic)
+    
+    [HttpPost("addPanel")]
+    public async Task<IActionResult> AddPanel(Guid organizationId,[FromBody]string topic)
     {
-        var user = await userManager.GetUserAsync(User);
-        
-        if (user == null) return Unauthorized();
-        
-        await panelManager.AddAsync(p =>
+        var user = await _userManager.GetUserAsync(User);
+
+        await _panelManager.AddAsync(p =>
         {
             p.Topic = topic;
-            p.Organization = organizationManager.GetByIdAsync(organizationId).GetAwaiter().GetResult();
+            p.Organization = _organizationManager.GetByIdAsync(organizationId).GetAwaiter().GetResult();
             p.TenantId = user.TenantId;
             p.Participants = new List<PanelParticipant>();
             p.Phases = new List<Phase>();
         });
+        
+        return Created(); 
+    }
+    
+    [HttpPost("AddVote/{recId}")]
+    public async Task<IActionResult> AddVote(string recId, VoteDto dto)
+    {
+        if (!Guid.TryParse(recId, out Guid recGuid))
+        {
+            return BadRequest("Ongeldige RecommendationId.");
+        }
 
-        return Created();
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (userIdClaim == null)
+        {
+            return Unauthorized(); 
+        }
+
+        var vote = new Vote
+        {
+            Voted = dto.Voted,
+            Comment = dto.Comment,  
+            RecommendationId = recGuid,
+            UserId = Guid.Parse(userIdClaim)
+        };
+
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == recGuid);
+
+        if (recommendation == null)
+        {
+            return NotFound("Recommendation niet gevonden.");
+        }
+
+        _panelManager.AddVoteToRecommendation(vote, recommendation);
+        return CreatedAtAction(nameof(AddVote), new { id = vote.VoteId }, vote);
+    }
+    
+    [HttpPost("UpdateSettings")]
+    public IActionResult UpdateSettings(RecommendationSettingsViewModel model)
+    {
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == model.RecommendationId);
+
+        if (recommendation == null) return NotFound();
+
+        recommendation.Visibility = model.Visibility;
+        recommendation.DueDate = model.DueDate;
+
+        _panelManager.UpdateRecommendation(recommendation);
+
+        TempData["SuccessMessage"] = "Instellingen succesvol opgeslagen.";
+        return RedirectToAction("RecommendationPage", new { id = model.RecommendationId });
+    }
+
+    [HttpGet("GetVotes/{recId}")]
+    public async Task<IActionResult> GetVotes(string recId)
+    {
+        if (!Guid.TryParse(recId, out Guid recGuid))
+        {
+            return BadRequest("Ongeldige RecommendationId.");
+        }
+
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == recGuid) ?? throw new InvalidOperationException();
+
+        var votes = _panelManager.GetVotesForRecommendation(recommendation).ToList();
+
+        var voteDisplayList = votes.Select(vote => new VoteDisplayViewModel
+        {
+            UserName = _userManager.GetUserById(vote.UserId.ToString())?.UserName ?? "Onbekend",
+            Voted = vote.Voted.ToString(),
+            Comment = vote.Comment ?? null,
+        }).ToList();
+
+        return PartialView("_VoteListPartial", voteDisplayList);
+    }
+
+    [HttpGet("Endvoting/{recId}")]
+    public IActionResult EndVoting(string recId)
+    {
+        if (!Guid.TryParse(recId, out Guid recGuid))
+        {
+            return BadRequest("Invalid recommendation ID format."); 
+        }
+
+        var recommendation = _panelManager.GetRecommendations()
+            .FirstOrDefault(r => r.RecommendationId == recGuid);
+
+        if (recommendation == null)
+        {
+            return NotFound("Recommendation not found."); 
+        }
+
+        recommendation.IsFinished = true;
+        _panelManager.UpdateRecommendation(recommendation);
+
+        return RedirectToAction("RecommendationPage");
     }
 }

@@ -32,4 +32,19 @@ public interface IPanelManager : IManager<PanelClass>
     Task<PanelClass> AddRecommendationToPanelAsync(string title, string description, DateTime dueDate,
         IEnumerable<Vote> votes, PanelClass panel);
 
+    IEnumerable<Document> GetDocumentsFromPanel(Guid PanelId);
+    IEnumerable<Recommendation> GetRecommendations();
+    Document GetProjectPaginaDocumentFromPanelId(Guid PanelId);
+    void DeleteRecommendation(Guid recommendationId);
+    void UpdateRecommendation(Recommendation recommendation);
+    IEnumerable<Recommendation> GetRecommendationsForPanel(Guid PanelId);
+    Recommendation AddVoteToRecommendation(Vote vote, Recommendation recommendation);
+    IEnumerable<Vote> GetVotesForRecommendation(Recommendation recommendation);
+    PanelClass AddRecommendationToPanel(Recommendation recommendation, PanelClass panelPanel);
+    PanelClass GetPanelWithPhasesAndTasks(Guid panelId);
+    IEnumerable<PhaseToDoItems> GetToDoItemsFromPanelPhase(PanelPhase currentPhase);
+    void ChangePanelPhase(PanelPhase currentPhase);
+    void AddPhaseToDoItem(ToDoItems todoItem, PanelPhase currentPhase);
+    IEnumerable<TimeLine>? GetTimeLineFromPanelId(Guid panelId);
+    void AddTimeLine(Guid panelId);
 }
