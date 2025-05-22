@@ -420,7 +420,50 @@ public class OrganizationsController(
         {
             panelManager.SendMailsTooPanelParticipantsAsync(recruitment.Panel,
                 "Bevestiging deelname aan het burgerpanel",
-                "Geachte [Naam],\n\nMet plezier informeren wij u dat u bent geselecteerd om deel te nemen aan ons burgerpanel. Wij heten u van harte welkom en danken u voor uw bereidheid om bij te dragen aan een representatieve en betrokken samenleving.\n\nAls panellid krijgt u de kans om uw mening te geven over uiteenlopende maatschappelijke thema’s. Uw deelname helpt ons beleid en besluitvorming beter af te stemmen op de wensen en behoeften van inwoners zoals uzelf.\n\nOp uw persoonlijke dashboard vindt u meer informatie over het burgerpanel en de eerstvolgende stappen:\n[userManager.GetUrlForView(\"PanelLid/Dashboard\")]\n\nWij kijken uit naar uw betrokken inbreng en danken u nogmaals voor uw deelname.\n\nMet vriendelijke groet,\nHet Burgerpanelteam\n[Naam organisatie]");
+                $@"
+<!DOCTYPE html>
+<html lang=""nl"">
+<head>
+  <meta charset=""UTF-8"">
+</head>
+<body style=""font-family: Arial, sans-serif; line-height:1.5; color:#333;"">
+  <p>Geachte <strong>[Naam]</strong>,</p>
+
+  <p>
+    Met plezier informeren wij u dat u bent geselecteerd om deel te nemen aan ons burgerpanel.
+    Wij heten u van harte welkom en danken u voor uw bereidheid om bij te dragen aan een
+    representatieve en betrokken samenleving.
+  </p>
+
+  <p>
+    Als panellid krijgt u de kans om uw mening te geven over uiteenlopende maatschappelijke thema’s.
+    Uw deelname helpt ons beleid en besluitvorming beter af te stemmen op de wensen en behoeften
+    van inwoners zoals uzelf.
+  </p>
+
+  <p>
+    Op uw persoonlijke dashboard vindt u meer informatie over het burgerpanel en de eerstvolgende stappen:
+  </p>
+
+  <p style=""text-align:center; margin:20px 0;"">
+    <a href=""{userManager.GetUrlForView("PanelLid/Dashboard")}"" 
+       style=""background-color:#0056b3; color:#ffffff; text-decoration:none;
+              padding:10px 20px; border-radius:4px; display:inline-block;"">
+      Naar uw dashboard
+    </a>
+  </p>
+
+  <p>
+    Wij kijken uit naar uw betrokken inbreng en danken u nogmaals voor uw deelname.
+  </p>
+
+  <p style=""margin-top:30px;"">
+    Met vriendelijke groet,<br>
+    Het Burgerpanelteam<br>
+    <em>[Naam organisatie]</em>
+  </p>
+</body>
+</html>");
         }
 
         return Ok();
@@ -478,12 +521,12 @@ public class OrganizationsController(
     {
         if (!ModelState.IsValid)
             return BadRequest();
-        
+
         if (dto.OptionIds == null || dto.QuestionId == null || dto.QuestionText == null)
         {
             return BadRequest();
         }
-        
+
         var enquete = await panelManager.GetEnqueteById(enqueteId);
         var question = await questionManager.AddAsync(q =>
         {
