@@ -38,9 +38,10 @@ public class QuestionGroupRepository(BurgerPanelDbContext context)
     /// <returns>A single questionGroup with extra questions</returns>
     public async Task<QuestionGroup?> ReadExtraQuestionFromRecruitmentIdAsync(Guid recruitmentId)
     {
-        var test = await Context.QuestionGroups.Include(qg => qg.Recruitment).Include(q => q.Questions)
-            .ThenInclude(o => o.Options).SingleOrDefaultAsync(q => q.RecruitmentId == recruitmentId && q.isExtraQuestions);
-        return test;
+        return await Context.QuestionGroups
+            .Include(q => q.Questions)
+            .ThenInclude(o => o.Options)
+            .FirstOrDefaultAsync(q => q.RecruitmentId == recruitmentId && q.isExtraQuestions);
     }
     
     /// <summary>

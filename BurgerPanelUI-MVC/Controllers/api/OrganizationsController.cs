@@ -176,14 +176,14 @@ public class OrganizationsController : Controller
             return result;
         }
 
-        var ExtraQuestions = await _questionManager.GetExtraQuestionFromRecruitmentId(recruitmentId);
+        var extraQuestions = await _questionManager.GetExtraQuestionFromRecruitmentId(recruitmentId);
 
-        if (ExtraQuestions is null)
+        if (extraQuestions is null)
         {
             return NotFound();
         }
         
-        await _questionGroupManager.ChangeAsync(ExtraQuestions);
+        await _questionGroupManager.ChangeAsync(extraQuestions);
 
         if(dto.QuestionText is null || dto.OptionIds is null)
             return BadRequest();
@@ -191,7 +191,7 @@ public class OrganizationsController : Controller
         var addedQuestion = await _questionManager.AddAsync(q =>
         {
             q.QuestionText = dto.QuestionText;
-            q.QuestionGroup = ExtraQuestions;
+            q.QuestionGroup = extraQuestions;
 
             foreach (var optDto in dto.OptionIds)
                 q.Options.Add(new Option
