@@ -69,6 +69,9 @@ public class PanelManagementController : Controller
             f.Date = dto.Date;
             f.Duration = dto.Duration;
             f.Meeting = dto.MeetingType;
+            f.NameBuildingComplex = dto.NameBuildingComplex;
+            f.MeetingRoomCapacity = dto.MeetingRoomCapacity;
+            f.NameMeetingRoom = dto.NameMeetingRoom;
         });
         
         _panelManager.SendMailsTooPanelParticipants(

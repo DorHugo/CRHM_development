@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const organizationIdInput = document.getElementById("OrganizationId") as HTMLInputElement;
     const meetingTypeSelect = document.getElementById('meetingType') as HTMLSelectElement;
     const physicalFields = document.getElementById('physicalFields') as HTMLElement;
+    const locationModal = document.getElementById('locationModal') as HTMLFormElement;
+
 
     facilitationForm.addEventListener("submit", async function (e: SubmitEvent) {
         e.preventDefault();
@@ -93,5 +95,21 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     });
+    locationModal.addEventListener('show.bs.modal', function (event: Event) {
+        const triggerButton = (event as any).relatedTarget as HTMLElement;
 
-})
+        if (!triggerButton) return;
+
+        const room = triggerButton.getAttribute('data-room');
+        const capacity = triggerButton.getAttribute('data-capacity');
+        const complex = triggerButton.getAttribute('data-complex');
+
+        const roomSpan = document.getElementById('modalRoomName');
+        const capacitySpan = document.getElementById('modalRoomCapacity');
+        const complexSpan = document.getElementById('modalBuildingComplex');
+
+        if (roomSpan) roomSpan.textContent = room || 'Onbekend';
+        if (capacitySpan) capacitySpan.textContent = capacity || 'Onbekend';
+        if (complexSpan) complexSpan.textContent = complex || 'Onbekend';
+    });
+});

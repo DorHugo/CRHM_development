@@ -33,51 +33,83 @@ ViewData["Title"] = "Bijeenkomsten Beheer";
 
     @if (!Model.Any())
     {
-    <div class="alert alert-info mt-4">
-        Er zijn nog geen Bijeenkomsten gepland.
-    </div>
+        <div class="alert alert-info mt-4">
+            Er zijn nog geen Bijeenkomsten gepland.
+        </div>
     }
     else
     {
-    <div class="table-responsive rounded shadow-sm">
-        <table class="table table-bordered table-hover align-middle mb-0">
-            <thead class="table-light text-center">
-            <tr>
-                <th>Organisatie</th>
-                <th>Panel</th>
-                <th>Datum</th>
-                <th>Duur (min)</th>
-                <th>Meeting Type</th>
-                <th>Acties</th>
-            </tr>
-            </thead>
-            <tbody class="text-center">
-            @foreach (var item in Model)
-            {
-            <tr>
-                <td>@item.Organization?.Name</td>
-                <td>@item.Panel?.Topic</td>
-                <td>@item.Date.ToShortDateString()</td>
-                <td>@item.Duration</td>
-                <td>
-                    <span class="badge bg-@(item.Meeting == Facilitation.MeetingType.Online ? "success" : item.Meeting == Facilitation.MeetingType.Hybride ? "warning" : "danger")">
-                        @item.Meeting
-                    </span>
-                </td>
-                <td>
-                    <div class="d-flex justify-content-center gap-2">
-                        <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 px-2"
-                                data-id="@item.FacilitationId" id="btnRemove">
-                            <i class="bi bi-trash3"></i> Verwijder
-                        </button>
-                    </div>
-                </td>
-            </tr>
-            }
-            </tbody>
-        </table>
-    </div>
+        <div class="table-responsive rounded shadow-sm">
+            <table class="table table-bordered table-hover align-middle mb-0">
+                <thead class="table-light text-center">
+                <tr>
+                    <th>Organisatie</th>
+                    <th>Panel</th>
+                    <th>Datum</th>
+                    <th>Duur (min)</th>
+                    <th>Meeting Type</th>
+                    <th>Acties</th>
+                </tr>
+                </thead>
+                <tbody class="text-center">
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Organization?.Name</td>
+                        <td>@item.Panel?.Topic</td>
+                        <td>@item.Date.ToShortDateString()</td>
+                        <td>@item.Duration</td>
+                        <td>
+                            <span class="badge bg-@(item.Meeting == Facilitation.MeetingType.Online ? "success" : item.Meeting == Facilitation.MeetingType.Hybride ? "warning" : "danger")">
+                                @item.Meeting
+                            </span>
+                        </td>
+                        <td>
+                            <div class="d-flex justify-content-center gap-2">
+                                @if (item.Meeting == Facilitation.MeetingType.Fysiek)
+                                {
+                                    <button class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 px-2"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#locationModal"
+                                            data-room="@item.NameMeetingRoom"
+                                            data-capacity="@item.MeetingRoomCapacity"
+                                            data-complex="@item.NameBuildingComplex">
+                                        <i class="bi bi-geo-alt-fill"></i> Locatie
+                                    </button>
+                                }
+
+                                <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 px-2"
+                                        data-id="@item.FacilitationId" id="btnRemove">
+                                    <i class="bi bi-trash3"></i> Verwijder
+                                </button>
+                            </div>
+
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
     }
+</div>
+
+<div class="modal fade" id="locationModal" tabindex="-1" aria-labelledby="locationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content shadow">
+            <div class="modal-header">
+                <h5 class="modal-title" id="locationModalLabel">Locatiegegevens</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Zaalnaam:</strong> <span id="modalRoomName"></span></p>
+                <p><strong>Capaciteit:</strong> <span id="modalRoomCapacity"></span></p>
+                <p><strong>Gebouwcomplex:</strong> <span id="modalBuildingComplex"></span></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="modal fade" id="addFacilitationModal" tabindex="-1" aria-labelledby="addFacilitationModalLabel" aria-hidden="true">

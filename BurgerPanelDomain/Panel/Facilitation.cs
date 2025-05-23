@@ -21,6 +21,28 @@ public class Facilitation : ITenanted
     public int Duration { get; set; }
     [Required]
     public MeetingType Meeting { get; set; }
+    [MaxLength(40)]
+
+    public string? NameMeetingRoom { get; set; }
+
+    public int? MeetingRoomCapacity { get; set; }
+    [MaxLength(40)]
+
+    public string? NameBuildingComplex { get; set; }
+
+    public Facilitation(OrganizationClass organization, PanelClass panel, DateTime date,
+        int duration, MeetingType meeting, string? nameMeetingRoom, int? meetingRoomCapacity, string? nameBuildingComplex)
+    {
+        FacilitationId = Guid.NewGuid();
+        Organization = organization ?? throw new ArgumentNullException(nameof(organization));
+        Panel = panel ?? throw new ArgumentNullException(nameof(panel));
+        Date = date;
+        Duration = duration;
+        Meeting = meeting;
+        NameMeetingRoom = nameMeetingRoom;
+        MeetingRoomCapacity = meetingRoomCapacity;
+        NameBuildingComplex = nameBuildingComplex;
+    }
 
     public Facilitation(OrganizationClass organization, PanelClass panel, DateTime date,
         int duration, MeetingType meeting)
@@ -35,7 +57,6 @@ public class Facilitation : ITenanted
 
     public Facilitation()
     {
-       
     }
 
     public enum MeetingType
