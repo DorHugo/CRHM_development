@@ -457,7 +457,7 @@ public class DataSeeder
         
         #region Aanbevelingen
         
-        Recommendation recommendation = new Recommendation("Nieuw Jeugdbeleid", "Dit gaat over een aanpassing van het beleid binnen de organisatie",DateTime.Now.AddDays(5),new List<Vote>(), panel, panel.PanelId,"Publiek",false);
+        Recommendation recommendation = new Recommendation("Nieuw Jeugdbeleid", "Dit gaat over een aanpassing van het beleid binnen de organisatie",DateTime.UtcNow.AddDays(5),new List<Vote>(), panel, panel.PanelId,"Publiek",false);
         _context.Recommendations.Add(recommendation);
         _context.SaveChanges();
         #endregion
