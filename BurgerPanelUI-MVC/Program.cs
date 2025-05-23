@@ -14,18 +14,20 @@ using BurgerPanelDomain;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Middleware;
 using BurgerPanelUI_MVC.Services;
-/*using DotNetEnv;*/
+using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
 
-/*Env.Load("/etc/burgerpanel/.env");*/
+
+Env.Load("/etc/burgerpanel/.env");
 
 
 var builder = WebApplication.CreateBuilder(args);
-/*
+
 // === Secret Manager ophalen ===
 var smtpSettingsJson = await SecretManagerService.GetSecretAsync("smtp-settings");
 var smtpSettings = JsonSerializer.Deserialize<SmtpSettings>(smtpSettingsJson);
@@ -54,12 +56,12 @@ var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING"
 
 builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
     options.UseNpgsql(connectionString));
-*/
+/*
 var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
                        throw new InvalidOperationException(
                            "Connection string 'BurgerPanelDbContextConnection' not found.");
 builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
-    optionsbuilder.UseSqlite(connectionString));
+    optionsbuilder.UseSqlite(connectionString));*/
 
 
 // === Services en dependencies ===
@@ -170,6 +172,17 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 });
 
+
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedProto;
+    options.KnownNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+
+
+
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -198,6 +211,9 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
+
+app.UseForwardedHeaders(); 
+app.UseHttpsRedirection(); 
 
 // app.UseHttpsRedirection(); // Tijdelijk uitgeschakeld
 
