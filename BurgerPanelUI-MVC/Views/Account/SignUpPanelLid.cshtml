@@ -4,13 +4,13 @@
     ViewBag.Title = "Sign Up";
     Layout = "_Layout";
     // Bepaal of er extra vragen zijn om de layout dynamisch aan te passen
-    bool hasExtraQuestions = Model.ExtraQuestions is not null && !Model.ExtraQuestions.Questions.IsNullOrEmpty();
+    var hasExtraQuestions = Model.ExtraQuestions is not null && !Model.ExtraQuestions.Questions.IsNullOrEmpty();
 }
 
 <h1 class="text-center">@Model.PanelTopic</h1>
 
-<form asp-action="AanmakenUser" method="post">
-    <input type='hidden' asp-for="Code" value="@Model.Code">
+<form asp-action="CreateUser" method="post">
+    <input type="hidden" asp-for="Code" value="@Model.Code">
 
     <!-- Dit gedeelte moet altijd gecentreerd zijn -->
     <div class="d-flex justify-content-center align-items-center">
@@ -21,19 +21,21 @@
                     We horen graag jouw mening!<br>
                     Kies hieronder of je wilt meedoen:
                 </span><br>
-                <input type="radio" value="true" asp-for="WantsToSignup" /> Ja<br>
-                <input type="radio" value="false" asp-for="WantsToSignup" /> Nee<br>
+                <input type="radio" value="true" asp-for="WantsToSignup"/> Ja<br>
+                <input type="radio" value="false" asp-for="WantsToSignup"/> Nee<br>
             </div>
         </section>
     </div>
 
-    <div class="container" style="max-width: @(hasExtraQuestions ? "1200px" : "800px");"> <!-- Pas max-width aan op basis van inhoud -->
+    <div class="container" style="max-width: @(hasExtraQuestions ? "1200px" : "800px");">
+        <!-- Pas max-width aan op basis van inhoud -->
         <div class="row">
             <!-- Kolom voor Contact Gegevens -->
             <div class="@(hasExtraQuestions ? "col-lg-6" : "col-lg-12")">
                 <section class="mb-4">
                     <h3>Contact Gegevens</h3>
-                    <div class="container ps-0 pe-0"> <!-- ps-0 pe-0 om padding van geneste container te verwijderen indien niet gewenst -->
+                    <div class="container ps-0 pe-0">
+                        <!-- ps-0 pe-0 om padding van geneste container te verwijderen indien niet gewenst -->
                         <div class="row">
                             <div class="col-sm">
                                 <label for="voornaam">Voornaam</label>
@@ -81,7 +83,8 @@
                                     <div class="d-flex justify-content-between align-items-center mb-3">
                                         <h5 class="card-title mb-0">@question.QuestionText</h5>
                                     </div>
-                                    <input type="hidden" name="ExtraQuestionsAntwoorden[@i].QuestionId" value="@question.QuestionId" />
+                                    <input type="hidden" name="ExtraQuestionsAntwoorden[@i].QuestionId"
+                                           value="@question.QuestionId"/>
                                     <div class="options-container" id="options_@question.QuestionId">
                                         @foreach (var option in question.Options)
                                         {
@@ -90,8 +93,9 @@
                                                        type="radio"
                                                        name="ExtraQuestionsAntwoorden[@i].OptionId"
                                                        value="@option.OptionId"
-                                                       id="option_@option.OptionId" />
-                                                <label class="form-check-label" for="option_@option.OptionId">@option.OptionText</label>
+                                                       id="option_@option.OptionId"/>
+                                                <label class="form-check-label"
+                                                       for="option_@option.OptionId">@option.OptionText</label>
                                             </div>
                                         }
                                     </div>

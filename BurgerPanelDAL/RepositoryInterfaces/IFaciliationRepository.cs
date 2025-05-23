@@ -1,11 +1,9 @@
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDomain.Panel;
-using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelDAL.RepositoryInterfaces;
 
-public interface IFaciliationRepository :  IRepository<Facilitation>
+public interface IFaciliationRepository : IRepository<Facilitation>
 {
-    void RemoveFacilitationById(Guid organizationId);
-    Task<List<Facilitation>> ReadFacilitationsWithPanels();
+    Task<IEnumerable<Facilitation>> ReadAllFacilitationsWithPanels();
 }

@@ -5,6 +5,6 @@ namespace BurgerPanelBL.ManagerInterfaces;
 
 public interface IFacilitationManager : IManager<Facilitation>
 {
-     void DeleteFacilitationById(Guid facilitationId);
-     Task<List<Facilitation>> GetFacilitationsWithPanels();
+    Task<bool> DeleteFacilitationByIdAsync(Guid facilitationId);
+    Task<IEnumerable<Facilitation>> GetFacilitationsWithPanels();
 }

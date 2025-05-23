@@ -19,9 +19,7 @@ public class NewUserModel
     [Display(Name = "Last Name")]
     public string LastName { get; set; }
 
-    [Required]
-    [EmailAddress]
-    public string Email { get; set; }
+    [Required] [EmailAddress] public string Email { get; set; }
 
     [Required]
     [DataType(DataType.Password)]

@@ -19,11 +19,11 @@ public interface IOrganizationManager : IManager<OrganizationClass>
         Visibility visibility);
 
     Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId);
+    ValueTask<Document?> GetDocumentById(Guid documentId);
     Task<int> GetAmountOfDocuments();
-    Document GetDocumentById(Guid documentId);
     void DeleteDocumentById(Guid documentId);
-    Task<List<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId);
-    OrganizationClass GetOrganizationFromUser(UserClass user);
-    void ChangeDocument(Document document);
-    void ChangeOrganizationQuestion(OrganizationQuestion organizationQuestion);
+    Task ChangeDocumentAsync(Document document);
+    Task<IEnumerable<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId);
+    OrganizationClass? GetOrganizationFromUser(UserClass user);
+    Task ChangeOrganizationQuestion(OrganizationQuestion organizationQuestion);
 }

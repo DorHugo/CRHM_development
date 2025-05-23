@@ -1,62 +1,64 @@
 ﻿using System.Linq.Expressions;
 using BurgerPanelDAL.DBContext_package;
-using BurgerPanelDomain.Recruitment;
 using EFCore.BulkExtensions;
 using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.GenericRepository;
 
-public abstract class BaseRepository<TEntity> : IRepository<TEntity> where TEntity : class
+public abstract class BaseRepository<TEntity>(BurgerPanelDbContext context) : IRepository<TEntity>
+    where TEntity : class
 {
-    protected readonly BurgerPanelDbContext _context;
-    protected readonly DbSet<TEntity> _dbSet;
+    protected readonly BurgerPanelDbContext Context = context;
+    protected readonly DbSet<TEntity> DbSet = context.Set<TEntity>();
 
-    protected BaseRepository(BurgerPanelDbContext context)
+    public async Task<bool> DeleteByIdAsync(Guid id)
     {
-        _context = context;
-        _dbSet = context.Set<TEntity>();
+        var entity = await DbSet.FindAsync(id);
+        if (entity == null) return false;
+        DbSet.Remove(entity);
+        return await Context.SaveChangesAsync() > 0;
     }
 
     public async Task<TEntity> ReadByIdAsync(Guid id)
     {
-        return await _dbSet.FindAsync(id) ?? throw new KeyNotFoundException();
+        return await DbSet.FindAsync(id) ?? throw new KeyNotFoundException();
     }
 
     public async Task<TEntity> CreateAsync(TEntity entity)
     {
-        var addedEntity = await _dbSet.AddAsync(entity);
-        await _context.SaveChangesAsync();
+        var addedEntity = await DbSet.AddAsync(entity);
+        await Context.SaveChangesAsync();
         return addedEntity.Entity;
     }
 
     public async Task<bool> UpdateAsync(TEntity entity)
     {
-        _dbSet.Update(entity);
-        return await _context.SaveChangesAsync() > 0;
+        DbSet.Update(entity);
+        return await Context.SaveChangesAsync() > 0;
     }
 
     public async Task<bool> DeleteAsync(TEntity entity)
     {
-        _dbSet.Remove(entity);
-        return await _context.SaveChangesAsync() > 0;
+        DbSet.Remove(entity);
+        return await Context.SaveChangesAsync() > 0;
     }
 
     public async IAsyncEnumerable<TEntity> ReadAllAsync()
     {
-        await foreach (var tEntity in _context.Set<TEntity>().AsAsyncEnumerable()) yield return tEntity;
+        await foreach (var tEntity in Context.Set<TEntity>().AsAsyncEnumerable()) yield return tEntity;
     }
 
     public async Task<IEnumerable<TEntity>> ReadAsync(Expression<Func<TEntity, bool>> predicate)
     {
-        return await _dbSet.Where(predicate).ToListAsync();
+        return await DbSet.Where(predicate).ToListAsync();
     }
 
     public async Task CreateBatchAsync(IEnumerable<TEntity> items)
     {
-        var isPostgres = _context.Database.IsNpgsql();
+        var isPostgres = Context.Database.IsNpgsql();
         var batchSize = isPostgres ? 2000 : 500;
-        await _context.BulkInsertAsync(items, options => { options.BatchSize = batchSize; });
-        await _context.BulkSaveChangesAsync();
-        _context.ChangeTracker.Clear();
+        await Context.BulkInsertAsync(items, options => { options.BatchSize = batchSize; });
+        await Context.BulkSaveChangesAsync();
+        Context.ChangeTracker.Clear();
     }
 }

@@ -6,21 +6,15 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class FacilitationRepository : BaseRepository<Facilitation>, IFaciliationRepository
+public class FacilitationRepository(BurgerPanelDbContext context)
+    : BaseRepository<Facilitation>(context), IFaciliationRepository
 {
-    public FacilitationRepository(BurgerPanelDbContext context) : base(context)
+    /// <summary>
+    ///     Reads all the facilitations together with their panel
+    /// </summary>
+    /// <returns>List of facilitations</returns>
+    public async Task<IEnumerable<Facilitation>> ReadAllFacilitationsWithPanels()
     {
-    }
-    
-    public void RemoveFacilitationById(Guid facilitationId)
-    {
-        _context.Facilitations
-            .Remove(_context.Facilitations.Find(facilitationId)!);
-        _context.SaveChanges();
-    }
-
-    public async Task<List<Facilitation>> ReadFacilitationsWithPanels()
-    {
-        return await _dbSet.Include(f => f.Panel).ToListAsync();
+        return await DbSet.Include(f => f.Panel).ToListAsync();
     }
 }

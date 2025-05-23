@@ -5,10 +5,6 @@ using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
-public class QuestionGroupManager : BaseManager<QuestionGroup, IQuestionGroupRepository>,
-    IQuestionGroupManager
-{
-    public QuestionGroupManager(IQuestionGroupRepository repository) : base(repository)
-    {
-    }
-}
+public class QuestionGroupManager(IQuestionGroupRepository repository)
+    : BaseManager<QuestionGroup, IQuestionGroupRepository>(repository),
+        IQuestionGroupManager;

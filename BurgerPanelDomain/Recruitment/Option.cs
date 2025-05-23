@@ -26,8 +26,8 @@ public class Option
 
     [Required(AllowEmptyStrings = false, ErrorMessage = "Please enter an option")]
     public string OptionText { get; set; }
+
     public int? Order { get; set; }
     public virtual Question Question { get; set; }
     public Guid? QuestionId { get; set; }
-
 }

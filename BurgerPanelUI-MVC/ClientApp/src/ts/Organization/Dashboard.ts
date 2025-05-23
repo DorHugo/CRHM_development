@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
         updateCount();
     });
-    
+
     const countdownEl = document.getElementById("countdown") as HTMLElement | null;
     if (countdownEl) {
         const deadlineString = countdownEl.dataset.deadline;

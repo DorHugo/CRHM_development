@@ -19,13 +19,12 @@ public class PanelPhase
     public PanelPhase()
     {
     }
-
+    
     public PanelClass Panel { get; set; }
     public Phase Phase { get; set; }
     public DateTime? StartDate { get; set; } 
     public DateTime? EndDate { get; set; }
     public List<PhaseToDoItems> PhaseToDoItems { get; set; } = new();
-    
     
     public bool UpdateRekrutingToDoItems(Recruitment.Recruitment recruitment)
     {

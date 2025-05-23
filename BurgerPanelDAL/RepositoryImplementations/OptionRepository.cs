@@ -7,22 +7,23 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class OptionRepository : BaseRepository<Option>, IOptionRepository
+public class OptionRepository(BurgerPanelDbContext context) : BaseRepository<Option>(context), IOptionRepository
 {
-    public OptionRepository(BurgerPanelDbContext context) : base(context)
-    {
-    }
-
     public async Task<OrganizationOption> ReadOrganizationOptionByGuidAsync(Guid id)
     {
-        return await _context.OrganizationOptions.SingleAsync(oo => oo.OptionId.Equals(id));
+        return await Context.OrganizationOptions.SingleAsync(oo => oo.OptionId.Equals(id));
     }
-
-    public string? ReadOptionTextById(Guid optionId)
+    
+    /// <summary>
+    /// Returns the text from the provided option
+    /// </summary>
+    /// <param name="optionId"></param>
+    /// <returns>The optionText</returns>
+    public async Task<string?> ReadOptionTextByIdAsync(Guid optionId)
     {
-       return _context.Options
+        return await Context.Options
             .Where(o => o.OptionId == optionId)
             .Select(o => o.OptionText)
-            .FirstOrDefault();
+            .SingleOrDefaultAsync();
     }
 }

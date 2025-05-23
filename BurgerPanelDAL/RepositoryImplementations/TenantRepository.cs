@@ -11,14 +11,23 @@ public class TenantRepository : BaseRepository<Tenant>, ITenantRepository
     public TenantRepository(BurgerPanelDbContext context) : base(context)
     {
     }
-
-    public Task<Tenant?> FindByTenantIdAsync(string id)
+    
+    /// <summary>
+    /// Returns a tenant that is found in the database
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns>A single tenant (nullable)</returns>
+    public async Task<Tenant?> ReadByTenantIdAsync(string id)
     {
-          return _context.Tenants.SingleOrDefaultAsync(t => t.Id == id);
+        return await Context.Tenants.SingleOrDefaultAsync(t => t.Id.Equals(id));
     }
-
-    public IQueryable<Tenant> ReadAllAsyncc()
-{
-    return _context.Tenants.AsQueryable();
-}
+    
+    /// <summary>
+    /// returns all tenants 
+    /// </summary>
+    /// <returns>IQueryable of tenant</returns>
+    public IQueryable<Tenant> ReadAll()
+    {
+        return Context.Tenants.AsQueryable();
+    }
 }

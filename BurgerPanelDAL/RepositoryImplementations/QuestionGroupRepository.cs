@@ -6,36 +6,50 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class QuestionGroupRepository : BaseRepository<QuestionGroup>, IQuestionGroupRepository
+public class QuestionGroupRepository(BurgerPanelDbContext context)
+    : BaseRepository<QuestionGroup>(context), IQuestionGroupRepository
 {
-    public QuestionGroupRepository(BurgerPanelDbContext context) : base(context)
+    /// <summary>
+    /// Returns all the questiongroups that are loting groups from a recruitment
+    /// </summary>
+    /// <param name="recruitmentId"></param>
+    /// <returns>An IEnumerable of Questiongroup</returns>
+    public async Task<IEnumerable<QuestionGroup>> ReadQuestionGroupsByRecruitmentIdAsync(Guid recruitmentId)
     {
-    }
-
-    public IEnumerable<QuestionGroup> ReadQuestionGroupsByRecruitmentId(Guid recruitmentId)
-    {
-        return _context.QuestionGroups.Where(Qg => Qg.RecruitmentId == recruitmentId).Include(c => c.Codes).Where(q => q.isLotingGroup)
-            .ToList();
-    }
-
-    public QuestionGroup ReadQuestionGroupsByCode(string code)
-    {
-        return _context.QuestionGroups.Where(Qg => Qg.Codes.Any(c => c.Value == code)).FirstOrDefault();
-    }
-
-    public QuestionGroup ReadExtraQuestionFromRecruitmentId(Guid result)
-    {
-        return _context.QuestionGroups.Include(q => q.Questions)
-            .ThenInclude(o => o.Options).FirstOrDefault(q => q.RecruitmentId == result && q.isExtraQuestions)!;
+        return await Context.QuestionGroups.Where(qg => qg.RecruitmentId == recruitmentId).Include(c => c.Codes)
+            .Where(q => q.isLotingGroup)
+            .ToListAsync();
     }
     
-    public IEnumerable<Code> ReadAllQuestionGroupsWithCodes(string codes)
+    /// <summary>
+    /// Returns a questiongroup that contains the given code
+    /// </summary>
+    /// <param name="code"></param>
+    /// <returns>A single questiongroup (nullable)</returns>
+    public async Task<QuestionGroup?> ReadQuestionGroupsByCodeAsync(string code)
     {
-        return _context.Codes;
+        return await Context.QuestionGroups.SingleOrDefaultAsync(qg => qg.Codes.Any(c => c.Value == code));
     }
 
-    public IEnumerable<QuestionGroup> ReadAllQuestionGroupsWithQuestionAndOptions(string codes)
+    /// <summary>
+    /// Returns all the extra questions in a recruimtent
+    /// </summary>
+    /// <param name="recruitmentId"></param>
+    /// <returns>A single questionGroup with extra questions</returns>
+    public async Task<QuestionGroup?> ReadExtraQuestionFromRecruitmentIdAsync(Guid recruitmentId)
     {
-        return _context.QuestionGroups.Include(q => q.Questions).ThenInclude(o => o.Options).ToList();
+        return await Context.QuestionGroups
+            .Include(q => q.Questions)
+            .ThenInclude(o => o.Options)
+            .FirstOrDefaultAsync(q => q.RecruitmentId == recruitmentId && q.isExtraQuestions);
+    }
+    
+    /// <summary>
+    /// Reads all questiongroups with questions and options
+    /// </summary>
+    /// <returns>An IEnumerable of all questionGroups with options and questions</returns>
+    public async Task<IEnumerable<QuestionGroup>> ReadAllQuestionGroupsWithQuestionAndOptionsAsync()
+    {
+        return await Context.QuestionGroups.Include(q => q.Questions).ThenInclude(o => o.Options).ToListAsync();
     }
 }

@@ -8,8 +8,8 @@ public class Recruitment
     public Recruitment()
     {
         RecruitmentId = Guid.NewGuid();
-        DefaultQuestionsGroups = new ();
-        Draws = new ();
+        DefaultQuestionsGroups = new List<QuestionGroup>();
+        Draws = new List<Draw>();
     }
 
     public Recruitment(Guid recruitmentId, PanelClass panel, List<QuestionGroup> defaultQuestionsGroups,
@@ -33,7 +33,7 @@ public class Recruitment
     [Key] [Required] public Guid RecruitmentId { get; set; }
     public PanelClass? Panel { get; set; }
     public string? Gemeente { get; set; }
-    public int? SizeOfRecruitment {get; set;}
+    public int? SizeOfRecruitment { get; set; }
     public List<QuestionGroup> DefaultQuestionsGroups { get; set; }
     public QuestionGroup? ExtraQuestions { get; set; }
     public List<Draw> Draws { get; set; }

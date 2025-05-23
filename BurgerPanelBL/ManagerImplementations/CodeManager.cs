@@ -5,32 +5,23 @@ using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
-public class CodeManager : BaseManager<Code, ICodeRepository>, ICodeManager
+public class CodeManager(ICodeRepository repository) : BaseManager<Code, ICodeRepository>(repository), ICodeManager
 {
-    public CodeManager(ICodeRepository repository) : base(repository)
-    {
-    }
-
-    public int GetTotalAmountRecruited(string to)
-    {
-        return Repository.ReadTotalAmountRecruited(to);
-    }
-
-    public int GetTotalAmountLogedIn(string questiongroupid)
-    {
-        return Repository.ReadTotalAmountLogedIn(questiongroupid);
-    }
-
-    public int GetTotalAmountParticapating(string questiongroupid)
-    {
-        return Repository.ReadTotalAmountParticapating(questiongroupid);
-    }
-
+    /// <summary>
+    ///     Returns a code object that has the code given in the parameter
+    /// </summary>
+    /// <param name="code"></param>
+    /// <returns>Code</returns>
     public Task<Code?> GetCodeByCodeString(string code)
     {
         return Repository.ReadCodeByStringCode(code);
     }
 
+    /// <summary>
+    ///     Returns a list of codes from a questiongroup
+    /// </summary>
+    /// <param name="questionGroupId"></param>
+    /// <returns>A list of codes from a questiongroup</returns>
     public IEnumerable<Code> GetCodesFromQuestionGroup(Guid questionGroupId)
     {
         return Repository.ReadCodesFromQuestionGroup(questionGroupId);

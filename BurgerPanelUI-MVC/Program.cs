@@ -6,7 +6,6 @@ using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelBL.ProvinciesInCijfersApi;
 using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
-using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
@@ -18,7 +17,6 @@ using BurgerPanelUI_MVC.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
-using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
 
 /*Env.Load("/etc/burgerpanel/.env");*/
@@ -147,7 +145,7 @@ builder.Services
     .AddTenantContext()
     .AddScoped<TenantMiddleware>();
 
-TenantContextAccessorExtensions.AddTenantContext(builder.Services);
+builder.Services.AddTenantContext();
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -188,7 +186,7 @@ using (var scope = app.Services.CreateScope())
         var userSeeder = new UserSeeder(userManager, roleManager);
         await userSeeder.SeedAsync(config);
         var dataSeeder = new DataSeeder(dbContext);
-        dataSeeder.Seed(config);
+        await dataSeeder.Seed(config);
     }
 }
 
@@ -220,7 +218,7 @@ app.MapControllers();
 
 // === Routing ===
 app.MapControllerRoute(
-    name: "default",
+    "default",
     "{controller=Home}/{action=Index}/{id?}");
 
 // Special route for when the tenant is in the URL path
