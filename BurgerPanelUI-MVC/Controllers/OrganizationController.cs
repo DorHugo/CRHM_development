@@ -435,6 +435,10 @@ public class OrganizationController : Controller
         }
         
         var currentPhase = panelWithPhasesAndTasks.CurrentPhase;
+        if (currentPhase == null)
+        {
+            currentPhase = panelWithPhasesAndTasks.Phases.FirstOrDefault();
+        }
         var recruitment = await _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
         if (currentPhase == null || recruitment == null)
         {
@@ -716,7 +720,7 @@ public class OrganizationController : Controller
                 })
                 .ToList()
         };
-
+        TempData["SuccesMessage"] = "Your answer was successfully saved.";
         return View(viewModel);
     }
 

@@ -178,6 +178,11 @@ public class OrganizationsController : Controller
 
         var ExtraQuestions = await _questionManager.GetExtraQuestionFromRecruitmentId(recruitmentId);
 
+        if (ExtraQuestions is null)
+        {
+            return NotFound();
+        }
+        
         await _questionGroupManager.ChangeAsync(ExtraQuestions);
 
         if(dto.QuestionText is null || dto.OptionIds is null)

@@ -1,5 +1,4 @@
-﻿﻿using System.Data;
- using BurgerPanelDAL.DBContext_package;
+﻿using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
@@ -23,7 +22,7 @@ public class DataSeeder
     //TODO implement criteria
     public async Task Seed(IConfiguration config)
     {
-        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException(nameof(config));
+        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException("TenantId is null");
 
         await _context.Tenants.AddAsync(new Tenant(tenantId, tenantId));
 
@@ -141,7 +140,7 @@ public class DataSeeder
 
         var organization = new OrganizationClass("TestOrganization")
             { TenantId = tenantId, IsActive = true };
-        var boss = _context.Users.SingleOrDefault(a => a.UserName == "Test@gmail.com") ?? throw new NoNullAllowedException("User Test@gmail.com not found!");
+        var boss = _context.Users.SingleOrDefault(a => a.UserName == "Test@gmail.com");
         organization.ContactPersoon = boss;
         var organizationUser = new OrganizationUser(organization, boss) { TenantId = tenantId };
         organization.OrganizationUsers.Add(organizationUser);
@@ -265,7 +264,7 @@ public class DataSeeder
         _context.PanelPhases.AddRange(panelPhase);
         _context.PanelPhases.AddRange(panelPhases2);
         
-        await _context.SaveChangesAsync();
+        _context.SaveChanges();
 
         foreach (var todoItem in rekrutingPhaseTask)
         {
@@ -273,18 +272,18 @@ public class DataSeeder
             var phasetoDoItem = new PhaseToDoItems
             {
                 ToDoItems = todoItem,
-                PanelPhase = panelphase ?? throw new InvalidOperationException(),
+                PanelPhase = panelphase,
                 IsFinished = false
             };
             _context.PhaseToDoItems.Add(phasetoDoItem);
-            await _context.SaveChangesAsync();
+            _context.SaveChanges();
         }
         #endregion
 
         #region Draw
 
         Draw draw = new Draw(true, 1);
-        draw.Users.Add(_context.Users.First());
+        draw.Users.Add(_context.Users.FirstOrDefault());
 
         #endregion
 
@@ -309,19 +308,20 @@ public class DataSeeder
         };
         UsedQuestion used1 = new UsedQuestion()
         {
-            Option = defaultQuestion1.Options.First(),
+            Option = defaultQuestion1.Options.FirstOrDefault(),
             Question = defaultQuestion1,
             QuestionGroup = questionGroup
         };
         UsedQuestion used2 = new UsedQuestion()
         {
-            Option = defaultQuestion2.Options.First(),
+            Option = defaultQuestion2.Options.FirstOrDefault(),
             Question = defaultQuestion2,
             QuestionGroup = questionGroup
         };
 
         QuestionGroup questionGroup2 = new QuestionGroup()
         {
+            RecruitmentId = recruitment1.RecruitmentId,
             Recruitment = recruitment1,
             Name = "Test Groep 2",
             isLotingGroup = true,
@@ -330,6 +330,7 @@ public class DataSeeder
         };
         var extraQuestions = new QuestionGroup()
         {
+            RecruitmentId = recruitment1.RecruitmentId,
             Recruitment = recruitment1,
             Name = "Extra Questions",
             isLotingGroup = false,
@@ -337,15 +338,16 @@ public class DataSeeder
             TenantId = tenantId
         };
         recruitment1.ExtraQuestions = extraQuestions;
+        _context.QuestionGroups.Add(extraQuestions);
         UsedQuestion used3 = new UsedQuestion()
         {
-            Option = defaultQuestion1.Options.First(),
+            Option = defaultQuestion1.Options.FirstOrDefault(),
             Question = defaultQuestion1,
             QuestionGroup = questionGroup2
         };
         UsedQuestion used4 = new UsedQuestion()
         {
-            Option = defaultQuestion4.Options.First(),
+            Option = defaultQuestion4.Options.FirstOrDefault(),
             Question = defaultQuestion4,
             QuestionGroup = questionGroup2
         };

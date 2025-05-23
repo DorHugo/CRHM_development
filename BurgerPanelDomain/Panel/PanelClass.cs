@@ -30,7 +30,8 @@ public class PanelClass : ITenanted
         Organization = organization;
         Recommendations = new List<Recommendation>();
         Participants = new List<PanelParticipant>();
-        CurrentPhase = Phases.First();
+        Phases = new List<PanelPhase>();
+        CurrentPhase = Phases.FirstOrDefault();
     }
 
     public PanelClass(string topic, OrganizationClass organization, List<PanelParticipant> participants,
@@ -41,7 +42,8 @@ public class PanelClass : ITenanted
         Participants = participants;
         Phases = phases;
         Recommendations = recommendations;
-        CurrentPhase = Phases.First();
+        Phases = new List<PanelPhase>();
+        CurrentPhase = Phases.FirstOrDefault();
     }
 
     public PanelClass()
