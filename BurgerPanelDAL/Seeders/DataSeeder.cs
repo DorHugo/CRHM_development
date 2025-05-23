@@ -269,7 +269,6 @@ public class DataSeeder
         }
         #endregion
         
-
         #region Recruitments Test
 
         Recruitment recruitment1 = new Recruitment()

@@ -317,7 +317,7 @@ public class OrganizationController : Controller
         {
             return View(new RecruitmentViewModel());
         }
-
+    
         var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
         var defaultQuestions = _questionManager.GetDefaultQuestions();
 
@@ -335,6 +335,7 @@ public class OrganizationController : Controller
             });
             
             newRecruitment.ExtraQuestions = extraQuestionGroup;
+            recruitment = newRecruitment;
         }
 
         var questionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
@@ -379,8 +380,13 @@ public class OrganizationController : Controller
     {
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
         var recruitmentFromPanelId = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        var recruitment = _recruitmentManager.GetRecruitmentWithQuestionGroups(recruitmentFromPanelId.RecruitmentId);
-        return View(recruitment);
+        if (recruitmentFromPanelId != null)
+        {
+            var recruitment =
+                _recruitmentManager.GetRecruitmentWithQuestionGroups(recruitmentFromPanelId.RecruitmentId);
+            return View(recruitment);
+        }
+        return View();
     }
     
 
@@ -418,8 +424,10 @@ public class OrganizationController : Controller
         var panelWithPhasesAndTasks = _panelManager.GetPanelWithPhasesAndTasks(panelId);
         var currentPhase = panelWithPhasesAndTasks.GetCurrentPhase();
 
+        
         var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        currentPhase.UpdateRekrutingToDoItems(recruitment);
+        if(recruitment != null)
+            currentPhase.UpdateRekrutingToDoItems(recruitment);
         
         _panelManager.ChangePanelPhase(currentPhase);
         
@@ -468,13 +476,9 @@ public class OrganizationController : Controller
     {
         var user = _userManager.GetUserAsync(User).Result;
         var organization = _organizationManager.GetOrganizationFromUser(user);
-        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
-        return View(new MyPanelsViewModel()
-        {
-            PanelClasses = panels,
-            OrganizationId = organization.OrganizationId.ToString(),
-            OrganizationName = organization.Name,
-        });
+        var panels = _panelManager.GetPanelsFromOrganizationWithPanelPhases(organization.OrganizationId);
+        
+        return View(panels);
     }
 
     [Route("PublishEnquete/{EnqueteId}")]
@@ -503,65 +507,7 @@ public class OrganizationController : Controller
     public ViewResult ProjectPagina(Guid panelId)
     {
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
-        var projectPagina = _panelManager.GetProjectPaginaDocumentFromPanelId(panelId);
-
-        if (projectPagina is null)
-        {
-            _organizationManager.AddDocumentToPanel("ProjectPagina", Encoding.UTF8.GetBytes($"\n"), ".txt",
-                panel.PanelId, DateTime.UtcNow, Visibility.Prive);
-
-            var documents = _panelManager.GetDocumentsFromPanel(panel.PanelId);
-            var aanbevelingen = _panelManager.GetRecommendations().ToList();
-            
-            return View(new ProjectPaginaDto
-            {
-                PanelId = panel.PanelId,
-                Documents = documents.Select(d => new DocumentViewModel
-                {
-                    DocumentId = d.DocumentId.ToString(),
-                    Title = d.Title,
-                    Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult(),
-                    Visibility = d.Visibility.ToString(),
-                    ReleaseDate = d.CreatedAt.ToShortDateString()
-                }),
-                Aanbevelingen = aanbevelingen.Select(a => new AanbevelingViewModel()
-                {
-                    Title = a.Title,
-                    Description = a.Description,
-                    DueDate = a.DueDate.ToShortDateString(),
-                    Votes = a.Votes.Count()
-                })
-            });
-        }
-
-        var content = _documentProcessor.ProcessDocument(projectPagina.Data, projectPagina.FileType, false).GetAwaiter()
-            .GetResult();
-        var lines = content.Split('\n');
-        var title = lines[0];
-        var description = string.Join('\n', lines.Skip(1));
-        var documentss = _panelManager.GetDocumentsFromPanel(panel.PanelId);
-        var aanbevelingenn = _panelManager.GetRecommendations().ToList();
-
-        return View(new ProjectPaginaDto
-        {
-            PanelId = panel.PanelId,
-            Title = title,
-            Description = description,
-            Documents = documentss.Select(d => new DocumentViewModel
-            {
-                Title = d.Title,
-                Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult(),
-                Visibility = d.Visibility.ToString(),
-                ReleaseDate = d.CreatedAt.ToShortDateString()
-            }),
-            Aanbevelingen = aanbevelingenn.Select(a => new AanbevelingViewModel()
-            {
-                Title = a.Title,
-                Description = a.Description,
-                DueDate = a.DueDate.ToShortDateString(),
-                Votes = a.Votes.Count()
-            })
-        });
+        return View();
     }
 
 

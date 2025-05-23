@@ -130,6 +130,24 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         _context.SaveChanges();
     }
 
+    public IEnumerable<PanelClass> ReadPanelsFromOrganizationWithPanelPhases(Guid organizationId)
+    {
+        return _context.Panels
+            .Include(p => p.Phases)
+            .ThenInclude(p => p.Phase)
+            .Where(p => p.Organization.OrganizationId == organizationId);
+    }
+
+    public Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId)
+    {
+        return _context.Panels.Include(p => p.Participants)
+            .Include(p => p.Recommendations)
+            .Include(p => p.Enquete)
+            .Include(p => p.Organization)
+            .Include(p => p.Phases)
+            .SingleOrDefaultAsync(p => p.PanelId.Equals(panelId));
+    }
+
     public void RemoveRecommendation(Guid recommendationId)
     {
         _context.Recommendations.Remove(_context.Recommendations.Find(recommendationId)!);

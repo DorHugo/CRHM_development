@@ -78,7 +78,7 @@ public class PanelClass : ITenanted
     public string Topic { get; set; }
 
     [Required] public OrganizationClass Organization { get; set; }
-    [Required] public List<PanelParticipant> Participants { get; set; }
+    [Required] public List<PanelParticipant> Participants { get; set; } = new();
     [Required] [Column(Order = 0)] public List<PanelPhase> Phases { get; set; }
     public DateOnly StartDate { get; set; }
     public DateOnly EndDate { get; set; }

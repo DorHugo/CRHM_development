@@ -143,7 +143,20 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
             Panel = panel,
             Phase = phase
         };
+        if(phase.PhaseType == PhaseType.Rekrutering)
+            phaseToAdd.StartDate = DateTime.UtcNow;
+        
         Repository.CreatePanelPhase(phaseToAdd);
+    }
+
+    public IEnumerable<PanelClass> GetPanelsFromOrganizationWithPanelPhases(Guid organizationId)
+    {
+        return Repository.ReadPanelsFromOrganizationWithPanelPhases(organizationId);
+    }
+
+    public Task<PanelClass?> GetPanelWithAllByIdAsync(Guid panelId)
+    {
+        return Repository.ReadPanelWithAllByIdAsync(panelId);
     }
 
 

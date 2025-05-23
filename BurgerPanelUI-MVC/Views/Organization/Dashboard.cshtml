@@ -17,7 +17,7 @@
         </div>
         <div class="col-md-auto">
             <div class="btn-group" role="group" aria-label="Panel Actions">
-                <button type="button" class="btn btn-sm btn-outline-secondary"><i class="fas fa-cog me-1"></i> Instellingen</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#createPanelModal" id="openModal"><i class="fas fa-cog me-1"></i> Instellingen</button>
             </div>
         </div>
     </header>
@@ -60,45 +60,45 @@
     <div class="row g-4">
         <div class="col-lg-7 col-xl-8">
             <section class="dashboard-section recent-activity-section">
-            <div class="section-header">
-                <h2 class="section-title h5"><i class="fas fa-history me-2 text-primary"></i>Openstaande voor Rekruting</h2>
-                @if (Model.PhaseToDoItems.Count(q => !q.IsFinished) == 1)
-                {
-                    <a href="@Url.Action("EndPhase","PanelManagement",new {panelId = Model.Panel.PanelId})" class="btn btn-link btn-sm" aria-disabled="false">Beeindig fasen</a>
-                }
-                else
-                {
-                    <a href="@Url.Action("EndPhase","PanelManagement",new {panelId = Model.Panel.PanelId})" class="btn btn-link btn-sm disabled" aria-disabled="true">Beeindig fasen</a>
-                }
-            </div>
-            <div class="tasks-list mt-3">
-                @foreach (var tasks in Model.PhaseToDoItems.OrderBy(p => p.IsFinished))
-                {
-                    if (tasks.IsFinished)
+                <div class="section-header">
+                    <h2 class="section-title h5"><i class="fas fa-history me-2 text-primary"></i>Openstaande voor Rekruting</h2>
+                    @if (Model.PhaseToDoItems.Count(q => !q.IsFinished) == 1)
                     {
-                        <div class="task-item completed">
-                            <div class="task-description-left">
-                                <div class="task-title">@tasks.ToDoItems.TaskText</div>
-                            </div>
-                            <div class="task-status-indicator">
-                                <i class="fas fa-check-circle text-success task-completed-icon fa-lg" title="Taak voltooid"></i>
-                            </div>
-                        </div>
+                        <a href="@Url.Action("EndPhase","PanelManagement",new {panelId = Model.Panel.PanelId})" class="btn btn-link btn-sm" aria-disabled="false">Beeindig fasen</a>
                     }
                     else
                     {
-                        <div class="task-item">
-                            <div class="task-description-left">
-                                <div class="task-title">@tasks.ToDoItems.TaskText</div>
-                            </div>
-                            <div class="task-status-indicator">
-                                <button class="btn btn-sm btn-outline-success task-complete-btn" title="Taak voltooien">
-                                    <i class="fas fa-check"></i>
-                                </button>
-                            </div>
-                        </div>
+                        <a href="@Url.Action("EndPhase","PanelManagement",new {panelId = Model.Panel.PanelId})" class="btn btn-link btn-sm disabled" aria-disabled="true">Beeindig fasen</a>
                     }
-                }
+                </div>
+                <div class="tasks-list mt-3">
+                    @foreach (var tasks in Model.PhaseToDoItems.OrderBy(p => p.IsFinished))
+                    {
+                        if (tasks.IsFinished)
+                        {
+                            <div class="task-item completed">
+                                <div class="task-description-left">
+                                    <div class="task-title">@tasks.ToDoItems.TaskText</div>
+                                </div>
+                                <div class="task-status-indicator">
+                                    <i class="fas fa-check-circle text-success task-completed-icon fa-lg" title="Taak voltooid"></i>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="task-item">
+                                <div class="task-description-left">
+                                    <div class="task-title">@tasks.ToDoItems.TaskText</div>
+                                </div>
+                                <div class="task-status-indicator">
+                                    <button class="btn btn-sm btn-outline-success task-complete-btn" title="Taak voltooien">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    }
                 </div>
             </section>
         </div>
@@ -106,7 +106,7 @@
         <div class="col-lg-5 col-xl-4">
             <section class="dashboard-section quick-stats-section">
                 <div class="section-header">
-                     <h2 class="section-title h5"><i class="fas fa-chart-pie me-2 text-primary"></i>Snelle Statistieken</h2>
+                    <h2 class="section-title h5"><i class="fas fa-chart-pie me-2 text-primary"></i>Snelle Statistieken</h2>
                 </div>
                 <div class="stat-item">
                     <div class="stat-label">
@@ -122,7 +122,7 @@
                         <i class="fas fa-lightbulb me-1 text-muted"></i> Ingebrachte Ideeën
                     </div>
                     <div class="stat-value">74</div>
-                     <div class="progress stat-progress" style="height: 6px;">
+                    <div class="progress stat-progress" style="height: 6px;">
                         <div class="progress-bar bg-success" role="progressbar" style="width: 88%;" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                 </div>
@@ -131,16 +131,16 @@
                         <i class="fas fa-comments me-1 text-muted"></i> Reacties & Discussies
                     </div>
                     <div class="stat-value">350+</div>
-                     <div class="progress stat-progress" style="height: 6px;">
+                    <div class="progress stat-progress" style="height: 6px;">
                         <div class="progress-bar" role="progressbar" style="width: 40%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                 </div>
-                 <div class="stat-item">
+                <div class="stat-item">
                     <div class="stat-label">
                         <i class="fas fa-check-double me-1 text-muted"></i> Goedgekeurde Aanbevelingen
                     </div>
                     <div class="stat-value">12</div>
-                     <div class="progress stat-progress" style="height: 6px;">
+                    <div class="progress stat-progress" style="height: 6px;">
                         <div class="progress-bar bg-warning" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                 </div>
@@ -149,4 +149,51 @@
     </div>
 </div>
 
+<div class="modal fade" id="createPanelModal" tabindex="-1" aria-labelledby="createPanelModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="createPanelModalLabel">Nieuw Burgerpanel Aanmaken</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createPanelForm">
+                    <div class="mb-3">
+                        <label for="panelTopic" class="form-label">Onderwerp van het panel*</label>
+                        <input type="text" class="form-control" id="panelTopic" placeholder="Bijv. Duurzaamheid in de gemeente" required>
+                        <div class="invalid-feedback">Vul alstublieft een onderwerp in.</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="panelObjective" class="form-label">Doelstelling*</label>
+                        <textarea class="form-control" id="panelObjective" rows="3" placeholder="Beschrijf het doel van dit burgerpanel" required></textarea>
+                        <div class="invalid-feedback">Vul alstublieft een doelstelling in.</div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="startDate" class="form-label">Startdatum*</label>
+                            <input type="date" class="form-control" id="startDate" required>
+                            <div class="invalid-feedback">Selecteer een startdatum.</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="endDate" class="form-label">Einddatum*</label>
+                            <input type="date" class="form-control" id="endDate" required>
+                            <div class="invalid-feedback">Selecteer een einddatum.</div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuleren</button>
+                <button type="button" class="btn btn-primary" id="submitPanel">Opslaan</button>
+            </div>
+        </div>
+    </div>
+</div>
 <link rel="stylesheet" href="~/dist/PanelDashboard.css" />
+
+@section Scripts
+{
+    <script src="~/dist/DashboardPanels.entry.js" type="module"></script>
+}

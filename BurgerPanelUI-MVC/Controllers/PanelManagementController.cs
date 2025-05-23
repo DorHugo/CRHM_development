@@ -68,35 +68,7 @@ public class PanelManagementController : Controller
         var recommendation = _panelManager.GetRecommendations().FirstOrDefault(r => r.RecommendationId == recId);
         return View(recommendation);
     }
-
-    [Route("addNewPanel")]
-    public RedirectToActionResult CreatePanel(/*[FromBody] CreatePanelDto dto*/)
-    {
-        var user = _userManager.GetUserAsync(User).Result;
-        var organization = _organizationManager.GetOrganizationFromUser(user);
-
-       // var panel = _panelManager.AddPanel(dto.Topic, dto.Objective, dto.StartDate,dto.EndDate,organization);
-       var panel = _panelManager.AddPanel("PLS", "WERK", DateOnly.FromDateTime(DateTime.UtcNow), DateOnly.FromDateTime(DateTime.UtcNow),organization);
-
-        var phases = _panelManager.GetAllPhases();
-
-        foreach (var phase in phases)
-        {
-            _panelManager.AddPanelPhase(phase,panel);
-        }
-        panel.StartNextPhase();
-        _panelManager.ChangeAsync(panel);
-        var panelwithTasks = _panelManager.GetPanelWithPhasesAndTasks(panel.PanelId);
-        var currentPhase = panelwithTasks.GetCurrentPhase();
-        _panelManager.ChangePanelPhase(currentPhase);
-        
-        foreach (var todoItem in currentPhase.Phase.PhaseTasks)
-        {
-            _panelManager.AddPhaseToDoItem(todoItem,currentPhase);
-        }
-        
-        return RedirectToAction("Dashboard","Organization",new {panelid = panel.PanelId});
-    }
+    
 
     [Route("EndPhase")]
     public RedirectToActionResult EndPhase(Guid panelId)
