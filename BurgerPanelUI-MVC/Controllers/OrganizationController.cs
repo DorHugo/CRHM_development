@@ -486,13 +486,8 @@ public class OrganizationController : Controller
     {
         var user = _userManager.GetUserAsync(User).Result;
         var organization = _organizationManager.GetOrganizationFromUser(user);
-        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId);
-        return View(new MyPanelsViewModel()
-        {
-            PanelClasses = panels,
-            OrganizationId = organization.OrganizationId.ToString(),
-            OrganizationName = organization.Name,
-        });
+        var panels = _panelManager.GetPanelsFromOrganizationWithPanelPhases(organization.OrganizationId);
+        return View(panels);
     }
 
     [Route("PublishEnquete/{EnqueteId}")]
