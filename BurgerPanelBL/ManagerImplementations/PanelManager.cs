@@ -12,6 +12,12 @@ namespace BurgerPanelBL.ManagerImplementations;
 
 public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelManager
 {
+    private readonly IEmailSender _emailSender;
+    public PanelManager(IPanelRepository repository, IEmailSender emailSender) : base(repository)
+    {
+        _emailSender = emailSender;
+    }
+
     /// <summary>
     /// returns the amount of panels
     /// </summary>
@@ -22,13 +28,6 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     }
 
     public Task<PanelClass?> GetPanelWithAllById(Guid panelId)
-    private readonly IEmailSender _emailSender;
-    public PanelManager(IPanelRepository repository, IEmailSender emailSender) : base(repository)
-    {
-        _emailSender = emailSender;
-    }
-    
-    public PanelClass GetByName(string test)
     {
         return Repository.ReadPanelWithAllByIdAsync(panelId);
     }
@@ -92,10 +91,9 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     /// <param name="votes"></param>
     /// <param name="panel"></param>
     /// <returns>the updated panel</returns>
-    public async Task<PanelClass> AddRecommendationToPanelAsync(string title, string description, DateTime dueDate,
-        IEnumerable<Vote> votes, PanelClass panel)
+    public async Task<PanelClass> AddRecommendationToPanelAsync(string title, string description, DateTime dueDate, List<Vote> votes, PanelClass panel, string visibility, bool isFinished)
     {
-        var recommendation = new Recommendation(title, description, dueDate, votes, panel, panel.PanelId);
+        var recommendation = new Recommendation(title, description, dueDate, votes, panel, panel.PanelId, visibility, isFinished);
         await Repository.CreateNewPanelRecommendationAsync(recommendation);
         panel.Recommendations.Add(recommendation);
         await Repository.UpdateAsync(panel);
@@ -108,17 +106,32 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     /// <param name="organizationId"></param>
     /// <returns>An IEnumerable of panels</returns>
     public Task<IEnumerable<PanelClass>> GetPanelsFromOrganizationIdWithCodes(Guid organizationId)
-    public Recommendation AddVoteToRecommendation(Vote vote, Recommendation recommendation)
+    {
+        return Repository.ReadPanelsFromOrganizationIdAsync(organizationId);
+    }
+
+    public async Task<Enquete?> AddEnqueteAsync(bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate)
+    {
+        var enquete = new Enquete(published, questions, startDate, endDate);
+        bool succeeded = await Repository.CreateEnqueteAsync(enquete);
+        if (!succeeded)
+        {
+            return null;
+        }
+        return enquete;
+    }
+
+    public async Task<Recommendation> AddVoteToRecommendationAsync(Vote vote, Recommendation recommendation)
     {
         Repository.AddVote(vote);
         recommendation.Votes.Add(vote);
-        Repository.UpdateRecommendation(recommendation);
+        await Repository.UpdateRecommendation(recommendation);
         return recommendation;
     }
-    
-    public PanelClass GetPanelWithPhasesAndTasks(Guid panelId)
+
+    public Task<PanelClass?> GetPanelWithPhasesAndTasks(Guid panelId)
     {
-        return Repository.ReadPanelWithPhasesAndTasks(panelId);
+        return Repository.ReadPanelWithPhasesAndTasksAsync(panelId);
     }
 
     public IEnumerable<PhaseToDoItems> GetToDoItemsFromPanelPhase(PanelPhase currentPhase)
@@ -128,7 +141,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
 
     public void ChangePanelPhase(PanelPhase currentPhase)
     {
-         Repository.ChangePanelPhase(currentPhase);
+        Repository.ChangePanelPhase(currentPhase);
     }
 
     public void AddPhaseToDoItem(ToDoItems todoItem, PanelPhase currentPhase)
@@ -157,12 +170,6 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         Repository.CreateTimeLine(newTimeLine);
     }
 
-
-    public IEnumerable<PanelClass> GetPanelsFromOrganizationIdWithCodes(Guid organizationId)
-    {
-        return Repository.ReadPanelsFromOrganizationIdAsync(organizationId);
-    }
-
     /// <summary>
     /// Deletes a recommendation
     /// </summary>
@@ -177,15 +184,14 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     /// </summary>
     /// <param name="user"></param>
     /// <returns>A panel</returns>
-    public Task<PanelClass> GetPanelFromPanelLidByUser(UserClass? user)
+    public Task<PanelClass?> GetPanelFromPanelLidByUser(UserClass? user)
+    {
+        return Repository.ReadPanelFromPanelLidByUserAsync(user);
+    }
+
     public void UpdateRecommendation(Recommendation recommendation)
     {
         Repository.UpdateRecommendation(recommendation);
-    }
-
-    public IEnumerable<PanelClass> GetPanelsFromOrganizationId(Guid organizationId)
-    {
-        return Repository.ReadPanelFromPanelLidByUserAsync(user);
     }
 
     /// <summary>
@@ -204,23 +210,13 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     /// <param name="enqueteId"></param>
     /// <returns>An enquete (nullable)</returns>
     public Task<Enquete?> GetEnqueteById(Guid enqueteId)
-    public Document GetProjectPaginaDocumentFromPanelId(Guid PanelId)
     {
-        return Repository.ReadProjectPaginaDocumentFromPanelId(PanelId);
-    }
-
-    public IEnumerable<Recommendation> GetRecommendationsForPanel(Guid PanelId)
-    {
-       return Repository.ReadRecommendationsFromPanel(PanelId);
+        return Repository.ReadEnqueteByIdAsync(enqueteId);
     }
 
     public IEnumerable<Vote> GetVotesForRecommendation(Recommendation recommendation)
     {
         return Repository.ReadVotesForRecommendation(recommendation);
-    }
-    public Enquete? GetEnqueteFromPanelId(Guid PanelId)
-    {
-        return Repository.ReadEnqueteByIdAsync(enqueteId);
     }
 
     /// <summary>
@@ -230,7 +226,8 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     /// <param name="questions"></param>
     /// <param name="startDate"></param>
     /// <param name="endDate"></param>
-    public async Task<PanelClass?> GetPanelWithAllAndEnquete(Guid panelId, bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate)
+    public async Task<PanelClass?> GetPanelWithAllAndEnquete(Guid panelId, bool published, List<Question> questions,
+        DateOnly startDate, DateOnly? endDate)
     {
         var panel = await GetPanelWithAllById(panelId);
 
@@ -238,7 +235,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         {
             return null;
         }
-        
+
         if (panel.Enquete is null)
         {
             var enquete = new Enquete(published, questions, startDate, endDate);
@@ -280,14 +277,8 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         foreach (var person in panel.Participants)
         {
             body = body.Replace("[Naam]", person.User.UserName);
-            await emailSender.SendEmailAsync(person.User.Email, subject, body);
+            await _emailSender.SendEmailAsync(person.User.Email, subject, body);
         }
-
-    }
-    
-    public Task<int> GetAmountOfPanels()
-    {
-        return Repository.GetAmountOfPanelsAsync();
     }
 
     /// <summary>

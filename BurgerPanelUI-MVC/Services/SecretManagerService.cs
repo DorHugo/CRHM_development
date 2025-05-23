@@ -16,4 +16,4 @@ public static class SecretManagerService
         var result = await client.AccessSecretVersionAsync(secretVersionName);
         return result.Payload.Data.ToStringUtf8();
     }
-}
+}*/

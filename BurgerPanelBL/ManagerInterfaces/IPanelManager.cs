@@ -14,34 +14,30 @@ public interface IPanelManager : IManager<PanelClass>
     Task<IEnumerable<PanelClass>> GetPanelsForTenant(string tenantId);
     Task<PanelClass> AddUserToPanelAsync(bool isAnonymous, UserClass user, PanelClass panel);
     Task<IEnumerable<PanelClass>> GetPanelsFromOrganizationIdWithCodes(Guid organizationId);
-    Task<PanelClass> GetPanelFromPanelLidByUser(UserClass? user);
+    Task<PanelClass?> GetPanelFromPanelLidByUser(UserClass? user);
     Enquete? GetEnqueteFromPanelId(Guid panelId);
     Task<Enquete?> GetEnqueteById(Guid enqueteId);
     Task<PanelClass?> GetPanelWithAllAndEnquete(Guid panelId, bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate);
     void ChangeEnquete(Enquete enquete);
     Task<PanelClass?> GetPanelFromEnquete(Guid enqueteEnqueteId);
     void SendMailsTooPanelParticipantsAsync(PanelClass panel, string subject, string body);
-
-    Task<IEnumerable<Document>> GetDocumentsFromPanel(Guid PanelId);
-    Task<IEnumerable<Recommendation>> GetRecommendations();
+    
     Task<Recommendation?> GetRecommendationWithPanelById(Guid recommendationId);
-    Task<Document?> GetProjectPaginaDocumentFromPanelId(Guid PanelId);
     Task RemoveRecommendationAsync(Guid recommendationId);
-    Task<IEnumerable<Recommendation>> GetRecommendationsForPanel(Guid PanelId);
 
-    Task<PanelClass> AddRecommendationToPanelAsync(string title, string description, DateTime dueDate,
-        IEnumerable<Vote> votes, PanelClass panel);
+    Task<PanelClass> AddRecommendationToPanelAsync(string title, string description, DateTime dueDate, List<Vote> votes,
+        PanelClass panel, string visibility, bool isFinished);
 
-    IEnumerable<Document> GetDocumentsFromPanel(Guid PanelId);
-    IEnumerable<Recommendation> GetRecommendations();
-    Document GetProjectPaginaDocumentFromPanelId(Guid PanelId);
-    void DeleteRecommendation(Guid recommendationId);
+
+    Task<IEnumerable<Document>> GetDocumentsFromPanel(Guid panelId);
+    Task<IEnumerable<Recommendation>> GetRecommendations();
+    Task<Document?> GetProjectPaginaDocumentFromPanelId(Guid panelId);
     void UpdateRecommendation(Recommendation recommendation);
-    IEnumerable<Recommendation> GetRecommendationsForPanel(Guid PanelId);
-    Recommendation AddVoteToRecommendation(Vote vote, Recommendation recommendation);
+    Task<IEnumerable<Recommendation>> GetRecommendationsForPanel(Guid panelId);
+    Task<Enquete?> AddEnqueteAsync(bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate);
+    Task<Recommendation> AddVoteToRecommendationAsync(Vote vote, Recommendation recommendation);
     IEnumerable<Vote> GetVotesForRecommendation(Recommendation recommendation);
-    PanelClass AddRecommendationToPanel(Recommendation recommendation, PanelClass panelPanel);
-    PanelClass GetPanelWithPhasesAndTasks(Guid panelId);
+    Task<PanelClass?> GetPanelWithPhasesAndTasks(Guid panelId);
     IEnumerable<PhaseToDoItems> GetToDoItemsFromPanelPhase(PanelPhase currentPhase);
     void ChangePanelPhase(PanelPhase currentPhase);
     void AddPhaseToDoItem(ToDoItems todoItem, PanelPhase currentPhase);

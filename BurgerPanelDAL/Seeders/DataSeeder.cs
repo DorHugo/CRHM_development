@@ -1,4 +1,5 @@
-﻿using BurgerPanelDAL.DBContext_package;
+﻿﻿using System.Data;
+ using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDomain;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
@@ -22,7 +23,7 @@ public class DataSeeder
     //TODO implement criteria
     public async Task Seed(IConfiguration config)
     {
-        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException("TenantId is null");
+        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException(nameof(config));
 
         await _context.Tenants.AddAsync(new Tenant(tenantId, tenantId));
 
@@ -140,7 +141,7 @@ public class DataSeeder
 
         var organization = new OrganizationClass("TestOrganization")
             { TenantId = tenantId, IsActive = true };
-        var boss = _context.Users.SingleOrDefault(a => a.UserName == "Test@gmail.com");
+        var boss = _context.Users.SingleOrDefault(a => a.UserName == "Test@gmail.com") ?? throw new NoNullAllowedException("User Test@gmail.com not found!");
         organization.ContactPersoon = boss;
         var organizationUser = new OrganizationUser(organization, boss) { TenantId = tenantId };
         organization.OrganizationUsers.Add(organizationUser);
@@ -229,13 +230,15 @@ public class DataSeeder
 
         #endregion
 
+        #endregion
+
         #region Panels
 
-        var panel = new PanelClass("Mobiliteit", organization, phases)
+        var panel = new PanelClass("Mobiliteit", organization)
         {
             TenantId = tenantId
         };
-        var panel2 = new PanelClass("Energie & Klimaat", organization, phases)
+        var panel2 = new PanelClass("Energie & Klimaat", organization)
         {
             TenantId = tenantId
         };
@@ -243,23 +246,57 @@ public class DataSeeder
         _context.Panels.Add(panel2);
         _context.SaveChanges();
 
+        var panelPhase = new List<PanelPhase>
+        {
+            new PanelPhase(panel, rekrutingPhase,DateTime.UtcNow),
+            new PanelPhase(panel, projectpaginaPhase),
+            new PanelPhase(panel, faciliterenPhase),
+            new PanelPhase(panel, reflecterenPhase),
+        };
+
+        var panelPhases2 = new List<PanelPhase>
+        {
+            new PanelPhase(panel2, rekrutingPhase,DateTime.UtcNow),
+            new PanelPhase(panel2, projectpaginaPhase),
+            new PanelPhase(panel2, faciliterenPhase),
+            new PanelPhase(panel2, reflecterenPhase),
+        };
+        
+        _context.PanelPhases.AddRange(panelPhase);
+        _context.PanelPhases.AddRange(panelPhases2);
+        
+        await _context.SaveChangesAsync();
+
+        foreach (var todoItem in rekrutingPhaseTask)
+        {
+            var panelphase = _context.PanelPhases.SingleOrDefault(p => p.Phase == rekrutingPhase && p.Panel == panel);
+            var phasetoDoItem = new PhaseToDoItems
+            {
+                ToDoItems = todoItem,
+                PanelPhase = panelphase ?? throw new InvalidOperationException(),
+                IsFinished = false
+            };
+            _context.PhaseToDoItems.Add(phasetoDoItem);
+            await _context.SaveChangesAsync();
+        }
         #endregion
 
         #region Draw
 
         Draw draw = new Draw(true, 1);
-        draw.Users.Add(_context.Users.FirstOrDefault());
+        draw.Users.Add(_context.Users.First());
 
         #endregion
 
         #region Recruitments Test
 
-        var recruitment1 = new Recruitment
+        Recruitment recruitment1 = new Recruitment()
         {
             Panel = panel,
             Gemeente = "Antwerpen",
             SizeOfRecruitment = 10
         };
+
         #region QuestionGroup+usedQuestions
 
         QuestionGroup questionGroup = new QuestionGroup()
@@ -272,20 +309,18 @@ public class DataSeeder
         };
         UsedQuestion used1 = new UsedQuestion()
         {
-            Option = defaultQuestion1.Options.FirstOrDefault(),
+            Option = defaultQuestion1.Options.First(),
             Question = defaultQuestion1,
             QuestionGroup = questionGroup
-
         };
         UsedQuestion used2 = new UsedQuestion()
         {
-            Option = defaultQuestion2.Options.FirstOrDefault(),
+            Option = defaultQuestion2.Options.First(),
             Question = defaultQuestion2,
             QuestionGroup = questionGroup
-
         };
 
-        var questionGroup2 = new QuestionGroup
+        QuestionGroup questionGroup2 = new QuestionGroup()
         {
             Recruitment = recruitment1,
             Name = "Test Groep 2",
@@ -293,32 +328,31 @@ public class DataSeeder
             isExtraQuestions = false,
             Percentage = 50
         };
-        var ExtraQuestions = new QuestionGroup()
+        var extraQuestions = new QuestionGroup()
         {
-            RecruitmentId = recruitment1.RecruitmentId,
+            Recruitment = recruitment1,
             Name = "Extra Questions",
             isLotingGroup = false,
             isExtraQuestions = true,
             TenantId = tenantId
         };
-        recruitment1.ExtraQuestions = ExtraQuestions;
+        recruitment1.ExtraQuestions = extraQuestions;
         UsedQuestion used3 = new UsedQuestion()
         {
-            Option = defaultQuestion1.Options.FirstOrDefault(),
+            Option = defaultQuestion1.Options.First(),
             Question = defaultQuestion1,
             QuestionGroup = questionGroup2
-
         };
         UsedQuestion used4 = new UsedQuestion()
         {
-            Option = defaultQuestion4.Options.FirstOrDefault(),
+            Option = defaultQuestion4.Options.First(),
             Question = defaultQuestion4,
             QuestionGroup = questionGroup2
-
         };
+
         #endregion
 
-        
+
         recruitment1.DefaultQuestionsGroups.Add(questionGroup);
         recruitment1.DefaultQuestionsGroups.Add(questionGroup2);
         recruitment1.Draws.Add(draw);
@@ -368,7 +402,7 @@ public class DataSeeder
 
         #region Enquete
 
-        var enquete = new Enquete
+        var enquete = new Enquete()
         {
             Published = false,
         };
@@ -390,34 +424,33 @@ public class DataSeeder
         };
 
         #region options
-        question1.Options.Add(new Option("Zeer tevreden",1));
-        question1.Options.Add(new Option("tevreden",2));
-        question1.Options.Add(new Option("Neutraal",3));
-        question1.Options.Add(new Option("Ontevreden",4));
-        question1.Options.Add(new Option("Zeer Ontevreden",5));
-        
-        question2.Options.Add(new Option("Zeer tevreden",1));
-        question2.Options.Add(new Option("tevreden",2));
-        question2.Options.Add(new Option("Neutraal",3));
-        question2.Options.Add(new Option("Ontevreden",4));
-        question2.Options.Add(new Option("Zeer Ontevreden",5));
-        
-        question3.Options.Add(new Option("Zeer tevreden",1));
-        question3.Options.Add(new Option("tevreden",2));
-        question3.Options.Add(new Option("Neutraal",3));
-        question3.Options.Add(new Option("Ontevreden",4));
-        question3.Options.Add(new Option("Zeer Ontevreden",5));
+
+        question1.Options.Add(new Option("Zeer tevreden", 1));
+        question1.Options.Add(new Option("tevreden", 2));
+        question1.Options.Add(new Option("Neutraal", 3));
+        question1.Options.Add(new Option("Ontevreden", 4));
+        question1.Options.Add(new Option("Zeer Ontevreden", 5));
+
+        question2.Options.Add(new Option("Zeer tevreden", 1));
+        question2.Options.Add(new Option("tevreden", 2));
+        question2.Options.Add(new Option("Neutraal", 3));
+        question2.Options.Add(new Option("Ontevreden", 4));
+        question2.Options.Add(new Option("Zeer Ontevreden", 5));
+
+        question3.Options.Add(new Option("Zeer tevreden", 1));
+        question3.Options.Add(new Option("tevreden", 2));
+        question3.Options.Add(new Option("Neutraal", 3));
+        question3.Options.Add(new Option("Ontevreden", 4));
+        question3.Options.Add(new Option("Zeer Ontevreden", 5));
+
         #endregion
-        
+
         enquete.Questions.Add(question1);
         enquete.Questions.Add(question2);
         enquete.Questions.Add(question3);
 
         _context.Enquetes.Add(enquete);
         panel.Enquete = enquete;
-        context.Panels.Update(panel);
-        await context.SaveChangesAsync();
-
         _context.Panels.Update(panel);
         _context.SaveChanges();
 
@@ -556,7 +589,7 @@ public class DataSeeder
 
         #endregion
 
-
-        context.ChangeTracker.Clear();
+        
+        _context.ChangeTracker.Clear();
     }
 }

@@ -47,11 +47,6 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
 
     public string TenantId => tenantContext.Tenant.Id;
 
-    /// <summary>
-    ///     Creates a new database
-    /// </summary>
-    /// <param name="dropDatabase"></param>
-    /// <returns></returns>
     public bool CreateDatabase(bool dropDatabase = false)
     {
         if (dropDatabase)
@@ -60,31 +55,30 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
         return Database.EnsureCreated();
     }
 
-    /// <summary>
-    ///     Maps the relations and makes the tenancy for the database
-    /// </summary>
-    /// <param name="builder"></param>
     protected override void OnModelCreating(ModelBuilder builder)
     {
-        #region Tenancy
-
         var tenantedModels = builder.Model.GetEntityTypes()
-            .Where(entity => typeof(ITenanted).IsAssignableFrom(entity.ClrType));
+                .Where(entity => typeof(ITenanted).IsAssignableFrom(entity.ClrType))
+            ;
 
         foreach (var tenantedModel in tenantedModels)
         {
             builder.Entity(tenantedModel.ClrType)
                 .HasQueryFilter<ITenanted>(e => e.TenantId == TenantId)
-                .HasIndex(nameof(ITenanted.TenantId));
+                .HasIndex(nameof(ITenanted.TenantId))
+                ;
             builder.Entity(tenantedModel.ClrType)
                 .Property(nameof(ITenanted.TenantId))
                 .IsRequired()
-                .HasValueGenerator<TenantIdValueGenerator>();
+                .HasValueGenerator<TenantIdValueGenerator>()
+                ;
         }
+
 
         builder.ApplyConfigurationsFromAssembly(typeof(BurgerPanelDbContext).Assembly);
 
-        #endregion
+        // builder.Entity<HealingPod>().HasQueryFilter(e => e.TenantId == TenantId);
+        // builder.Entity<PokemonAdmission>().HasQueryFilter(e => e.TenantId == TenantId);
 
         base.OnModelCreating(builder);
         
@@ -190,40 +184,35 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
         // Configureer PanelClass
         builder.Entity<PanelClass>(entity =>
         {
+            // Primary key
             entity.HasKey(p => p.PanelId);
-
-            entity.HasOne(p => p.CurrentPhase)
-                .WithMany()
-                .HasForeignKey("CurrentPhaseId")
-                .OnDelete(DeleteBehavior.Restrict)
-                .IsRequired(false);
-
-            entity.HasMany(p => p.Phases)
-                .WithOne()
-                .HasForeignKey("PanelId")
-                .OnDelete(DeleteBehavior.Cascade);
-
+            
+            
+            
             entity.HasOne(p => p.Enquete)
                 .WithOne()
                 .HasForeignKey<Enquete>("PanelId")
                 .IsRequired(false);
         });
-
+        
         builder.Entity<Enquete>()
             .HasKey(e => e.EnqueteId);
 
         builder.Entity<Enquete>()
             .HasMany(q => q.Questions)
-            .WithOne(q => q.Enquete);
-
+            .WithOne(q => q.Enquete)
+            .HasForeignKey("EnqueteId")
+            .IsRequired(false);
+        
+        builder.Entity<Enquete>()
+            .Property<Guid>("PanelId");
+        
+        // Configureer Phase
         builder.Entity<Phase>(entity =>
         {
+            // Primary key
             entity.HasKey(ph => ph.PhaseId);
-
-            entity.HasOne<PanelClass>()
-                .WithMany(p => p.Phases)
-                .HasForeignKey("PanelId")
-                .OnDelete(DeleteBehavior.Cascade);
+            
         });
         builder.Entity<PhaseToDoItems>(entity =>
         {
@@ -306,14 +295,14 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
             .HasOne(uq => uq.Option)
             .WithMany()
             .HasForeignKey("OptionId");
-
+        
         builder.Entity<UsedQuestion>()
             .HasOne(os => os.User)
             .WithMany()
             .HasForeignKey("UserId")
             .IsRequired(false)
             .OnDelete(DeleteBehavior.SetNull);
-
+        
 
         builder.Entity<Question>()
             .HasOne(q => q.QuestionGroup)
@@ -405,7 +394,10 @@ public class TenantIdValueGenerator : ValueGenerator<string>
 
     public override string Next(EntityEntry entry)
     {
-        if (entry is { Entity: ITenanted, Context: BurgerPanelDbContext appDbContext }) return appDbContext.TenantId;
+        if (entry is { Entity: ITenanted, Context: BurgerPanelDbContext appDbContext })
+        {
+            return appDbContext.TenantId;
+        }
 
         throw new InvalidOperationException("Could not generate a new TenantId");
     }

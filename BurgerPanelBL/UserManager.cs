@@ -106,7 +106,7 @@ public sealed class UserManager(
         return _userRepository.ReadUserByCodeAsync(code);
     }
 
-    public Task<Roles> GetRoleByNameAsync()
+    public Task<Roles> GetPanelLidRoleAsync()
     {
         return _userRepository.ReadRoleByNameAsync();
     }

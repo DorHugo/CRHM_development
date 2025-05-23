@@ -7,29 +7,18 @@ using BurgerPanelDomain.User;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
-public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationRepository>, IOrganizationManager
+public class OrganizationManager(
+    IOrganizationRepository repository,
+    IPanelManager panelManager,
+    IOptionManager optionManager)
+    : BaseManager<OrganizationClass, IOrganizationRepository>(repository), IOrganizationManager
 {
-    /// <summary>
-    /// gets an organization with its contact person
-    /// </summary>
-    /// <param name="id"></param>
-    /// <returns>An organization</returns>
-    private readonly IPanelManager _panelManager;
-    private readonly IOptionManager _optionManager;
-    
-    public OrganizationManager(IOrganizationRepository repository, IPanelManager panelManager, IOptionManager optionManager) : base(repository)
-    {
-        _panelManager = panelManager;
-        _optionManager = optionManager;
-    }
-
-
     public async Task<bool> AddOrganizationAnswerQuestionAsync(Guid organizationId, Guid questionId, Guid optionId)
     {
         OrganizationAnswerQuestion organizationAnswerQuestion = new OrganizationAnswerQuestion();
         organizationAnswerQuestion.Organization = await GetByIdAsync(organizationId);        
         organizationAnswerQuestion.Question = await GetOrganizationQuestionByGuidAsync(questionId);
-        organizationAnswerQuestion.Option = await _optionManager.GetOrganizationOptionByGuid(optionId);
+        organizationAnswerQuestion.Option = await optionManager.GetOrganizationOptionByGuid(optionId);
         
         return await Repository.CreateOrganizationAnswerQuestion(organizationAnswerQuestion);
     }
@@ -123,6 +112,11 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
     {
         return Repository.ReadOrganizationFromUser(user);
     }
+    
+    public async Task ChangeOrganizationQuestion(OrganizationQuestion organizationQuestion)
+    {
+        await Repository.UpdateOrganizationQuestionAsync(organizationQuestion);
+    }
 
     /// <summary>
     /// Updates an existing document
@@ -161,10 +155,4 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
     {
         return Repository.ReadDocumentByIdAsync(documentId);
     }
-
-    public Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId)
-    {
-        return Repository.ReadDocumentsForTenant(tenantId);
-    }
-
 }

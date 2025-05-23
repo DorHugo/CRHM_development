@@ -12,19 +12,8 @@ namespace BurgerPanelUI_MVC.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly UserManager _userManager;
-
-    public HomeController(UserManager userManager)
-    private readonly IOrganizationManager _organizationManager;
-    private readonly IQuestionManager _questionManager;
-    private readonly IOptionManager _optionManager;
-    private readonly IProvincieInCijfersApiClient _provincieInCijfersApiClient;
-    public HomeController(IOrganizationManager organizationManager, IQuestionManager questionManager, IOptionManager optionManager, IProvincieInCijfersApiClient provincieInCijfersApiClient)
+    public HomeController()
     {
-        _organizationManager = organizationManager;
-        _questionManager = questionManager;
-        _optionManager = optionManager;
-        _provincieInCijfersApiClient = provincieInCijfersApiClient;
     }
 
     public IActionResult Index()
@@ -42,6 +31,4 @@ public class HomeController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
-    
-    
 }

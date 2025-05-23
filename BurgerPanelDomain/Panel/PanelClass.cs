@@ -12,7 +12,7 @@ namespace BurgerPanelDomain.Panel;
 public class PanelClass : ITenanted
 {
     public PanelClass(Guid panelId, string topic, OrganizationClass? organization, List<PanelParticipant> participants,
-        List<Phase> phases, List<Recommendation> recommendations, Phase currentPhase)
+        List<PanelPhase> phases, List<Recommendation> recommendations, PanelPhase currentPhase)
     {
         PanelId = panelId;
         Topic = topic;
@@ -56,12 +56,12 @@ public class PanelClass : ITenanted
 
     [Required] public OrganizationClass Organization { get; set; }
     [Required] public List<PanelParticipant> Participants { get; set; }
-    [Required] [Column(Order = 0)] public List<Phase> Phases { get; set; }
+    [Required] [Column(Order = 0)] public List<PanelPhase> Phases { get; set; }
     public List<Recommendation> Recommendations { get; set; }
     public IEnumerable<Facilitation>? Facilitations { get; set; }
-    [Column(Order = 1)] public Phase? CurrentPhase { get; private set; }
-    public Enquete? Enquete { get; set; }
     
+    [Column(Order = 1)] public PanelPhase? CurrentPhase { get; private set; }
+    public Enquete? Enquete { get; set; }
 
     [Required]
     [StringLength(255)]

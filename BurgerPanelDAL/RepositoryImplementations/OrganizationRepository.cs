@@ -8,8 +8,37 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrganizationRepository
+public class OrganizationRepository(BurgerPanelDbContext context) : BaseRepository<OrganizationClass>(context), IOrganizationRepository
 {
+    public async Task<OrganizationQuestion> ReadOrganizationQuestionByGuidAsync(Guid id)
+    {
+        return await Context.OrganizationQuestions.SingleAsync(oq => oq.Id.Equals(id));
+    }
+
+    public async Task<OrganizationClass?> ReadOrganizationClassByIdWithAnswerQuestionsAsync(Guid id)
+    {
+        return await DbSet.Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Question)
+            .Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Option)
+            .SingleOrDefaultAsync(o => o.OrganizationId.Equals(id));
+    }
+    
+    public async Task<bool> CreateOrganizationAnswerQuestion(OrganizationAnswerQuestion organizationAnswerQuestion)
+    {
+        await Context.OrganizationAnswerQuestions.AddAsync(organizationAnswerQuestion);
+        return await Context.SaveChangesAsync() > 0;
+    }
+    
+    public async Task<bool> ClearOrganizationAnswerQuestionsFromOrganization(Guid organizationId)
+    {
+        Context.OrganizationAnswerQuestions.RemoveRange(Context.OrganizationAnswerQuestions.Where(oaq => oaq.Organization.OrganizationId.Equals(organizationId)));
+        return await Context.SaveChangesAsync() > 0;
+    }
+    
+    public async Task<IEnumerable<OrganizationQuestion>> ReadOrganizationQuestionsWithOptionsAsync()
+    {
+        return await Context.OrganizationQuestions.Include(oq => oq.Options).ToListAsync();
+    }
+
     /// <summary>
     /// Reads an organization from the current logged in 
     /// </summary>
@@ -19,41 +48,6 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
     public async Task<IEnumerable<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId)
     {
         return await DbSet.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User).Where(tenant =>
-                tenant.TenantId.Equals(tenantId) && tenant.OrganizationUsers.Any(ou => ou.User.Id.Equals(userId.ToString())))
-    }
-    
-    public async Task<OrganizationQuestion> ReadOrganizationQuestionByGuidAsync(Guid id)
-    {
-        return await _context.OrganizationQuestions.SingleAsync(oq => oq.Id.Equals(id));
-    }
-
-    public async Task<OrganizationClass?> ReadOrganizationClassByIdWithAnswerQuestionsAsync(Guid id)
-    {
-        return await _dbSet.Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Question)
-            .Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Option)
-            .SingleOrDefaultAsync(o => o.OrganizationId.Equals(id));
-    }
-    
-    public async Task<bool> CreateOrganizationAnswerQuestion(OrganizationAnswerQuestion organizationAnswerQuestion)
-    {
-        await _context.OrganizationAnswerQuestions.AddAsync(organizationAnswerQuestion);
-        return await _context.SaveChangesAsync() > 0;
-    }
-    
-    public async Task<bool> ClearOrganizationAnswerQuestionsFromOrganization(Guid organizationId)
-    {
-        _context.OrganizationAnswerQuestions.RemoveRange(_context.OrganizationAnswerQuestions.Where(oaq => oaq.Organization.OrganizationId.Equals(organizationId)));
-        return await _context.SaveChangesAsync() > 0;
-    }
-    
-    public async Task<IEnumerable<OrganizationQuestion>> ReadOrganizationQuestionsWithOptionsAsync()
-    {
-        return await _context.OrganizationQuestions.Include(oq => oq.Options).ToListAsync();
-    }
-
-    public async Task<List<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId)
-    {
-        return await _dbSet.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User).Where(tenant =>
                 tenant.TenantId == tenantId && tenant.OrganizationUsers.Any(ou => ou.User.Id.Equals(userId.ToString())))
             .ToListAsync();
     }
@@ -80,7 +74,7 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
     }
     
     /// <summary>
-    /// Reads all of the documents for a tenant.
+    /// Reads all the documents for a tenant.
     /// </summary>
     /// <param name="tenantId"></param>
     /// <returns>An IEnumerable of document</returns>
@@ -96,28 +90,25 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
     /// <param name="document"></param>
     /// <returns>The newly created Document</returns>
     public async Task<Document> CreateDocumentToPanelAsync(Document document)
-    
-    public async Task<Document> CreateDocumentToPanel(Document document)
     {
         var result = await Context.Documents.AddAsync(document);
         await Context.SaveChangesAsync();
         return result.Entity;
     }
     
+    
+
+    public async Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId)
+    {
+        return await Context.Documents.Include(document => document.Panel)
+            .Where(doc => doc.Panel.TenantId.Equals(tenantId)).ToListAsync();
+    }
+    
     /// <summary>
     /// Reads the amount of documents in a tenant.
     /// </summary>
     /// <returns>The amount of documents</returns>
-    public async Task<int> ReadAmountOfDocumentsAsync()
-
-    public async Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId)
-    {
-        return await _context.Documents.Include(document => document.Panel)
-            .Where(doc => doc.Panel.TenantId.Equals(tenantId)).ToListAsync();
-    }
-
-    
-    public Task<int> ReadAmountOfDocuments()
+    public async Task<int> ReadAmountOfDocumentsAsync()    
     {
         return await Context.Documents.CountAsync();
     }
@@ -133,7 +124,7 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
     }
     
     /// <summary>
-    /// Delets a document by its id
+    /// Deletes a document by its id
     /// </summary>
     /// <param name="documentId"></param>
     /// <returns>Whether the delete operation succeeded or not</returns>
@@ -165,10 +156,9 @@ public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrgani
         return await Context.SaveChangesAsync() > 0;
     }
 
-    public void UpdateOrganizationQuestion(OrganizationQuestion organizationQuestion)
+    public async Task<bool> UpdateOrganizationQuestionAsync(OrganizationQuestion organizationQuestion)
     {
-        _context.OrganizationQuestions.Update(organizationQuestion);
-        _context.SaveChanges();
-        _context.ChangeTracker.Clear();
+        Context.OrganizationQuestions.Update(organizationQuestion);
+        return await Context.SaveChangesAsync() > 0;
     }
 }

@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using BurgerPanelDAL.DBContext_package;
+﻿﻿using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Recruitment;
@@ -7,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
+public class QuestionRepository(BurgerPanelDbContext context) : BaseRepository<Question>(context), IQuestionRepository
 {
     /// <summary>
     /// Returns all usedQuestions of a QuestionGroup with their questions, options and questiongroups
@@ -16,67 +15,102 @@ public class QuestionRepository : BaseRepository<Question>, IQuestionRepository
     /// <returns>An IEnumerable of UsedQuestions</returns>
     public async Task<IEnumerable<UsedQuestion>> ReadUsedQuestionsOfQuestionGroupAsync(Guid questionGroup)
     {
-        return await Context.UsedQuestions.Where(q => q.QuestionGroup.QuestionGroupId == questionGroup)
+        return await Context.UsedQuestions.Include(q => q.QuestionGroup).Where(q => q.QuestionGroup!.QuestionGroupId == questionGroup)
             .Include(q => q.Question)
             .Include(o => o.Option)
             .Include(qG => qG.QuestionGroup)
-            .ToList();
+            .ToListAsync();
     }
-
-    public QuestionGroup? ReadDefaultQuestions()
+    
+    /// <summary>
+    /// Reads all default questions with their questions (order by questionText) and options (ordered by Order in option).
+    /// Not filtered on tenant.
+    /// </summary>
+    /// <returns>A questiongroup (nullable)</returns>
+    public async Task<QuestionGroup?> ReadDefaultQuestionsAsync()
     {
-        return _context.QuestionGroups
-            .Include(q => q.Questions
+        return await Context.QuestionGroups
+            .Include(qg => qg.Questions
                 .OrderBy(q => q.QuestionText)
             )
             .ThenInclude(o => o.Options
                 .OrderBy(op => op.Order)
             )
             .IgnoreQueryFilters()
-            .FirstOrDefault(q => !(q.isLotingGroup) && !(q.isExtraQuestions) && q.Name == "DefaultQuestions");
+            .FirstOrDefaultAsync(q => !q.isLotingGroup && !q.isExtraQuestions && q.Name == "DefaultQuestions");
     }
 
-    public Recruitment ReadRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId)
+    /// <summary>
+    /// returns a recruitment together with its extra questions
+    /// </summary>
+    /// <param name="recruitmentId"></param>
+    /// <returns>A single recruitment (nullable)</returns>
+    public async Task<Recruitment?> ReadRecruitmentWithExtraQuestionGroupAsync(Guid recruitmentId)
     {
-        return _context.Recruitments.Include(q => q.ExtraQuestions)
-            .SingleOrDefault(r => r.RecruitmentId == dtoRecruitmentId);
+        return await Context.Recruitments.Include(q => q.ExtraQuestions)
+            .SingleOrDefaultAsync(r => r.RecruitmentId == recruitmentId);
     }
 
-    public IEnumerable<Option> ReadOptionsByQuestionId(Guid questionQuestionId)
+    /// <summary>
+    /// returns all options with a question
+    /// </summary>
+    /// <param name="questionQuestionId"></param>
+    /// <returns>An IEnumerable of option</returns>
+    public async Task<IEnumerable<Option>> ReadOptionsByQuestionIdAsync(Guid questionQuestionId)
     {
-        return _context.Options.Where(o => o.QuestionId == questionQuestionId);
+        return await Context.Options.Where(o => o.QuestionId == questionQuestionId).ToListAsync();
     }
-
-    public Task CreateNewUsedQuestion(UsedQuestion newUsedQuestion)
+    
+    /// <summary>
+    /// returns whether a usedQuestion is created
+    /// </summary>
+    /// <param name="newUsedQuestion"></param>
+    /// <returns>Returns whether the add has succeeded or not</returns>
+    public async Task<bool> CreateUsedQuestionAsync(UsedQuestion newUsedQuestion)
     {
-        _context.UsedQuestions.Add(newUsedQuestion);
-        _context.SaveChanges();
-        return Task.CompletedTask;
-    }
+        Context.UsedQuestions.Add(newUsedQuestion);
+        return await Context.SaveChangesAsync() > 0;
 
+    }
+    
+    /// <summary>
+    /// Returns the next 10 codes of a questionGroup by the currentposition
+    /// </summary>
+    /// <param name="questionGroupId"></param>
+    /// <param name="currentPosition"></param>
+    /// <returns>An IEnumerable of Code</returns>
     public IEnumerable<Code> ReadNextTenCodesFromQuestionGroupId(Guid questionGroupId, int currentPosition)
     {
-        return _context.Codes
+        return Context.Codes
             .Where(q => q.GroupId == questionGroupId)
             .OrderBy(c => c.Value)
             .Skip(currentPosition)
             .Take(10);
     }
 
-    public int ReadAmountOptionChosenInEnqueteFromOptionId(Guid optionId)
+    /// <summary>
+    /// Returns the amount of chosen options in an enquete
+    /// </summary>
+    /// <param name="optionId"></param>
+    /// <returns>The amount of options chosen in an enquete</returns>
+    public async Task<int> ReadAmountOptionChosenInEnqueteFromOptionIdAsync(Guid optionId)
     {
-        return _context.UsedQuestions.Count(o => o.Option.OptionId == optionId);
+        return await Context.UsedQuestions.CountAsync(o => o.Option.OptionId == optionId);
     }
-
-    public string? ReadGeslachtFromQuestinGroup(QuestionGroup questionGroup)
+    
+    /// <summary>
+    /// Returns the geslacht of a questionGroup
+    /// </summary>
+    /// <param name="questionGroup"></param>
+    /// <returns>A string with the geslacht of a Questiongroup</returns>
+    public string? ReadGeslachtFromQuestionGroup(QuestionGroup questionGroup)
     {
-        return _context.UsedQuestions
+        return Context.UsedQuestions
             .Include(q => q.QuestionGroup)
             .Include(q => q.Question)
             .Include(o => o.Option)
-            .FirstOrDefault(q => q.QuestionGroup == questionGroup && q.Question.QuestionText.ToLower().Equals("geslacht"))
+            .FirstOrDefault(q =>
+                q.QuestionGroup == questionGroup && q.Question.QuestionText.ToLower().Equals("geslacht"))
             ?.Option.OptionText;
-         
-
     }
 }

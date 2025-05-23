@@ -8,5 +8,4 @@ public interface IOptionRepository :  IRepository<Option>
 {
     Task<string?> ReadOptionTextByIdAsync(Guid optionId);
     Task<OrganizationOption> ReadOrganizationOptionByGuidAsync(Guid id);
-    string? ReadOptionTextById(Guid optionId);
 }
