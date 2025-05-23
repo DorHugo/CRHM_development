@@ -1,5 +1,5 @@
 ﻿@model BurgerPanelDomain.Panel.PanelClass
-
+<input id="PanelId" value="@Model.PanelId" type="hidden"/>
 <nav class="offcanvas offcanvas-start text-bg-light shadow" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
     <div class="offcanvas-header border-bottom">
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -35,7 +35,7 @@
                 <a class="nav-link link-dark" asp-area="" asp-controller="Organization" asp-action="TimeLine" asp-route-panelId="@Model.PanelId">Tijdlijn</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link link-dark" asp-controller="Organization" asp-action="Verslagen">Verslagen</a>
+                <a class="nav-link link-dark" asp-controller="Organization" asp-action="Verslagen" asp-route-panelId="@Model.PanelId">Verslagen</a>
             </li>
         </ul>
         <ul class="nav nav-pills flex-column mb-auto py-3 px-2"> @* Horizontale padding van ul verkleind *@

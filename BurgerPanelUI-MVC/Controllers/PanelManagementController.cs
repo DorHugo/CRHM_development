@@ -2,6 +2,7 @@ using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
 using BurgerPanelUI_MVC.Models;
+using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Xunit.Sdk;

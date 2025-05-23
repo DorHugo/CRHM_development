@@ -2,6 +2,7 @@
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.ContentManagement;
+using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
@@ -90,14 +91,74 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return Repository.ReadTimeLineFromPanelId(panelId);
     }
 
-    public void AddTimeLine(Guid panelId)
+    public void AddTimeLine(Guid panelId,string title, string context, DateTime posttime,Guid? bindingId,string bindingName)
     {
+        PanelPhase phase = null;
+        Facilitation facilitation = null;
+        Document document = null;
         var panel = GetByIdAsync(panelId).GetAwaiter().GetResult();
+        if (bindingId != null)
+        {
+            switch (bindingName)
+            {
+                case "Faciliteiten":facilitation = Repository.GetFacilitationById((Guid)bindingId); break; 
+                case "Verslag":document = Repository.GetDocumentById((Guid)bindingId); break;
+                case "fasen":phase = Repository.GetPanelPhaseById((Guid)bindingId,panel.PanelId); break;
+            }
+        }
         var newTimeLine = new TimeLine
         {
             Panel = panel,
+            Title = title,
+            Contect = context,
+            PosTime = posttime,
+            PanelPhase = phase,
+            Facilitation = facilitation,
+            Document = document
         };
         Repository.CreateTimeLine(newTimeLine);
+    }
+
+    public PanelClass AddPanel(string topic, string objective, DateOnly startDate, DateOnly endDate,OrganizationClass org)
+    {
+        PanelClass panel = new PanelClass
+        {
+            Topic = topic,
+            Objective = objective,
+            StartDate = startDate,
+            EndDate = endDate,
+            Organization = org
+        };
+        
+        return Repository.CreateAsync(panel).GetAwaiter().GetResult();
+    }
+
+    public IEnumerable<Phase> GetAllPhases()
+    {
+        return Repository.ReadAllPhases();
+    }
+
+    public void AddPanelPhase(Phase phase, PanelClass panel)
+    {
+        PanelPhase phaseToAdd = new PanelPhase
+        {
+            Panel = panel,
+            Phase = phase
+        };
+        if(phase.PhaseType == PhaseType.Rekrutering)
+            phaseToAdd.StartDate = DateTime.UtcNow;
+        
+        Repository.CreatePanelPhase(phaseToAdd);
+    }
+
+    public IEnumerable<PanelClass> GetPanelsFromOrganizationWithPanelPhases(Guid organizationId)
+    {
+        return Repository.ReadPanelsFromOrganizationWithPanelPhases(organizationId);
+    }
+
+    public Task<PanelClass?> GetPanelWithAllByIdAsync(Guid panelId)
+    {
+        return Repository.ReadPanelWithAllByIdAsync(panelId);
     }
 
 

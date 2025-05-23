@@ -87,13 +87,61 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 
     public IEnumerable<TimeLine>? ReadTimeLineFromPanelId(Guid panelId)
     {
-        return _context.TimeLines.Where(tl => tl.Panel.PanelId == panelId).ToList();
+        return _context.TimeLines.Include(d => d.Document)
+            .Include(f => f.Facilitation)
+            .Include(v => v.PanelPhase)
+            .ThenInclude(p => p.Phase)
+            .Where(tl => tl.Panel.PanelId == panelId).ToList();
     }
 
     public void CreateTimeLine(TimeLine newTimeLine)
     {
         _context.TimeLines.Add(newTimeLine);
         _context.SaveChanges();
+    }
+
+    public Facilitation? GetFacilitationById(Guid bindingId)
+    {
+        return _context.Facilitations.SingleOrDefault(f => f.FacilitationId == bindingId);
+    }
+
+    public Document? GetDocumentById(Guid bindingId)
+    {
+        return _context.Documents.SingleOrDefault(f => f.DocumentId == bindingId);
+    }
+
+    public PanelPhase? GetPanelPhaseById(Guid bindingId, Guid panelPanelId)
+    {
+        return _context.PanelPhases.SingleOrDefault(f => f.Phase.PhaseId == bindingId && f.Panel.PanelId == panelPanelId);
+    }
+
+    public IEnumerable<Phase> ReadAllPhases()
+    {
+        return _context.Phases.ToList();
+    }
+
+    public void CreatePanelPhase(PanelPhase phaseToAdd)
+    {
+        _context.PanelPhases.Add(phaseToAdd);
+        _context.SaveChanges();
+    }
+
+    public IEnumerable<PanelClass> ReadPanelsFromOrganizationWithPanelPhases(Guid organizationId)
+    {
+        return _context.Panels
+            .Include(p => p.Phases)
+            .ThenInclude(p => p.Phase)
+            .Where(p => p.Organization.OrganizationId == organizationId);
+    }
+
+    public Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId)
+    {
+        return _context.Panels.Include(p => p.Participants)
+            .Include(p => p.Recommendations)
+            .Include(p => p.Enquete)
+            .Include(p => p.Organization)
+            .Include(p => p.Phases)
+            .SingleOrDefaultAsync(p => p.PanelId.Equals(panelId));
     }
 
     public void RemoveRecommendation(Guid recommendationId)

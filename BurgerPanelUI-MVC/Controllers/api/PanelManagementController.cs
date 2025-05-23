@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
@@ -135,20 +134,95 @@ public class PanelManagementController : Controller
         return NoContent(); 
     }
     
-    [HttpPost("addPanel")]
-    public async Task<IActionResult> AddPanel(Guid organizationId,[FromBody]string topic)
+    
+    [HttpGet("GetDocumenten/{panelId}")]
+    public async Task<IActionResult> GetDocumenten(Guid panelId)
+    {
+        var documenten = _panelManager.GetDocumentsFromPanel(panelId);
+        return Ok(documenten.Select(d => new 
+        {
+            SelectId = d.DocumentId.ToString(),
+            SelectName = d.Title
+        }));
+    }
+    
+    [HttpGet("GetFacilitations/{panelId}")]
+    public async Task<IActionResult> GetFacilitations(Guid panelId)
+    {
+        var faciliteiten = _facilitationManager.GetFacilitationsFromPanelId(panelId);
+        return Ok(faciliteiten.Select(f => new 
+        {
+            SelectId = f.FacilitationId.ToString(),
+            SelectName = f.Date.ToString("dd/MM/yyyy"),
+        }));
+    }
+    [HttpGet("GetPhases/{panelId}")]
+    public async Task<IActionResult> GetPhases(Guid panelId)
+    {
+        var documenten = _panelManager.GetPanelWithPhasesAndTasks(panelId);
+        return Ok(documenten.Phases.Select(d => new 
+        {
+            SelectId = d.Phase.PhaseId,
+            SelectName = d.Phase.PhaseType.ToString()
+        }));
+    }
+    
+    [HttpPost("CreatePanel")]
+    public async Task<IActionResult> CreatePanel([FromBody] CreatePanelDto dto)
     {
         var user = await _userManager.GetUserAsync(User);
+        var organization = _organizationManager.GetOrganizationFromUser(user);
 
-        await _panelManager.AddAsync(p =>
+        var panel = _panelManager.AddPanel(dto.Topic, dto.Objective, dto.StartDate,dto.EndDate,organization);
+
+        var phases = _panelManager.GetAllPhases();
+
+        foreach (var phase in phases)
         {
-            p.Topic = topic;
-            p.Organization = _organizationManager.GetByIdAsync(organizationId).GetAwaiter().GetResult();
-            p.TenantId = user.TenantId;
-            p.Participants = new List<PanelParticipant>();
-        });
+            _panelManager.AddPanelPhase(phase,panel);
+        }
+        await _panelManager.ChangeAsync(panel);
+        var panelwithTasks = _panelManager.GetPanelWithPhasesAndTasks(panel.PanelId);
+        var currentPhase = panelwithTasks.GetCurrentPhase();
+        _panelManager.ChangePanelPhase(currentPhase);
         
-        return Created(); 
+        foreach (var todoItem in currentPhase.Phase.PhaseTasks)
+        {
+            _panelManager.AddPhaseToDoItem(todoItem,currentPhase);
+        }
+
+        return Ok(panel.PanelId);
+    }
+    
+    [HttpGet("GetPanel/{panelId}")]
+    public async Task<IActionResult> GetPanel(Guid panelId)
+    {
+        var panel = await _panelManager.GetByIdAsync(panelId);
+        return Ok(new CreatePanelDto
+        {
+            Topic = panel.Topic,
+            Objective = panel.Objective,
+            StartDate = panel.StartDate,
+            EndDate = panel.EndDate
+        });
+    }
+    
+    [HttpPost("UpdatePanel/{panelId}")]
+    public async Task<IActionResult> UpdatePanel(Guid panelId,[FromBody] CreatePanelDto dto)
+    {
+        var panel = await _panelManager.GetPanelWithAllByIdAsync(panelId);
+        
+        if(panel == null)
+            return NotFound();
+        
+        panel.Topic = dto.Topic;
+        panel.Objective = dto.Objective;
+        panel.StartDate = dto.StartDate;
+        panel.EndDate = dto.EndDate;
+        
+        await _panelManager.ChangeAsync(panel);
+        
+        return Ok();
     }
     
     [HttpPost("AddVote/{recId}")]

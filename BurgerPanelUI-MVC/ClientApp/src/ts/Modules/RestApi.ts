@@ -10,7 +10,8 @@
         if(!post.ok){
             console.log("error status :"+post.status);
             console.log("Check if url wrong"+post.url);
-        }
+        } 
+        return post.json();
     }
 export async function PostRequest(url:string){
     let post = await fetch(`${url}`, {

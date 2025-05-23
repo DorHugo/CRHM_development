@@ -322,7 +322,7 @@ public class OrganizationController : Controller
         {
             return View(new RecruitmentViewModel());
         }
-
+    
         var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
         var defaultQuestions = _questionManager.GetDefaultQuestions();
 
@@ -340,6 +340,7 @@ public class OrganizationController : Controller
             });
             
             newRecruitment.ExtraQuestions = extraQuestionGroup;
+            recruitment = newRecruitment;
         }
 
         var questionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
@@ -377,15 +378,20 @@ public class OrganizationController : Controller
             panelId = recruitment.Panel.PanelId.ToString(),
         });
     }
-    
+        
     [Route("Loting")]
     [Authorize(Roles = "Organisatie")]
     public ViewResult Loting(Guid panelId)
     {
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
         var recruitmentFromPanelId = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        var recruitment = _recruitmentManager.GetRecruitmentWithQuestionGroups(recruitmentFromPanelId.RecruitmentId);
-        return View(recruitment);
+        if (recruitmentFromPanelId != null)
+        {
+            var recruitment =
+                _recruitmentManager.GetRecruitmentWithQuestionGroups(recruitmentFromPanelId.RecruitmentId);
+            return View(recruitment);
+        }
+        return View();
     }
     
 
@@ -400,7 +406,7 @@ public class OrganizationController : Controller
 
     [Route("Verslagen")]
     [Authorize(Roles = "Organisatie,Admin")]
-    public async Task<ViewResult> Verslagen()
+    public async Task<ViewResult> Verslagen(Guid panelId)
     {
         ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
         var user = await _userManager.GetUserAsync(User);
@@ -431,7 +437,8 @@ public class OrganizationController : Controller
         var currentPhase = panelWithPhasesAndTasks.GetCurrentPhase();
 
         var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        currentPhase.UpdateRekrutingToDoItems(recruitment);
+        if(recruitment != null)
+            currentPhase.UpdateRekrutingToDoItems(recruitment);
         
         _panelManager.ChangePanelPhase(currentPhase);
         
@@ -510,7 +517,7 @@ public class OrganizationController : Controller
     }
 
 
-    [Route("ProjectPagina/{panelId}")]
+    [Route("ProjectPagina")]
     public ViewResult ProjectPagina(Guid panelId)
     {
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();

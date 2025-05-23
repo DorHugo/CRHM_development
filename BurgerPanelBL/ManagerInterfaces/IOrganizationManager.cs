@@ -26,4 +26,5 @@ public interface IOrganizationManager : IManager<OrganizationClass>
     OrganizationClass GetOrganizationFromUser(UserClass user);
     void ChangeDocument(Document document);
     void ChangeOrganizationQuestion(OrganizationQuestion organizationQuestion);
+    Task<IEnumerable<Document>> GetDocumentsForPanel(Guid panelId);
 }

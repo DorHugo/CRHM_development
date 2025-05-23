@@ -23,4 +23,5 @@ public interface IOrganizationRepository : IRepository<OrganizationClass>
     OrganizationClass ReadOrganizationFromUser(UserClass user);
     void UpdateDocument(Document document);
     void UpdateOrganizationQuestion(OrganizationQuestion organizationQuestion);
+    Task<IEnumerable<Document>> ReadDocumentsForPanel(Guid panelId);
 }

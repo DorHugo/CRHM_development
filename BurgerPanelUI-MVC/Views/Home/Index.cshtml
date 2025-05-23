@@ -1,16 +1,45 @@
-﻿@{
+﻿@model IEnumerable<BurgerPanelDomain.WebTextStorage>
+@{
     ViewBag.Title = "Platform voor Burgerpanels";
     Layout = "_Layout";
+    bool isAdmin = User.IsInRole("Admin");
 }
 
 <link rel="stylesheet" href="~/dist/HomePaginaScss.css" />
 
+@if (isAdmin)
+{
+    <input type="hidden" value="@Model.First().WebPageType.ToString()" id="currentPage">
+    <div class="admin-controls bg-primary py-2 fixed-bottom">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="text-white fw-bold"><i class="bi bi-shield-lock-fill me-2"></i>Admin Mode</span>
+            <button id="saveTextsBtn" class="btn btn-light btn-sm">
+                <i class="bi bi-save-fill me-1"></i>Save All Changes
+            </button>
+        </div>
+    </div>
+}
+
 <header class="home-hero-section text-white text-center py-5">
     <div class="container">
-        <h1 class="display-4 fw-bold">Welkom bij het Platform voor Burgerpanels</h1>
-        <p class="lead col-lg-8 mx-auto">
-            Ontdek, plan en organiseer moeiteloos burgerpanels om burgers te betrekken bij lokaal beleid en maatschappelijke vraagstukken.
-        </p>
+        @if (isAdmin)
+        {
+            <div class="form-group mb-3">
+                <label class="text-white fw-bold d-block mb-1">Header Title</label>
+                <input type="text" class="form-control form-control-lg loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "head.Title")?.Tekst ?? "")" data-nameid="head.Title">
+            </div>
+            <div class="form-group mb-3">
+                <label class="text-white fw-bold d-block mb-1">Header Body</label>
+                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="head.Body">@(Model.SingleOrDefault(wts => wts.NameId == "head.Body")?.Tekst ?? "")</textarea>
+            </div>
+        }
+        else
+        {
+            <h1 class="display-4 fw-bold">@(Model.SingleOrDefault(wts => wts.NameId == "head.Title")?.Tekst ?? "Text Not Found")</h1>
+            <p class="lead col-lg-8 mx-auto">
+                @(Model.SingleOrDefault(wts => wts.NameId == "head.Body")?.Tekst ?? "Text Not Found")
+            </p>
+        }
         <a href="#ontdek-meer" class="btn btn-lg btn-light mt-3 scroll-smooth btn-pulse">Ontdek Meer</a>
     </div>
 </header>
@@ -22,12 +51,26 @@
                 <img src="~/HomePagina.png" alt="Illustratie van een burgerpanel discussie" class="img-fluid rounded shadow-sm">
             </div>
             <div class="col-lg-6">
-                <h2 class="display-6 fw-bold mb-3">Wat is een Burgerpanel?</h2>
-                <p class="lead text-muted mb-4">
-                    Een burgerpanel brengt een diverse, gelote groep burgers samen om te delibereren en aanbevelingen te formuleren over specifieke beleidskwesties. Door burgers direct te betrekken, versterken we de democratie en zorgen we voor breed gedragen oplossingen. Panelleden worden geïnformeerd door experten en begeleid in hun discussies.
-                </p>
+                @if (isAdmin)
+                {
+                    <div class="form-group mb-3">
+                        <label class="fw-bold d-block mb-1">More Info Title</label>
+                        <input type="text" class="form-control form-control-lg loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "moreInfo.Title")?.Tekst ?? "")" data-nameid="moreInfo.Title">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="fw-bold d-block mb-1">More Info Body</label>
+                        <textarea class="form-control loadedInTextArea" rows="3" data-nameid="moreInfo.Body">@(Model.SingleOrDefault(wts => wts.NameId == "moreInfo.Body")?.Tekst ?? "")</textarea>
+                    </div>
+                }
+                else
+                {
+                    <h2 class="display-6 fw-bold mb-3">@(Model.SingleOrDefault(wts => wts.NameId == "moreInfo.Title")?.Tekst ?? "Text Not Found")</h2>
+                    <p class="lead text-muted mb-4">
+                        @(Model.SingleOrDefault(wts => wts.NameId == "moreInfo.Body")?.Tekst ?? "Text Not Found")
+                    </p>
+                }
                 <a href="@Url.Action("AlgemeneInfo", "Info")" class="btn btn-primary btn-lg">
-                    <i class="bi bi-info-circle-fill me-2"></i>Leer meer over Burgerpanels
+                    <i class="bi bi-info-circle-fill me-2"></i>@(Model.SingleOrDefault(wts => wts.NameId == "moreInfo.Footer")?.Tekst ?? "Text Not Found")
                 </a>
             </div>
         </div>
@@ -37,10 +80,24 @@
 <section class="bg-light py-5">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="display-6 fw-bold">Hoe Ons Platform U Helpt</h2>
-            <p class="lead text-muted col-lg-8 mx-auto">
-                Dit platform is ontworpen om u stap voor stap te begeleiden, van de eerste verkenning tot de succesvolle uitvoering en opvolging van uw burgerpanel.
-            </p>
+            @if (isAdmin)
+            {
+                <div class="form-group mb-3">
+                    <label class="fw-bold d-block mb-1">Section Title</label>
+                    <input type="text" class="form-control form-control-lg mx-auto" style="max-width: 600px;" value="Hoe Ons Platform U Helpt" data-nameid="section.Title">
+                </div>
+                <div class="form-group mb-3">
+                    <label class="fw-bold d-block mb-1">Section Description</label>
+                    <textarea class="form-control mx-auto" style="max-width: 600px;" rows="2" data-nameid="section.Description">Dit platform is ontworpen om u stap voor stap te begeleiden, van de eerste verkenning tot de succesvolle uitvoering en opvolging van uw burgerpanel.</textarea>
+                </div>
+            }
+            else
+            {
+                <h2 class="display-6 fw-bold">Hoe Ons Platform U Helpt</h2>
+                <p class="lead text-muted col-lg-8 mx-auto">
+                    Dit platform is ontworpen om u stap voor stap te begeleiden, van de eerste verkenning tot de succesvolle uitvoering en opvolging van uw burgerpanel.
+                </p>
+            }
         </div>
         <div class="row g-4">
             <div class="col-lg-6 d-flex">
@@ -49,12 +106,26 @@
                         <div class="feature-icon-wrapper bg-secondary text-white mb-4">
                             <i class="bi bi-diagram-3-fill"></i>
                         </div>
-                        <h3 class="h4 fw-semibold mb-3">De Werking & Fases</h3>
-                        <p class="text-muted mb-4">
-                            Begrijp het volledige traject van een burgerpanel, van de initiële planning tot de communicatie van resultaten. We bieden een gedetailleerd overzicht van elke fase en de ondersteuning die ons platform biedt.
-                        </p>
-                        <a href="@Url.Action("PlatformUitleg", "Info")" class="btn btn-outline-secondary">
-                            Ontdek de Fases <i class="bi bi-arrow-right-short"></i>
+                        @if (isAdmin)
+                        {
+                            <div class="form-group mb-3">
+                                <label class="fw-bold d-block mb-1">Phase Title</label>
+                                <input type="text" class="form-control loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "phase.Title")?.Tekst ?? "")" data-nameid="phase.Title">
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="fw-bold d-block mb-1">Phase Body</label>
+                                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="phase.Body">@(Model.SingleOrDefault(wts => wts.NameId == "phase.Body")?.Tekst ?? "")</textarea>
+                            </div>
+                        }
+                        else
+                        {
+                            <h3 class="h4 fw-semibold mb-3">@(Model.SingleOrDefault(wts => wts.NameId == "phase.Title")?.Tekst ?? "Text Not Found")</h3>
+                            <p class="text-muted mb-4">
+                                @(Model.SingleOrDefault(wts => wts.NameId == "phase.Body")?.Tekst ?? "Text Not Found")
+                            </p>
+                        }
+                        <a href="@Url.Action("Phase" )" class="btn btn-outline-secondary">
+                            @(Model.SingleOrDefault(wts => wts.NameId == "phase.Footer")?.Tekst ?? "Text Not Found")<i class="bi bi-arrow-right-short"></i>
                         </a>
                     </div>
                 </div>
@@ -65,12 +136,26 @@
                         <div class="feature-icon-wrapper bg-success text-white mb-4">
                             <i class="bi bi-patch-question-fill"></i>
                         </div>
-                        <h3 class="h4 fw-semibold mb-3">Is een Burgerpanel Geschikt?</h3>
-                        <p class="text-muted mb-4">
-                            Niet zeker of een burgerpanel de juiste aanpak is voor uw vraagstuk? Doorloop onze interactieve vragenlijst en krijg direct advies en inzicht of dit instrument past bij uw doelstellingen en context.
-                        </p>
+                        @if (isAdmin)
+                        {
+                            <div class="form-group mb-3">
+                                <label class="fw-bold d-block mb-1">Questionnaire Title</label>
+                                <input type="text" class="form-control loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "questionnaire.Title")?.Tekst ?? "")" data-nameid="questionnaire.Title">
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="fw-bold d-block mb-1">Questionnaire Body</label>
+                                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="questionnaire.Body">@(Model.SingleOrDefault(wts => wts.NameId == "questionnaire.Body")?.Tekst ?? "")</textarea>
+                            </div>
+                        }
+                        else
+                        {
+                            <h3 class="h4 fw-semibold mb-3">@(Model.SingleOrDefault(wts => wts.NameId == "questionnaire.Title")?.Tekst ?? "Text Not Found")</h3>
+                            <p class="text-muted mb-4">
+                                @(Model.SingleOrDefault(wts => wts.NameId == "questionnaire.Body")?.Tekst ?? "Text Not Found")
+                            </p>
+                        }
                         <a href="@Url.Action("Questionnaire", "Home")" class="btn btn-success btn-pulse">
-                            Start de Vragenlijst <i class="bi bi-clipboard2-check-fill ms-2"></i>
+                            @(Model.SingleOrDefault(wts => wts.NameId == "questionnaire.Footer")?.Tekst ?? "Text Not Found") <i class="bi bi-clipboard2-check-fill ms-2"></i>
                         </a>
                     </div>
                 </div>
@@ -81,22 +166,30 @@
 
 <section class="py-5">
     <div class="container text-center">
-         <h2 class="display-6 fw-bold mb-3">Klaar om te starten?</h2>
-         <p class="lead text-muted col-lg-8 mx-auto mb-4">
-            Of u nu een gemeente, organisatie of geïnteresseerde burger bent, ons platform biedt de tools en informatie die u nodig heeft.
-         </p>
+        @if (isAdmin)
+        {
+            <div class="form-group mb-3 mx-auto" style="max-width: 800px;">
+                <label class="fw-bold d-block mb-1">Footer Title</label>
+                <input type="text" class="form-control form-control-lg loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "footer.Title")?.Tekst ?? "")" data-nameid="footer.Title">
+            </div>
+            <div class="form-group mb-3 mx-auto" style="max-width: 800px;">
+                <label class="fw-bold d-block mb-1">Footer Body</label>
+                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="footer.Body">@(Model.SingleOrDefault(wts => wts.NameId == "footer.Body")?.Tekst ?? "")</textarea>
+            </div>
+        }
+        else
+        {
+            <h2 class="display-6 fw-bold mb-3">@(Model.SingleOrDefault(wts => wts.NameId == "footer.Title")?.Tekst ?? "Text Not Found") <i class="bi bi-clipboard2-check-fill ms-2"></i></h2>
+            <p class="lead text-muted col-lg-8 mx-auto mb-4">
+                @(Model.SingleOrDefault(wts => wts.NameId == "footer.Body")?.Tekst ?? "Text Not Found") <i class="bi bi-clipboard2-check-fill ms-2"></i>
+            </p>
+        }
     </div>
 </section>
 
 @section Scripts {
-    <script>
-        document.querySelectorAll('a.scroll-smooth[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
+    @if (isAdmin)
+    {
+        <script src="~/dist/SaveTekst.entry.js" type="module"></script>
+    }
 }

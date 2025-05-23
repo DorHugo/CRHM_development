@@ -142,6 +142,8 @@ builder.Services.AddScoped<IProvincieInCijfersApiClient, ProvincieInCijfersApiCl
 builder.Services.AddScoped<ProvincieInCijfersManager>();
 builder.Services.AddScoped<ITenantRepository, TenantRepository>();
 builder.Services.AddScoped<ITenantManager, TenantManager>();
+builder.Services.AddScoped<IWebTextStorageRepository, WebTextStorageRepository>();
+builder.Services.AddScoped<IWebTextStorageManager, WebTextStorageManager>();
 
 builder.Services
     .AddTenantContext()
@@ -188,7 +190,9 @@ using (var scope = app.Services.CreateScope())
         var userSeeder = new UserSeeder(userManager, roleManager);
         await userSeeder.SeedAsync(config);
         var dataSeeder = new DataSeeder(dbContext);
-        dataSeeder.Seed(config);
+        await dataSeeder.Seed(config);
+        var webDataSeeder = new WebTextSeeder(dbContext);
+        await webDataSeeder.Seed();
     }
 }
 

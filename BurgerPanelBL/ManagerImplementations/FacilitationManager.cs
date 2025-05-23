@@ -25,4 +25,9 @@ public class FacilitationManager : BaseManager<Facilitation, IFaciliationReposit
     {
         return Repository.ReadFacilitationsWithPanels();
     }
+
+    public IEnumerable<Facilitation> GetFacilitationsFromPanelId(Guid panelId)
+    {
+        return Repository.ReadFacilitationsFromPanelId(panelId);
+    }
 }
