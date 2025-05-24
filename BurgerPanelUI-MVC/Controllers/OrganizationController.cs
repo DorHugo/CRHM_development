@@ -383,15 +383,12 @@ public class OrganizationController : Controller
     [Authorize(Roles = "Organisatie")]
     public async Task<ViewResult> Loting(Guid panelId)
     {
-        var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
-        var recruitmentFromPanelId = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        if (recruitmentFromPanelId != null)
+        var recruitmentFromPanelId = await _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
+        if (recruitmentFromPanelId == null)
         {
-            var recruitment =
-                _recruitmentManager.GetRecruitmentWithQuestionGroups(recruitmentFromPanelId.RecruitmentId);
-            return View(recruitment);
+            return View();
         }
-        return View();
+        return View(recruitmentFromPanelId);
     }
     
 
@@ -425,26 +422,17 @@ public class OrganizationController : Controller
             Path = "/"
         });
         
-        var panelWithPhasesAndTasks = _panelManager.GetPanelWithPhasesAndTasks(panelId);
-        var currentPhase = panelWithPhasesAndTasks.GetCurrentPhase();
-
         
-        var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        if(recruitment != null)
-            currentPhase.UpdateRekrutingToDoItems(recruitment);
         var panelWithPhasesAndTasks = await _panelManager.GetPanelWithPhasesAndTasks(panelId);
         if (panelWithPhasesAndTasks == null)
         {
             return View(new DashboardViewModel());
         }
         
-        var currentPhase = panelWithPhasesAndTasks.CurrentPhase;
-        if (currentPhase == null)
-        {
-            currentPhase = panelWithPhasesAndTasks.Phases.FirstOrDefault();
-        }
+        var currentPhase = panelWithPhasesAndTasks.GetCurrentPhase();
+
         var recruitment = await _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        if (currentPhase == null || recruitment == null)
+        if (recruitment == null)
         {
             return View(new DashboardViewModel());
         }
@@ -507,9 +495,9 @@ public class OrganizationController : Controller
     }
 
     [Route("PublishEnquete/{EnqueteId}")]
-    public RedirectToActionResult PublishEnquete(Guid EnqueteId,EnqueteViewModel viewModel)
+    public async Task<RedirectToActionResult> PublishEnquete(Guid EnqueteId,EnqueteViewModel viewModel)
     {
-        var enquete = _panelManager.GetEnqueteById(EnqueteId);
+        var enquete = await _panelManager.GetEnqueteById(EnqueteId);
         enquete.Published = true;
         enquete.EndDate = viewModel.EndDate;
         enquete.StartDate = viewModel.StartDate;

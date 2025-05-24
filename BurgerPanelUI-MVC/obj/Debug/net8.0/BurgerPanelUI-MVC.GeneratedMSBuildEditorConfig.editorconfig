@@ -186,12 +186,20 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxNYW5hZ2VtZW50XERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/PanelManagement/GetAllResults.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxNYW5hZ2VtZW50XEdldEFsbFJlc3VsdHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/PanelManagement/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxNYW5hZ2VtZW50XEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/PanelManagement/RecommendationPage.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxNYW5hZ2VtZW50XFJlY29tbWVuZGF0aW9uUGFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/PanelManagement/Settings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxNYW5hZ2VtZW50XFNldHRpbmdzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/PanelManagement/Voting.cshtml]
@@ -224,6 +232,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/Shared/_VoteListPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Wb3RlTGlzdFBhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/SEMESTER 2 JAAR 2 KDG/INTERGRATIE PROJECT/IP1/BurgerPanelUI-MVC/Views/_ViewImports.cshtml]

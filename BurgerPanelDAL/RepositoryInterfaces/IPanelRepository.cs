@@ -7,7 +7,6 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 
 public interface IPanelRepository : IRepository<PanelClass>
 {
-    Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId);
     Task<int> GetAmountOfPanelsAsync();
     Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId);
     Task<PanelClass?> ReadByTopicWithParticipantsAsync(string topic);

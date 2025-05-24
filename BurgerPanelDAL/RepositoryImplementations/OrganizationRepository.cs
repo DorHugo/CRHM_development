@@ -162,8 +162,33 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
         return await Context.SaveChangesAsync() > 0;
     }
 
+    public Task<Document> CreateDocumentToPanel(Document document)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<int> ReadAmountOfDocuments()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Document ReadDocumentById(Guid documentId)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void UpdateDocument(Document document)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void UpdateOrganizationQuestion(OrganizationQuestion organizationQuestion)
+    {
+        throw new NotImplementedException();
+    }
+
     public async Task<IEnumerable<Document>> ReadDocumentsForPanel(Guid panelId)
     {
-        return await _context.Documents.Include(d => d.Panel).Where(p => p.Panel.PanelId == panelId).ToListAsync();
+        return await Context.Documents.Include(d => d.Panel).Where(p => p.Panel.PanelId == panelId).ToListAsync();
     }
 }

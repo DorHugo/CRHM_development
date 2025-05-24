@@ -1,6 +1,7 @@
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Panel;
+using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Xunit.Sdk;
@@ -22,11 +23,10 @@ public class PanelManagementController(
         if (user == null) return View(new List<Facilitation>());
 
         var organization = await organizationManager.GetOrganizationFromTenant(user.TenantId, Guid.Parse(user.Id));
-        var organizationClasses = organization.ToList();
-        if (organizationClasses.FirstOrDefault() == null) return View(new List<Facilitation>());
+        if (organization.FirstOrDefault() == null) return View(new List<Facilitation>());
 
-        ViewBag.OrganizationId = organizationClasses.First().OrganizationId;
-        ViewBag.Panels = panelManager.GetPanelsFromOrganizationIdWithCodes(organizationClasses.First().OrganizationId);
+        ViewBag.OrganizationId = organization.First().OrganizationId;
+        ViewBag.Panels = panelManager.GetPanelsFromOrganizationIdWithCodes(organization.First().OrganizationId);
         var facilitations = new List<Facilitation>();
 
         await foreach (var facilitation in facilitationManager.GetAllAsync())
@@ -38,6 +38,7 @@ public class PanelManagementController(
 
         return View(facilitations);
     }
+
     
     [Route("RecommendationPage/{recId?}")]
     public async Task<ViewResult> RecommendationPage(Guid? recId)
@@ -99,17 +100,17 @@ public class PanelManagementController(
     
 
     [Route("EndPhase")]
-    public RedirectToActionResult EndPhase(Guid panelId)
+    public async Task<RedirectToActionResult> EndPhase(Guid panelId)
     {
-        var panel = _panelManager.GetPanelWithPhasesAndTasks(panelId);
+        var panel = await panelManager.GetPanelWithPhasesAndTasks(panelId);
         var pastPhase = panel.StartNextPhase();
         var currentPhase = panel.GetCurrentPhase();
-        _panelManager.ChangePanelPhase(pastPhase);
-        _panelManager.ChangePanelPhase(currentPhase);
+        panelManager.ChangePanelPhase(pastPhase);
+        panelManager.ChangePanelPhase(currentPhase);
         
         foreach (var todoItem in currentPhase.Phase.PhaseTasks)
         {
-            _panelManager.AddPhaseToDoItem(todoItem,currentPhase);
+            panelManager.AddPhaseToDoItem(todoItem,currentPhase);
         }
         
         

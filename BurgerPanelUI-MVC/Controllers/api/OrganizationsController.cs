@@ -575,9 +575,9 @@ public class OrganizationsController : Controller
     }
     
     [HttpGet("GetDocuments/{panelId}")]
-    public IActionResult DocumentsPartial(Guid panelId)
+    public async Task<IActionResult> DocumentsPartial(Guid panelId)
     {
-        var documents = _panelManager.GetDocumentsFromPanel(panelId);
+        var documents = await _panelManager.GetDocumentsFromPanel(panelId);
     
         return PartialView("_DocumentsPartials", documents);
     }

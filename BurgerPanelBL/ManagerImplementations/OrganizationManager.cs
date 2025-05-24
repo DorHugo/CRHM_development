@@ -82,7 +82,12 @@ public class OrganizationManager(
         };
         return Repository.CreateDocumentToPanelAsync(document).GetAwaiter().GetResult();
     }
-    
+
+    public Task<int> GetAmountOfDocuments()
+    {
+        throw new NotImplementedException();
+    }
+
     /// <summary>
     /// Deletes a document
     /// </summary>
@@ -91,7 +96,12 @@ public class OrganizationManager(
     {
         Repository.RemoveDocumentById(documentId);
     }
-    
+
+    public void ChangeDocument(Document document)
+    {
+        throw new NotImplementedException();
+    }
+
     /// <summary>
     /// returns an organization from a tenant and a user
     /// </summary>

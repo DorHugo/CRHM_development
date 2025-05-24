@@ -2,6 +2,7 @@
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.ContentManagement;
+using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
@@ -160,7 +161,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return Repository.ReadTimeLineFromPanelId(panelId);
     }
 
-    public void AddTimeLine(Guid panelId)
+    public void AddTimeLine(Guid panelId, string title, string context, DateTime posttime, Guid? bindingId, string bindingName)
     {
         PanelPhase phase = null;
         Facilitation facilitation = null;
@@ -186,7 +187,9 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
             Document = document
         };
         Repository.CreateTimeLine(newTimeLine);
+        
     }
+    
 
     /// <summary>
     /// Deletes a recommendation

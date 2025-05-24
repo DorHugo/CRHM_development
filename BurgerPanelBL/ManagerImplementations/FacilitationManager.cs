@@ -26,6 +26,11 @@ public class FacilitationManager(IFaciliationRepository repository, IFaciliation
         return Repository.ReadAllFacilitationsWithPanels();
     }
 
+    public void DeleteFacilitationById(Guid facilitationId)
+    {
+        throw new NotImplementedException();
+    }
+
     public IEnumerable<Facilitation> GetFacilitationsFromPanelId(Guid panelId)
     {
         return Repository.ReadFacilitationsFromPanelId(panelId);

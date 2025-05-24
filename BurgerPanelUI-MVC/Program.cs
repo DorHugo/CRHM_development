@@ -142,7 +142,10 @@ builder.Services.AddScoped<IProvincieInCijfersApiClient, ProvincieInCijfersApiCl
 builder.Services.AddScoped<ProvincieInCijfersManager>();
 builder.Services.AddScoped<ITenantRepository, TenantRepository>();
 builder.Services.AddScoped<ITenantManager, TenantManager>();
+builder.Services.AddScoped<IWebTextStorageRepository, WebTextStorageRepository>();
+builder.Services.AddScoped<IWebTextStorageManager, WebTextStorageManager>();
 
+    
 builder.Services
     .AddTenantContext()
     .AddScoped<TenantMiddleware>();

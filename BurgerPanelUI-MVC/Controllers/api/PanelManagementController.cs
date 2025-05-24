@@ -117,7 +117,8 @@ public class PanelManagementController : Controller
     [HttpGet("GetDocumenten/{panelId}")]
     public async Task<IActionResult> GetDocumenten(Guid panelId)
     {
-        var documenten = _panelManager.GetDocumentsFromPanel(panelId);
+        var documenten = await _panelManager.GetDocumentsFromPanel(panelId);
+        
         return Ok(documenten.Select(d => new 
         {
             SelectId = d.DocumentId.ToString(),
@@ -138,8 +139,11 @@ public class PanelManagementController : Controller
     [HttpGet("GetPhases/{panelId}")]
     public async Task<IActionResult> GetPhases(Guid panelId)
     {
-        var documenten = _panelManager.GetPanelWithPhasesAndTasks(panelId);
-        return Ok(documenten.Phases.Select(d => new 
+        var phases = await _panelManager.GetPanelWithPhasesAndTasks(panelId);
+        if (phases == null)
+            return BadRequest();
+        
+        return Ok(phases.Phases.Select(d => new 
         {
             SelectId = d.Phase.PhaseId,
             SelectName = d.Phase.PhaseType.ToString()
@@ -161,7 +165,10 @@ public class PanelManagementController : Controller
             _panelManager.AddPanelPhase(phase,panel);
         }
         await _panelManager.ChangeAsync(panel);
-        var panelwithTasks = _panelManager.GetPanelWithPhasesAndTasks(panel.PanelId);
+        var panelwithTasks = await _panelManager.GetPanelWithPhasesAndTasks(panel.PanelId);
+        if(panelwithTasks == null)
+            return BadRequest();
+        
         var currentPhase = panelwithTasks.GetCurrentPhase();
         _panelManager.ChangePanelPhase(currentPhase);
         
