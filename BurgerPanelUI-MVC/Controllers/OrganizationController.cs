@@ -427,27 +427,29 @@ public class OrganizationController : Controller
             IsEssential = true,
             Path = "/"
         });
-        
+    
         var panelWithPhasesAndTasks = await _panelManager.GetPanelWithPhasesAndTasks(panelId);
         if (panelWithPhasesAndTasks == null)
         {
             return View(new DashboardViewModel());
         }
-        
+    
         var currentPhase = panelWithPhasesAndTasks.CurrentPhase;
         if (currentPhase == null)
         {
             currentPhase = panelWithPhasesAndTasks.Phases.FirstOrDefault();
         }
+    
         var recruitment = await _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
         if (currentPhase == null || recruitment == null)
         {
             return View(new DashboardViewModel());
         }
+    
         currentPhase.UpdateRekrutingToDoItems(recruitment);
-        
-        _panelManager.ChangePanelPhase(currentPhase);
-        
+    
+        await _panelManager.SaveToDoItemChanges(currentPhase);
+    
         return View(new DashboardViewModel
         {
             Panel = panelWithPhasesAndTasks,
