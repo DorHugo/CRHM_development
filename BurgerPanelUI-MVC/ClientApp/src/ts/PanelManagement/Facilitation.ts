@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     const facilitationForm = document.getElementById("addFacilitationForm") as HTMLFormElement;
     const organizationIdInput = document.getElementById("OrganizationId") as HTMLInputElement;
-    
+
     facilitationForm.addEventListener("submit", async function (e: SubmitEvent) {
         e.preventDefault();
 
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         console.log("organizationId in JS:", organizationId);
-        
+
         try {
             const response = await fetch(`/api/PanelManagement/AddFacilitation/${organizationId}`, {
                 method: "POST",

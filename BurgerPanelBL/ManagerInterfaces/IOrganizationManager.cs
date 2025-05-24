@@ -18,13 +18,14 @@ public interface IOrganizationManager : IManager<OrganizationClass>
     Document AddDocumentToPanel(string title, byte[] data, string? fileType, Guid panelId, DateTime createdAt,
         Visibility visibility);
 
-    Task<int> GetAmountOfDocuments();
     Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId);
-    Document GetDocumentById(Guid documentId);
+    ValueTask<Document?> GetDocumentById(Guid documentId);
+    Task<int> GetAmountOfDocuments();
     void DeleteDocumentById(Guid documentId);
-    Task<List<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId);
-    OrganizationClass GetOrganizationFromUser(UserClass user);
     void ChangeDocument(Document document);
-    void ChangeOrganizationQuestion(OrganizationQuestion organizationQuestion);
     Task<IEnumerable<Document>> GetDocumentsForPanel(Guid panelId);
+    Task ChangeDocumentAsync(Document document);
+    Task<IEnumerable<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId);
+    OrganizationClass? GetOrganizationFromUser(UserClass user);
+    Task ChangeOrganizationQuestion(OrganizationQuestion organizationQuestion);
 }

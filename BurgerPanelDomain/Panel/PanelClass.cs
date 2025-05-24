@@ -11,8 +11,8 @@ namespace BurgerPanelDomain.Panel;
 
 public class PanelClass : ITenanted
 {
-    public PanelClass(Guid panelId, string topic, OrganizationClass organization, List<PanelParticipant> participants,
-        List<PanelPhase> phases, List<Recommendation> recommendations)
+    public PanelClass(Guid panelId, string topic, OrganizationClass? organization, List<PanelParticipant> participants,
+        List<PanelPhase> phases, List<Recommendation> recommendations, PanelPhase currentPhase)
     {
         PanelId = panelId;
         Topic = topic;
@@ -20,6 +20,7 @@ public class PanelClass : ITenanted
         Participants = participants;
         Phases = phases;
         Recommendations = recommendations;
+        CurrentPhase = currentPhase;
     }
 
     public PanelClass(string topic, OrganizationClass organization)
@@ -30,6 +31,7 @@ public class PanelClass : ITenanted
         Recommendations = new List<Recommendation>();
         Participants = new List<PanelParticipant>();
         Phases = new List<PanelPhase>();
+        CurrentPhase = Phases.FirstOrDefault();
     }
 
     public PanelClass(string topic, OrganizationClass organization, List<PanelParticipant> participants,
@@ -40,35 +42,12 @@ public class PanelClass : ITenanted
         Participants = participants;
         Phases = phases;
         Recommendations = recommendations;
+        Phases = new List<PanelPhase>();
+        CurrentPhase = Phases.FirstOrDefault();
     }
 
     public PanelClass()
     {
-    }
-
-    public PanelPhase GetCurrentPhase()
-    {
-        foreach (var panelPhase in Phases.OrderBy(p => p.Phase.PhaseType))
-        {
-            if(panelPhase.EndDate == null)
-                return panelPhase;
-        }
-        return null;
-    }
-    public PanelPhase StartNextPhase()
-    {
-        var orderedPhases = Phases.OrderBy(p => p.Phase.PhaseType).ToList();
-        
-        for (int i = 0; i < orderedPhases.Count; i++)
-        {
-            if (orderedPhases[i].EndDate == null)
-            {
-                orderedPhases[i].EndDate = DateTime.UtcNow;
-                orderedPhases[i+1].StartDate = DateTime.UtcNow;
-                return orderedPhases[i];
-            }
-        }
-        return null;
     }
 
     [Key] [Required] public Guid PanelId { get; set; }
@@ -85,8 +64,9 @@ public class PanelClass : ITenanted
     public string Objective { get; set; }
     public List<Recommendation> Recommendations { get; set; }
     public IEnumerable<Facilitation>? Facilitations { get; set; }
-    public Enquete? Enquete { get; set; }
     
+    [Column(Order = 1)] public PanelPhase? CurrentPhase { get; private set; }
+    public Enquete? Enquete { get; set; }
 
     [Required]
     [StringLength(255)]

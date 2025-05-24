@@ -1,8 +1,5 @@
-﻿using BurgerPanelBL.GenericManager;
-using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.Recruitment;
+﻿using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelUI_MVC.Models;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
@@ -11,8 +8,8 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 [Route("{tenant}/api/[controller]")]
 public class PanelLidsController : Controller
 {
-    private readonly IQuestionManager _questionManager;
     private readonly IOptionManager _optionManager;
+    private readonly IQuestionManager _questionManager;
 
     public PanelLidsController(IQuestionManager questionManager, IOptionManager optionManager)
     {
@@ -21,17 +18,14 @@ public class PanelLidsController : Controller
     }
 
     [HttpPost("EnqueteAnswers")]
-    public async Task<IActionResult> EnqueteAnswers([FromBody] List<QuestionDto> dto)
+    public IActionResult EnqueteAnswers([FromBody] List<QuestionDto> dto)
     {
-        dto.ForEach(q =>
+        dto.ForEach(async void (q) =>
         {
-            _questionManager.AddNewUsedQuestion(new UsedQuestion()
-            {
-                Question = _questionManager.GetByIdAsync((Guid)q.QuestionId).GetAwaiter().GetResult(),
-                Option = _optionManager.GetByIdAsync((Guid)q.OptionIds.First().OptionIds).GetAwaiter().GetResult(),
-                QuestionGroup = null,
-                User = null
-            });
+            await _questionManager.AddNewUsedQuestionAsync(
+            
+                null, _questionManager.GetByIdAsync((Guid)q.QuestionId!).GetAwaiter().GetResult(), _optionManager.GetByIdAsync((Guid)q.OptionIds!.First().OptionIds!).GetAwaiter().GetResult(), null
+            );
         });
         return Ok();
     }

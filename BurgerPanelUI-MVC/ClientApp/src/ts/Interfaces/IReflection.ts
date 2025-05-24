@@ -1,5 +1,4 @@
-﻿
-export interface QuestionStats {
+﻿export interface QuestionStats {
     questionId?: string;
     questionText?: string;
     totalAnswers: number;

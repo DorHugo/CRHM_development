@@ -2,7 +2,7 @@
 
 public enum VoteType
 {
-    Akoord,
+    Akkoord,
     NietAkkoord,
     Onthouden
 }

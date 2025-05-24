@@ -1,8 +1,5 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.Recruitment;
-using BurgerPanelDomain.User;
-using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
@@ -12,8 +9,8 @@ namespace BurgerPanelUI_MVC.Controllers.api;
 public class AccountsController : Controller
 {
     private readonly ICodeManager _codeManager;
-    private readonly IQuestionManager _questionManager;
     private readonly IOptionManager _optionManager;
+    private readonly IQuestionManager _questionManager;
     private readonly UserManager _userManager;
 
     public AccountsController(UserManager userManager,

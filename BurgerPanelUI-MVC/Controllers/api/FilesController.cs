@@ -1,25 +1,18 @@
 ﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelUI_MVC.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 
 [Route("{tenant}/[controller]")]
-public class FilesController : Controller
+public class FilesController( /*CloudStorageService cloudStorageService,*/DocumentProcessor documentProcessor,
+    IOrganizationManager organizationManager)
+    : Controller
 {
-    private readonly CloudStorageService _cloudStorageService;
-    private readonly DocumentProcessor _documentProcessor;
-    private readonly IOrganizationManager _organizationManager;
+    //private readonly CloudStorageService _cloudStorageService;
 
-    public FilesController(CloudStorageService cloudStorageService, DocumentProcessor documentProcessor,
-        IOrganizationManager organizationManager)
-    {
-        _cloudStorageService = cloudStorageService;
-        _documentProcessor = documentProcessor;
-        _organizationManager = organizationManager;
-    }
+    //_cloudStorageService = cloudStorageService;
 
     [HttpPost("UploadFile")]
     [Authorize(Roles = "Organisatie")]
@@ -46,7 +39,7 @@ public class FilesController : Controller
         //TODO implement method too handle large files
         using var memoryStream = new MemoryStream();
         await file.CopyToAsync(memoryStream);
-        var response = await _documentProcessor.ProcessDocument(memoryStream.ToArray(), fileType,true);
+        var response = await documentProcessor.ProcessDocument(memoryStream.ToArray(), fileType, true);
         //var url = _cloudStorageService.UploadFileToBucket(memoryStream);
         return Ok(new { response });
     }
@@ -55,8 +48,12 @@ public class FilesController : Controller
     [Authorize(Roles = "Organisatie,Admin")]
     public Task<IActionResult> GetFile(Guid id)
     {
-        var doc = _organizationManager.GetDocumentById(id);
-        var (extension, mimeType) = doc.FileType.ToLower() switch
+        var doc = organizationManager.GetDocumentById(id).GetAwaiter().GetResult();
+        if (doc == null)
+        {
+            return Task.FromResult<IActionResult>(NotFound());
+        }
+        var (extension, mimeType) = doc.FileType!.ToLower() switch
         {
             ".pdf" => (".pdf", "application/pdf"),
             ".docx" => (".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),

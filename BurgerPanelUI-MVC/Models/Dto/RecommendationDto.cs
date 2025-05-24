@@ -12,6 +12,9 @@ public class RecommendationDto
 
     [Required]
     public DateTime DueDate { get; set; }
+    
+    [Required]
+    public string Visibility { get; set; }
 
     [Required]
     public string PanelName { get; set; }

@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using BurgerPanelDomain.ContentManagement;
-using BurgerPanelDomain.Panel;
+﻿using BurgerPanelDomain.ContentManagement;
 
 namespace BurgerPanelUI_MVC.Models.Dto;
 
@@ -16,4 +14,3 @@ public class DocumentDto
 
     public Visibility Visibility { get; set; }
 }
-

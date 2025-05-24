@@ -21,6 +21,7 @@ ViewData["Title"] = "Aanbevelingenbeheer";
             <tr>
                 <th>Titel</th>
                 <th>Panel</th>
+                <th>Zichtbaarheid</th>
                 <th>Deadline</th>
                 <th>Stemmen</th>
                 <th>Acties</th>
@@ -29,11 +30,15 @@ ViewData["Title"] = "Aanbevelingenbeheer";
             <tbody class="text-center">
             @foreach (var item in Model)
             {
+            var stemCount = ViewBag.VoteCounts.ContainsKey(item.RecommendationId)
+            ? ViewBag.VoteCounts[item.RecommendationId]
+            : 0;
             <tr>
                 <td>@item.Title</td>
-                <td>@item.Panel.Topic</td> 
+                <td>@item.Panel.Topic</td>
+                <td>@item.Visibility</td>
                 <td>@item.DueDate.ToShortDateString()</td>
-                <td>@(item.Votes?.Count() ?? 0)</td>
+                <td>@stemCount</td>
                 <td>
                     <div class="d-flex justify-content-center gap-2">
                         <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 px-2"
@@ -41,13 +46,19 @@ ViewData["Title"] = "Aanbevelingenbeheer";
                             <i class="bi bi-trash3"></i> Verwijder
                         </button>
 
-                        <a class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 px-2"
-                           href="@Url.Action("Details", "PanelManagement", new { id = item.RecommendationId })">
+                        <button class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 px-2"
+                                id="btnBekijk" data-id="@item.RecommendationId" data-bs-toggle="modal" data-bs-target="#detailsModal">
                             <i class="bi bi-eye"></i> Bekijk
-                        </a>
+                        </button>
 
                         <button class="btn btn-sm btn-outline-success d-flex align-items-center gap-1 px-2"
-                                data-id="@item.RecommendationId" id="btnVote" asp-controller="PanelManagement" asp-action="Voting">Stem
+                                data-id="@item.RecommendationId" id="btnVote">
+                            <i class="bi bi-hand-index"></i> Stem
+                        </button>
+
+                        <button class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 px-2"
+                                data-id="@item.RecommendationId" id="btnSettings">
+                            <i class="bi bi-gear"></i> Instellingen
                         </button>
                     </div>
                 </td>
@@ -89,7 +100,14 @@ ViewData["Title"] = "Aanbevelingenbeheer";
                         <label class="form-label">Deadline</label>
                         <input type="date" class="form-control" name="DueDate" required />
                     </div>
-
+                    <div class="mb-3">
+                        <label class="form-label" for="Visibility">Zichtbaarheid</label>
+                        <select class="form-select" name="Visibility" id="Visibility" required>
+                            <option value="Prive">Privé</option>
+                            <option value="PanelLeden">Panelleden</option>
+                            <option value="Publiek">Publiek</option>
+                        </select>
+                    </div>
                     <div class="mb-3">
                         <label class="form-label">Kies Panel</label>
                         <select class="form-select" name="PanelId" required>
@@ -106,6 +124,17 @@ ViewData["Title"] = "Aanbevelingenbeheer";
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleer</button>
                 </div>
             </form>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="detailsModalLabel">Aanbeveling details</h5>
+            </div>
+            <div class="modal-body" id="detailsModalBody">
+            </div>
         </div>
     </div>
 </div>

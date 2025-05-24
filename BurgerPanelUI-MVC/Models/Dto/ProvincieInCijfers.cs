@@ -34,4 +34,3 @@ public class ProvincieInCijfersDto
 
     public int[] AmountOfMenAndWomen { get; set; } = new int[2]; // [0] = men, [1] = women
 }
-

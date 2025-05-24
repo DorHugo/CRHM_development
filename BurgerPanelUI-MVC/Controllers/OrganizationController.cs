@@ -1,4 +1,4 @@
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using System.Text;
 using BurgerPanelBL;
 using BurgerPanelBL.GenericManager;
@@ -23,6 +23,7 @@ namespace BurgerPanelUI_MVC.Controllers;
 [Route("{tenant}/[controller]")]
 public class OrganizationController : Controller
 {
+    private readonly IFacilitationManager _facilitationManager;
     private readonly IOrganizationManager _organizationManager;
     private readonly IPanelManager _panelManager;
     private readonly IQuestionManager _questionManager;
@@ -35,12 +36,15 @@ public class OrganizationController : Controller
     private readonly IQuestionGroupManager _questionGroupManager;
 
     public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager,
-        DocumentProcessor documentProcessor, IPanelManager panelManager,UserManager userManager, IQuestionManager questionManager, 
-        IQuestionGroupManager questionGroupManager, RoleManager<Roles> roleManager, LoggerFactory loggerFactory, IEmailSender emailSender)
+        DocumentProcessor documentProcessor,
+        IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManager,
+        IQuestionManager questionManager, IQuestionGroupManager questionGroupManager, RoleManager<Roles> roleManager,
+        LoggerFactory loggerFactory, IEmailSender emailSender)
     {
         _recruitmentManager = recruitmentManager;
         _organizationManager = organizationManager;
         _panelManager = panelManager;
+        _facilitationManager = facilitationManager;
         _userManager = userManager;
         _questionManager = questionManager;
         _documentProcessor = documentProcessor;
@@ -305,7 +309,8 @@ public class OrganizationController : Controller
     }
 
     #endregion
-
+    
+  
     [Route("Rekruting")]
     [Authorize(Roles = "Organisatie")]
     public async Task<ViewResult> Rekruting(Guid panelId)
@@ -317,9 +322,9 @@ public class OrganizationController : Controller
         {
             return View(new RecruitmentViewModel());
         }
-    
-        var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        var defaultQuestions = _questionManager.GetDefaultQuestions();
+
+        var recruitment = await _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
+        var defaultQuestions = await _questionManager.GetDefaultQuestions();
 
         if (recruitment == null)
         {
@@ -373,10 +378,10 @@ public class OrganizationController : Controller
             panelId = recruitment.Panel.PanelId.ToString(),
         });
     }
-        
+    
     [Route("Loting")]
     [Authorize(Roles = "Organisatie")]
-    public ViewResult Loting(Guid panelId)
+    public async Task<ViewResult> Loting(Guid panelId)
     {
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
         var recruitmentFromPanelId = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
@@ -394,8 +399,7 @@ public class OrganizationController : Controller
     [Authorize(Roles = "Organisatie")]
     public ViewResult Codes(Guid panelId)
     {
-        var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        
+        var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId).GetAwaiter().GetResult();
         return View(recruitment);
     }
 
@@ -428,6 +432,23 @@ public class OrganizationController : Controller
         var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
         if(recruitment != null)
             currentPhase.UpdateRekrutingToDoItems(recruitment);
+        var panelWithPhasesAndTasks = await _panelManager.GetPanelWithPhasesAndTasks(panelId);
+        if (panelWithPhasesAndTasks == null)
+        {
+            return View(new DashboardViewModel());
+        }
+        
+        var currentPhase = panelWithPhasesAndTasks.CurrentPhase;
+        if (currentPhase == null)
+        {
+            currentPhase = panelWithPhasesAndTasks.Phases.FirstOrDefault();
+        }
+        var recruitment = await _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
+        if (currentPhase == null || recruitment == null)
+        {
+            return View(new DashboardViewModel());
+        }
+        currentPhase.UpdateRekrutingToDoItems(recruitment);
         
         _panelManager.ChangePanelPhase(currentPhase);
         
@@ -454,7 +475,7 @@ public class OrganizationController : Controller
             };
             panel.Enquete = newEnquete;
             _panelManager.ChangeAsync(panel);
-            _panelManager.AddEnquete(newEnquete);
+            _panelManager.AddEnqueteAsync(false, new List<Question>(), DateOnly.FromDateTime(DateTime.Now), null);
             enquete = newEnquete;
         }
 
@@ -464,7 +485,7 @@ public class OrganizationController : Controller
             Published = enquete.Published,
             AantalIngevulde = 1,
             AntalDoorgestuurt = 1,
-            EndDate = enquete.EndDate,
+            EndDate = enquete.EndDate ?? enquete.StartDate,
             StartDate = enquete.StartDate,
             Questions = enquete.Questions
         });
@@ -474,7 +495,11 @@ public class OrganizationController : Controller
     [Route("MyPanels")]
     public ViewResult MyPanels()
     {
-        var user = _userManager.GetUserAsync(User).Result;
+        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
+        if (user == null)
+        {
+            return View();
+        }
         var organization = _organizationManager.GetOrganizationFromUser(user);
         var panels = _panelManager.GetPanelsFromOrganizationWithPanelPhases(organization.OrganizationId);
         
@@ -490,9 +515,16 @@ public class OrganizationController : Controller
         enquete.StartDate = viewModel.StartDate;
         _panelManager.ChangeEnquete(enquete);
 
-        var panel = _panelManager.GetPanelFromEnquete(enquete.EnqueteId);
+        var panel = await _panelManager.GetPanelFromEnquete(enquete.EnqueteId);
 
-        _panelManager.SendMailsTooPanelParticipants(panel, "Nieuwe enquête gepubliceerd – uw mening telt!",
+        if (panel == null)
+        {
+            _logger.LogWarning("Panel could not be found");
+            TempData["ErrorMessage"] = "The given panel could not be found. Please try again later.";
+            return RedirectToAction("Enquete", new {id = Guid.Empty});
+        }
+        
+        _panelManager.SendMailsTooPanelParticipantsAsync(panel, "Nieuwe enquête gepubliceerd – uw mening telt!",
             $"Geachte [Naam]," +
             $"\n\nGraag informeren wij u dat er een nieuwe enquête is gepubliceerd op ons panelplatform. Als gewaardeerd panellid nodigen wij u uit om deel te nemen en uw mening te geven over een belangrijk onderwerp." +
             $"\n\nDe enquête is beschikbaar vanaf {viewModel.StartDate.ToShortDateString()} en kan ingevuld worden tot {viewModel.EndDate.ToShortDateString()}." +
@@ -504,10 +536,10 @@ public class OrganizationController : Controller
 
 
     [Route("ProjectPagina")]
-    public ViewResult ProjectPagina(Guid panelId)
+    public async Task<ViewResult> ProjectPagina(Guid panelId)
     {
-        var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
-        return View();
+        var panel = await _panelManager.GetByIdAsync(panelId);
+        return View(panel);
     }
 
 
@@ -515,10 +547,11 @@ public class OrganizationController : Controller
     [Authorize(Roles = "Organisatie")]
     public RedirectToActionResult SendMail(EmailViewModel emailViewModel)
     {
-        var recruitment = _recruitmentManager.GetRecruitmentWithPanelAndParticipants(emailViewModel.RecruitmentId);
+        var recruitment = _recruitmentManager.GetRecruitmentWithPanelAndParticipants(emailViewModel.RecruitmentId).GetAwaiter().GetResult();
         var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
-        if (user == null || recruitment.Panel == null || !recruitment.Panel.TenantId.Equals(user.TenantId))
+        if (user == null || recruitment == null || recruitment.Panel == null || !recruitment.Panel.TenantId.Equals(user.TenantId))
         {
+            TempData["ErrorMessage"] = "Mail could not be sent because you do not have the correct authorization. Please try again with another account.";
             return RedirectToAction("Index", "Home");
         }
 
@@ -622,7 +655,7 @@ public class OrganizationController : Controller
                 })
                 .ToList()
         };
-
+        TempData["SuccesMessage"] = "Your answer was successfully saved.";
         return View(viewModel);
     }
 
@@ -643,6 +676,6 @@ public class OrganizationController : Controller
             RecruitmentId = RecruitmentId,
         });
     }
-    
+
    
 }

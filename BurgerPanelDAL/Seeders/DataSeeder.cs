@@ -267,6 +267,7 @@ public class DataSeeder
             _context.PhaseToDoItems.Add(phasetoDoItem);
             _context.SaveChanges();
         }
+
         #endregion
         
         #region Recruitments Test
@@ -288,18 +289,6 @@ public class DataSeeder
             isExtraQuestions = false,
             Percentage = 50
         };
-        UsedQuestion used1 = new UsedQuestion()
-        {
-            Option = defaultQuestion1.Options.FirstOrDefault(),
-            Question = defaultQuestion1,
-            QuestionGroup = questionGroup
-        };
-        UsedQuestion used2 = new UsedQuestion()
-        {
-            Option = defaultQuestion2.Options.FirstOrDefault(),
-            Question = defaultQuestion2,
-            QuestionGroup = questionGroup
-        };
 
         QuestionGroup questionGroup2 = new QuestionGroup()
         {
@@ -309,7 +298,8 @@ public class DataSeeder
             isExtraQuestions = false,
             Percentage = 50
         };
-        var ExtraQuestions = new QuestionGroup()
+
+        QuestionGroup extraQuestions = new QuestionGroup()
         {
             Recruitment = recruitment1,
             Name = "Extra Questions",
@@ -317,13 +307,35 @@ public class DataSeeder
             isExtraQuestions = true,
             TenantId = tenantId
         };
-        recruitment1.ExtraQuestions = ExtraQuestions;
+
+// 4. Add QuestionGroups to context and save
+        _context.QuestionGroups.Add(questionGroup);
+        _context.QuestionGroups.Add(questionGroup2);
+        _context.QuestionGroups.Add(extraQuestions);
+        _context.SaveChanges(); // Now all QuestionGroups have valid IDs
+
+// 5. Create UsedQuestions AFTER QuestionGroups are saved
+        UsedQuestion used1 = new UsedQuestion()
+        {
+            Option = defaultQuestion1.Options.FirstOrDefault(),
+            Question = defaultQuestion1,
+            QuestionGroup = questionGroup // Already saved
+        };
+
+        UsedQuestion used2 = new UsedQuestion()
+        {
+            Option = defaultQuestion2.Options.FirstOrDefault(),
+            Question = defaultQuestion2,
+            QuestionGroup = questionGroup
+        };
+
         UsedQuestion used3 = new UsedQuestion()
         {
             Option = defaultQuestion1.Options.FirstOrDefault(),
             Question = defaultQuestion1,
             QuestionGroup = questionGroup2
         };
+
         UsedQuestion used4 = new UsedQuestion()
         {
             Option = defaultQuestion4.Options.FirstOrDefault(),
@@ -331,14 +343,12 @@ public class DataSeeder
             QuestionGroup = questionGroup2
         };
 
-        #endregion
-
-
+// 6. Link entities to recruitment1 AFTER ALL are saved
+        recruitment1.ExtraQuestions = extraQuestions;
         recruitment1.DefaultQuestionsGroups.Add(questionGroup);
         recruitment1.DefaultQuestionsGroups.Add(questionGroup2);
-        _context.Recruitments.Add(recruitment1);
-        _context.QuestionGroups.Add(questionGroup);
-        _context.QuestionGroups.Add(questionGroup2);
+
+// 7. Add UsedQuestions and final save
         _context.UsedQuestions.Add(used1);
         _context.UsedQuestions.Add(used2);
         _context.UsedQuestions.Add(used3);
@@ -432,6 +442,16 @@ public class DataSeeder
         _context.Enquetes.Add(enquete);
         panel.Enquete = enquete;
         _context.Panels.Update(panel);
+        _context.SaveChanges();
+
+        #endregion
+
+        #region Aanbevelingen
+
+        Recommendation recommendation = new Recommendation("Nieuw Jeugdbeleid",
+            "Dit gaat over een aanpassing van het beleid binnen de organisatie", DateTime.Now.AddDays(5),
+            new List<Vote>(), panel, panel.PanelId, "Publiek", false);
+        _context.Recommendations.Add(recommendation);
         _context.SaveChanges();
 
         #endregion
@@ -561,6 +581,7 @@ public class DataSeeder
         await _context.SaveChangesAsync();
 
         #endregion
+
 
         _context.ChangeTracker.Clear();
     }

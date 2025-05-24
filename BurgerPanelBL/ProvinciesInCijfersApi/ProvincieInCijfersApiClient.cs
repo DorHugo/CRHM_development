@@ -2,7 +2,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.Caching.Distributed;
-using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using StackExchange.Redis;
@@ -12,18 +11,19 @@ namespace BurgerPanelBL.ProvinciesInCijfersApi;
 public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
 {
     private const string BaseUrlPath = "https://provincies.incijfers.be/jiveservices/odata/";
-    private readonly HttpClient _client;
-    private readonly ILogger<ProvincieInCijfersApiClient> _logger;
-    private readonly IDistributedCache _cache;
-    private readonly TimeSpan _cacheExpirationTimeAbsolute = TimeSpan.FromMinutes(45);
+
+    private const string GemeentesCacheKey = "Gemeentes";
+    private const string MostRecentPeriod = "mrp";
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNameCaseInsensitive = true
     };
 
-    private const string GemeentesCacheKey = "Gemeentes";
-    private const string MostRecentPeriod = "mrp";
+    private readonly IDistributedCache _cache;
+    private readonly TimeSpan _cacheExpirationTimeAbsolute = TimeSpan.FromMinutes(45);
+    private readonly HttpClient _client;
+    private readonly ILogger<ProvincieInCijfersApiClient> _logger;
 
     public ProvincieInCijfersApiClient(
         HttpClient client,
@@ -40,6 +40,161 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
                          "API key voor Provincies In Cijfers is niet geconfigureerd");
 
         client.DefaultRequestHeaders.Add("apikey", apiKey);
+    }
+
+    /// <summary>
+    ///     Haalt het totaal aantal inwoners in een gemeente op
+    /// </summary>
+    public Task<int> GetAmountOfResidentsInGemeente(string gemeenteCode, CancellationToken cancellationToken = default)
+    {
+        return GetSingleValueAsync("v1111a_tot_bevolking", "gemeente", "year", MostRecentPeriod, gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    ///     Haalt het aantal mannen en vrouwen in een gemeente op
+    /// </summary>
+    public async Task<int[]> GetAmountOfMenAndWomenInGemeente(string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        var cacheKey = $"MenAndWomen_{gemeenteCode}";
+
+        var cachedResult = await GetFromCacheAsync<int[]>(cacheKey, cancellationToken);
+        if (cachedResult != null) return cachedResult;
+
+        try
+        {
+            var urlMales =
+                $"{BaseUrlPath}CubeVariables('kubus1112_bevolking')/DimItems('nationaliteit_3_landengroepen_1,geslacht_m')/GeoLevels('gemeente')/PeriodLevels('year')/Periods('{MostRecentPeriod}')/Values?$filter=ExternalCode eq '{gemeenteCode}'";
+            var urlFemales =
+                $"{BaseUrlPath}CubeVariables('kubus1112_bevolking')/DimItems('nationaliteit_3_landengroepen_1,geslacht_v')/GeoLevels('gemeente')/PeriodLevels('year')/Periods('{MostRecentPeriod}')/Values?$filter=ExternalCode eq '{gemeenteCode}'";
+
+            var malesTask = GetValueFromApiAsync(urlMales, cancellationToken);
+            var femalesTask = GetValueFromApiAsync(urlFemales, cancellationToken);
+
+            await Task.WhenAll(malesTask, femalesTask);
+
+            var countMales = malesTask.Result;
+            var countFemales = femalesTask.Result;
+
+            var result = new[] { countMales, countFemales };
+
+            await SetCacheAsync(cacheKey, result, cancellationToken);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Fout bij ophalen van aantal mannen en vrouwen voor gemeente {GemeenteCode}",
+                gemeenteCode);
+            return new[] { 0, 0 };
+        }
+    }
+
+    /// <summary>
+    ///     Haalt de lijst van gemeentes op
+    /// </summary>
+    public async Task<List<GemeentesValueItem>> GetGemeentes(CancellationToken cancellationToken = default,
+        bool useCache = true)
+    {
+        if (useCache)
+        {
+            var cachedGemeentes =
+                await GetFromCacheAsync<List<GemeentesValueItem>>(GemeentesCacheKey, cancellationToken);
+            if (cachedGemeentes != null) return cachedGemeentes;
+        }
+
+        var url = $"{BaseUrlPath}GeoLevels('gemeente')/GeoItems";
+
+        try
+        {
+            using var response = await _client.GetAsync(url, cancellationToken).ConfigureAwait(false);
+            response.EnsureSuccessStatusCode();
+
+            await using var contentStream =
+                await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
+
+            var gemeentesResponse = await JsonSerializer
+                .DeserializeAsync<ODataResponse<GemeentesValueItem>>(contentStream, JsonOptions, cancellationToken)
+                .ConfigureAwait(false);
+
+            var result = gemeentesResponse?.Value ?? new List<GemeentesValueItem>();
+
+            try
+            {
+                if (result.Count > 0) await SetCacheAsync(GemeentesCacheKey, result, cancellationToken);
+            }
+            catch (RedisConnectionException)
+            {
+                _logger.LogWarning("Failed too cache gemeentes.");
+            }
+
+            return result;
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Fout bij ophalen van gemeentes data van {Url}", url);
+            return new List<GemeentesValueItem>();
+        }
+    }
+
+    /// <summary>
+    ///     Generieke methode voor het ophalen van een enkele waarde uit de API
+    /// </summary>
+    private async Task<int> GetSingleValueAsync(
+        string variable,
+        string geoLevel,
+        string periodLevel,
+        string period,
+        string externalCode,
+        CancellationToken cancellationToken)
+    {
+        var cacheKey = $"{variable}_{externalCode}_{period}";
+
+        var cachedValue = await GetFromCacheAsync<int>(cacheKey, cancellationToken);
+        if (cachedValue != default) return cachedValue;
+
+        var url =
+            $"{BaseUrlPath}Variables('{variable}')/GeoLevels('{geoLevel}')/PeriodLevels('{periodLevel}')/Periods('{period}')/Values?$filter=ExternalCode eq '{externalCode}'";
+
+        try
+        {
+            var value = await GetValueFromApiAsync(url, cancellationToken);
+            await SetCacheAsync(cacheKey, value, cancellationToken);
+            return value;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Fout bij ophalen van {Variable} voor {GeoLevel} {ExternalCode}",
+                variable, geoLevel, externalCode);
+            return -1;
+        }
+    }
+
+    /// <summary>
+    ///     Haalt een waarde op uit de API
+    /// </summary>
+    private async Task<int> GetValueFromApiAsync(string url, CancellationToken cancellationToken)
+    {
+        var response = await _client.GetAsync(url, cancellationToken);
+        response.EnsureSuccessStatusCode();
+
+        var jsonContent = await response.Content.ReadAsStringAsync(cancellationToken);
+
+        using var doc = JsonDocument.Parse(jsonContent);
+        var valueArray = doc.RootElement.GetProperty("value");
+
+        if (valueArray.GetArrayLength() > 0)
+        {
+            var valueString = valueArray[0].GetProperty("ValueString").GetString();
+            if (int.TryParse(valueString, out var result)) return result;
+        }
+
+        throw new InvalidOperationException($"Geen geldige data gevonden voor URL: {url}");
     }
 
     #region Distributed Cache Helpers
@@ -82,205 +237,17 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     #endregion
 
     #region Positie in huishouden
-    
+
     /// <summary>
-    /// Haalt het aantal personen in de positie 'lid van collectief huishouden' op voor een specifieke gemeente, altijd voor de meest recente periode.
+    ///     Haalt het aantal personen in de positie 'lid van collectief huishouden' op voor een specifieke gemeente, altijd
+    ///     voor de meest recente periode.
     /// </summary>
     public async Task<int> GetCollectiveHouseholdMemberByGemeenteAsync(
         string gemeenteCode,
         CancellationToken cancellationToken = default)
     {
-        const string variable    = "v1114a_coll";
-        const string geoLevel    = "gemeente";
-        const string periodLevel = "year";
-        const string period      = "mrp";
-
-        return await GetSingleValueAsync(
-            variable,
-            geoLevel,
-            periodLevel,
-            period,
-            gemeenteCode,
-            cancellationToken);
-    }
-    
-    /// <summary>
-    /// Haalt het aantal personen in de positie 'andere persoon (in ander type huishouden)' op voor een specifieke gemeente, altijd voor de meest recente periode.
-    /// </summary>
-    public async Task<int> GetOtherPersonInHouseholdByGemeenteAsync(
-        string gemeenteCode,
-        CancellationToken cancellationToken = default)
-    {
-        const string variable    = "v1114a_ove";
-        const string geoLevel    = "gemeente";
-        const string periodLevel = "year";
-        const string period      = "mrp"; 
-
-        return await GetSingleValueAsync(
-            variable,
-            geoLevel,
-            periodLevel,
-            period,
-            gemeenteCode,
-            cancellationToken);
-    }
-    
-    /// <summary>
-    /// Haalt het aantal personen in de positie 'inwonende andere persoon' op voor een specifieke gemeente, altijd voor de meest recente periode.
-    /// </summary>
-    public async Task<int> GetResidentOtherPersonByGemeenteAsync(
-        string gemeenteCode,
-        CancellationToken cancellationToken = default)
-    {
-        const string variable    = "v1114a_inw_and";
-        const string geoLevel    = "gemeente";
-        const string periodLevel = "year";
-        const string period      = "mrp"; 
-
-        return await GetSingleValueAsync(
-            variable,
-            geoLevel,
-            periodLevel,
-            period,
-            gemeenteCode,
-            cancellationToken);
-    }
-    
-    /// <summary>
-    /// Haalt het aantal personen in de positie 'kind bij ongehuwd samenwonend paar' op voor een specifieke gemeente, altijd voor de meest recente periode.
-    /// </summary>
-    public async Task<int> GetChildWithUnmarriedCoupleByGemeenteAsync(
-        string gemeenteCode,
-        CancellationToken cancellationToken = default)
-    {
-        const string variable    = "v1114a_kind_sp";
-        const string geoLevel    = "gemeente";
-        const string periodLevel = "year";
-        const string period      = "mrp";  
-
-        return await GetSingleValueAsync(
-            variable,
-            geoLevel,
-            periodLevel,
-            period,
-            gemeenteCode,
-            cancellationToken);
-    }
-    
-    /// <summary>
-    /// Haalt het aantal personen in de positie 'ongehuwd samenwonend zonder kinderen' op voor een specifieke gemeente, altijd voor de meest recente periode.
-    /// </summary>
-    public async Task<int> GetUnmarriedWithoutChildrenByGemeenteAsync(
-        string gemeenteCode,
-        CancellationToken cancellationToken = default)
-    {
-        const string variable    = "v1114a_sam_zk";
-        const string geoLevel    = "gemeente";
-        const string periodLevel = "year";
-        const string period      = "mrp";  
-
-        return await GetSingleValueAsync(
-            variable,
-            geoLevel,
-            periodLevel,
-            period,
-            gemeenteCode,
-            cancellationToken);
-    }
-    
-    /// <summary>
-    /// Haalt het aantal personen in de positie 'ongehuwd samenwonend met kind(eren)' op voor een specifieke gemeente, altijd voor de meest recente periode.
-    /// </summary>
-    public async Task<int> GetUnmarriedWithChildrenByGemeenteAsync(
-        string gemeenteCode,
-        CancellationToken cancellationToken = default)
-    {
-        const string variable    = "v1114a_sam_mk";
-        const string geoLevel    = "gemeente";
-        const string periodLevel = "year";
-        const string period      = "mrp"; 
-
-        return await GetSingleValueAsync(
-            variable,
-            geoLevel,
-            periodLevel,
-            period,
-            gemeenteCode,
-            cancellationToken);
-    }
-    
-    /// <summary>
-    /// Haalt het aantal personen in de positie 'kind bij gehuwd paar' op voor een specifieke gemeente, altijd voor de meest recente periode.
-    /// </summary>
-    public async Task<int> GetChildAtMarriedCoupleByGemeenteAsync(
-        string gemeenteCode,
-        CancellationToken cancellationToken = default)
-    {
-        const string variable    = "v1114a_kind_gp";
-        const string geoLevel    = "gemeente";
-        const string periodLevel = "year";
-        const string period      = "mrp";  
-
-        return await GetSingleValueAsync(
-            variable,
-            geoLevel,
-            periodLevel,
-            period,
-            gemeenteCode,
-            cancellationToken);
-    }
-    
-    /// <summary>
-    /// Haalt het aantal huishoudens 'gehuwd zonder kinderen' op voor een specifieke gemeente, altijd voor de meest recente periode.
-    /// </summary>
-    public async Task<int> GetMarriedWithoutChildrenByGemeenteAsync(
-        string gemeenteCode,
-        CancellationToken cancellationToken = default)
-    {
-        const string variable    = "v1114a_geh_zk";
-        const string geoLevel    = "gemeente";
-        const string periodLevel = "year";
-        const string period      = "mrp"; 
-
-        return await GetSingleValueAsync(
-            variable,
-            geoLevel,
-            periodLevel,
-            period,
-            gemeenteCode,
-            cancellationToken);
-    }
-    
-    /// <summary>
-    /// Haalt het aantal huishoudens 'gehuwd met kind(eren)' op voor een specifieke gemeente, altijd voor de meest recente periode.
-    /// </summary>
-    public async Task<int> GetMarriedWithChildrenByGemeenteAsync(
-        string gemeenteCode,
-        CancellationToken cancellationToken = default)
-    {
-        const string variable    = "v1114a_geh_mk";
-        const string geoLevel    = "gemeente";
-        const string periodLevel = "year";
-        const string period      = "mrp"; 
-
-        return await GetSingleValueAsync(
-            variable,
-            geoLevel,
-            periodLevel,
-            period,
-            gemeenteCode,
-            cancellationToken);
-    }
-    
-    /// <summary>
-    /// Haalt het aantal kinderen bij alleenstaande ouder op voor een specifieke gemeente, altijd voor de meest recente periode.
-    /// </summary>
-    public async Task<int> GetChildrenWithSingleParentByGemeenteAsync(
-        string gemeenteCode,
-        CancellationToken cancellationToken = default)
-    {
-        const string variable    = "v1114a_kind_allst";
-        const string geoLevel    = "gemeente";
+        const string variable = "v1114a_coll";
+        const string geoLevel = "gemeente";
         const string periodLevel = "year";
         const string period = "mrp";
 
@@ -292,18 +259,217 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
             gemeenteCode,
             cancellationToken);
     }
-    
+
     /// <summary>
-    /// Haalt het aantal huishoudenstype 'alleenstaande ouder' op voor een specifieke gemeente, altijd voor de meest recente periode.
+    ///     Haalt het aantal personen in de positie 'andere persoon (in ander type huishouden)' op voor een specifieke
+    ///     gemeente, altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetOtherPersonInHouseholdByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1114a_ove";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    ///     Haalt het aantal personen in de positie 'inwonende andere persoon' op voor een specifieke gemeente, altijd voor de
+    ///     meest recente periode.
+    /// </summary>
+    public async Task<int> GetResidentOtherPersonByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1114a_inw_and";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    ///     Haalt het aantal personen in de positie 'kind bij ongehuwd samenwonend paar' op voor een specifieke gemeente,
+    ///     altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetChildWithUnmarriedCoupleByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1114a_kind_sp";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    ///     Haalt het aantal personen in de positie 'ongehuwd samenwonend zonder kinderen' op voor een specifieke gemeente,
+    ///     altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetUnmarriedWithoutChildrenByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1114a_sam_zk";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    ///     Haalt het aantal personen in de positie 'ongehuwd samenwonend met kind(eren)' op voor een specifieke gemeente,
+    ///     altijd voor de meest recente periode.
+    /// </summary>
+    public async Task<int> GetUnmarriedWithChildrenByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1114a_sam_mk";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    ///     Haalt het aantal personen in de positie 'kind bij gehuwd paar' op voor een specifieke gemeente, altijd voor de
+    ///     meest recente periode.
+    /// </summary>
+    public async Task<int> GetChildAtMarriedCoupleByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1114a_kind_gp";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    ///     Haalt het aantal huishoudens 'gehuwd zonder kinderen' op voor een specifieke gemeente, altijd voor de meest recente
+    ///     periode.
+    /// </summary>
+    public async Task<int> GetMarriedWithoutChildrenByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1114a_geh_zk";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    ///     Haalt het aantal huishoudens 'gehuwd met kind(eren)' op voor een specifieke gemeente, altijd voor de meest recente
+    ///     periode.
+    /// </summary>
+    public async Task<int> GetMarriedWithChildrenByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1114a_geh_mk";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    ///     Haalt het aantal kinderen bij alleenstaande ouder op voor een specifieke gemeente, altijd voor de meest recente
+    ///     periode.
+    /// </summary>
+    public async Task<int> GetChildrenWithSingleParentByGemeenteAsync(
+        string gemeenteCode,
+        CancellationToken cancellationToken = default)
+    {
+        const string variable = "v1114a_kind_allst";
+        const string geoLevel = "gemeente";
+        const string periodLevel = "year";
+        const string period = "mrp";
+
+        return await GetSingleValueAsync(
+            variable,
+            geoLevel,
+            periodLevel,
+            period,
+            gemeenteCode,
+            cancellationToken);
+    }
+
+    /// <summary>
+    ///     Haalt het aantal huishoudenstype 'alleenstaande ouder' op voor een specifieke gemeente, altijd voor de meest
+    ///     recente periode.
     /// </summary>
     public async Task<int> GetSingleParentHouseholdsByGemeenteAsync(
         string gemeenteCode,
         CancellationToken cancellationToken = default)
     {
-        const string variable    = "v1114a_allst_oud";
-        const string geoLevel    = "gemeente";
+        const string variable = "v1114a_allst_oud";
+        const string geoLevel = "gemeente";
         const string periodLevel = "year";
-        const string period      = "mrp";  
+        const string period = "mrp";
 
         return await GetSingleValueAsync(
             variable,
@@ -314,18 +480,18 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
             cancellationToken);
     }
 
-    
+
     /// <summary>
-    /// Haalt het aantal alleenwonende huishoudens op voor een specifieke gemeente, altijd voor de meest recente periode.
+    ///     Haalt het aantal alleenwonende huishoudens op voor een specifieke gemeente, altijd voor de meest recente periode.
     /// </summary>
     public async Task<int> GetAloneLivingHouseholdsByGemeenteAsync(
         string gemeenteCode,
         CancellationToken cancellationToken = default)
     {
-        const string variable    = "v1115a_alleenw";
-        const string geoLevel    = "gemeente";
+        const string variable = "v1115a_alleenw";
+        const string geoLevel = "gemeente";
         const string periodLevel = "year";
-        const string period      = "mrp"; 
+        const string period = "mrp";
 
         return await GetSingleValueAsync(
             variable,
@@ -335,13 +501,13 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
             gemeenteCode,
             cancellationToken);
     }
-    
+
     #endregion
-    
+
     #region Leeftijden
 
     /// <summary>
-    /// Haalt het aantal inwoners 0–19 jaar op voor een specifieke gemeente, altijd voor de meest recente periode.
+    ///     Haalt het aantal inwoners 0–19 jaar op voor een specifieke gemeente, altijd voor de meest recente periode.
     /// </summary>
     public async Task<int> GetAge0To19ByGemeenteAsync(
         string gemeenteCode,
@@ -362,7 +528,7 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     }
 
     /// <summary>
-    /// Haalt het aantal inwoners 20–39 jaar op voor een specifieke gemeente, altijd voor de meest recente periode.
+    ///     Haalt het aantal inwoners 20–39 jaar op voor een specifieke gemeente, altijd voor de meest recente periode.
     /// </summary>
     public async Task<int> GetAge20To39ByGemeenteAsync(
         string gemeenteCode,
@@ -383,7 +549,7 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     }
 
     /// <summary>
-    /// Haalt het aantal inwoners 40–59 jaar op voor een specifieke gemeente, altijd voor de meest recente periode.
+    ///     Haalt het aantal inwoners 40–59 jaar op voor een specifieke gemeente, altijd voor de meest recente periode.
     /// </summary>
     public async Task<int> GetAge40To59ByGemeenteAsync(
         string gemeenteCode,
@@ -404,7 +570,7 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     }
 
     /// <summary>
-    /// Haalt het aantal inwoners 60–79 jaar op voor een specifieke gemeente, altijd voor de meest recente periode.
+    ///     Haalt het aantal inwoners 60–79 jaar op voor een specifieke gemeente, altijd voor de meest recente periode.
     /// </summary>
     public async Task<int> GetAge60To79ByGemeenteAsync(
         string gemeenteCode,
@@ -425,7 +591,7 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     }
 
     /// <summary>
-    /// Haalt het aantal inwoners 80 jaar en ouder op voor een specifieke gemeente, altijd voor de meest recente periode.
+    ///     Haalt het aantal inwoners 80 jaar en ouder op voor een specifieke gemeente, altijd voor de meest recente periode.
     /// </summary>
     public async Task<int> GetAge80PlusByGemeenteAsync(
         string gemeenteCode,
@@ -446,11 +612,12 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     }
 
     #endregion
-    
+
     #region Heritage en Nationaliteiten
 
     /// <summary>
-    /// Haalt het aantal inwoners met niet-EU herkomst op voor een specifieke gemeente, altijd voor de meest recente periode.
+    ///     Haalt het aantal inwoners met niet-EU herkomst op voor een specifieke gemeente, altijd voor de meest recente
+    ///     periode.
     /// </summary>
     public async Task<int> GetNonEuHeritageByGemeenteAsync(
         string gemeenteCode,
@@ -471,7 +638,7 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     }
 
     /// <summary>
-    /// Haalt het aantal inwoners met EU-herkomst op voor een specifieke gemeente, altijd voor de meest recente periode.
+    ///     Haalt het aantal inwoners met EU-herkomst op voor een specifieke gemeente, altijd voor de meest recente periode.
     /// </summary>
     public async Task<int> GetEuHeritageByGemeenteAsync(
         string gemeenteCode,
@@ -492,7 +659,7 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     }
 
     /// <summary>
-    /// Haalt het aantal inwoners met Belgische herkomst op voor een gemeente, altijd voor de meest recente periode.
+    ///     Haalt het aantal inwoners met Belgische herkomst op voor een gemeente, altijd voor de meest recente periode.
     /// </summary>
     public async Task<int> GetBelgianHeritageByGemeenteAsync(
         string gemeenteCode,
@@ -513,7 +680,7 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     }
 
     /// <summary>
-    /// Haalt het aantal inwoners met niet-Europese nationaliteit op
+    ///     Haalt het aantal inwoners met niet-Europese nationaliteit op
     /// </summary>
     public Task<int> GetNietEuropeseNationaliteitAsync(string gemeenteCode,
         CancellationToken cancellationToken = default)
@@ -523,7 +690,7 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     }
 
     /// <summary>
-    /// Haalt het aantal inwoners met Europese nationaliteit op
+    ///     Haalt het aantal inwoners met Europese nationaliteit op
     /// </summary>
     public Task<int> GetEuropeseNationaliteitAsync(string gemeenteCode, CancellationToken cancellationToken = default)
     {
@@ -532,7 +699,7 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     }
 
     /// <summary>
-    /// Haalt het aantal inwoners met niet-Belgische nationaliteit op
+    ///     Haalt het aantal inwoners met niet-Belgische nationaliteit op
     /// </summary>
     public Task<int> GetNietBelgischeNationaliteitAsync(string gemeenteCode,
         CancellationToken cancellationToken = default)
@@ -542,7 +709,7 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     }
 
     /// <summary>
-    /// Haalt het aantal inwoners met Belgische nationaliteit op
+    ///     Haalt het aantal inwoners met Belgische nationaliteit op
     /// </summary>
     public Task<int> GetBelgischeNationaliteitAsync(string gemeenteCode, CancellationToken cancellationToken = default)
     {
@@ -551,181 +718,12 @@ public class ProvincieInCijfersApiClient : IProvincieInCijfersApiClient
     }
 
     #endregion
-
-    /// <summary>
-    /// Haalt het totaal aantal inwoners in een gemeente op
-    /// </summary>
-    public Task<int> GetAmountOfResidentsInGemeente(string gemeenteCode, CancellationToken cancellationToken = default)
-    {
-        return GetSingleValueAsync("v1111a_tot_bevolking", "gemeente", "year", MostRecentPeriod, gemeenteCode,
-            cancellationToken);
-    }
-
-    /// <summary>
-    /// Haalt het aantal mannen en vrouwen in een gemeente op
-    /// </summary>
-    public async Task<int[]> GetAmountOfMenAndWomenInGemeente(string gemeenteCode,
-        CancellationToken cancellationToken = default)
-    {
-        string cacheKey = $"MenAndWomen_{gemeenteCode}";
-
-        var cachedResult = await GetFromCacheAsync<int[]>(cacheKey, cancellationToken);
-        if (cachedResult != null)
-        {
-            return cachedResult;
-        }
-
-        try
-        {
-            string urlMales =
-                $"{BaseUrlPath}CubeVariables('kubus1112_bevolking')/DimItems('nationaliteit_3_landengroepen_1,geslacht_m')/GeoLevels('gemeente')/PeriodLevels('year')/Periods('{MostRecentPeriod}')/Values?$filter=ExternalCode eq '{gemeenteCode}'";
-            string urlFemales =
-                $"{BaseUrlPath}CubeVariables('kubus1112_bevolking')/DimItems('nationaliteit_3_landengroepen_1,geslacht_v')/GeoLevels('gemeente')/PeriodLevels('year')/Periods('{MostRecentPeriod}')/Values?$filter=ExternalCode eq '{gemeenteCode}'";
-
-            var malesTask = GetValueFromApiAsync(urlMales, cancellationToken);
-            var femalesTask = GetValueFromApiAsync(urlFemales, cancellationToken);
-
-            await Task.WhenAll(malesTask, femalesTask);
-
-            int countMales = malesTask.Result;
-            int countFemales = femalesTask.Result;
-
-            var result = new[] { countMales, countFemales };
-
-            await SetCacheAsync(cacheKey, result, cancellationToken);
-
-            return result;
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Fout bij ophalen van aantal mannen en vrouwen voor gemeente {GemeenteCode}",
-                gemeenteCode);
-            return new[] { 0, 0 };
-        }
-    }
-
-    /// <summary>
-    /// Haalt de lijst van gemeentes op
-    /// </summary>
-    public async Task<List<GemeentesValueItem>> GetGemeentes(CancellationToken cancellationToken = default,
-        bool useCache = true)
-    {
-        if (useCache)
-        {
-            var cachedGemeentes =
-                await GetFromCacheAsync<List<GemeentesValueItem>>(GemeentesCacheKey, cancellationToken);
-            if (cachedGemeentes != null)
-            {
-                return cachedGemeentes;
-            }
-        }
-
-        string url = $"{BaseUrlPath}GeoLevels('gemeente')/GeoItems";
-
-        try
-        {
-            using var response = await _client.GetAsync(url, cancellationToken).ConfigureAwait(false);
-            response.EnsureSuccessStatusCode();
-
-            await using var contentStream =
-                await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
-
-            var gemeentesResponse = await JsonSerializer
-                .DeserializeAsync<ODataResponse<GemeentesValueItem>>(contentStream, JsonOptions, cancellationToken)
-                .ConfigureAwait(false);
-
-            var result = gemeentesResponse?.Value ?? new List<GemeentesValueItem>();
-
-            try
-            {
-                if (result.Count > 0)
-                {
-                    await SetCacheAsync(GemeentesCacheKey, result, cancellationToken);
-                }
-            }
-            catch (RedisConnectionException ex)
-            {
-                _logger.LogWarning("Failed too cache gemeentes.");
-            }
-
-            return result;
-        }
-        catch (OperationCanceledException)
-        {
-            throw;
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Fout bij ophalen van gemeentes data van {Url}", url);
-            return new List<GemeentesValueItem>();
-        }
-    }
-
-    /// <summary>
-    /// Generieke methode voor het ophalen van een enkele waarde uit de API
-    /// </summary>
-    private async Task<int> GetSingleValueAsync(
-        string variable,
-        string geoLevel,
-        string periodLevel,
-        string period,
-        string externalCode,
-        CancellationToken cancellationToken)
-    {
-        string cacheKey = $"{variable}_{externalCode}_{period}";
-
-        var cachedValue = await GetFromCacheAsync<int>(cacheKey, cancellationToken);
-        if (cachedValue != default)
-        {
-            return cachedValue;
-        }
-
-        string url =
-            $"{BaseUrlPath}Variables('{variable}')/GeoLevels('{geoLevel}')/PeriodLevels('{periodLevel}')/Periods('{period}')/Values?$filter=ExternalCode eq '{externalCode}'";
-
-        try
-        {
-            int value = await GetValueFromApiAsync(url, cancellationToken);
-            await SetCacheAsync(cacheKey, value, cancellationToken);
-            return value;
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Fout bij ophalen van {Variable} voor {GeoLevel} {ExternalCode}",
-                variable, geoLevel, externalCode);
-            return -1;
-        }
-    }
-
-    /// <summary>
-    /// Haalt een waarde op uit de API
-    /// </summary>
-    private async Task<int> GetValueFromApiAsync(string url, CancellationToken cancellationToken)
-    {
-        var response = await _client.GetAsync(url, cancellationToken);
-        response.EnsureSuccessStatusCode();
-
-        var jsonContent = await response.Content.ReadAsStringAsync(cancellationToken);
-
-        using var doc = JsonDocument.Parse(jsonContent);
-        var valueArray = doc.RootElement.GetProperty("value");
-
-        if (valueArray.GetArrayLength() > 0)
-        {
-            var valueString = valueArray[0].GetProperty("ValueString").GetString();
-            if (int.TryParse(valueString, out int result))
-            {
-                return result;
-            }
-        }
-
-        throw new InvalidOperationException($"Geen geldige data gevonden voor URL: {url}");
-    }
 }
 
 /// <summary>
-/// Generieke klasse voor OData-responses
+///     Generieke klasse voor OData-responses
 /// </summary>
+#nullable disable
 internal class ODataResponse<TEntity>
 {
     [JsonPropertyName("@odata.context")] public string ODataContext { get; set; }
@@ -734,7 +732,7 @@ internal class ODataResponse<TEntity>
 }
 
 /// <summary>
-/// Model voor demografische data-items
+///     Model voor demografische data-items
 /// </summary>
 internal class DemografischeDataValueItem
 {
@@ -756,7 +754,7 @@ internal class DemografischeDataValueItem
 }
 
 /// <summary>
-/// Model voor gemeente-items
+///     Model voor gemeente-items
 /// </summary>
 public class GemeentesValueItem
 {
@@ -768,7 +766,7 @@ public class GemeentesValueItem
 
     [JsonPropertyName("Name")] public string Name { get; set; }
 
-    [JsonPropertyName("Description")] public string? Description { get; set; }
+    [JsonPropertyName("Description")] public string Description { get; set; }
 
     [JsonPropertyName("PointX")] public double PointX { get; set; }
 

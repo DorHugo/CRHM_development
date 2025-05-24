@@ -9,16 +9,14 @@ using UglyToad.PdfPig;
 
 namespace BurgerPanelBL;
 
-public class DocumentProcessor
+public class DocumentProcessor(
+    IConfiguration configuration,
+    IHttpClientFactory httpClientFactory,
+    ILogger<AiManager> logger)
 {
-    private readonly IAiManager _aiManager;
+    private readonly IAiManager _aiManager = new AiManager(configuration, httpClientFactory, logger);
 
-    public DocumentProcessor(IConfiguration configuration, IHttpClientFactory httpClientFactory, ILogger<AiManager> logger)
-    {
-        _aiManager = new AiManager(configuration,  httpClientFactory, logger);
-    }
-
-    public async Task<string> ProcessDocument(byte[] fileContent, string fileExtension,bool summarize)
+    public async Task<string> ProcessDocument(byte[] fileContent, string fileExtension, bool summarize)
     {
         string text;
         switch (fileExtension.ToLower())
@@ -35,19 +33,18 @@ public class DocumentProcessor
             default:
                 throw new NotSupportedException("Unsupported file format");
         }
-          if(summarize)
-              return await SummarizeContent(text);
-          
-          return text;
+
+        if (summarize)
+            return await SummarizeContent(text);
+
+        return text;
     }
 
     private string ReadTextFile(byte[] fileContent)
     {
-        using (var stream = new MemoryStream(fileContent))
-        using (var reader = new StreamReader(stream, true))
-        {
-            return reader.ReadToEnd();
-        }
+        using var stream = new MemoryStream(fileContent);
+        using var reader = new StreamReader(stream, true);
+        return reader.ReadToEnd();
     }
 
     private async Task<string> SummarizeContent(string text)
@@ -70,17 +67,15 @@ public class DocumentProcessor
 
     private string ReadWordDocument(byte[] docxBytes)
     {
-        using (var stream = new MemoryStream(docxBytes))
-        using (var doc = WordprocessingDocument.Open(stream, false))
-        {
-            var body = (doc.MainDocumentPart ?? throw new NullReferenceException("MainDocumentPart cannot be null"))
-                .Document.Body;
-            if (body == null) return string.Empty;
+        using var stream = new MemoryStream(docxBytes);
+        using var doc = WordprocessingDocument.Open(stream, false);
+        var body = (doc.MainDocumentPart ?? throw new NullReferenceException("MainDocumentPart cannot be null"))
+            .Document.Body;
+        if (body == null) return string.Empty;
 
-            var text = new StringBuilder();
-            foreach (var para in body.Elements<Paragraph>()) text.AppendLine(para.InnerText);
+        var text = new StringBuilder();
+        foreach (var para in body.Elements<Paragraph>()) text.AppendLine(para.InnerText);
 
-            return text.ToString();
-        }
+        return text.ToString();
     }
 }

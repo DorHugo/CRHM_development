@@ -41,7 +41,7 @@ public class UserSeeder
 
         #region UserSeeding
 
-        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException("TenantId is null");
+        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException(nameof(config));
 
         var panelLid = new UserClass
         {

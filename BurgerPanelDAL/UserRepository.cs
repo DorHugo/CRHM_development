@@ -7,24 +7,33 @@ namespace BurgerPanelDAL;
 
 public class UserRepository(BurgerPanelDbContext context)
 {
+    /// <summary>
+    /// returns a user with its organization by name
+    /// </summary>
+    /// <param name="name"></param>
+    /// <returns>A single user (nullable)</returns>
     public Task<UserClass?> FindByNameWithOrganizationAsync(string name)
     {
         return context.Users.Include(u => u.Roles).Where(u => u.UserName!.Equals(name) && u.Role == Role.Organisatie)
-            .FirstAsync()!;
+            .SingleOrDefaultAsync();
     }
-
-    public Task<UserClass> GetUserByCode(Code code)
+    
+    /// <summary>
+    /// A user that is found by its personal code
+    /// </summary>
+    /// <param name="code"></param>
+    /// <returns>A single user (nullable)</returns>
+    public async Task<UserClass?> ReadUserByCodeAsync(Code code)
     {
-        return context.Users.Where(c => c.PersonalCode == code.Value).SingleOrDefaultAsync();
+        return await context.Users.Where(c => c.PersonalCode == code.Value).SingleOrDefaultAsync();
     }
-
-    public Task<Roles> ReadRoleByNameAsync(string panellid)
+    
+    /// <summary>
+    /// returns the panellid role
+    /// </summary>
+    /// <returns>The panelLidRole</returns>
+    public async Task<Roles> ReadRoleByNameAsync()
     {
-        return context.Roles.Where(r => r.Name == panellid).SingleOrDefaultAsync();
-    }
-
-    public UserClass? ReadUserById(string userId)
-    {
-        return context.Users.SingleOrDefault(u => u.Id == userId);
+        return await context.Roles.Where(r => r.Name == "PanelLid").SingleAsync();
     }
 }

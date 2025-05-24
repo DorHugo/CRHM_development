@@ -149,21 +149,14 @@ public class LoginModel : PageModel
 
     private string EnsureTenantInSegments(Uri uri, string[] segments, string tenantId)
     {
-        if (segments.Length == 0 || string.IsNullOrEmpty(segments[0]))
-        {
-            return new Uri(uri, $"/{tenantId}/").ToString();
-        }
+        if (segments.Length == 0 || string.IsNullOrEmpty(segments[0])) return new Uri(uri, $"/{tenantId}/").ToString();
 
         var existingTenantInPath = _tenantManager.FindByTenantIdAsync(segments[0]).GetAwaiter().GetResult() != null;
 
         if (existingTenantInPath)
-        {
             segments[0] = tenantId;
-        }
         else
-        {
             segments = new[] { tenantId }.Concat(segments).ToArray();
-        }
 
         var newPath = $"/{string.Join("/", segments)}";
         return new Uri(uri, newPath).ToString();

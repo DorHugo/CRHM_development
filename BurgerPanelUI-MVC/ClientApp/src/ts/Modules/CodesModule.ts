@@ -1,13 +1,10 @@
 ﻿import {GetRequest} from "./RestApi";
-import {CodesDto} from "../Interfaces/IRecruitment";
+import {CodesDto, LotingDto, RecruitmentDto} from "../Interfaces/IRecruitment";
 import {fillSelectWithOptions} from "./LotingModule";
-import {LotingDto} from "../Interfaces/IRecruitment";
-import {RecruitmentDto} from "../Interfaces/IRecruitment";
-import {Modal} from "bootstrap";
 
-export async function showNextOrPreviousTenCode(chosenQuestionGroup:HTMLSelectElement,currentPosition:number,codesList:HTMLElement): Promise<void> {
-    let codes :CodesDto[] = await GetRequest(`/api/Organizations/GetNextOrPreviousTenCodes/${chosenQuestionGroup.value}/${currentPosition}`);
-    
+export async function showNextOrPreviousTenCode(chosenQuestionGroup: HTMLSelectElement, currentPosition: number, codesList: HTMLElement): Promise<void> {
+    let codes: CodesDto[] = await GetRequest(`/api/Organizations/GetNextOrPreviousTenCodes/${chosenQuestionGroup.value}/${currentPosition}`);
+
     codesList.innerHTML = "";
     codes.forEach((code) => {
         codesList.insertAdjacentHTML("beforeend", `
@@ -22,29 +19,29 @@ export async function showNextOrPreviousTenCode(chosenQuestionGroup:HTMLSelectEl
     })
 }
 
-export async function loadQuestionGroups(ChosenPanel:HTMLSelectElement,ChosenQuestionGroup:HTMLSelectElement): Promise<void> {
+export async function loadQuestionGroups(ChosenPanel: HTMLSelectElement, ChosenQuestionGroup: HTMLSelectElement): Promise<void> {
     //geselcteerde optie(QuestionGroup) value krijgen(id)
-    let questionGroups:LotingDto[] = await GetRequest(`/api/Organizations/GetQuestionGroups/${ChosenPanel.value}`)
-    
+    let questionGroups: LotingDto[] = await GetRequest(`/api/Organizations/GetQuestionGroups/${ChosenPanel.value}`)
+
     //question groups toevoegen aan de Select
     questionGroups.forEach(questionGroup => {
         fillSelectWithOptions({
             value: questionGroup.lotingId,
             text: questionGroup.name,
-        },ChosenQuestionGroup)
+        }, ChosenQuestionGroup)
     })
 }
 
-export async function insertLoadingCircle(loadPlace:HTMLElement){
-    loadPlace.innerHTML=`<div class="d-flex justify-content-center">
+export async function insertLoadingCircle(loadPlace: HTMLElement) {
+    loadPlace.innerHTML = `<div class="d-flex justify-content-center">
                       <div class="spinner-border text-primary" role="status">
                             <span class="visually-hidden">Loading...</span>
                         </div>
                     </div>`;
 }
 
-export async function showQuestionGroupInfo(questionGroupId:string){
-    let questionGroupInfo:RecruitmentDto[] = await GetRequest(`/api/Organizations/GetQuestionGroupInformation/${questionGroupId}`);
+export async function showQuestionGroupInfo(questionGroupId: string) {
+    let questionGroupInfo: RecruitmentDto[] = await GetRequest(`/api/Organizations/GetQuestionGroupInformation/${questionGroupId}`);
     let modalBody = document.getElementById(`modalContent`) as HTMLDivElement;
 
     modalBody.innerHTML = `

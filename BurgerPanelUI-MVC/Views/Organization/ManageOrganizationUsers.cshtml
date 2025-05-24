@@ -38,38 +38,38 @@
                     <div class="table-responsive">
                         <table class="table table-striped table-hover">
                             <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Actions</th>
-                                </tr>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                @if (!Model.Users.Any())
+                            @if (!Model.Users.Any())
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center">No users found</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                foreach (var user in Model.Users)
                                 {
                                     <tr>
-                                        <td colspan="3" class="text-center">No users found</td>
+                                        <td>@user.UserName @user.Id</td>
+                                        <td>@user.Email</td>
+                                        <td>
+                                            <form asp-action="Delete" asp-route-id="@user.Id" method="post"
+                                                  onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    <i class="bi bi-trash"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
                                     </tr>
                                 }
-                                else
-                                {
-                                    foreach (var user in Model.Users)
-                                    {
-                                        <tr>
-                                            <td>@user.UserName @user.Id</td>
-                                            <td>@user.Email</td>
-                                            <td>
-                                                <form asp-action="Delete" asp-route-id="@user.Id" method="post"
-                                                      onsubmit="return confirm('Are you sure you want to delete this user?');">
-                                                    @Html.AntiForgeryToken()
-                                                    <button type="submit" class="btn btn-sm btn-danger">
-                                                        <i class="bi bi-trash"></i> Delete
-                                                    </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    }
-                                }
+                            }
                             </tbody>
                         </table>
                     </div>
@@ -90,31 +90,31 @@
 
                         <div class="mb-3">
                             <label asp-for="NewUserModel.FirstName" class="form-label"></label>
-                            <input asp-for="NewUserModel.FirstName" class="form-control" />
+                            <input asp-for="NewUserModel.FirstName" class="form-control"/>
                             <span asp-validation-for="NewUserModel.FirstName" class="text-danger"></span>
                         </div>
 
                         <div class="mb-3">
                             <label asp-for="NewUserModel.LastName" class="form-label"></label>
-                            <input asp-for="NewUserModel.LastName" class="form-control" />
+                            <input asp-for="NewUserModel.LastName" class="form-control"/>
                             <span asp-validation-for="NewUserModel.LastName" class="text-danger"></span>
                         </div>
 
                         <div class="mb-3">
                             <label asp-for="NewUserModel.Email" class="form-label"></label>
-                            <input asp-for="NewUserModel.Email" class="form-control" />
+                            <input asp-for="NewUserModel.Email" class="form-control"/>
                             <span asp-validation-for="NewUserModel.Email" class="text-danger"></span>
                         </div>
 
                         <div class="mb-3">
                             <label asp-for="NewUserModel.Password" class="form-label"></label>
-                            <input asp-for="NewUserModel.Password" type="password" class="form-control" />
+                            <input asp-for="NewUserModel.Password" type="password" class="form-control"/>
                             <span asp-validation-for="NewUserModel.Password" class="text-danger"></span>
                         </div>
 
                         <div class="mb-3">
                             <label asp-for="NewUserModel.ConfirmPassword" class="form-label"></label>
-                            <input asp-for="NewUserModel.ConfirmPassword" type="password" class="form-control" />
+                            <input asp-for="NewUserModel.ConfirmPassword" type="password" class="form-control"/>
                             <span asp-validation-for="NewUserModel.ConfirmPassword" class="text-danger"></span>
                         </div>
 
@@ -131,5 +131,5 @@
 </div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ValidationScriptsPartial"/>
 }

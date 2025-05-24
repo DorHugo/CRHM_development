@@ -1,18 +1,16 @@
 ﻿using Microsoft.Extensions.Caching.Distributed;
-using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
 namespace BurgerPanelBL.ProvinciesInCijfersApi;
 
-public class ProvincieInCijfersManager
+public class ProvincieInCijfersManager(
+    HttpClient client,
+    IConfiguration configuration,
+    ILogger<ProvincieInCijfersApiClient> logger,
+    IDistributedCache memoryCache)
 {
-    private readonly ProvincieInCijfersApiClient _apiClient;
-
-    public ProvincieInCijfersManager(HttpClient client, IConfiguration configuration, ILogger<ProvincieInCijfersApiClient> logger, IDistributedCache memoryCache)
-    {
-        _apiClient = new ProvincieInCijfersApiClient(client, configuration, logger, memoryCache);
-    }
+    private readonly ProvincieInCijfersApiClient _apiClient = new(client, configuration, logger, memoryCache);
 
     public async Task<string> GetGemeenteCode(string gemeenteNaam)
     {
@@ -20,21 +18,21 @@ public class ProvincieInCijfersManager
         var gemeente = gemeentes.Find(item => item.Name == gemeenteNaam);
         if (gemeente == null)
         {
-            gemeentes = await _apiClient.GetGemeentes(cancellationToken: CancellationToken.None,false);
+            gemeentes = await _apiClient.GetGemeentes(CancellationToken.None, false);
             gemeente = gemeentes.Find(item => item.Name == gemeenteNaam);
         }
 
-        return gemeente != null ? gemeente.ExternalCode : String.Empty;
+        return gemeente != null ? gemeente.ExternalCode : string.Empty;
     }
-    
+
     public async Task<int[]> GetAmountOfPeopleWithPositionInHuishoudenFromGemeenteAsync(string gemeenteCode)
     {
-        int[] peopleInHuishouden = new int[12];
+        var peopleInHuishouden = new int[12];
         peopleInHuishouden[0] = await _apiClient.GetAloneLivingHouseholdsByGemeenteAsync(gemeenteCode);
         peopleInHuishouden[1] = await _apiClient.GetSingleParentHouseholdsByGemeenteAsync(gemeenteCode);
-        peopleInHuishouden[2] = await  _apiClient.GetChildrenWithSingleParentByGemeenteAsync(gemeenteCode);
-        peopleInHuishouden[3] = await  _apiClient.GetMarriedWithChildrenByGemeenteAsync(gemeenteCode);
-        peopleInHuishouden[4] = await  _apiClient.GetMarriedWithoutChildrenByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[2] = await _apiClient.GetChildrenWithSingleParentByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[3] = await _apiClient.GetMarriedWithChildrenByGemeenteAsync(gemeenteCode);
+        peopleInHuishouden[4] = await _apiClient.GetMarriedWithoutChildrenByGemeenteAsync(gemeenteCode);
         peopleInHuishouden[5] = await _apiClient.GetChildAtMarriedCoupleByGemeenteAsync(gemeenteCode);
         peopleInHuishouden[6] = await _apiClient.GetUnmarriedWithChildrenByGemeenteAsync(gemeenteCode);
         peopleInHuishouden[7] = await _apiClient.GetUnmarriedWithoutChildrenByGemeenteAsync(gemeenteCode);
@@ -44,10 +42,10 @@ public class ProvincieInCijfersManager
         peopleInHuishouden[11] = await _apiClient.GetCollectiveHouseholdMemberByGemeenteAsync(gemeenteCode);
         return peopleInHuishouden;
     }
-    
+
     public async Task<int[]> GetAmountOfPeopleWithAgesFromGemeenteWithStepsOf20Async(string gemeenteCode)
     {
-        int[] peopleWithAges = new int[5];
+        var peopleWithAges = new int[5];
         peopleWithAges[0] = await _apiClient.GetAge0To19ByGemeenteAsync(gemeenteCode);
         peopleWithAges[1] = await _apiClient.GetAge20To39ByGemeenteAsync(gemeenteCode);
         peopleWithAges[2] = await _apiClient.GetAge40To59ByGemeenteAsync(gemeenteCode);

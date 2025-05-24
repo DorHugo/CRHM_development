@@ -1,5 +1,4 @@
-﻿using BurgerPanelDomain.Recruitment;
-using BurgerPanelDomain.User;
+﻿using BurgerPanelDomain.User;
 
 namespace BurgerPanelDomain.Organization;
 
@@ -9,6 +8,7 @@ public class OrganizationUser : ITenanted
     {
         Organization = organization;
         User = user;
+        TenantId = "Default";
     }
 
     public OrganizationUser()

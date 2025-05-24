@@ -16,80 +16,141 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 {
     public PanelRepository(BurgerPanelDbContext context) : base(context)
     {
+        /* return await DbSet.Include(p => p.Participants).Include(p => p.Recommendations).Include(p => p.Enquete)
+             .Include(p => p.Organization).Include(p => p.CurrentPhase).Include(p => p.Phases)
+             .SingleOrDefaultAsync(p => p.PanelId.Equals(panelId));*/
     }
 
+    public Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId)
+    {
+        throw new NotImplementedException();
+    }
+
+    /// <summary>
+    /// Returns the amount of panels in a tenant.
+    /// </summary>
+    /// <returns>The amount of panels in a tenant</returns>
     public async Task<int> GetAmountOfPanelsAsync()
     {
-        return await _dbSet.CountAsync();
+        return await DbSet.CountAsync();
     }
-    
-    public IEnumerable<Document> ReadAllDocumentsFromPanel(Guid panelId)
+
+    /// <summary>
+    /// Reads all the documents in a panel
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns>Returns all the documents in a panel</returns>
+    public async Task<IEnumerable<Document>> ReadAllDocumentsFromPanelAsync(Guid panelId)
     {
-        return _context.Documents.Where(doc => doc.PanelId == panelId);
+        return await Context.Documents.Where(x => x.PanelId == panelId).ToListAsync();
     }
-    
+
+    /// <summary>
+    /// Returns all the panels for a tenant
+    /// </summary>
+    /// <param name="tenantId"></param>
+    /// <returns></returns>
     public async Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId)
     {
-        return await _context.Panels.Where(p => p.TenantId == tenantId).ToListAsync();
+        return await Context.Panels.ToListAsync();
     }
 
-    public PanelClass ReadByName(string test)
+    /// <summary>
+    /// Returns the panel that corresponds with the name
+    /// </summary>
+    /// <param name="topic"></param>
+    /// <returns>A single Panel (nullable)</returns>
+    public async Task<PanelClass?> ReadByTopicWithParticipantsAsync(string topic)
     {
-        return _context.Panels.Where(p => p.Topic == test).SingleOrDefault();
+        return await Context.Panels.Include(p => p.Participants).FirstOrDefaultAsync(p => p.Topic == topic);
     }
 
-    public IEnumerable<Recommendation> ReadRecommendations()
+    /// <summary>
+    /// gets all recommendations
+    /// </summary>
+    /// <returns>An IEnumerable of Recommendation</returns>
+    public async Task<IEnumerable<Recommendation>> ReadRecommendationsAsync()
     {
-        return _context.Recommendations;
-    }
-    
-    public void AddNewPanelParticipant(PanelParticipant panelParticipant)
-    {
-        _context.PanelParticipants.Add(panelParticipant);
-        _context.SaveChanges();
-        
-    }
-    
-    public void AddNewPanelRecommendation(Recommendation recommendation)
-    {
-        _context.Recommendations.Add(recommendation);
-        _context.SaveChanges();
-          
+        return await Context.Recommendations.ToListAsync();
     }
 
-    public PanelClass ReadPanelWithPhasesAndTasks(Guid panelId)
+    public async Task<Recommendation?> ReadRecommendationWithPanelById(Guid recommendationId)
     {
-        return _context.Panels.Include(ph => ph.Phases)
+        return await Context.Recommendations.Include(r => r.Panel)
+            .SingleOrDefaultAsync(r => r.RecommendationId.Equals(recommendationId));
+    }
+
+    /// <summary>
+    /// Adds a new PanelParticipant
+    /// </summary>
+    /// <param name="panelParticipant"></param>
+    /// <returns>Returns whether the panelParticipant was succesfully added</returns>
+    public async Task<bool> CreateNewPanelParticipantAsync(PanelParticipant panelParticipant)
+    {
+        Context.PanelParticipants.Add(panelParticipant);
+        return await Context.SaveChangesAsync() > 0;
+    }
+
+    /// <summary>
+    /// Adds a new recommendation to a panel
+    /// </summary>
+    /// <param name="recommendation"></param>
+    /// <returns>Returns whether the recommendation was added too the database</returns>
+    public async Task<bool> CreateNewPanelRecommendationAsync(Recommendation recommendation)
+    {
+        Context.Recommendations.Add(recommendation);
+        return await Context.SaveChangesAsync() > 0;
+    }
+
+    /// <summary>
+    /// Deletes a recommendation
+    /// </summary>
+    /// <param name="recommendationId"></param>
+    /// <returns>Returns whether the delete operation succeeded</returns>
+    public async Task<bool> DeleteRecommendationAsync(Guid recommendationId)
+    {
+        var recommendation = await Context.Recommendations.FindAsync(recommendationId);
+        if (recommendation is null)
+        {
+            return false;
+        }
+        Context.Recommendations.Remove(recommendation);
+        return await Context.SaveChangesAsync() > 0;
+    }
+
+    public async Task<PanelClass?> ReadPanelWithPhasesAndTasksAsync(Guid panelId)
+    {
+        return await Context.Panels.Include(ph => ph.Phases)
             .ThenInclude(p => p.PhaseToDoItems)
             .ThenInclude(p => p.ToDoItems)
             .Include(ph => ph.Phases)
             .ThenInclude(p => p.Phase)
             .ThenInclude(p => p.PhaseTasks)
-            .SingleOrDefault(p => p.PanelId == panelId);
+            .SingleOrDefaultAsync(p => p.PanelId == panelId);
     }
 
     public IEnumerable<PhaseToDoItems> ReadToDoItemsFromPanelPhase(PanelPhase currentPhase)
     {
-        return _context.PhaseToDoItems
+        return Context.PhaseToDoItems
             .Include(td => td.ToDoItems)
-            .Where(p => p.PanelPhase.Phase.PhaseId == currentPhase.Phase.PhaseId && 
+            .Where(p => p.PanelPhase.Phase.PhaseId == currentPhase.Phase.PhaseId &&
                         p.PanelPhase.Panel.PanelId == currentPhase.Panel.PanelId)
             .ToList();
     }
 
     public void ChangePanelPhase(PanelPhase currentPhase)
     {
-        _context.Update(currentPhase);
-        _context.SaveChanges();
+        Context.Update(currentPhase);
+        Context.SaveChanges();
     }
 
     public void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem)
     {
-        _context.PhaseToDoItems.Add(phasetoDoItem);
-        _context.SaveChanges();
+        Context.PhaseToDoItems.Add(phasetoDoItem);
+        Context.SaveChanges();
     }
 
-    public IEnumerable<TimeLine>? ReadTimeLineFromPanelId(Guid panelId)
+    public IEnumerable<TimeLine> ReadTimeLineFromPanelId(Guid panelId)
     {
         return _context.TimeLines.Include(d => d.Document)
             .Include(f => f.Facilitation)
@@ -100,10 +161,16 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 
     public void CreateTimeLine(TimeLine newTimeLine)
     {
-        _context.TimeLines.Add(newTimeLine);
-        _context.SaveChanges();
+        Context.TimeLines.Add(newTimeLine);
+        Context.SaveChanges();
     }
 
+    /// <summary>
+    /// Returns all panels from an organization
+    /// </summary>
+    /// <param name="organizationId"></param>
+    /// <returns>An IEnumerable of panels from an organization</returns>
+    public async Task<IEnumerable<PanelClass>> ReadPanelsFromOrganizationIdAsync(Guid organizationId)
     public Facilitation? GetFacilitationById(Guid bindingId)
     {
         return _context.Facilitations.SingleOrDefault(f => f.FacilitationId == bindingId);
@@ -150,73 +217,136 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 
     public void RemoveRecommendation(Guid recommendationId)
     {
-        _context.Recommendations.Remove(_context.Recommendations.Find(recommendationId)!);
-        _context.SaveChanges();
+        return await Context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToListAsync();
     }
 
-    public IEnumerable<PanelClass> ReadPanelsFromOrganizationId(Guid organizationId)
+    /// <summary>
+    /// Returns a panel that a user is registered for (in a panelLid role)
+    /// </summary>
+    /// <param name="user"></param>
+    /// <returns>The panel that the user is participating in</returns>
+    public async Task<PanelClass?> ReadPanelFromPanelLidByUserAsync(UserClass? user)
     {
-        return _context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToList();
-    }
-
-    public PanelClass ReadPanelFromPanelLidByUser(UserClass? user)
-    {
-        return _context.Panels.Include(e => e.Enquete)
-            .ThenInclude(q => q.Questions)
+        return await Context.Panels
+            .Include(e => e.Enquete)
+            .ThenInclude(q => q!.Questions)
             .ThenInclude(o => o.Options)
-            .Where(p => p.Participants.Any(participant => participant.User == user)).SingleOrDefault();
+            .SingleOrDefaultAsync(p => p.Participants.Any(participant => participant.User == user));
     }
 
+    /// <summary>
+    /// Returns the enquete from a panel
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns>An Enquete (nullable)</returns>
     public Enquete? ReadEnqueteFromPanelId(Guid panelId)
     {
-        return _context.Panels.
-            Include(panelClass => panelClass.Enquete)
-            .ThenInclude(q => q.Questions)
+        return Context.Panels.Include(panelClass => panelClass.Enquete)
+            .ThenInclude(q => q!.Questions)
             .ThenInclude(o => o.Options)
             .SingleOrDefault(e => e.PanelId == panelId)?.Enquete;
     }
 
-    public Enquete? ReadEnqueteById(Guid enqueteId)
+    /// <summary>
+    /// Returns an enquete by ID
+    /// </summary>
+    /// <param name="enqueteId"></param>
+    /// <returns>An enquete</returns>
+    public async Task<Enquete?> ReadEnqueteByIdAsync(Guid enqueteId)
     {
-        return _context.Enquetes
+        return await Context.Enquetes
             .Include(q => q.Questions)
             .ThenInclude(o => o.Options)
-            .SingleOrDefault(e => e.EnqueteId == enqueteId);
+            .SingleOrDefaultAsync(e => e.EnqueteId == enqueteId);
     }
+
+    /// <summary>
+    /// Adds a new Enquete in the database
+    /// </summary>
+    /// <param name="enquete"></param>
+    /// <returns>Whether the add operation succeeded</returns>
+    public async Task<bool> CreateEnqueteAsync(Enquete enquete)
+    {
+        Context.Enquetes.Add(enquete);
+        return await Context.SaveChangesAsync() > 0;
+    }
+    public async Task<bool> UpdateRecommendation(Recommendation recommendation)
+    {
+        Context.Recommendations.Update(recommendation);
+        return await Context.SaveChangesAsync() > 0;
+    }
+
+    public void AddVote(Vote vote)
+    {
+        Context.Votes.Add(vote);
+        Context.SaveChanges();
+    }
+
 
     public void CreateEnquete(Enquete enquete)
     {
-        _context.Enquetes.Add(enquete);
-        _context.SaveChanges();
+        Context.Enquetes.Add(enquete);
+        Context.SaveChanges(); 
     }
-    public IEnumerable<Recommendation> ReadRecommendationsFromPanel(Guid panelId)
+
+    /// <summary>
+    /// returns all of the recommendations for a panel
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns>An IEnumerable of Recommendation</returns>
+    public async Task<IEnumerable<Recommendation>> ReadRecommendationsFromPanelAsync(Guid panelId)
     {
-        return _context.Recommendations.Where(r => r.PanelId == panelId).ToList();
+        return await Context.Recommendations.Where(r => r.PanelId == panelId).ToListAsync();
     }
     
 
-    public void UpdateEnquete(Enquete enquete)
+    /// <summary>
+    /// Updates an enquete
+    /// </summary>
+    /// <param name="enquete"></param>
+    /// <returns>Returns whether the update succeeded or not</returns>
+    public async Task<bool> UpdateEnqueteAsync(Enquete enquete)
     {
-        _context.Enquetes.Update(enquete);
-        _context.SaveChanges();
+        Context.Enquetes.Update(enquete);
+        return await Context.SaveChangesAsync() > 0;
     }
 
-    public PanelClass ReadPanelFromEnquete(Guid enqueteEnqueteId)
+    /// <summary>
+    /// Reads the panel that is coupled on an enquete
+    /// </summary>
+    /// <param name="enqueteId"></param>
+    /// <returns>The panel that is linked to an enquete</returns>
+    public async Task<PanelClass?> ReadPanelFromEnqueteAsync(Guid enqueteId)
     {
-        return _context.Panels
+        return await Context.Panels
             .Include(p => p.Participants)
             .ThenInclude(u => u.User)
             .Include(r => r.Enquete)
-            .SingleOrDefault(e => e.Enquete.EnqueteId == enqueteEnqueteId);
+            .SingleOrDefaultAsync(e => e.Enquete!.EnqueteId == enqueteId);
     }
 
-    public IEnumerable<Document> ReadDocumentsFromPanel(Guid panelId)
+    public IEnumerable<Vote> ReadVotesForRecommendation(Recommendation recommendation)
     {
-        return _context.Documents.Where(p => p.PanelId == panelId && p.Title!="ProjectPagina").ToList();
+        return Context.Votes.Where(v => v.RecommendationId == recommendation.RecommendationId);
+    }
+    
+    /// <summary>
+    /// Returns all the documents for a panel
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns>Returns the documents from a panel</returns>
+    public async Task<IEnumerable<Document>> ReadDocumentsFromPanelAsync(Guid panelId)
+    {
+        return await Context.Documents.Where(p => p.PanelId == panelId && p.Title != "ProjectPagina").ToListAsync();
     }
 
-    public Document ReadProjectPaginaDocumentFromPanelId(Guid panelId)
+    /// <summary>
+    /// Reads the document that has to be displayed on a projectpagina from a panel
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns>A single document that can be displayed on the ProjectPagina (nullable)</returns>
+    public async Task<Document?> ReadProjectPaginaDocumentFromPanelIdAsync(Guid panelId)
     {
-        return _context.Documents.Where(p => p.PanelId == panelId && p.Title=="ProjectPagina").SingleOrDefault();
+        return await Context.Documents.SingleOrDefaultAsync(p => p.PanelId == panelId && p.Title == "ProjectPagina");
     }
 }
