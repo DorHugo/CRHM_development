@@ -42,7 +42,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     {
         return await Context.Recruitments
             .Include(r => r.ExtraQuestions)
-            .ThenInclude(qg => qg.Questions)
+            .ThenInclude(qg => qg!.Questions)
             .ThenInclude(q => q.Options)
             .FirstOrDefaultAsync(q => q.RecruitmentId == recruitmentId);
     }
@@ -55,13 +55,17 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     public Task<Recruitment?> ReadRecruitmentFromCodeAsync(string code)
     {
         var codeClass = Context.Codes.SingleOrDefault(q => q.Value == code);
+        if (codeClass == null)
+        {
+            return Task.FromResult<Recruitment?>(null);
+        }
         return Context.Recruitments
             .AsSplitQuery()
             .Include(r => r.ExtraQuestions)
-            .ThenInclude(eq => eq.Questions)
+            .ThenInclude(eq => eq!.Questions)
             .ThenInclude(q => q.Options)
             .Include(r => r.Panel)
-            .Include(eq => eq.ExtraQuestions).ThenInclude(q => q.Questions).ThenInclude(o => o.Options)
+            .Include(eq => eq.ExtraQuestions).ThenInclude(q => q!.Questions).ThenInclude(o => o.Options)
             .Include(r => r.DefaultQuestionsGroups.Where(q => q.Codes.Contains(codeClass)))
             .ThenInclude(qg => qg.Codes)
             .Where(r => r.DefaultQuestionsGroups
@@ -89,10 +93,10 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
         var recruitment = await Context.Recruitments.AsNoTracking().Include(r => r.DefaultQuestionsGroups)
             .ThenInclude(c => c.Codes)
             .Include(r => r.ExtraQuestions)
-            .ThenInclude(q => q.Questions)
+            .ThenInclude(q => q!.Questions)
             .ThenInclude(q => q.Options)
             .Include(r => r.Panel)
-            .SingleOrDefaultAsync(p => p.Panel.PanelId == panelId);
+            .SingleOrDefaultAsync(p => p.Panel != null && p.Panel.PanelId == panelId);
 
         if (recruitment != null)
         {
@@ -112,7 +116,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     {
         return await Context.Recruitments
             .Include(p => p.Panel)
-            .ThenInclude(q => q.Participants)
+            .ThenInclude(q => q!.Participants)
             .ThenInclude(u => u.User)
             .SingleOrDefaultAsync(a => a.RecruitmentId == recruitmentId);
     }
@@ -137,7 +141,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     /// <returns>A single recruitment (nullable)</returns>
     public async Task<Recruitment?> ReadPanelFromRecruitmentId(Guid recruitmentGuid)
     {
-        return await Context.Recruitments.Include(p => p.Panel).ThenInclude(pp => pp.Participants)
+        return await Context.Recruitments.Include(p => p.Panel).ThenInclude(pp => pp!.Participants)
             .SingleOrDefaultAsync(p => p.RecruitmentId == recruitmentGuid);
     }
 }

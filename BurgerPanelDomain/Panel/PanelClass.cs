@@ -69,5 +69,28 @@ public class PanelClass : ITenanted
     [StringLength(255)]
     public string TenantId { get; set; }
 
-   
+    public PanelPhase GetCurrentPhase()
+    {
+        foreach (var panelPhase in Phases.OrderBy(p => p.Phase.PhaseType))
+        {
+            if(panelPhase.EndDate == null)
+                return panelPhase;
+        }
+        return null;
+    }
+    public PanelPhase StartNextPhase()
+    {
+        var orderedPhases = Phases.OrderBy(p => p.Phase.PhaseType).ToList();
+        
+        for (int i = 0; i < orderedPhases.Count; i++)
+        {
+            if (orderedPhases[i].EndDate == null)
+            {
+                orderedPhases[i].EndDate = DateTime.UtcNow;
+                orderedPhases[i+1].StartDate = DateTime.UtcNow;
+                return orderedPhases[i];
+            }
+        }
+        return null;
+    }
 }
