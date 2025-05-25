@@ -1,21 +1,14 @@
-﻿using System.Security.Claims;
-using System.Text;
-using BurgerPanelBL;
-using BurgerPanelBL.GenericManager;
+﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.ContentManagement;
-using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
-using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Diagnostics.Internal;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -422,21 +415,12 @@ public class OrganizationController : Controller
             Path = "/"
         });
         
-        
-        var panelWithPhasesAndTasks = await _panelManager.GetPanelWithPhasesAndTasks(panelId);
-        if (panelWithPhasesAndTasks == null)
-        {
-            return View(new DashboardViewModel());
-        }
-        
-        var currentPhase = panelWithPhasesAndTasks.GetCurrentPhase();
+        var panelWithPhasesAndTasks = _panelManager.GetPanelWithPhasesAndTasks(panelId).GetAwaiter().GetResult();
+        var currentPhase = panelWithPhasesAndTasks?.GetCurrentPhase() ?? throw new Exception("No panel found");
 
-        var recruitment = await _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        if (recruitment == null)
-        {
-            return View(new DashboardViewModel());
-        }
-        currentPhase.UpdateRekrutingToDoItems(recruitment);
+        var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId).GetAwaiter().GetResult();
+        if(recruitment != null)
+            currentPhase.UpdateRekrutingToDoItems(recruitment);
         
         _panelManager.ChangePanelPhase(currentPhase);
         
@@ -447,6 +431,7 @@ public class OrganizationController : Controller
             PhaseToDoItems = currentPhase.PhaseToDoItems
         });
     }
+
     
     
     [Route("Enquete")]

@@ -4,7 +4,6 @@ using BurgerPanelDomain.Panel;
 using BurgerPanelUI_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Xunit.Sdk;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -26,7 +25,7 @@ public class PanelManagementController(
         if (organization.FirstOrDefault() == null) return View(new List<Facilitation>());
 
         ViewBag.OrganizationId = organization.First().OrganizationId;
-        ViewBag.Panels = panelManager.GetPanelsFromOrganizationIdWithCodes(organization.First().OrganizationId);
+        ViewBag.Panels = panelManager.GetPanelsFromOrganizationIdWithCodes(organization.First().OrganizationId).Result.ToList();
         var facilitations = new List<Facilitation>();
 
         await foreach (var facilitation in facilitationManager.GetAllAsync())

@@ -1,11 +1,6 @@
-﻿﻿using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Reflection.Metadata;
 using BurgerPanelDomain.Organization;
-using BurgerPanelDomain.User;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using BurgerPanelDomain.Recruitment;
 
 namespace BurgerPanelDomain.Panel;
 
