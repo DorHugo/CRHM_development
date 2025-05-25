@@ -1,5 +1,6 @@
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
@@ -29,20 +30,21 @@ public class PanelManagementController : Controller
     [Route("Facilitations")]
     public async Task<ViewResult> Facilitations()
     {
-        var user = await userManager.GetUserAsync(User);
+        var user = await _userManager.GetUserAsync(User);
         if (user == null) return View(new List<Facilitation>());
 
-        var organization = await organizationManager.GetOrganizationFromTenant(user.TenantId, Guid.Parse(user.Id));
-        if (organization.FirstOrDefault() == null) return View(new List<Facilitation>());
+        var organization = await _organizationManager.GetOrganizationFromTenant(user.TenantId, Guid.Parse(user.Id));
+        var organizationClasses = organization as OrganizationClass[] ?? organization.ToArray();
+        if (organizationClasses.FirstOrDefault() == null) return View(new List<Facilitation>());
 
-        ViewBag.OrganizationId = organization.First().OrganizationId;
-        ViewBag.Panels = panelManager.GetPanelsFromOrganizationIdWithCodes(organization.First().OrganizationId).Result.ToList();
+        ViewBag.OrganizationId = organizationClasses.First().OrganizationId;
+        ViewBag.Panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organizationClasses.First().OrganizationId).Result.ToList();
         var facilitations = new List<Facilitation>();
 
-        await foreach (var facilitation in facilitationManager.GetAllAsync())
+        await foreach (var facilitation in _facilitationManager.GetAllAsync())
         {
-            facilitation.Organization = await organizationManager.GetByIdAsync(facilitation.OrganizationId);
-            facilitation.Panel = await panelManager.GetByIdAsync(facilitation.PanelId);
+            facilitation.Organization = await _organizationManager.GetByIdAsync(facilitation.OrganizationId);
+            facilitation.Panel = await _panelManager.GetByIdAsync(facilitation.PanelId);
             facilitations.Add(facilitation);
         }
 
@@ -54,13 +56,13 @@ public class PanelManagementController : Controller
     {
         ViewBag.HighlightedRecommendationId = recId;
 
-        ViewBag.Panels = await panelManager.GetAllAsync().ToListAsync();
-        var aanbevelingen = (await panelManager.GetRecommendations()).Where(r => r.IsFinished == false).ToList();
+        ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
+        var aanbevelingen = (await _panelManager.GetRecommendations()).Where(r => r.IsFinished == false).ToList();
 
         var voteCounts = new Dictionary<Guid, int>();
         foreach (var aanbeveling in aanbevelingen)
         {
-            var votes = panelManager.GetVotesForRecommendation(aanbeveling);
+            var votes = _panelManager.GetVotesForRecommendation(aanbeveling);
             voteCounts[aanbeveling.RecommendationId] = votes.Count();
         }
 
@@ -72,7 +74,7 @@ public class PanelManagementController : Controller
     [Route("Settings/{recId}")]  
     public ViewResult Settings(Guid recId)
     {
-        var recommendation = panelManager.GetRecommendations().GetAwaiter().GetResult().FirstOrDefault(r => r.RecommendationId == recId);
+        var recommendation = _panelManager.GetRecommendations().GetAwaiter().GetResult().FirstOrDefault(r => r.RecommendationId == recId);
         if (recommendation != null)
         {
             var model = new RecommendationSettingsViewModel
@@ -90,11 +92,11 @@ public class PanelManagementController : Controller
     [Route("Details/{recId}")]  
     public ViewResult Details(Guid recId)
     {
-        ViewBag.Panels = panelManager.GetAllAsync().ToListAsync();
+        ViewBag.Panels = _panelManager.GetAllAsync().ToListAsync();
         var voteCounts = new Dictionary<Guid, int>();
         if (voteCounts == null) throw new ArgumentNullException(nameof(voteCounts));
-        var recommendation = panelManager.GetRecommendations().GetAwaiter().GetResult().FirstOrDefault(r => r.RecommendationId == recId);
-        var votes = panelManager.GetVotesForRecommendation(recommendation ?? throw new InvalidOperationException());
+        var recommendation = _panelManager.GetRecommendations().GetAwaiter().GetResult().FirstOrDefault(r => r.RecommendationId == recId);
+        var votes = _panelManager.GetVotesForRecommendation(recommendation ?? throw new InvalidOperationException());
         voteCounts[recommendation.RecommendationId] = votes.Count();
         return View(recommendation);
     }
@@ -102,15 +104,15 @@ public class PanelManagementController : Controller
     [Route("Voting/{recId}")]  
     public ViewResult Voting(Guid recId)
     {
-        ViewBag.Panels = panelManager.GetAllAsync().ToListAsync();
-        var recommendation = panelManager.GetRecommendations().GetAwaiter().GetResult().FirstOrDefault(r => r.RecommendationId == recId);
+        ViewBag.Panels = _panelManager.GetAllAsync().ToListAsync();
+        var recommendation = _panelManager.GetRecommendations().GetAwaiter().GetResult().FirstOrDefault(r => r.RecommendationId == recId);
         return View(recommendation);
     }
     
     [HttpGet("GetAllResults")]
     public IActionResult GetAllResults()
     {
-        var finishedRecs = _panelManager.GetRecommendations()
+        var finishedRecs = _panelManager.GetRecommendations().GetAwaiter().GetResult()
             .Where(r => r.IsFinished)
             .ToList();
         foreach (var finishedRec in finishedRecs)
@@ -141,6 +143,7 @@ public class PanelManagementController : Controller
         var panelManager = _panelManager.AddAsync(p =>
         {
             p.Topic = "NewPanel";
+            if (organization == null) return;
             p.Organization = organization;
             p.TenantId = organization.TenantId;
         }).GetAwaiter().GetResult();
@@ -151,15 +154,15 @@ public class PanelManagementController : Controller
     [Route("EndPhase")]
     public async Task<RedirectToActionResult> EndPhase(Guid panelId)
     {
-        var panel = await panelManager.GetPanelWithPhasesAndTasks(panelId);
-        var pastPhase = panel.StartNextPhase();
-        var currentPhase = panel.GetCurrentPhase();
-        panelManager.ChangePanelPhase(pastPhase);
-        panelManager.ChangePanelPhase(currentPhase);
+        var panel = await _panelManager.GetPanelWithPhasesAndTasks(panelId);
+        var pastPhase = panel?.StartNextPhase();
+        var currentPhase = panel?.GetCurrentPhase();
+        _panelManager.ChangePanelPhase(pastPhase);
+        _panelManager.ChangePanelPhase(currentPhase);
         
         foreach (var todoItem in currentPhase.Phase.PhaseTasks)
         {
-            panelManager.AddPhaseToDoItem(todoItem,currentPhase);
+            _panelManager.AddPhaseToDoItem(todoItem,currentPhase);
         }
         
         
