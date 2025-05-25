@@ -1,14 +1,20 @@
-﻿using BurgerPanelBL;
+﻿using System.Text;
+using BurgerPanelBL;
+using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.ContentManagement;
+using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
+using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Diagnostics.Internal;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -172,6 +178,7 @@ public class OrganizationController : Controller
             }
         }
 
+        // Something failed. Redisplay form
         var adminUsers = await _userManager.GetUsersInRoleAsync("Admin");
 
         var viewModel = new AdminManagementViewModel
@@ -186,6 +193,7 @@ public class OrganizationController : Controller
     [HttpPost("DeleteAdmin/{id}")]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
+    //note this is a post since HttpDelete does not work
     public async Task<IActionResult> DeleteAdmin(string id)
     {
         var user = await _userManager.FindByIdAsync(id);
@@ -196,6 +204,7 @@ public class OrganizationController : Controller
             return RedirectToAction(nameof(ManageAdmins));
         }
 
+        // Check if last admin
         var admins = await _userManager.GetUsersInRoleAsync("Admin");
 
         if (admins.Count <= 1)
@@ -204,6 +213,7 @@ public class OrganizationController : Controller
             return RedirectToAction(nameof(ManageAdmins));
         }
 
+        // Prevent admin from deleting themselves
         var currentUser = await _userManager.GetUserAsync(User);
         if (currentUser == null)
         {
@@ -245,6 +255,7 @@ public class OrganizationController : Controller
                 return RedirectToAction(nameof(ManageOrganizationUsers));
             }
 
+            // Get current user
             var currentUser = await _userManager.GetUserAsync(User);
             if (currentUser == null)
             {
@@ -253,6 +264,7 @@ public class OrganizationController : Controller
             }
 
 
+            // Prevent self-deletion
             if (user.Id == currentUser.Id)
             {
                 TempData["ErrorMessage"] = "You cannot delete your own account.";
@@ -261,6 +273,7 @@ public class OrganizationController : Controller
 
             var organization = _organizationManager.GetOrganizationFromUser(currentUser);
 
+            // Check if user is the last user of that organization
             var organizationUsers = organization.OrganizationUsers;
             if (organizationUsers.Count <= 1 && await _userManager.IsInRoleAsync(user, "Organisatie"))
             {
@@ -268,11 +281,13 @@ public class OrganizationController : Controller
                 return RedirectToAction(nameof(ManageOrganizationUsers));
             }
 
+            // Remove from organisatie role
             if (await _userManager.IsInRoleAsync(user, "Organisatie"))
             {
                 await _userManager.RemoveFromRoleAsync(user, "Organisatie");
             }
 
+            // Delete user
             var result = await _userManager.DeleteAsync(user);
             if (result.Succeeded)
             {
@@ -293,7 +308,8 @@ public class OrganizationController : Controller
     }
 
     #endregion
-
+    
+  
     [Route("Rekruting")]
     [Authorize(Roles = "Organisatie")]
     public async Task<ViewResult> Rekruting(Guid panelId)
@@ -305,7 +321,7 @@ public class OrganizationController : Controller
         {
             return View(new RecruitmentViewModel());
         }
-    
+
         var recruitment = await _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
         var defaultQuestions = await _questionManager.GetDefaultQuestions();
 
@@ -323,7 +339,6 @@ public class OrganizationController : Controller
             });
             
             newRecruitment.ExtraQuestions = extraQuestionGroup;
-            recruitment = newRecruitment;
         }
 
         var questionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
@@ -526,6 +541,7 @@ public class OrganizationController : Controller
         
         if (!ModelState.IsValid)
         {
+            // If model validation fails, return to the form with existing data
             var questions = await _organizationManager.GetOrganizationQuestionsWithOptions();
             return View("Questionnaire", questions.ToList());
         }
@@ -634,6 +650,6 @@ public class OrganizationController : Controller
             RecruitmentId = RecruitmentId,
         });
     }
-    
+
    
 }

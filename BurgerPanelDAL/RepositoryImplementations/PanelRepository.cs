@@ -139,6 +139,15 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         Context.SaveChanges();
     }
 
+    public async Task SaveToDoItemChanges(PanelPhase panelPhase)
+    {
+        var panelPhaseFromDb = await Context.PanelPhases.FindAsync(panelPhase.Panel.PanelId, panelPhase.Phase.PhaseId);
+        if (panelPhaseFromDb is not null)
+            panelPhaseFromDb.PhaseToDoItems = panelPhase.PhaseToDoItems;
+
+        await Context.SaveChangesAsync();
+    }
+
     public void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem)
     {
         Context.PhaseToDoItems.Add(phasetoDoItem);
@@ -292,7 +301,6 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     {
         return await Context.Recommendations.Where(r => r.PanelId == panelId).ToListAsync();
     }
-    
 
     /// <summary>
     /// Updates an enquete

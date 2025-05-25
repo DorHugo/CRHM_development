@@ -19,6 +19,11 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         _emailSender = emailSender;
     }
 
+    public async Task SaveToDoItemChanges(PanelPhase panelPhase)
+    {
+        await Repository.SaveToDoItemChanges(panelPhase);
+    }
+
     /// <summary>
     /// returns the amount of panels
     /// </summary>

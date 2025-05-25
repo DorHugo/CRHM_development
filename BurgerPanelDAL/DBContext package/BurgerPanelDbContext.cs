@@ -338,11 +338,27 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
             .WithMany(op => op.Options)
             .HasForeignKey(q => q.QuestionId);
 
-        builder.Entity<QuestionGroup>()
-            .HasOne(qg => qg.Recruitment)
-            .WithMany(r => r.DefaultQuestionsGroups)
-            .HasForeignKey(qg => qg.RecruitmentId)
-            .OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<QuestionGroup>(entity =>
+        {
+            entity.HasKey(qg => qg.QuestionGroupId);
+    
+            entity.HasOne(qg => qg.Recruitment)
+                .WithMany(r => r.DefaultQuestionsGroups)
+                .HasForeignKey(qg => qg.RecruitmentId)
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+        
+        builder.Entity<Recruitment>(entity =>
+        {
+            entity.HasKey(r => r.RecruitmentId);
+    
+            entity.HasOne(r => r.ExtraQuestions)
+                .WithOne() 
+                .HasForeignKey<QuestionGroup>("ExtraQuestionsRecruitmentId") 
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
 
         builder.Entity<Code>()
             .HasKey(c => c.Value);

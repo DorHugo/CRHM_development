@@ -9,6 +9,7 @@ namespace BurgerPanelBL.ManagerInterfaces;
 
 public interface IPanelManager : IManager<PanelClass>
 {
+    Task SaveToDoItemChanges(PanelPhase panelPhase);
     Task<int> GetAmountOfPanels();
     Task<PanelClass?> GetPanelWithAllById(Guid panelId);
     Task<PanelClass?> GetPanelWithParticipantsByTopic(string test);
