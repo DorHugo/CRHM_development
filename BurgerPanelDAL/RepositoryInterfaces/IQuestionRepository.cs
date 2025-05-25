@@ -1,4 +1,3 @@
-﻿using System.Collections;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Recruitment;
@@ -7,12 +6,12 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 
 public interface IQuestionRepository : IRepository<Question>
 {
-    IEnumerable<UsedQuestion> ReadUsedQuestionsOfQuestionGroup(Guid questionGroup);
-    QuestionGroup? ReadDefaultQuestions();
-    Recruitment ReadRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId);
-    IEnumerable<Option> ReadOptionsByQuestionId(Guid questionQuestionId);
-    Task CreateNewUsedQuestion(UsedQuestion newUsedQuestion);
+    Task<IEnumerable<UsedQuestion>> ReadUsedQuestionsOfQuestionGroupAsync(Guid questionGroup);
+    Task<QuestionGroup?> ReadDefaultQuestionsAsync();
+    Task<Recruitment?> ReadRecruitmentWithExtraQuestionGroupAsync(Guid recruitmentId);
+    Task<IEnumerable<Option>> ReadOptionsByQuestionIdAsync(Guid questionQuestionId);
+    Task<bool> CreateUsedQuestionAsync(UsedQuestion newUsedQuestion);
     IEnumerable<Code> ReadNextTenCodesFromQuestionGroupId(Guid questionGroupId, int currentPosition);
-    int ReadAmountOptionChosenInEnqueteFromOptionId(Guid optionId);
-    string? ReadGeslachtFromQuestinGroup(QuestionGroup questionGroup);
+    Task<int> ReadAmountOptionChosenInEnqueteFromOptionIdAsync(Guid optionId);
+    string? ReadGeslachtFromQuestionGroup(QuestionGroup questionGroup);
 }

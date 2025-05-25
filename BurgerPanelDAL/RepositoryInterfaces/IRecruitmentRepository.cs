@@ -5,13 +5,13 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 
 public interface IRecruitmentRepository : IRepository<Recruitment>
 {
-    public Recruitment? ReadRecruitmentWithPanelByUser(Guid userId);
+    public Task<Recruitment?> ReadRecruitmentWithPanelByUserAsync(Guid userId);
     Recruitment ReadRecruitmentWithPanel(Guid id = default);
-    Recruitment? ReadExtraQuestionFromRecruitmentId(Guid result);
-    Recruitment ReadPanelFromRecruitmentId(Guid recruitmentGuid);
-    Task<Recruitment?> ReadRecruitmentFromCode(string code);
+    Task<Recruitment?> ReadExtraQuestionFromRecruitmentIdAsync(Guid recruitmentId);
+    Task<Recruitment?> ReadPanelFromRecruitmentId(Guid recruitmentGuid);
+    Task<Recruitment?> ReadRecruitmentFromCodeAsync(string code);
     IEnumerable<QuestionGroup> ReadQuestionGroupsByRecruitmentId(Guid recruitmentId);
-    Recruitment? ReadRecruitmentFromPanelIdWithCodes(Guid panelId);
-    Recruitment ReadRecruitmentWithPanelAndParticipants(Guid recruitmentId);
-    Recruitment ReadRecruitmentWithQuestionGroups(Guid recruitmentId);
+    Task<Recruitment?> ReadRecruitmentFromPanelIdWithCodes(Guid panelId);
+    Task<Recruitment?> ReadRecruitmentWithPanelAndParticipants(Guid recruitmentId);
+    Task<Recruitment?> ReadRecruitmentWithQuestionGroups(Guid recruitmentId);
 }

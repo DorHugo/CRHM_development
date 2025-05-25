@@ -1,29 +1,34 @@
 using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.Panel;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
-public class FacilitationManager : BaseManager<Facilitation, IFaciliationRepository>, IFacilitationManager
+public class FacilitationManager(IFaciliationRepository repository, IFaciliationRepository faciliationRepository)
+    : BaseManager<Facilitation, IFaciliationRepository>(repository), IFacilitationManager
 {
-  private readonly IFaciliationRepository _faciliationRepository;
-    
-    public FacilitationManager(IFaciliationRepository repository, IFaciliationRepository faciliationRepository) : base(repository)
+    /// <summary>
+    ///     Deletes a single facilitation
+    /// </summary>
+    /// <param name="facilitationId"></param>
+    public async Task<bool> DeleteFacilitationByIdAsync(Guid facilitationId)
     {
-        _faciliationRepository = faciliationRepository;
-    }
-    
-    public void DeleteFacilitationById(Guid facilitationId)
-    {
-        _faciliationRepository.RemoveFacilitationById(facilitationId);
+        return await faciliationRepository.DeleteByIdAsync(facilitationId);
     }
 
-    public Task<List<Facilitation>> GetFacilitationsWithPanels()
+    /// <summary>
+    ///     Returns all facilitations with panel
+    /// </summary>
+    /// <returns>an IEnumerable of facilitation with their panels</returns>
+    public Task<IEnumerable<Facilitation>> GetFacilitationsWithPanels()
     {
-        return Repository.ReadFacilitationsWithPanels();
+        return Repository.ReadAllFacilitationsWithPanels();
+    }
+
+    public void DeleteFacilitationById(Guid facilitationId)
+    {
+        throw new NotImplementedException();
     }
 
     public IEnumerable<Facilitation> GetFacilitationsFromPanelId(Guid panelId)

@@ -13,11 +13,11 @@ public class WebTextStorageRepository : BaseRepository<WebTextStorage>, IWebText
 
     public IEnumerable<WebTextStorage> ReadHomePageText()
     {
-        return _context.WebTextStorages.Where(wts => wts.WebPageType == WebPage.HomePage);
+        return Context.WebTextStorages.Where(wts => wts.WebPageType == WebPage.HomePage);
     }
 
     public IEnumerable<WebTextStorage> ReadPhasePageText()
     {
-        return _context.WebTextStorages.Where(wts => wts.WebPageType == WebPage.PhasePage);
+        return Context.WebTextStorages.Where(wts => wts.WebPageType == WebPage.PhasePage);
     }
 }

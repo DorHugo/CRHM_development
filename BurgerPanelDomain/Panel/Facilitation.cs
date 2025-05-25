@@ -57,6 +57,7 @@ public class Facilitation : ITenanted
 
     public Facilitation()
     {
+       
     }
 
     public enum MeetingType

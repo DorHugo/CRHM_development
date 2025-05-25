@@ -1,16 +1,15 @@
-﻿import {OptionsDto} from "../Interfaces/IRecruitment";
-import {QuestionDto} from "../Interfaces/IRecruitment";
-import {PostRequestWithBodyAndReturnBody,DeleteRequest} from "./RestApi";
+﻿import {OptionsDto, QuestionDto} from "../Interfaces/IRecruitment";
+import {DeleteRequest, PostRequestWithBodyAndReturnBody} from "./RestApi";
 
-let optionsList:OptionsDto[] = []
+let optionsList: OptionsDto[] = []
 
-export async function addOptionToList(text: string,optionsContainer: HTMLDivElement): Promise<boolean> {
-    
+export async function addOptionToList(text: string, optionsContainer: HTMLDivElement): Promise<boolean> {
+
     //check als deze optie al bestaat
-    if(optionsList.filter(item => item.text==text).length > 0)
+    if (optionsList.filter(item => item.text == text).length > 0)
         return false;
-    
-    
+
+
     //option toevoegen aan de list
     optionsList.push({text: text});
 
@@ -24,13 +23,13 @@ export async function addOptionToList(text: string,optionsContainer: HTMLDivElem
             <i class="bi bi-x"></i>
         </button>
     `;
-    
+
     //het toevoegen aan de container
     optionsContainer.appendChild(optionElement);
-    
+
     //Delete functionaliteit toevoegen
     await deleteOptionToList(optionElement);
-    
+
     return true;
 }
 
@@ -41,7 +40,7 @@ export async function deleteOptionToList(optionElement: HTMLDivElement): Promise
     });
 }
 
-export async function submitQuestion(questionText:string,url:string,element:HTMLElement,optionsContainer: HTMLDivElement,deleteUrl:string):Promise<boolean>{
+export async function submitQuestion(questionText: string, url: string, element: HTMLElement, optionsContainer: HTMLDivElement, deleteUrl: string): Promise<boolean> {
     //zien dat er meer dan 1 optie is
     if (optionsList.length <= 1)
         return false;
@@ -51,24 +50,24 @@ export async function submitQuestion(questionText:string,url:string,element:HTML
         questionText: questionText,
         optionIds: optionsList
     };
-    
-    let questionId:string = await PostRequestWithBodyAndReturnBody(`${url}`,newQuestion)
+
+    let questionId: string = await PostRequestWithBodyAndReturnBody(`${url}`, newQuestion)
     const questionElement = document.createElement('div');
-    questionElement.id=`${questionId}`;
+    questionElement.id = `${questionId}`;
     questionElement.className = 'mb-3';
-    
-    await showQuestion(questionText,questionId,questionElement);
+
+    await showQuestion(questionText, questionId, questionElement);
     element.appendChild(questionElement);
     await showOptions(questionId);
-    await deleteQuestion(questionElement,deleteUrl);
-    
+    await deleteQuestion(questionElement, deleteUrl);
+
     optionsList = [];
     optionsContainer.innerHTML = ""
-    
+
     return true;
 }
 
-export async function showQuestion(questionText:string,questionId:string,questionElement:HTMLDivElement):Promise<void>{
+export async function showQuestion(questionText: string, questionId: string, questionElement: HTMLDivElement): Promise<void> {
     const cardDiv = document.createElement('div');
     cardDiv.className = 'card shadow-sm'; // mb-3 is nu op de outer div
     cardDiv.id = `${questionId}`;
@@ -87,7 +86,7 @@ export async function showQuestion(questionText:string,questionId:string,questio
     questionElement.appendChild(cardDiv);
 }
 
-export async function showOptions(questionId:string):Promise<void>{
+export async function showOptions(questionId: string): Promise<void> {
     const optionsContainer = document.getElementById(`options-${questionId}`) as HTMLDivElement;
 
     optionsList.forEach((option) => {
@@ -101,13 +100,13 @@ export async function showOptions(questionId:string):Promise<void>{
     });
 }
 
-export async function deleteQuestion(questionElement:HTMLElement,deleteUrl:string):Promise<void>{
+export async function deleteQuestion(questionElement: HTMLElement, deleteUrl: string): Promise<void> {
     questionElement.querySelector('.delete-question')?.addEventListener('click', async function () {
         await DeleteRequest(`${deleteUrl}/${questionElement.id}`)
         questionElement.remove();
     });
 }
 
-export async function errorMessage(element:HTMLElement,message:string):Promise<void> {
-    
+export async function errorMessage(element: HTMLElement, message: string): Promise<void> {
+
 }

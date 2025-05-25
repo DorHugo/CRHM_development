@@ -18,23 +18,19 @@ public class MailSender(IConfiguration configuration) : IEmailSender
         if (string.IsNullOrEmpty(host))
             throw new InvalidOperationException("SMTP Host is not set in configuration");
 
-        using (var message = new MailMessage())
-        {
-            message.From = new MailAddress(fromEmail ?? throw new Exception("From Email is not set in configuration"));
-            message.To.Add(new MailAddress(email));
-            message.Subject = subject;
-            message.Body = htmlMessage;
-            message.IsBodyHtml = true;
+        using var message = new MailMessage();
+        message.From = new MailAddress(fromEmail ?? throw new Exception("From Email is not set in configuration"));
+        message.To.Add(new MailAddress(email));
+        message.Subject = subject;
+        message.Body = htmlMessage;
+        message.IsBodyHtml = true;
 
-            using (var smtpClient = new SmtpClient(host, port))
-            {
-                smtpClient.Credentials = new NetworkCredential(username, password);
-                smtpClient.UseDefaultCredentials = false;
-                smtpClient.EnableSsl = true;
-                smtpClient.DeliveryMethod = SmtpDeliveryMethod.Network;
+        using var smtpClient = new SmtpClient(host, port);
+        smtpClient.Credentials = new NetworkCredential(username, password);
+        smtpClient.UseDefaultCredentials = false;
+        smtpClient.EnableSsl = true;
+        smtpClient.DeliveryMethod = SmtpDeliveryMethod.Network;
 
-                await smtpClient.SendMailAsync(message);
-            }
-        }
+        await smtpClient.SendMailAsync(message);
     }
 }

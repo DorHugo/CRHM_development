@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.ComponentModel.DataAnnotations;
 
 namespace BurgerPanelDomain.Panel;
 
@@ -18,6 +19,7 @@ public class Recommendation
         IsFinished = isFinished;
     }
 
+
     public Recommendation()
     {
     }
@@ -29,9 +31,10 @@ public class Recommendation
     public string Visibility { get; set; }
     
     public Boolean IsFinished { get; set; }
-    public List<Vote> Votes { get; set; } = new();
-    [Required]
-    public PanelClass Panel { get; set; }
-    [Required]
-    public Guid PanelId { get; set; }
+
+    public ICollection<Vote> Votes { get; set; }
+
+    [Required] public PanelClass Panel { get; set; }
+
+    [Required] public Guid PanelId { get; set; }
 }

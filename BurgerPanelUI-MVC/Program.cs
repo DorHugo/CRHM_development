@@ -145,6 +145,7 @@ builder.Services.AddScoped<ITenantManager, TenantManager>();
 builder.Services.AddScoped<IWebTextStorageRepository, WebTextStorageRepository>();
 builder.Services.AddScoped<IWebTextStorageManager, WebTextStorageManager>();
 
+    
 builder.Services
     .AddTenantContext()
     .AddScoped<TenantMiddleware>();
@@ -224,7 +225,7 @@ app.MapControllers();
 
 // === Routing ===
 app.MapControllerRoute(
-    name: "default",
+    "default",
     "{controller=Home}/{action=Index}/{id?}");
 
 // Special route for when the tenant is in the URL path

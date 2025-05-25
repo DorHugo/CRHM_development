@@ -8,111 +8,187 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class OrganizationRepository : BaseRepository<OrganizationClass>, IOrganizationRepository
+public class OrganizationRepository(BurgerPanelDbContext context) : BaseRepository<OrganizationClass>(context), IOrganizationRepository
 {
-    public OrganizationRepository(BurgerPanelDbContext context) : base(context)
-    {
-    }
-    
     public async Task<OrganizationQuestion> ReadOrganizationQuestionByGuidAsync(Guid id)
     {
-        return await _context.OrganizationQuestions.SingleAsync(oq => oq.Id.Equals(id));
+        return await Context.OrganizationQuestions.SingleAsync(oq => oq.Id.Equals(id));
     }
 
     public async Task<OrganizationClass?> ReadOrganizationClassByIdWithAnswerQuestionsAsync(Guid id)
     {
-        return await _dbSet.Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Question)
+        return await DbSet.Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Question)
             .Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Option)
             .SingleOrDefaultAsync(o => o.OrganizationId.Equals(id));
     }
     
     public async Task<bool> CreateOrganizationAnswerQuestion(OrganizationAnswerQuestion organizationAnswerQuestion)
     {
-        await _context.OrganizationAnswerQuestions.AddAsync(organizationAnswerQuestion);
-        return await _context.SaveChangesAsync() > 0;
+        await Context.OrganizationAnswerQuestions.AddAsync(organizationAnswerQuestion);
+        return await Context.SaveChangesAsync() > 0;
     }
     
     public async Task<bool> ClearOrganizationAnswerQuestionsFromOrganization(Guid organizationId)
     {
-        _context.OrganizationAnswerQuestions.RemoveRange(_context.OrganizationAnswerQuestions.Where(oaq => oaq.Organization.OrganizationId.Equals(organizationId)));
-        return await _context.SaveChangesAsync() > 0;
+        Context.OrganizationAnswerQuestions.RemoveRange(Context.OrganizationAnswerQuestions.Where(oaq => oaq.Organization.OrganizationId.Equals(organizationId)));
+        return await Context.SaveChangesAsync() > 0;
     }
     
     public async Task<IEnumerable<OrganizationQuestion>> ReadOrganizationQuestionsWithOptionsAsync()
     {
-        return await _context.OrganizationQuestions.Include(oq => oq.Options).ToListAsync();
+        return await Context.OrganizationQuestions.Include(oq => oq.Options).ToListAsync();
     }
 
-    public async Task<List<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId)
+    /// <summary>
+    /// Reads an organization from the current logged in 
+    /// </summary>
+    /// <param name="tenantId"></param>
+    /// <param name="userId"></param>
+    /// <returns>An organization that includes it OrganizationUsers</returns>
+    public async Task<IEnumerable<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId)
     {
-        return await _dbSet.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User).Where(tenant =>
+        return await DbSet.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User).Where(tenant =>
                 tenant.TenantId == tenantId && tenant.OrganizationUsers.Any(ou => ou.User.Id.Equals(userId.ToString())))
             .ToListAsync();
     }
 
+    /// <summary>
+    /// Reads one organization that is not active and has the given organizationId. Tenant is not checked.
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns>One organization with the ContactPerson (AKA organization owner)</returns>
     public async Task<OrganizationClass?> ReadOrganizationThatIsNotActiveWithContactPersonAsync(Guid id)
     {
-        return await _dbSet.Include(o => o.ContactPersoon).IgnoreQueryFilters().AsNoTracking()
+        return await DbSet.Include(o => o.ContactPersoon).IgnoreQueryFilters().AsNoTracking()
             .SingleOrDefaultAsync(o => o.OrganizationId == id && !o.IsActive);
     }
-
+    
+    /// <summary>
+    /// Reads all organizations, not filtered by tenant, together with there contact person.
+    /// </summary>
+    /// <returns>All organizations with their ContactPerson (organization owner)</returns>
     public async Task<IEnumerable<OrganizationClass>> ReadOrganizationsThatAreNotActiveWithContactPerson()
     {
-        return await _dbSet.Include(o => o.ContactPersoon).Where(o => !o.IsActive).IgnoreQueryFilters().AsNoTracking()
+        return await DbSet.Include(o => o.ContactPersoon).Where(o => !o.IsActive).IgnoreQueryFilters().AsNoTracking()
             .ToListAsync();
     }
     
-    public async Task<Document> CreateDocumentToPanel(Document document)
+    /// <summary>
+    /// Reads all the documents for a tenant.
+    /// </summary>
+    /// <param name="tenantId"></param>
+    /// <returns>An IEnumerable of document</returns>
+    public async Task<IEnumerable<Document>> ReadDocumentsForTenantAsync(string tenantId)
     {
-        var result = await _context.Documents.AddAsync(document);
-        await _context.SaveChangesAsync();
-        return result.Entity;
-    }
-
-    public async Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId)
-    {
-        return await _context.Documents.Include(document => document.Panel)
+        return await Context.Documents.Include(document => document.Panel)
             .Where(doc => doc.Panel.TenantId.Equals(tenantId)).ToListAsync();
     }
 
+    /// <summary>
+    /// Creates a document
+    /// </summary>
+    /// <param name="document"></param>
+    /// <returns>The newly created Document</returns>
+    public async Task<Document> CreateDocumentToPanelAsync(Document document)
+    {
+        var result = await Context.Documents.AddAsync(document);
+        await Context.SaveChangesAsync();
+        return result.Entity;
+    }
     
+    
+
+    public async Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId)
+    {
+        return await Context.Documents.Include(document => document.Panel)
+            .Where(doc => doc.Panel.TenantId.Equals(tenantId)).ToListAsync();
+    }
+    
+    /// <summary>
+    /// Reads the amount of documents in a tenant.
+    /// </summary>
+    /// <returns>The amount of documents</returns>
+    public async Task<int> ReadAmountOfDocumentsAsync()    
+    {
+        return await Context.Documents.CountAsync();
+    }
+
+    /// <summary>
+    /// Returns a document read by the document id
+    /// </summary>
+    /// <param name="documentId"></param>
+    /// <returns>A single document</returns>
+    public async ValueTask<Document?> ReadDocumentByIdAsync(Guid documentId)
+    {
+        return await Context.Documents.FindAsync(documentId);
+    }
+    
+    /// <summary>
+    /// Deletes a document by its id
+    /// </summary>
+    /// <param name="documentId"></param>
+    /// <returns>Whether the delete operation succeeded or not</returns>
+    public async Task<bool> RemoveDocumentById(Guid documentId)
+    {
+        Context.Documents
+            .Remove((await Context.Documents.FindAsync(documentId))!);
+        return await Context.SaveChangesAsync() > 0;
+    }
+    
+    /// <summary>
+    /// Returns the organization that the user is assigned too. Can be null.
+    /// </summary>
+    /// <param name="user"></param>
+    /// <returns>The organization that the user is assigned too</returns>
+    public OrganizationClass? ReadOrganizationFromUser(UserClass user)
+    {
+        return Context.Organizations.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User).SingleOrDefault(orgUser => orgUser.OrganizationUsers.Any(a => a.User == user));
+    }
+    
+    /// <summary>
+    /// Updates the document
+    /// </summary>
+    /// <param name="document"></param>
+    /// <returns>Whether the update succeeded</returns>
+    public async Task<bool> UpdateDocumentAsync(Document document)
+    {
+        Context.Documents.Update(document);
+        return await Context.SaveChangesAsync() > 0;
+    }
+
+    public async Task<bool> UpdateOrganizationQuestionAsync(OrganizationQuestion organizationQuestion)
+    {
+        Context.OrganizationQuestions.Update(organizationQuestion);
+        return await Context.SaveChangesAsync() > 0;
+    }
+
+    public Task<Document> CreateDocumentToPanel(Document document)
+    {
+        throw new NotImplementedException();
+    }
+
     public Task<int> ReadAmountOfDocuments()
     {
-        return _context.Documents.CountAsync();
+        throw new NotImplementedException();
     }
 
     public Document ReadDocumentById(Guid documentId)
     {
-        return _context.Documents.Find(documentId)!;
-    }
-
-    public void RemoveDocumentById(Guid documentId)
-    {
-        _context.Documents
-            .Remove(_context.Documents.Find(documentId)!);
-        _context.SaveChanges();
-    }
-
-    public OrganizationClass ReadOrganizationFromUser(UserClass user)
-    {
-        return _context.Organizations.SingleOrDefault(OrgUser => OrgUser.OrganizationUsers.Any(a => a.User == user));
+        throw new NotImplementedException();
     }
 
     public void UpdateDocument(Document document)
     {
-        _context.Documents.Update(document);
-        _context.SaveChanges();
+        throw new NotImplementedException();
     }
 
     public void UpdateOrganizationQuestion(OrganizationQuestion organizationQuestion)
     {
-        _context.OrganizationQuestions.Update(organizationQuestion);
-        _context.SaveChanges();
-        _context.ChangeTracker.Clear();
+        throw new NotImplementedException();
     }
 
     public async Task<IEnumerable<Document>> ReadDocumentsForPanel(Guid panelId)
     {
-        return await _context.Documents.Include(d => d.Panel).Where(p => p.Panel.PanelId == panelId).ToListAsync();
+        return await Context.Documents.Include(d => d.Panel).Where(p => p.Panel.PanelId == panelId).ToListAsync();
     }
 }

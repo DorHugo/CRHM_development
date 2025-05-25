@@ -1,11 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace BurgerPanelDomain.User;
+﻿namespace BurgerPanelDomain.User;
 
 public sealed class PanelLidRole : Roles
 {
     public PanelLidRole() : base("PanelLid")
     {
     }
-    
 }

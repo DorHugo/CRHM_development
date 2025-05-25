@@ -3,6 +3,8 @@
 
 using Google.Cloud.SecretManager.V1;
 
+namespace BurgerPanelUI_MVC.Services;
+
 public static class SecretManagerService
 {
     public static async Task<string> GetSecretAsync(string secretName)
