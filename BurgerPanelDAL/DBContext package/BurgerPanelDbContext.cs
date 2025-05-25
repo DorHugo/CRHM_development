@@ -4,6 +4,7 @@ using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.Ticket;
 using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +23,7 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
     public DbSet<OrganizationQuestion> OrganizationQuestions { get; set; }
     public DbSet<Tenant> Tenants { get; set; }
     public DbSet<UserClass> Users { get; set; }
+    public DbSet<Ticket> Tickets { get; set; }
     public DbSet<Roles> Roles { get; set; }
     public DbSet<Code> Codes { get; set; }
     public DbSet<Recruitment> Recruitments { get; set; }
@@ -78,6 +80,18 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
         builder.ApplyConfigurationsFromAssembly(typeof(BurgerPanelDbContext).Assembly);
 
         base.OnModelCreating(builder);
+        
+        builder.Entity<Ticket>(entity =>
+        {
+            entity.HasKey(t => t.Id);
+            entity.Property(t => t.CreatedDate).HasDefaultValueSql("GETDATE()");
+            entity.Property(t => t.Status).HasDefaultValue(TicketStatus.Open);
+                
+            entity.HasOne(t => t.AssignedToUser)
+                .WithMany()
+                .HasForeignKey(t => t.AssignedToUserId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
         
         builder.Entity<OrganizationClass>(entity =>
         {

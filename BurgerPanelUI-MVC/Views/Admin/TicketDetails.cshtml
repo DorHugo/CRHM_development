@@ -1,0 +1,227 @@
+﻿@using BurgerPanelDomain.Ticket
+@model BurgerPanelUI_MVC.Models.TicketViewModels.TicketDetailsViewModel
+@{
+    ViewData["Title"] = $"Ticket #{Model.Ticket.Id} - Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Tickets")">Tickets</a></li>
+                    <li class="breadcrumb-item active">Ticket #@Model.Ticket.Id</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-ticket-alt me-2"></i>Ticket #@Model.Ticket.Id - @Model.Ticket.Subject
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <h5>Description:</h5>
+                        <div class="bg-light p-3 rounded">
+                            @Html.Raw(Html.Encode(Model.Ticket.Description).Replace("\n", "<br>"))
+                        </div>
+                    </div>
+                    
+                    @if (Model.Ticket.Status != TicketStatus.Closed)
+                    {
+                        <form asp-action="UpdateTicket" asp-route-id="@Model.Ticket.Id" method="post">
+                            <div class="mb-3">
+                                <label asp-for="AdminNotes" class="form-label"></label>
+                                <textarea asp-for="AdminNotes" class="form-control" rows="4" 
+                                          placeholder="Add your notes about this ticket...">@Model.Ticket.AdminNotes</textarea>
+                                <span asp-validation-for="AdminNotes" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    @if (Model.Ticket.AssignedToUserId == null)
+                                    {
+                                        <form asp-action="ClaimTicket" asp-route-id="@Model.Ticket.Id" method="post" style="display: inline;">
+                                            <button type="submit" class="btn btn-success me-2">
+                                                <i class="fas fa-hand-paper me-1"></i>Claim Ticket
+                                            </button>
+                                        </form>
+                                    }
+                                    
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save me-1"></i>Update Notes
+                                    </button>
+                                </div>
+                                
+                                <form asp-action="CloseTicket" asp-route-id="@Model.Ticket.Id" method="post" style="display: inline;">
+                                    <input type="hidden" name="adminNotes" id="closeNotes" />
+                                    <button type="button" class="btn btn-danger" onclick="closeTicketWithNotes()">
+                                        <i class="fas fa-times me-1"></i>Close Ticket
+                                    </button>
+                                </form>
+                            </div>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="alert alert-success" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>This ticket has been closed.
+                        </div>
+                        
+                        @if (!string.IsNullOrEmpty(Model.Ticket.AdminNotes))
+                        {
+                            <div class="mt-3">
+                                <h5>Admin Notes:</h5>
+                                <div class="bg-light p-3 rounded">
+                                    @Html.Raw(Html.Encode(Model.Ticket.AdminNotes).Replace("\n", "<br>"))
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Ticket Information</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <td><strong>Status:</strong></td>
+                            <td>
+                                @switch (Model.Ticket.Status)
+                                {
+                                    case TicketStatus.Open:
+                                        <span class="badge bg-warning">Open</span>; break;
+                                    case TicketStatus.Assigned:
+                                        <span class="badge bg-info">Assigned</span>; break;
+                                    case TicketStatus.InProgress:
+                                        <span class="badge bg-primary">In Progress</span>; break;
+                                    case TicketStatus.Closed:
+                                        <span class="badge bg-success">Closed</span>; break;
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Priority:</strong></td>
+                            <td>
+                                @switch (Model.Ticket.Priority)
+                                {
+                                    case TicketPriority.Critical:
+                                        <span class="badge bg-danger">Critical</span>; break;
+                                    case TicketPriority.High:
+                                        <span class="badge bg-warning">High</span>; break;
+                                    case TicketPriority.Medium:
+                                        <span class="badge bg-info">Medium</span>; break;
+                                    case TicketPriority.Low:
+                                        <span class="badge bg-secondary">Low</span>; break;
+                                }
+                            </td>
+                        </tr>
+                        @if (Model.Ticket.SentimentScore.HasValue)
+                        {
+                            <tr>
+                                <td><strong>AI Confidence:</strong></td>
+                                <td>@(Model.Ticket.SentimentScore.Value.ToString("P0"))</td>
+                            </tr>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Ticket.SentimentExplanation))
+                        {
+                            <tr>
+                                <td><strong>AI Explanation:</strong></td>
+                                <td style="max-width:200px;">@Html.Raw(Html.Encode(Model.Ticket.SentimentExplanation))</td>
+                            </tr>
+                        }
+                        <tr>
+                            <td><strong>Created:</strong></td>
+                            <td>@Model.Ticket.CreatedDate.ToString("MMM dd, yyyy hh:mm tt")</td>
+                        </tr>
+                        @if (Model.Ticket.AssignedDate.HasValue)
+                        {
+                            <tr>
+                                <td><strong>Assigned:</strong></td>
+                                <td>@Model.Ticket.AssignedDate.Value.ToString("MMM dd, yyyy hh:mm tt")</td>
+                            </tr>
+                        }
+                        @if (Model.Ticket.ClosedDate.HasValue)
+                        {
+                            <tr>
+                                <td><strong>Closed:</strong></td>
+                                <td>@Model.Ticket.ClosedDate.Value.ToString("MMM dd, yyyy hh:mm tt")</td>
+                            </tr>
+                        }
+                        <tr>
+                            <td><strong>Assigned To:</strong></td>
+                            <td>
+                                @if (Model.Ticket.AssignedToUser != null)
+                                {
+                                    @Model.Ticket.AssignedToUser.UserName
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Unassigned</span>
+                                }
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card shadow mt-3">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="fas fa-user me-2"></i>Information</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <td><strong>Name:</strong></td>
+                            <td>@Model.Ticket.Name</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Email:</strong></td>
+                            <td><a href="mailto:@Model.Ticket.Email">@Model.Ticket.Email</a></td>
+                        </tr>
+                        @if (!string.IsNullOrEmpty(Model.Ticket.Phone))
+                        {
+                            <tr>
+                                <td><strong>Phone:</strong></td>
+                                <td><a href="tel:@Model.Ticket.Phone">@Model.Ticket.Phone</a></td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function closeTicketWithNotes() {
+        const notes = document.querySelector('textarea[name="AdminNotes"]').value;
+        if (confirm('Are you sure you want to close this ticket?')) {
+            document.getElementById('closeNotes').value = notes;
+            document.querySelector('form[action*="CloseTicket"]').submit();
+        }
+    }
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

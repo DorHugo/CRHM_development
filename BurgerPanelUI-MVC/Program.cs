@@ -117,6 +117,7 @@ builder.Services.AddHttpClient("Gemini", client =>
 builder.Services.AddScoped<TenantContext>();
 builder.Services.AddScoped<LoggerFactory>();
 builder.Services.AddScoped<UserManager>();
+builder.Services.AddScoped<IAiManager, AiManager>();
 builder.Services.AddScoped<IOptionRepository, OptionRepository>();
 builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
@@ -140,6 +141,8 @@ builder.Services.AddScoped<IProvincieInCijfersApiClient, ProvincieInCijfersApiCl
 builder.Services.AddScoped<ProvincieInCijfersManager>();
 builder.Services.AddScoped<ITenantRepository, TenantRepository>();
 builder.Services.AddScoped<ITenantManager, TenantManager>();
+builder.Services.AddScoped<ITicketRepository, TicketRepository>();
+builder.Services.AddScoped<ITicketManager, TicketManager>();
 
 builder.Services
     .AddTenantContext()

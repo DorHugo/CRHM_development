@@ -1,7 +1,9 @@
 ﻿using System.Net.Http.Json;
 using BurgerPanelBL.ManagerInterfaces;
+using BurgerPanelDomain.Ticket;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
@@ -22,7 +24,7 @@ public class AiManager(
         new OllamaService(httpClientFactory, configuration),
         new GeminiService(httpClientFactory, configuration)
     ];
-    
+
     /// <summary>
     /// Summarizes a document
     /// </summary>
@@ -35,6 +37,35 @@ public class AiManager(
                       {documentText}";
 
         return await GetAiResponseWithFallback(prompt);
+    }
+    
+    /// <summary>
+    /// This returns the AI response to the description of the ticket. This is used to determine the priority of the ticket
+    /// </summary>
+    /// <param name="description"></param>
+    /// <returns></returns>
+    public async Task<SentimentResult> GetPriorityOfTicket(string description)
+    {
+        var prompt = $@"You are a customer-support sentiment analyzer. 
+Your job is to read a support ticket description and output a JSON object where you assign the priority of a ticket to one of these fields:
+  1. ""Priority"": one of ""Low"", ""Medium"", ""High"", ""Critical""
+  2. ""score"": a numeric confidence between 0.0 (no confidence) and 1.0 (fully confident)
+  3. ""explanation"": a brief (1–2 sentence) rationale of why you chose that sentiment.
+
+Here is the ticket description to analyze:
+---
+{description}
+---
+
+Please only output valid JSON. For example:
+
+{{
+  ""sentiment"": ""Low"",
+  ""Priority"": 0.87,
+  ""explanation"": ""The customer is clearly frustrated by repeated system crashes and use of words like 'cannot' and 'crash' indicates strong negative emotion.""
+}}";
+        var filteredJsonString = (await GetAiResponseWithFallback(prompt)).Replace("json", "").Replace("```", "");
+        return JsonConvert.DeserializeObject<SentimentResult>(filteredJsonString)!;
     }
 
     private async Task<string> GetAiResponseWithFallback(string prompt)
@@ -54,6 +85,16 @@ public class AiManager(
         logger.LogError("All AI services failed");
         return "Unable to generate summary";
     }
+    
+    /// <summary>
+    /// used to parse the json of the AI that gets the priority of a ticket
+    /// </summary>
+    public class SentimentResult
+    {
+        public string Priority { get; set; }
+        public decimal Score   { get; set; }
+        public string Explanation { get; set; }
+    }
 }
 
 public class OllamaService : IAiService
@@ -68,7 +109,7 @@ public class OllamaService : IAiService
     }
 
     public string ServiceName => "Ollama";
-    
+
     /// <summary>
     /// Gets the response of the local AI
     /// </summary>
@@ -115,7 +156,7 @@ public class GeminiService : IAiService
     }
 
     public string ServiceName => "Gemini";
-    
+
     /// <summary>
     /// Gets the response of gemini 2.0 flash
     /// </summary>
