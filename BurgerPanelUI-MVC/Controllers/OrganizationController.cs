@@ -373,21 +373,16 @@ public class OrganizationController : Controller
                 }).ToList()
             }),
             hasCodes = recruitment.DefaultQuestionsGroups.Any(q => q.Codes.Any()),
-            panelId = recruitment.Panel.PanelId.ToString(),
+            panelId = recruitment.Panel?.PanelId.ToString(),
         });
     }
-    
+        
     [Route("Loting")]
     [Authorize(Roles = "Organisatie")]
     public async Task<ViewResult> Loting(Guid panelId)
     {
         var recruitmentFromPanelId = await _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        if (recruitmentFromPanelId == null)
-        {
-            return View(new Recruitment());
-        }
-        var recruitment = await _recruitmentManager.GetRecruitmentWithQuestionGroups(recruitmentFromPanelId.RecruitmentId);
-        return View(recruitment);
+        return recruitmentFromPanelId == null ? View() : View(recruitmentFromPanelId);
     }
     
 
@@ -401,17 +396,10 @@ public class OrganizationController : Controller
 
     [Route("Verslagen")]
     [Authorize(Roles = "Organisatie,Admin")]
-    public async Task<ViewResult> Verslagen()
+    public async Task<ViewResult> Verslagen(Guid panelId)
     {
-        ViewBag.Panels = await _panelManager.GetAllAsync().ToListAsync();
-        var user = await _userManager.GetUserAsync(User);
-        if (user == null)
-        {
-            return View(new List<Document>());
-        }
-
-        var documenten = _organizationManager.GetDocumentsForTenant(user.TenantId).GetAwaiter().GetResult().ToList();
-        ViewBag.Panels = await _panelManager.GetPanelsForTenant(user.TenantId);
+        var documenten = await _organizationManager.GetDocumentsForPanel(panelId);
+        ViewBag.Panel = await _panelManager.GetByIdAsync(panelId);
 
         return View(documenten);
     }
@@ -427,29 +415,17 @@ public class OrganizationController : Controller
             IsEssential = true,
             Path = "/"
         });
-    
-        var panelWithPhasesAndTasks = await _panelManager.GetPanelWithPhasesAndTasks(panelId);
-        if (panelWithPhasesAndTasks == null)
-        {
-            return View(new DashboardViewModel());
-        }
-    
-        var currentPhase = panelWithPhasesAndTasks.CurrentPhase;
-        if (currentPhase == null)
-        {
-            currentPhase = panelWithPhasesAndTasks.Phases.FirstOrDefault();
-        }
-    
-        var recruitment = await _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        if (currentPhase == null || recruitment == null)
-        {
-            return View(new DashboardViewModel());
-        }
-    
-        currentPhase.UpdateRekrutingToDoItems(recruitment);
-    
-        await _panelManager.SaveToDoItemChanges(currentPhase);
-    
+        
+        var panelWithPhasesAndTasks = _panelManager.GetPanelWithPhasesAndTasks(panelId).GetAwaiter().GetResult();
+        var currentPhase = panelWithPhasesAndTasks?.GetCurrentPhase() ?? throw new Exception("No panel found");
+
+        
+        var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId).GetAwaiter().GetResult();
+        if(recruitment != null)
+            currentPhase.UpdateRekrutingToDoItems(recruitment);
+        
+        _panelManager.ChangePanelPhase(currentPhase);
+        
         return View(new DashboardViewModel
         {
             Panel = panelWithPhasesAndTasks,
@@ -458,8 +434,8 @@ public class OrganizationController : Controller
         });
     }
     
+    
     [Route("Enquete")]
-    [Route("Enquete/{panelId}")]
     public ViewResult Enquete(Guid panelId)
     {
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
@@ -496,30 +472,18 @@ public class OrganizationController : Controller
         var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
         if (user == null)
         {
-            return View(new MyPanelsViewModel());
+            return View();
         }
         var organization = _organizationManager.GetOrganizationFromUser(user);
-        if (organization == null)
-        {
-            return View(new MyPanelsViewModel());
-        }
-        var panels = _panelManager.GetPanelsFromOrganizationIdWithCodes(organization.OrganizationId).GetAwaiter().GetResult();
-        return View(new MyPanelsViewModel
-        {
-            PanelClasses = panels,
-            OrganizationId = organization.OrganizationId.ToString(),
-            OrganizationName = organization.Name,
-        });
+        var panels = _panelManager.GetPanelsFromOrganizationWithPanelPhases(organization.OrganizationId);
+        
+        return View(panels);
     }
 
     [Route("PublishEnquete/{enqueteId}")]
     public async Task<RedirectToActionResult> PublishEnquete(Guid enqueteId,EnqueteViewModel viewModel)
     {
         var enquete = await _panelManager.GetEnqueteById(enqueteId);
-        if (enquete == null)
-        {
-            return RedirectToAction("Enquete", new {id = Guid.Empty});
-        }
         enquete.Published = true;
         enquete.EndDate = viewModel.EndDate;
         enquete.StartDate = viewModel.StartDate;
@@ -541,73 +505,15 @@ public class OrganizationController : Controller
             $"\n\nU kunt de enquête bereiken via onderstaande link:\n{_userManager.GetUrlForView("PanelLid/Enquete")}\n" +
             $"\nUw bijdrage is van groot belang en helpt ons waardevolle inzichten te verzamelen. Het invullen van de enquête neemt slechts enkele minuten van uw tijd in beslag.\n\nWij danken u bij voorbaat voor uw medewerking.\n\nMet vriendelijke groet,\nHet Panelteam\n[Naam organisatie]");
 
-        return RedirectToAction("Enquete", new {id = panel.PanelId});
+        return RedirectToAction("Enquete",new { id = panel.PanelId });
     }
 
 
-    [Route("ProjectPagina")] 
+    [Route("ProjectPagina")]
     public async Task<ViewResult> ProjectPagina(Guid panelId)
     {
-        var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
-        var projectPagina = await _panelManager.GetProjectPaginaDocumentFromPanelId(panelId);
-
-        if (projectPagina is null)
-        {
-            _organizationManager.AddDocumentToPanel("ProjectPagina", Encoding.UTF8.GetBytes($"\n"), ".txt",
-                panel.PanelId, DateTime.UtcNow, Visibility.Prive);
-
-            var documents = await _panelManager.GetDocumentsFromPanel(panel.PanelId);
-            var aanbevelingen = await _panelManager.GetRecommendations();
-            
-            return View(new ProjectPaginaDto
-            {
-                PanelId = panel.PanelId,
-                Documents = documents.Select(d => new DocumentViewModel
-                {
-                    DocumentId = d.DocumentId.ToString(),
-                    Title = d.Title,
-                    Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult(),
-                    Visibility = d.Visibility.ToString(),
-                    ReleaseDate = d.CreatedAt.ToShortDateString()
-                }),
-                Aanbevelingen = aanbevelingen.Select(a => new AanbevelingViewModel()
-                {
-                    Title = a.Title,
-                    Description = a.Description,
-                    DueDate = a.DueDate.ToShortDateString(),
-                    Votes = a.Votes.Count()
-                })
-            });
-        }
-
-        var content = _documentProcessor.ProcessDocument(projectPagina.Data, projectPagina.FileType, false).GetAwaiter()
-            .GetResult();
-        var lines = content.Split('\n');
-        var title = lines[0];
-        var description = string.Join('\n', lines.Skip(1));
-        var documentss = await _panelManager.GetDocumentsFromPanel(panel.PanelId);
-        var aanbevelingenn = await _panelManager.GetRecommendations();
-
-        return View(new ProjectPaginaDto
-        {
-            PanelId = panel.PanelId,
-            Title = title,
-            Description = description,
-            Documents = documentss.Select(d => new DocumentViewModel
-            {
-                Title = d.Title,
-                Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult(),
-                Visibility = d.Visibility.ToString(),
-                ReleaseDate = d.CreatedAt.ToShortDateString()
-            }),
-            Aanbevelingen = aanbevelingenn.Select(a => new AanbevelingViewModel()
-            {
-                Title = a.Title,
-                Description = a.Description,
-                DueDate = a.DueDate.ToShortDateString(),
-                Votes = a.Votes.Count()
-            })
-        });
+        var panel = await _panelManager.GetByIdAsync(panelId);
+        return View(panel);
     }
 
 

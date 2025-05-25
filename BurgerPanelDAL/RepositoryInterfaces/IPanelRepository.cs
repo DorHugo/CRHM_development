@@ -7,7 +7,6 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 
 public interface IPanelRepository : IRepository<PanelClass>
 {
-    Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId);
     Task<int> GetAmountOfPanelsAsync();
     Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId);
     Task<PanelClass?> ReadByTopicWithParticipantsAsync(string topic);
@@ -36,5 +35,12 @@ public interface IPanelRepository : IRepository<PanelClass>
     void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem);
     IEnumerable<TimeLine>? ReadTimeLineFromPanelId(Guid panelId);
     void CreateTimeLine(TimeLine newTimeLine);
+    Facilitation? GetFacilitationById(Guid bindingId);
+    Document? GetDocumentById(Guid bindingId);
+    PanelPhase? GetPanelPhaseById(Guid bindingId, Guid panelPanelId);
+    IEnumerable<Phase> ReadAllPhases();
+    void CreatePanelPhase(PanelPhase phaseToAdd);
+    IEnumerable<PanelClass> ReadPanelsFromOrganizationWithPanelPhases(Guid organizationId);
+    Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId);
     Task SaveToDoItemChanges(PanelPhase panelPhase);
 }

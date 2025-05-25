@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!confirmDelete) return;
 
             try {
-                const response = await fetch(`/api/PanelManagement/DeleteRecommendation/${documentId}`, {
+                const response = await fetch(`/api/PanelManagement/RemoveRecommendationAsync/${documentId}`, {
                     method: "DELETE"
                 });
 

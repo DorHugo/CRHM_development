@@ -1,6 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
     const facilitationForm = document.getElementById("addFacilitationForm") as HTMLFormElement;
     const organizationIdInput = document.getElementById("OrganizationId") as HTMLInputElement;
+    const meetingTypeSelect = document.getElementById('meetingType') as HTMLSelectElement;
+    const physicalFields = document.getElementById('physicalFields') as HTMLElement;
+    const locationModal = document.getElementById('locationModal') as HTMLFormElement;
+
 
     facilitationForm.addEventListener("submit", async function (e: SubmitEvent) {
         e.preventDefault();
@@ -12,15 +16,19 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const dto = {
-            OrganizationId: organizationId as string,
-            PanelName: formData.get("Panel") as string,
-            Date: formData.get("Date") as string,
-            Duration: formData.get("Duration") as string,
-            MeetingType: formData.get("MeetingType") as string
+        const dto: any = {
+            OrganizationId: organizationId,
+            PanelName: formData.get("Panel"),
+            Date: formData.get("Date"),
+            Duration: formData.get("Duration"),
+            MeetingType: formData.get("MeetingType")
         };
 
-        console.log("organizationId in JS:", organizationId);
+        if (dto.MeetingType === "Fysiek") {
+            dto.NameMeetingRoom = formData.get("RoomName");
+            dto.MeetingRoomCapacity = formData.get("Capacity");
+            dto.NameBuildingComplex = formData.get("ComplexName");
+        }
 
         try {
             const response = await fetch(`/api/PanelManagement/AddFacilitation/${organizationId}`, {
@@ -40,6 +48,20 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
             console.error("Netwerkfout of server niet bereikbaar:", error);
             alert("Netwerkfout of server niet bereikbaar.");
+        }
+    });
+
+
+    meetingTypeSelect?.addEventListener('change', function() {
+        if (physicalFields == null) {
+            return;
+        }
+        if (meetingTypeSelect.value === 'Fysiek') {
+            physicalFields.style.display = 'block';
+            physicalFields.querySelectorAll('input').forEach(input => input.required = true);
+        } else {
+            physicalFields.style.display = 'none';
+            physicalFields.querySelectorAll('input').forEach(input => input.required = false);
         }
     });
 
@@ -73,5 +95,21 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     });
+    locationModal.addEventListener('show.bs.modal', function (event: Event) {
+        const triggerButton = (event as any).relatedTarget as HTMLElement;
 
-})
+        if (!triggerButton) return;
+
+        const room = triggerButton.getAttribute('data-room');
+        const capacity = triggerButton.getAttribute('data-capacity');
+        const complex = triggerButton.getAttribute('data-complex');
+
+        const roomSpan = document.getElementById('modalRoomName');
+        const capacitySpan = document.getElementById('modalRoomCapacity');
+        const complexSpan = document.getElementById('modalBuildingComplex');
+
+        if (roomSpan) roomSpan.textContent = room || 'Onbekend';
+        if (capacitySpan) capacitySpan.textContent = capacity || 'Onbekend';
+        if (complexSpan) complexSpan.textContent = complex || 'Onbekend';
+    });
+});

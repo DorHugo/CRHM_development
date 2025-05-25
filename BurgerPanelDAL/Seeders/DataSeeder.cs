@@ -235,35 +235,24 @@ public class DataSeeder
 
         var panel = new PanelClass("Mobiliteit", organization)
         {
-            TenantId = tenantId
-        };
-        var panel2 = new PanelClass("Energie & Klimaat", organization)
-        {
-            TenantId = tenantId
+            TenantId = tenantId,
+            StartDate = DateOnly.FromDateTime(DateTime.Now),
+            EndDate =DateOnly.FromDateTime(DateTime.UtcNow.AddDays(7)),
+            Objective = "Heel feel Geld maken door mijn eigen paneleden in een crypto scam te brengen"
         };
         _context.Panels.Add(panel);
-        _context.Panels.Add(panel2);
         _context.SaveChanges();
 
         var panelPhase = new List<PanelPhase>
         {
-            new PanelPhase(panel, rekrutingPhase, DateTime.UtcNow),
+            new PanelPhase(panel, rekrutingPhase,DateTime.UtcNow),
             new PanelPhase(panel, projectpaginaPhase),
             new PanelPhase(panel, faciliterenPhase),
             new PanelPhase(panel, reflecterenPhase),
         };
-
-        var panelPhases2 = new List<PanelPhase>
-        {
-            new PanelPhase(panel2, rekrutingPhase, DateTime.UtcNow),
-            new PanelPhase(panel2, projectpaginaPhase),
-            new PanelPhase(panel2, faciliterenPhase),
-            new PanelPhase(panel2, reflecterenPhase),
-        };
-
+        
         _context.PanelPhases.AddRange(panelPhase);
-        _context.PanelPhases.AddRange(panelPhases2);
-
+        
         _context.SaveChanges();
 
         foreach (var todoItem in rekrutingPhaseTask)
@@ -281,29 +270,17 @@ public class DataSeeder
 
         #endregion
 
-        #region Draw
-
-        Draw draw = new Draw(true, 1);
-        draw.Users.Add(_context.Users.First());
-
-        #endregion
-
         #region Recruitments Test
-        
-        _context.Draws.Add(draw);
-        _context.SaveChanges(); // Now draw.DrawId is valid
 
-// 2. Create and save Recruitment FIRST
         Recruitment recruitment1 = new Recruitment()
         {
             Panel = panel,
             Gemeente = "Antwerpen",
             SizeOfRecruitment = 10
         };
-        _context.Recruitments.Add(recruitment1);
-        _context.SaveChanges(); // Generates recruitment1.RecruitmentId
 
-// 3. Create QuestionGroups (linked to saved recruitment1)
+        #region QuestionGroup+usedQuestions
+
         QuestionGroup questionGroup = new QuestionGroup()
         {
             Recruitment = recruitment1,
@@ -370,7 +347,6 @@ public class DataSeeder
         recruitment1.ExtraQuestions = extraQuestions;
         recruitment1.DefaultQuestionsGroups.Add(questionGroup);
         recruitment1.DefaultQuestionsGroups.Add(questionGroup2);
-        recruitment1.Draws.Add(draw); // Draw is already saved
 
 // 7. Add UsedQuestions and final save
         _context.UsedQuestions.Add(used1);
@@ -379,6 +355,7 @@ public class DataSeeder
         _context.UsedQuestions.Add(used4);
         _context.SaveChanges();
 
+        #endregion
         #endregion
 
         #region Facilitations

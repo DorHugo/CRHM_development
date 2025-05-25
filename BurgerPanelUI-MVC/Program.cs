@@ -6,6 +6,7 @@ using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelBL.ProvinciesInCijfersApi;
 using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
@@ -17,6 +18,7 @@ using BurgerPanelUI_MVC.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
+using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
 
 /*Env.Load("/etc/burgerpanel/.env");*/
@@ -140,12 +142,15 @@ builder.Services.AddScoped<IProvincieInCijfersApiClient, ProvincieInCijfersApiCl
 builder.Services.AddScoped<ProvincieInCijfersManager>();
 builder.Services.AddScoped<ITenantRepository, TenantRepository>();
 builder.Services.AddScoped<ITenantManager, TenantManager>();
+builder.Services.AddScoped<IWebTextStorageRepository, WebTextStorageRepository>();
+builder.Services.AddScoped<IWebTextStorageManager, WebTextStorageManager>();
 
+    
 builder.Services
     .AddTenantContext()
     .AddScoped<TenantMiddleware>();
 
-builder.Services.AddTenantContext();
+TenantContextAccessorExtensions.AddTenantContext(builder.Services);
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -187,6 +192,8 @@ using (var scope = app.Services.CreateScope())
         await userSeeder.SeedAsync(config);
         var dataSeeder = new DataSeeder(dbContext);
         await dataSeeder.Seed(config);
+        var webDataSeeder = new WebTextSeeder(dbContext);
+        await webDataSeeder.Seed();
     }
 }
 

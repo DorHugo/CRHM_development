@@ -1,0 +1,185 @@
+@using BurgerPanelDomain.ContentManagement
+@using BurgerPanelDomain.Panel
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model List<BurgerPanelDomain.Panel.Facilitation>
+@inject BurgerPanelDomain.TenantContext TenantContext
+
+@{
+ViewData["Title"] = "Bijeenkomsten Beheer";
+}
+<div id="navbar-placeholder"></div>
+
+<div class="mb-4 overflow-auto">
+    <div class="d-flex flex-row align-items-center gap-3 px-2 py-3 border rounded timeline-bar">
+        @foreach (var facilitation in Model.OrderBy(f => f.Date))
+        {
+        <div class="text-center">
+            <div class="badge bg-primary p-2">@facilitation.Date.ToString("dd-MM")</div>
+            <small class="d-block">@facilitation.Panel?.Topic</small>
+        </div>
+        }
+    </div>
+</div>
+
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Bijeenkomsten Overzicht</h2>
+        <button class="btn btn-primary btn-lg d-flex align-items-center gap-2"
+                data-bs-toggle="modal" data-bs-target="#addFacilitationModal">
+            <i class="bi bi-plus-circle"></i> Nieuwe Bijeenkomst
+        </button>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info mt-4">
+            Er zijn nog geen Bijeenkomsten gepland.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive rounded shadow-sm">
+            <table class="table table-bordered table-hover align-middle mb-0">
+                <thead class="table-light text-center">
+                <tr>
+                    <th>Organisatie</th>
+                    <th>Panel</th>
+                    <th>Datum</th>
+                    <th>Duur (min)</th>
+                    <th>Meeting Type</th>
+                    <th>Acties</th>
+                </tr>
+                </thead>
+                <tbody class="text-center">
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Organization?.Name</td>
+                        <td>@item.Panel?.Topic</td>
+                        <td>@item.Date.ToShortDateString()</td>
+                        <td>@item.Duration</td>
+                        <td>
+                            <span class="badge bg-@(item.Meeting == Facilitation.MeetingType.Online ? "success" : item.Meeting == Facilitation.MeetingType.Hybride ? "warning" : "danger")">
+                                @item.Meeting
+                            </span>
+                        </td>
+                        <td>
+                            <div class="d-flex justify-content-center gap-2">
+                                @if (item.Meeting == Facilitation.MeetingType.Fysiek)
+                                {
+                                    <button class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 px-2"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#locationModal"
+                                            data-room="@item.NameMeetingRoom"
+                                            data-capacity="@item.MeetingRoomCapacity"
+                                            data-complex="@item.NameBuildingComplex">
+                                        <i class="bi bi-geo-alt-fill"></i> Locatie
+                                    </button>
+                                }
+
+                                <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 px-2"
+                                        data-id="@item.FacilitationId" id="btnRemove">
+                                    <i class="bi bi-trash3"></i> Verwijder
+                                </button>
+                            </div>
+
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<div class="modal fade" id="locationModal" tabindex="-1" aria-labelledby="locationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content shadow">
+            <div class="modal-header">
+                <h5 class="modal-title" id="locationModalLabel">Locatiegegevens</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Zaalnaam:</strong> <span id="modalRoomName"></span></p>
+                <p><strong>Capaciteit:</strong> <span id="modalRoomCapacity"></span></p>
+                <p><strong>Gebouwcomplex:</strong> <span id="modalBuildingComplex"></span></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="addFacilitationModal" tabindex="-1" aria-labelledby="addFacilitationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content shadow-lg rounded-3">
+            <form id="addFacilitationForm">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addFacilitationModalLabel">Nieuwe Bijeenkomst Toevoegen</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
+                </div>
+                <div class="modal-body">
+
+                    <input type="hidden" id="OrganizationId" name="OrganizationId" value="@ViewBag.OrganizationId" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Panelnaam</label>
+                        <select class="form-select" name="Panel" required>
+                            <option value="">-- Kies een panel --</option>
+                            @foreach (var panel in ViewBag.Panels)
+                            {
+                            <option value="@panel.Topic">@panel.Topic</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Meeting Type</label>
+                        <select class="form-select" name="MeetingType" id="meetingType" required>
+                            <option value="Hybride">Hybride</option>
+                            <option value="Fysiek">Fysiek</option>
+                            <option value="Online">Online</option>
+                        </select>
+                    </div>
+                    
+                    <div id="physicalFields" style="display:none; margin-top:1rem;">
+                        <div class="mb-3">
+                            <label class="form-label">Naam vergaderzaal</label>
+                            <input type="text" class="form-control" name="RoomName" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Capaciteit</label>
+                            <input type="number" class="form-control" name="Capacity" min="1" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Complexnaam</label>
+                            <input type="text" class="form-control" name="ComplexName" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Datum</label>
+                        <input type="date" class="form-control" name="Date" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Duur (in minuten)</label>
+                        <input type="number" class="form-control" name="Duration" required>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Toevoegen</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<input type="hidden" id="TenantId" value="@TenantContext.Tenant?.Id" />
+
+@section Scripts {
+<script src="~/dist/Facilitation.entry.js" type="module"></script>
+}
