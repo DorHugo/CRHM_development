@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BurgerPanelUI-MVC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b17071f695f0d50ebc95a81d421a58a2b8b99dab")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+639ee36f346cc0d62f72b37dabbeb2d52f1a0290")]
 [assembly: System.Reflection.AssemblyProductAttribute("BurgerPanelUI-MVC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BurgerPanelUI-MVC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

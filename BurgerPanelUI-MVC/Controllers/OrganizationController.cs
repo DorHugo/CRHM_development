@@ -427,27 +427,29 @@ public class OrganizationController : Controller
             IsEssential = true,
             Path = "/"
         });
-        
+    
         var panelWithPhasesAndTasks = await _panelManager.GetPanelWithPhasesAndTasks(panelId);
         if (panelWithPhasesAndTasks == null)
         {
             return View(new DashboardViewModel());
         }
-        
+    
         var currentPhase = panelWithPhasesAndTasks.CurrentPhase;
         if (currentPhase == null)
         {
             currentPhase = panelWithPhasesAndTasks.Phases.FirstOrDefault();
         }
+    
         var recruitment = await _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
         if (currentPhase == null || recruitment == null)
         {
             return View(new DashboardViewModel());
         }
+    
         currentPhase.UpdateRekrutingToDoItems(recruitment);
-        
-        _panelManager.ChangePanelPhase(currentPhase);
-        
+    
+        await _panelManager.SaveToDoItemChanges(currentPhase);
+    
         return View(new DashboardViewModel
         {
             Panel = panelWithPhasesAndTasks,
@@ -456,6 +458,7 @@ public class OrganizationController : Controller
         });
     }
     
+    [Route("Enquete")]
     [Route("Enquete/{panelId}")]
     public ViewResult Enquete(Guid panelId)
     {
@@ -538,11 +541,11 @@ public class OrganizationController : Controller
             $"\n\nU kunt de enquête bereiken via onderstaande link:\n{_userManager.GetUrlForView("PanelLid/Enquete")}\n" +
             $"\nUw bijdrage is van groot belang en helpt ons waardevolle inzichten te verzamelen. Het invullen van de enquête neemt slechts enkele minuten van uw tijd in beslag.\n\nWij danken u bij voorbaat voor uw medewerking.\n\nMet vriendelijke groet,\nHet Panelteam\n[Naam organisatie]");
 
-        return RedirectToAction("Enquete",new { id = panel.PanelId });
+        return RedirectToAction("Enquete", new {id = panel.PanelId});
     }
 
 
-    [Route("ProjectPagina/{panelId}")]
+    [Route("ProjectPagina")] 
     public async Task<ViewResult> ProjectPagina(Guid panelId)
     {
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();

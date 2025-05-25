@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         try {
-            const response = await fetch(`/api/PanelManagement/AddRecommendation/${panelId}`, {
+            const response = await fetch(`/api/PanelManagement/AddRecommendation`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

@@ -19,9 +19,9 @@ public abstract class BaseRepository<TEntity>(BurgerPanelDbContext context) : IR
         return await Context.SaveChangesAsync() > 0;
     }
 
-    public async Task<TEntity> ReadByIdAsync(Guid id)
+    public async Task<TEntity?> ReadByIdAsync(Guid id)
     {
-        return await DbSet.FindAsync(id) ?? throw new KeyNotFoundException();
+        return await DbSet.FindAsync(id);
     }
 
     public async Task<TEntity> CreateAsync(TEntity entity)

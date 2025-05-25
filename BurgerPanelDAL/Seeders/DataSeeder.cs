@@ -141,7 +141,7 @@ public class DataSeeder
         var organization = new OrganizationClass("TestOrganization")
             { TenantId = tenantId, IsActive = true };
         var boss = _context.Users.SingleOrDefault(a => a.UserName == "Test@gmail.com");
-        organization.ContactPersoon = boss;
+        organization.ContactPersoon = boss ?? throw new InvalidOperationException();
         var organizationUser = new OrganizationUser(organization, boss) { TenantId = tenantId };
         organization.OrganizationUsers.Add(organizationUser);
         _context.Organizations.Add(organization);
@@ -272,7 +272,7 @@ public class DataSeeder
             var phasetoDoItem = new PhaseToDoItems
             {
                 ToDoItems = todoItem,
-                PanelPhase = panelphase,
+                PanelPhase = panelphase ?? throw new InvalidOperationException(),
                 IsFinished = false
             };
             _context.PhaseToDoItems.Add(phasetoDoItem);
@@ -284,7 +284,7 @@ public class DataSeeder
         #region Draw
 
         Draw draw = new Draw(true, 1);
-        draw.Users.Add(_context.Users.FirstOrDefault());
+        draw.Users.Add(_context.Users.First());
 
         #endregion
 
@@ -340,28 +340,28 @@ public class DataSeeder
 // 5. Create UsedQuestions AFTER QuestionGroups are saved
         UsedQuestion used1 = new UsedQuestion()
         {
-            Option = defaultQuestion1.Options.FirstOrDefault(),
+            Option = defaultQuestion1.Options.First(),
             Question = defaultQuestion1,
             QuestionGroup = questionGroup // Already saved
         };
 
         UsedQuestion used2 = new UsedQuestion()
         {
-            Option = defaultQuestion2.Options.FirstOrDefault(),
+            Option = defaultQuestion2.Options.First(),
             Question = defaultQuestion2,
             QuestionGroup = questionGroup
         };
 
         UsedQuestion used3 = new UsedQuestion()
         {
-            Option = defaultQuestion1.Options.FirstOrDefault(),
+            Option = defaultQuestion1.Options.First(),
             Question = defaultQuestion1,
             QuestionGroup = questionGroup2
         };
 
         UsedQuestion used4 = new UsedQuestion()
         {
-            Option = defaultQuestion4.Options.FirstOrDefault(),
+            Option = defaultQuestion4.Options.First(),
             Question = defaultQuestion4,
             QuestionGroup = questionGroup2
         };

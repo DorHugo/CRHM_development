@@ -110,6 +110,7 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         {
             return false;
         }
+
         Context.Recommendations.Remove(recommendation);
         return await Context.SaveChangesAsync() > 0;
     }
@@ -138,6 +139,15 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     {
         Context.Update(currentPhase);
         Context.SaveChanges();
+    }
+
+    public async Task SaveToDoItemChanges(PanelPhase panelPhase)
+    {
+        var panelPhaseFromDb = await Context.PanelPhases.FindAsync(panelPhase.Panel.PanelId, panelPhase.Phase.PhaseId);
+        if (panelPhaseFromDb is not null)
+            panelPhaseFromDb.PhaseToDoItems = panelPhase.PhaseToDoItems;
+
+        await Context.SaveChangesAsync();
     }
 
     public void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem)
@@ -217,6 +227,7 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         Context.Enquetes.Add(enquete);
         return await Context.SaveChangesAsync() > 0;
     }
+
     public async Task<bool> UpdateRecommendation(Recommendation recommendation)
     {
         Context.Recommendations.Update(recommendation);
@@ -232,7 +243,6 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
 
     public void CreateEnquete(Enquete enquete)
     {
-        
     }
 
     /// <summary>
@@ -274,7 +284,7 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     {
         return Context.Votes.Where(v => v.RecommendationId == recommendation.RecommendationId);
     }
-    
+
     /// <summary>
     /// Returns all the documents for a panel
     /// </summary>
