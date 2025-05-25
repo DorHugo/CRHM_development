@@ -9,12 +9,11 @@ public class UsedQuestionRepository(BurgerPanelDbContext context)
     : BaseRepository<UsedQuestion>(context), IUsedQuestionRepository
 {
     /// <summary>
-    /// Adds a questionGroup to an usedQuestion
+    /// Creates a UsedQuestion
     /// </summary>
     /// <param name="question"></param>
-    /// <param name="questionGroup"></param>
-    /// <returns></returns>
-    public async Task<bool> CreateQuestionGroupToUsedQuestionAsync(UsedQuestion question)
+    /// <returns>Whether a UsedQuestion is created</returns>
+    public async Task<bool> CreateUsedQuestionAsync(UsedQuestion question)
     {
         Context.UsedQuestions.Add(question);
         return await Context.SaveChangesAsync() > 0;

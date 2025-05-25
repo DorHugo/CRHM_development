@@ -5,5 +5,5 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 
 public interface IUsedQuestionRepository : IRepository<UsedQuestion>
 {
-    Task<bool> CreateQuestionGroupToUsedQuestionAsync(UsedQuestion question);
+    Task<bool> CreateUsedQuestionAsync(UsedQuestion question);
 }

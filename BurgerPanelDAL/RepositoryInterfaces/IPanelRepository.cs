@@ -14,7 +14,7 @@ public interface IPanelRepository : IRepository<PanelClass>
     Task<bool> CreateNewPanelParticipantAsync(PanelParticipant panelParticipant);
     Task<IEnumerable<PanelClass>> ReadPanelsFromOrganizationIdAsync(Guid organizationId);
     Task<IEnumerable<Recommendation>> ReadRecommendationsAsync();
-    Task<Recommendation?> ReadRecommendationWithPanelById(Guid recommendationId);
+    Task<Recommendation?> ReadRecommendationWithPanelByIdAsync(Guid recommendationId);
     Task<bool> DeleteRecommendationAsync(Guid recommendationId);
     Task<PanelClass?> ReadPanelFromPanelLidByUserAsync(UserClass? user);
     Enquete? ReadEnqueteFromPanelId(Guid panelId);
@@ -27,14 +27,14 @@ public interface IPanelRepository : IRepository<PanelClass>
     Task<Document?> ReadProjectPaginaDocumentFromPanelIdAsync(Guid panelId);
     Task<IEnumerable<Recommendation>> ReadRecommendationsFromPanelAsync(Guid panelId);
     Task<bool> CreateNewPanelRecommendationAsync(Recommendation recommendation);
-    void AddVote(Vote vote);
-    IEnumerable<Vote> ReadVotesForRecommendation(Recommendation recommendation);
-    Task<bool> UpdateRecommendation(Recommendation recommendation);
+    Task<bool> AddVote(Vote vote);
+    Task<IEnumerable<Vote>> ReadVotesForRecommendationAsync(Recommendation recommendation);
+    Task<bool> UpdateRecommendationAsync(Recommendation recommendation);
     Task<PanelClass?> ReadPanelWithPhasesAndTasksAsync(Guid panelId);
-    IEnumerable<PhaseToDoItems> ReadToDoItemsFromPanelPhase(PanelPhase currentPhase);
-    void ChangePanelPhase(PanelPhase currentPhase);
-    void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem);
-    IEnumerable<TimeLine>? ReadTimeLineFromPanelId(Guid panelId);
-    void CreateTimeLine(TimeLine newTimeLine);
+    Task<IEnumerable<PhaseToDoItems>> ReadToDoItemsFromPanelPhaseAsync(PanelPhase currentPhase);
+    Task<bool> UpdatePanelPhaseAsync(PanelPhase currentPhase);
+    Task<bool> CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem);
+    Task<IEnumerable<TimeLine>> ReadTimeLineFromPanelIdAsync(Guid panelId);
+    Task<bool> CreateTimeLineAsync(TimeLine newTimeLine);
     Task SaveToDoItemChanges(PanelPhase panelPhase);
 }

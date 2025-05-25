@@ -76,8 +76,12 @@ public class OrganizationController : Controller
     {
         if (ModelState.IsValid)
         {
-            var organization = _organizationManager.GetOrganizationFromUser(
-                _userManager.GetUserAsync(User).GetAwaiter().GetResult() ?? throw new InvalidOperationException());
+            var organization = await _organizationManager.GetOrganizationFromUser(
+                await _userManager.GetUserAsync(User) ?? throw new InvalidOperationException());
+            if (organization == null)
+            {
+                return BadRequest();
+            }
             var newUser = new UserClass(newUserModel.FirstName + " " + newUserModel.LastName, Guid.NewGuid().ToString(),
                 Role.Organisatie, true, newUserModel.Email, String.Empty,
                 await _roleManager.FindByNameAsync("Organisatie") ?? new OrganisatieRole());
@@ -271,7 +275,12 @@ public class OrganizationController : Controller
                 return RedirectToAction(nameof(ManageOrganizationUsers));
             }
 
-            var organization = _organizationManager.GetOrganizationFromUser(currentUser);
+            var organization = await _organizationManager.GetOrganizationFromUser(currentUser);
+
+            if (organization == null)
+            {
+                return BadRequest();
+            }
 
             // Check if user is the last user of that organization
             var organizationUsers = organization.OrganizationUsers;
@@ -341,7 +350,7 @@ public class OrganizationController : Controller
             newRecruitment.ExtraQuestions = extraQuestionGroup;
         }
 
-        var questionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
+        var questionGroups = await _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment!.RecruitmentId);
         return View(new RecruitmentViewModel()
         {
             RecruitmentId = recruitment.RecruitmentId,
@@ -373,7 +382,7 @@ public class OrganizationController : Controller
                 }).ToList()
             }),
             hasCodes = recruitment.DefaultQuestionsGroups.Any(q => q.Codes.Any()),
-            panelId = recruitment.Panel.PanelId.ToString(),
+            panelId = recruitment.Panel!.PanelId.ToString(),
         });
     }
     
@@ -498,7 +507,7 @@ public class OrganizationController : Controller
         {
             return View(new MyPanelsViewModel());
         }
-        var organization = _organizationManager.GetOrganizationFromUser(user);
+        var organization = _organizationManager.GetOrganizationFromUser(user).GetAwaiter().GetResult();
         if (organization == null)
         {
             return View(new MyPanelsViewModel());
@@ -566,7 +575,7 @@ public class OrganizationController : Controller
                 {
                     DocumentId = d.DocumentId.ToString(),
                     Title = d.Title,
-                    Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult(),
+                    Content = _documentProcessor.ProcessDocument(d.Data, d.FileType ?? throw new InvalidOperationException(), false).GetAwaiter().GetResult(),
                     Visibility = d.Visibility.ToString(),
                     ReleaseDate = d.CreatedAt.ToShortDateString()
                 }),
@@ -580,7 +589,7 @@ public class OrganizationController : Controller
             });
         }
 
-        var content = _documentProcessor.ProcessDocument(projectPagina.Data, projectPagina.FileType, false).GetAwaiter()
+        var content = _documentProcessor.ProcessDocument(projectPagina.Data, projectPagina.FileType ?? throw new InvalidOperationException(), false).GetAwaiter()
             .GetResult();
         var lines = content.Split('\n');
         var title = lines[0];
@@ -596,7 +605,7 @@ public class OrganizationController : Controller
             Documents = documentss.Select(d => new DocumentViewModel
             {
                 Title = d.Title,
-                Content = _documentProcessor.ProcessDocument(d.Data, d.FileType, false).GetAwaiter().GetResult(),
+                Content = _documentProcessor.ProcessDocument(d.Data, d.FileType ?? throw new InvalidOperationException(), false).GetAwaiter().GetResult(),
                 Visibility = d.Visibility.ToString(),
                 ReleaseDate = d.CreatedAt.ToShortDateString()
             }),
@@ -617,7 +626,7 @@ public class OrganizationController : Controller
     {
         var recruitment = _recruitmentManager.GetRecruitmentWithPanelAndParticipants(emailViewModel.RecruitmentId).GetAwaiter().GetResult();
         var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
-        if (user == null || recruitment == null || recruitment.Panel == null || !recruitment.Panel.TenantId.Equals(user.TenantId))
+        if (user == null || recruitment == null || recruitment.Panel == null || !recruitment.Panel.TenantId.Equals(user.TenantId) || emailViewModel.Subject == null || emailViewModel.Body == null)
         {
             TempData["ErrorMessage"] = "Mail could not be sent because you do not have the correct authorization. Please try again with another account.";
             return RedirectToAction("Index", "Home");
@@ -646,14 +655,14 @@ public class OrganizationController : Controller
             return Unauthorized();
         }
 
-        var organization = _organizationManager.GetOrganizationFromUser(user);
+        var organization = await _organizationManager.GetOrganizationFromUser(user);
         if (organization == null)
         {
             return Unauthorized();
         }
 
         var succeeded =
-            await _organizationManager.ClearOrganizationAnswerQuestionsFromOrganization(organization.OrganizationId);
+            await _organizationManager.ClearOrganizationAnswerQuestionsFromOrganizationAsync(organization.OrganizationId);
 
         if (!succeeded)
         {
@@ -678,7 +687,7 @@ public class OrganizationController : Controller
     [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> Results(Guid organizationId)
     {
-        var organization = await _organizationManager.GetOrganizationClassByIdWithAnswerQuestionsAsync(organizationId);
+        var organization = await _organizationManager.GetOrganizationClassByIdWithAnswerQuestions(organizationId);
 
         if (organization == null)
         {
@@ -687,7 +696,7 @@ public class OrganizationController : Controller
 
         int totalScore = (int)organization.QuestionsAndAnswers
             .Where(a => a.Option != null)
-            .Sum(a => a.Option.Weight);
+            .Sum(a => a.Option!.Weight)!;
 
         string recommendation;
         string recommendationClass;
@@ -718,8 +727,8 @@ public class OrganizationController : Controller
                 .Select(a => new AnsweredQuestionViewModel
                 {
                     QuestionText = a.Question.QuestionText,
-                    SelectedOptionText = a.Option.OptionText,
-                    Weight = (int)a.Option.Weight
+                    SelectedOptionText = a.Option!.OptionText,
+                    Weight = (int)a.Option.Weight!
                 })
                 .ToList()
         };
@@ -730,18 +739,17 @@ public class OrganizationController : Controller
     [Route("TimeLine")]
     public IActionResult TimeLine(Guid panelId)
     {
-        var timeLine = _panelManager.GetTimeLineFromPanelId(panelId);
-        
+        var timeLine = _panelManager.GetTimeLineFromPanelId(panelId).GetAwaiter().GetResult();
         return View(timeLine);
     }
 
 
-    [Route("Mails/{RecruitmentId}")]
-    public ViewResult Mails(Guid RecruitmentId)
+    [Route("Mails/{recruitmentId}")]
+    public ViewResult Mails(Guid recruitmentId)
     {
         return View(new EmailViewModel()
         {
-            RecruitmentId = RecruitmentId,
+            RecruitmentId = recruitmentId,
         });
     }
 

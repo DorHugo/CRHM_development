@@ -413,7 +413,7 @@ public class OrganizationsController : Controller
 
 
         var questiongroups = await _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
-        var currentSizeOfrecruitmentSize = await _recruitmentManager.GetCurrentSizeOfRecruitment(recruitmentGuid);
+        var currentSizeOfrecruitmentSize = await _recruitmentManager.GetCurrentSizeOfRecruitmentAsync(recruitmentGuid);
 
         foreach (var codes in questiongroups)
         {

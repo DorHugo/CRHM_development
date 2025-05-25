@@ -72,7 +72,7 @@ public class RecruitmentManager(
     /// <param name="body"></param>
     public void SendMailsTooSelectedParticipants(Recruitment recruitment, string subject, string body)
     {
-        foreach (var participant in recruitment.Panel.Participants)
+        foreach (var participant in recruitment.Panel!.Participants)
             if (participant.User.Email != null)
                 emailSender.SendEmailAsync(participant.User.Email,
                     subject, body);
@@ -97,15 +97,15 @@ public class RecruitmentManager(
     {
         return Repository.ReadExtraQuestionFromRecruitmentIdAsync(result);
     }
-    
+
     /// <summary>
     /// Gets the questionGroups from a recruitment
     /// </summary>
     /// <param name="recruitmentId"></param>
     /// <returns>An IEnumerable of questionGroup</returns>
-    public IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentId)
+    public Task<IEnumerable<QuestionGroup>> GetQuestionGroupsByRecruitmentId(Guid recruitmentId)
     {
-        return Repository.ReadQuestionGroupsByRecruitmentId(recruitmentId);
+        return Repository.ReadQuestionGroupsByRecruitmentIdAsync(recruitmentId);
     }
     
     /// <summary>
@@ -127,7 +127,7 @@ public class RecruitmentManager(
                 question.Choices.Add(Guid.TryParse(user.Id, out var userId) ? userId : Guid.Empty,
                     await optionRepository.ReadByIdAsync(Guid.TryParse(answerIdString, out var answerId)
                         ? answerId
-                        : Guid.Empty));
+                        : Guid.Empty) ?? throw new InvalidOperationException());
                 await questionManager.ChangeAsync(question);
             }
         }
@@ -153,13 +153,13 @@ public class RecruitmentManager(
     /// </summary>
     /// <param name="recruitmentGuid"></param>
     /// <returns>The current size of a recruitment</returns>
-    public Task<int> GetCurrentSizeOfRecruitment(Guid recruitmentGuid)
+    public async Task<int> GetCurrentSizeOfRecruitmentAsync(Guid recruitmentGuid)
     {
-        var questiongroups = Repository.ReadQuestionGroupsByRecruitmentId(recruitmentGuid);
+        var questiongroups = await Repository.ReadQuestionGroupsByRecruitmentIdAsync(recruitmentGuid);
         var totalCurrentSize = 0;
         foreach (var questiongroup in questiongroups)
             totalCurrentSize += questiongroup.Codes.Count(c => c.Participating);
-        return Task.FromResult(totalCurrentSize);
+        return totalCurrentSize;
     }
     
     /// <summary>

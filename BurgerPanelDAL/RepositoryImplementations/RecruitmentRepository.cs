@@ -75,12 +75,17 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
             .SingleOrDefaultAsync();
     }
 
-    public IEnumerable<QuestionGroup> ReadQuestionGroupsByRecruitmentId(Guid recruitmentId)
+    /// <summary>
+    /// Reads the questionGroups of a recruitment that are also lotingGroups
+    /// </summary>
+    /// <param name="recruitmentId"></param>
+    /// <returns>An IEnumerable of QuestionGroup</returns>
+    public async Task<IEnumerable<QuestionGroup>> ReadQuestionGroupsByRecruitmentIdAsync(Guid recruitmentId)
     {
-        return Context.QuestionGroups
+        return await Context.QuestionGroups
             .Where(qg => qg.RecruitmentId == recruitmentId)
             .Where(q => q.isLotingGroup)
-            .ToList();
+            .ToListAsync();
     }
 
     /// <summary>

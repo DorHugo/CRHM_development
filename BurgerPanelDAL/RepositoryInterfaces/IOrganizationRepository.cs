@@ -11,17 +11,16 @@ public interface IOrganizationRepository : IRepository<OrganizationClass>
     Task<OrganizationClass?> ReadOrganizationClassByIdWithAnswerQuestionsAsync(Guid id);
     Task<OrganizationQuestion> ReadOrganizationQuestionByGuidAsync(Guid id);
     Task<bool> CreateOrganizationAnswerQuestion(OrganizationAnswerQuestion organizationAnswerQuestion);
-    Task<bool> ClearOrganizationAnswerQuestionsFromOrganization(Guid organizationId);
+    Task<bool> ClearOrganizationAnswerQuestionsFromOrganizationAsync(Guid organizationId);
     Task<IEnumerable<OrganizationQuestion>> ReadOrganizationQuestionsWithOptionsAsync();
     Task<OrganizationClass?> ReadOrganizationThatIsNotActiveWithContactPersonAsync(Guid id);
-    Task<IEnumerable<OrganizationClass>> ReadOrganizationsThatAreNotActiveWithContactPerson();
-    Task<IEnumerable<Document>> ReadDocumentsForTenantAsync(string tenantId);
+    Task<IEnumerable<OrganizationClass>> ReadOrganizationsThatAreNotActiveWithContactPersonAsync();
     Task<Document> CreateDocumentToPanelAsync(Document document);
     Task<int> ReadAmountOfDocumentsAsync();
     ValueTask<Document?> ReadDocumentByIdAsync(Guid documentId);
     Task<bool> RemoveDocumentById(Guid documentId);
-    OrganizationClass? ReadOrganizationFromUser(UserClass user);
+    Task<OrganizationClass?> ReadOrganizationFromUserAsync(UserClass user);
     Task<bool> UpdateDocumentAsync(Document document);
-    Task<IEnumerable<Document>> ReadDocumentsForTenant(string tenantId);
+    Task<IEnumerable<Document>> ReadDocumentsForTenantAsync(string tenantId);
     Task<bool> UpdateOrganizationQuestionAsync(OrganizationQuestion organizationQuestion);
 }

@@ -13,36 +13,69 @@ public class OrganizationManager(
     IOptionManager optionManager)
     : BaseManager<OrganizationClass, IOrganizationRepository>(repository), IOrganizationManager
 {
+    /// <summary>
+    /// Creates a new OrganizationAnswerQuestion
+    /// </summary>
+    /// <param name="organizationId"></param>
+    /// <param name="questionId"></param>
+    /// <param name="optionId"></param>
+    /// <returns>Whether the add succeeded or not</returns>
     public async Task<bool> AddOrganizationAnswerQuestionAsync(Guid organizationId, Guid questionId, Guid optionId)
     {
-        OrganizationAnswerQuestion organizationAnswerQuestion = new OrganizationAnswerQuestion();
-        organizationAnswerQuestion.Organization = await GetByIdAsync(organizationId);        
-        organizationAnswerQuestion.Question = await GetOrganizationQuestionByGuidAsync(questionId);
-        organizationAnswerQuestion.Option = await optionManager.GetOrganizationOptionByGuid(optionId);
-        
+        OrganizationAnswerQuestion organizationAnswerQuestion = new OrganizationAnswerQuestion
+        {
+            Organization = await GetByIdAsync(organizationId),
+            Question = await GetOrganizationQuestionByGuidAsync(questionId),
+            Option = await optionManager.GetOrganizationOptionByGuid(optionId)
+        };
+
         return await Repository.CreateOrganizationAnswerQuestion(organizationAnswerQuestion);
     }
-
-    public Task<OrganizationClass?> GetOrganizationClassByIdWithAnswerQuestionsAsync(Guid id)
+    
+    /// <summary>
+    /// Gets an organization with its answers and questions
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    public Task<OrganizationClass?> GetOrganizationClassByIdWithAnswerQuestions(Guid id)
     {
         return Repository.ReadOrganizationClassByIdWithAnswerQuestionsAsync(id);
     }
 
+    /// <summary>
+    /// Gets an organization question
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns>An OrganizationQuestion</returns>
     public Task<OrganizationQuestion> GetOrganizationQuestionByGuidAsync(Guid id)
     {
         return Repository.ReadOrganizationQuestionByGuidAsync(id);
     }
     
-    public Task<bool> ClearOrganizationAnswerQuestionsFromOrganization(Guid organizationId)
+    /// <summary>
+    /// Removes all the OrganizationAnswerQuestions of an organization
+    /// </summary>
+    /// <param name="organizationId"></param>
+    /// <returns>Whether to delete succeeded or not</returns>
+    public async Task<bool> ClearOrganizationAnswerQuestionsFromOrganizationAsync(Guid organizationId)
     {
-        return Repository.ClearOrganizationAnswerQuestionsFromOrganization(organizationId);
+        return await Repository.ClearOrganizationAnswerQuestionsFromOrganizationAsync(organizationId);
     }
-
+    
+    /// <summary>
+    /// Returns an IEnumerable of OrganizationQuestion with its options
+    /// </summary>
+    /// <returns>An IEnumerable of OrganizationQuestion</returns>
     public Task<IEnumerable<OrganizationQuestion>> GetOrganizationQuestionsWithOptions()
     {
         return Repository.ReadOrganizationQuestionsWithOptionsAsync();
     }
-
+    
+    /// <summary>
+    /// Gets an organization with its contact person
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns>An Organization (nullable)</returns>
     public Task<OrganizationClass?> GetOrganizationWithContactPerson(Guid id)
     {
         return Repository.ReadOrganizationThatIsNotActiveWithContactPersonAsync(id);
@@ -54,7 +87,7 @@ public class OrganizationManager(
     /// <returns>An IEnumerable of Organization</returns>
     public Task<IEnumerable<OrganizationClass>> GetAllOrganizationsWithContactPerson()
     {
-        return Repository.ReadOrganizationsThatAreNotActiveWithContactPerson();
+        return Repository.ReadOrganizationsThatAreNotActiveWithContactPersonAsync();
     }
     
     /// <summary>
@@ -102,18 +135,22 @@ public class OrganizationManager(
     {
         return Repository.ReadOrganizationFromTenantAndUserAsync(tenantId, userId);
     }
-    
+
     /// <summary>
     /// returns the organization from a user
     /// </summary>
     /// <param name="user"></param>
     /// <returns>An organization (nullable)</returns>
-    public OrganizationClass? GetOrganizationFromUser(UserClass user)
+    public Task<OrganizationClass?> GetOrganizationFromUser(UserClass user)
     {
-        return Repository.ReadOrganizationFromUser(user);
+        return Repository.ReadOrganizationFromUserAsync(user);
     }
     
-    public async Task ChangeOrganizationQuestion(OrganizationQuestion organizationQuestion)
+    /// <summary>
+    /// Updates an OrganizationQuestion
+    /// </summary>
+    /// <param name="organizationQuestion"></param>
+    public async Task ChangeOrganizationQuestionAsync(OrganizationQuestion organizationQuestion)
     {
         await Repository.UpdateOrganizationQuestionAsync(organizationQuestion);
     }
