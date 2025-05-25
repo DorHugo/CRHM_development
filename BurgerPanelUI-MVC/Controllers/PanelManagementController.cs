@@ -27,13 +27,14 @@ public class PanelManagementController(
         if (organizationClasses.FirstOrDefault() == null) return View(new List<Facilitation>());
 
         ViewBag.OrganizationId = organizationClasses.First().OrganizationId;
-        ViewBag.Panels = await panelManager.GetPanelsFromOrganizationIdWithCodes(organizationClasses.First().OrganizationId);
+        var panels = await panelManager.GetPanelsFromOrganizationIdWithCodes(organizationClasses.First().OrganizationId);
+        ViewBag.Panels = panels.ToList();
         var facilitations = new List<Facilitation>();
 
-        await foreach (var facilitation in _facilitationManager.GetAllAsync())
+        await foreach (var facilitation in facilitationManager.GetAllAsync())
         {
-            facilitation.Organization = await _organizationManager.GetByIdAsync(facilitation.OrganizationId);
-            facilitation.Panel = await _panelManager.GetByIdAsync(facilitation.PanelId);
+            facilitation.Organization = await organizationManager.GetByIdAsync(facilitation.OrganizationId);
+            facilitation.Panel = await panelManager.GetByIdAsync(facilitation.PanelId);
             facilitations.Add(facilitation);
         }
 

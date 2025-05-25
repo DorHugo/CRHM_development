@@ -53,6 +53,7 @@
           "Microsoft.Extensions.Caching.StackExchangeRedis": "8.0.15",
           "Microsoft.VisualStudio.Web.CodeGeneration.Design": "8.0.7",
           "Moq": "4.20.72",
+          "Newtonsoft.Json": "13.0.3",
           "System.Linq.Async": "6.0.1",
           "xunit": "2.9.3",
           "xunit.runner.visualstudio": "3.0.2",
