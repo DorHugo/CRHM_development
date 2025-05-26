@@ -80,7 +80,7 @@ builder.Services.AddIdentity<UserClass, Roles>(options =>
     .AddUserStore<ApplicationUserStore>()
     .AddSignInManager<MultiTenantSigninManager>();
 
-/*
+
 
 var redisConn = Environment.GetEnvironmentVariable("ConnectionStrings__Redis")
    ?? throw new InvalidOperationException("Redis connection string not found.");
@@ -97,17 +97,8 @@ builder.Services.AddStackExchangeRedisCache(options =>
     options.Configuration = redisConn;
     options.InstanceName = "BurgerPanel:";
  });
- */
  
-
-
-
-builder.Services.AddStackExchangeRedisCache(options =>
-{
-    options.Configuration = builder.Configuration.GetConnectionString("Redis");
-    options.InstanceName = "BurgerPanel:";
-});
-
+ 
 
 
 builder.Services.AddSession(options =>
