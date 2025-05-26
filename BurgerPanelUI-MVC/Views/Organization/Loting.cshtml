@@ -5,8 +5,23 @@
     var totalSignedUp = 0;
     if(Model != null)
         Model.DefaultQuestionsGroups.ForEach(df => totalSignedUp+=df.Codes.Count(c => c.SignedUp));
+    
+    var showOverlay = Model == null || !Model.DefaultQuestionsGroups.Any() || !Model.DefaultQuestionsGroups.Any(g => g.Codes.Any());
 }
 <div id="navbar-placeholder"></div>
+
+@if (showOverlay)
+{
+    <div class="overlay-lock">
+        <div class="lock-content bg-white rounded-3 p-4 shadow-lg">
+            <i class="fas fa-lock-open text-primary mb-3" style="font-size: 3rem;"></i>
+            <h3 class="text-dark mb-3 fw-bold">Recruitment vereist</h3>
+            <p class="text-muted">Voer eerst de recruitment procedure uit<br>om toegang te krijgen tot deze pagina</p>
+        </div>
+    </div>
+}
+
+<div class="@(showOverlay ? "content-blurred" : "")">
 @if (Model != null)
 {
     <div class="container mt-4">
@@ -96,7 +111,7 @@
         </div>
     </div>
 }
-
+</div>
 @section Scripts
 {
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

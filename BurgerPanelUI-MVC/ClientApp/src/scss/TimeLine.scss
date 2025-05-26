@@ -108,12 +108,12 @@ $breakpoint-md: 768px;
 
         .document-badge {
           background-color: rgba($success-color, 0.1);
-          color: darken($success-color, 15%);
+          color: ($success-color, 15%);
         }
 
         .facilitation-badge {
           background-color: rgba($info-color, 0.1);
-          color: darken($info-color, 15%);
+          color: ($info-color, 15%);
         }
       }
 

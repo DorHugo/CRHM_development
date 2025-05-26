@@ -566,17 +566,17 @@ body {
   // For now, let's assume the icon class can drive this for demo purposes
   &--pdf {
     border-left-color: $danger-color;
-    &:hover { border-left-color: darken($danger-color, 10%); }
+    &:hover { border-left-color: ($danger-color, 10%); }
     .document-icon.pdf { color: $danger-color; }
   }
   &--video {
     border-left-color: $info-color;
-    &:hover { border-left-color: darken($info-color, 10%); }
+    &:hover { border-left-color: ($info-color, 10%); }
     .document-icon.video { color: $info-color; }
   }
   &--presentation {
     border-left-color: $presentation-color;
-    &:hover { border-left-color: darken($presentation-color, 10%); }
+    &:hover { border-left-color: ($presentation-color, 10%); }
     .document-icon.presentation { color: $presentation-color; }
   }
 
@@ -640,7 +640,7 @@ body {
 
 .document-excerpt {
   font-size: $base-spacing * 0.95;
-  color: lighten($text-color, 20%);
+  color: ($text-color, 20%);
   line-height: 1.6;
   margin-top: $base-spacing * 0.5;
   margin-bottom: 0; // No margin if read-more is directly after
@@ -716,8 +716,8 @@ body {
     color: $white !important; // if text-white class is used
     &:hover {
       color: $white !important;
-      background-color: darken($warning-color, 10%);
-      border-color: darken($warning-color, 12%);
+      background-color: ($warning-color, 10%);
+      border-color: ($warning-color, 12%);
     }
   }
 }
@@ -726,11 +726,11 @@ body {
 .login-notice {
   margin-top: $base-spacing * 2;
   padding: $base-spacing;
-  background-color: lighten($primary-color, 45%);
+  background-color: ($primary-color, 45%);
   border-left: $card-border-left-width solid $primary-color;
   border-radius: $border-radius;
   font-size: $base-spacing * 0.9;
-  color: darken($primary-color, 10%);
+  color: ($primary-color, 10%);
 }
 
 // Ensure Font Awesome is loaded for icons

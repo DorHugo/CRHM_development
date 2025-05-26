@@ -286,3 +286,63 @@ button.accept-policy { // Specifieke button, behouden als je hem gebruikt
     }
   }
 }
+.overlay-lock {
+  animation: fadeIn 0.3s ease-out;
+
+  .lock-content {
+    animation: slideUp 0.3s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.overlay-lock {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.5); /* Lichte doorzichtige achtergrond */
+  backdrop-filter: blur(4px); /* Moderne blur effect */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1040;
+
+  .lock-content {
+    text-align: center;
+    max-width: 350px;
+    padding: 2rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+
+    i {
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+  }
+}
+
+.content-blurred {
+  filter: blur(2px);
+  opacity: 0.9;
+  pointer-events: none;
+
+  /* Zorg dat navbar niet geblurd wordt */
+  #navbar-placeholder {
+    filter: none !important;
+    pointer-events: auto !important;
+  }
+}
