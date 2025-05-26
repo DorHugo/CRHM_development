@@ -115,7 +115,12 @@ public class OrganizationManager(
         };
         return Repository.CreateDocumentToPanelAsync(document).GetAwaiter().GetResult();
     }
-    
+
+    public Task<int> GetAmountOfDocuments()
+    {
+        throw new NotImplementedException();
+    }
+
     /// <summary>
     /// Deletes a document
     /// </summary>
@@ -124,7 +129,12 @@ public class OrganizationManager(
     {
         Repository.RemoveDocumentById(documentId);
     }
-    
+
+    public void ChangeDocument(Document document)
+    {
+        throw new NotImplementedException();
+    }
+
     /// <summary>
     /// returns an organization from a tenant and a user
     /// </summary>
@@ -165,22 +175,24 @@ public class OrganizationManager(
     }
 
     /// <summary>
-    /// Gets the amount of documents in a tenant
+    /// Gets the amount of documents in a panel
     /// </summary>
     /// <returns>the amount of documents</returns>
-    public Task<int> GetAmountOfDocuments()
+    public Task<IEnumerable<Document>> GetDocumentsForPanel(Guid panelId)
     {
-        return Repository.ReadAmountOfDocumentsAsync();
+        return Repository.ReadDocumentsForPanel(panelId);
+ 
     }
     
-    /// <summary>
-    /// returns the documents for a tenant
-    /// </summary>
-    /// <param name="tenantId"></param>
-    /// <returns>An IEnumerable of Document</returns>
+
+    public IEnumerable<Document> GetAllDocumentsFromPanel(string tenantId)
+    {
+        return Repository.ReadDocumentsForTenant(tenantId).GetAwaiter().GetResult().ToList();
+    }
+
     public Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId)
     {
-        return Repository.ReadDocumentsForTenantAsync(tenantId);
+        return Repository.ReadDocumentsForTenant(tenantId);
     }
     
     /// <summary>

@@ -23,4 +23,10 @@ public interface IOrganizationRepository : IRepository<OrganizationClass>
     Task<bool> UpdateDocumentAsync(Document document);
     Task<IEnumerable<Document>> ReadDocumentsForTenantAsync(string tenantId);
     Task<bool> UpdateOrganizationQuestionAsync(OrganizationQuestion organizationQuestion);
+    Task<Document> CreateDocumentToPanel(Document document);
+    Task<int> ReadAmountOfDocuments();
+    Document ReadDocumentById(Guid documentId);
+    void UpdateDocument(Document document);
+    void UpdateOrganizationQuestion(OrganizationQuestion organizationQuestion);
+    Task<IEnumerable<Document>> ReadDocumentsForPanel(Guid panelId);
 }

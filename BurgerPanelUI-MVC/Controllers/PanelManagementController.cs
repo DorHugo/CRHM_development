@@ -16,7 +16,8 @@ public class PanelManagementController(
     UserManager userManager)
     : Controller
 {
-    public async Task<ViewResult> Index()
+    [Route("Facilitations")]
+    public async Task<ViewResult> Facilitations()
     {
         var user = await userManager.GetUserAsync(User);
         if (user == null) return View(new List<Facilitation>());
@@ -26,7 +27,8 @@ public class PanelManagementController(
         if (organizationClasses.FirstOrDefault() == null) return View(new List<Facilitation>());
 
         ViewBag.OrganizationId = organizationClasses.First().OrganizationId;
-        ViewBag.Panels = await panelManager.GetPanelsFromOrganizationIdWithCodes(organizationClasses.First().OrganizationId);
+        var panels = await panelManager.GetPanelsFromOrganizationIdWithCodes(organizationClasses.First().OrganizationId);
+        ViewBag.Panels = panels.ToList();
         var facilitations = new List<Facilitation>();
 
         await foreach (var facilitation in facilitationManager.GetAllAsync())

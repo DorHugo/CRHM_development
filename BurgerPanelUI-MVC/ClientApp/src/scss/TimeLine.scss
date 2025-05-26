@@ -1,212 +1,239 @@
-﻿$timeline-line-color: rgba(0, 123, 255, 0.6);
-$timeline-line-width: 3px;
+﻿// Kleurenpalet
+$primary-color: #4361ee;
+$secondary-color: #3f37c9;
+$success-color: #4cc9f0;
+$info-color: #4895ef;
+$warning-color: #f72585;
+$light-color: #f8f9fa;
+$dark-color: #212529;
 
-$timeline-item-bg: #ffffff;
-$timeline-dot-size: 18px;
-$timeline-dot-color: $timeline-line-color;
-$timeline-dot-border-color: #ffffff;
-
-$timeline-arrow-size: 10px;
-
-$card-padding: 1.25rem;
-$card-border-radius: 0.5rem;
-$card-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-
+// Timeline variabelen
+$timeline-line-color: rgba(67, 97, 238, 0.2);
+$timeline-line-width: 4px;
+$timeline-dot-size: 22px;
+$timeline-dot-border: 3px solid white;
+$timeline-arrow-size: 12px;
+$card-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+$card-hover-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 $breakpoint-md: 768px;
 
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+.timeline-container {
+  .timeline-description {
+    color: #6c757d;
+    margin-bottom: 2rem;
+  }
 }
 
 .main-timeline-5 {
   position: relative;
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
+  padding-top: 20px;
 
-  &::after {
+  &::before {
     content: "";
     position: absolute;
     width: $timeline-line-width;
-    background-color: $timeline-line-color;
+    background: linear-gradient(to bottom, $timeline-line-color, rgba(67, 97, 238, 0.8), $timeline-line-color);
     top: 0;
     bottom: 0;
     left: 50%;
-    margin-left: -($timeline-line-width / 2);
+    transform: translateX(-50%);
+    border-radius: 10px;
   }
 }
 
 .timeline-5 {
   position: relative;
-  background-color: inherit;
   width: 50%;
-  padding-bottom: 30px;
+  padding-bottom: 40px;
+  transition: all 0.3s ease;
 
-  &::after {
-    content: "";
-    position: absolute;
-    width: $timeline-dot-size;
-    height: $timeline-dot-size;
-    background-color : $timeline-dot-color;
-    border: 3px solid $timeline-dot-border-color;
-    top: 20px;
-    border-radius: 50%;
-    z-index: 1;
-  }
-
-  .card {
+  .timeline-card {
     border: none;
-    border-radius: $card-border-radius;
+    border-radius: 12px;
     box-shadow: $card-shadow;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    background: white;
+    position: relative;
 
     &:hover {
       transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      box-shadow: $card-hover-shadow;
+
+      .timeline-title {
+        color: $primary-color;
+      }
     }
 
     .card-body {
-      padding: $card-padding;
-      h5 {
-        margin-top: 0;
-        font-weight: 600;
-        color: #333;
+      .timeline-header {
+        margin-bottom: 12px;
+
+        .timeline-title {
+          font-weight: 600;
+          color: $dark-color;
+          transition: color 0.3s ease;
+          margin-bottom: 5px;
+        }
+
+        .timeline-date {
+          font-size: 0.85em;
+          color: #6c757d;
+          display: flex;
+          align-items: center;
+        }
       }
-      .small.text-muted {
-        font-size: 0.85em;
-        display: block;
-        margin-bottom: 0.75rem;
+
+      .timeline-badges {
+        margin-bottom: 15px;
+
+        .badge {
+          padding: 6px 10px;
+          font-weight: 500;
+          font-size: 0.8em;
+          border-radius: 6px;
+          margin-right: 8px;
+
+          i {
+            font-size: 0.9em;
+          }
+        }
+
+        .phase-badge {
+          background-color: rgba($primary-color, 0.1);
+          color: $primary-color;
+        }
+
+        .document-badge {
+          background-color: rgba($success-color, 0.1);
+          color: darken($success-color, 15%);
+        }
+
+        .facilitation-badge {
+          background-color: rgba($info-color, 0.1);
+          color: darken($info-color, 15%);
+        }
       }
-      p {
-        font-size: 0.95em;
-        line-height: 1.6;
-        color: #555;
+
+      .timeline-content {
+        p {
+          color: #495057;
+          line-height: 1.7;
+          margin-bottom: 0;
+        }
       }
     }
   }
-}
 
-.left-5 {
-  left: 0;
-  padding: 0px $timeline-arrow-size * 3 20px 0px;
-
-  &::before {
-    content: " ";
-    position: absolute;
-    top: 20px + (($timeline-dot-size - ($timeline-arrow-size * 2)) / 2);
-    z-index: 1;
-    right: $timeline-arrow-size * 2;
-    border: medium solid $timeline-item-bg;
-    border-width: $timeline-arrow-size 0 $timeline-arrow-size $timeline-arrow-size;
-    border-color: transparent transparent transparent $timeline-item-bg;
-  }
-
-  &::after {
-    right: -($timeline-dot-size / 2);
-  }
-}
-
-.right-5 {
-  left: 50%;
-  padding: 0px 0px 20px $timeline-arrow-size * 3;
-
-  &::before {
-    content: " ";
-    position: absolute;
-    top: 20px + (($timeline-dot-size - ($timeline-arrow-size * 2)) / 2);
-    z-index: 1;
-    left: $timeline-arrow-size * 2;
-    border: medium solid $timeline-item-bg;
-    border-width: $timeline-arrow-size $timeline-arrow-size $timeline-arrow-size 0;
-    border-color: transparent $timeline-item-bg transparent transparent;
-  }
-
-  &::after {
-    left: -($timeline-dot-size / 2);
-  }
-}
-
-.timeline-add-item {
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  padding-top: 15px;
-  padding-bottom: 30px;
-
-  &::before {
-    content: "";
+  .timeline-dot {
     position: absolute;
     width: $timeline-dot-size;
     height: $timeline-dot-size;
-    background-color: $timeline-dot-color;
-    border: 3px solid $timeline-dot-border-color;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
+    border: $timeline-dot-border;
     border-radius: 50%;
-    z-index: 1;
+    top: 20px;
+    z-index: 2;
+    box-shadow: 0 0 0 4px rgba($primary-color, 0.2);
+    transition: all 0.3s ease;
   }
 
-  .card {
-    position: relative;
-    z-index: 2;
-    display: inline-block;
-    margin-top: $timeline-dot-size / 2 + 10px;
-    border: none;
-    border-radius: $card-border-radius;
-    box-shadow: $card-shadow;
-    background-color: $timeline-item-bg;
-    min-width: 0;
+  &.left-5 {
+    left: 0;
+    padding-right: 40px;
+    padding-left: 0;
 
-    .card-body {
-      padding: 0.5rem;
-      button {
-        line-height: 1;
+    .timeline-dot {
+      right: -($timeline-dot-size / 2);
+    }
+
+    .timeline-card {
+      &::after {
+        content: '';
+        position: absolute;
+        top: 24px;
+        right: -$timeline-arrow-size;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: $timeline-arrow-size 0 $timeline-arrow-size $timeline-arrow-size;
+        border-color: transparent transparent transparent white;
+        filter: drop-shadow(2px 0 2px rgba(0,0,0,0.1));
+      }
+    }
+  }
+
+  &.right-5 {
+    left: 50%;
+    padding-left: 40px;
+    padding-right: 0;
+
+    .timeline-dot {
+      left: -($timeline-dot-size / 2);
+    }
+
+    .timeline-card {
+      &::after {
+        content: '';
+        position: absolute;
+        top: 24px;
+        left: -$timeline-arrow-size;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: $timeline-arrow-size $timeline-arrow-size $timeline-arrow-size 0;
+        border-color: transparent white transparent transparent;
+        filter: drop-shadow(-2px 0 2px rgba(0,0,0,0.1));
       }
     }
   }
 }
 
-@media (max-width: $breakpoint-md - 1px) {
-  .main-timeline-5 {
-    max-width: 100%;
+// Dot kleuren op basis van item type
+.phase-dot {
+  background-color: $primary-color;
+  box-shadow: 0 0 0 4px rgba($primary-color, 0.2);
+}
 
-    &::after {
+.document-dot {
+  background-color: $success-color;
+  box-shadow: 0 0 0 4px rgba($success-color, 0.2);
+}
+
+.facilitation-dot {
+  background-color: $info-color;
+  box-shadow: 0 0 0 4px rgba($info-color, 0.2);
+}
+
+// Responsive design
+@media (max-width: $breakpoint-md) {
+  .main-timeline-5 {
+    &::before {
       left: $timeline-dot-size;
-      margin-left: 0;
+      transform: none;
     }
   }
 
   .timeline-5 {
     width: 100%;
-    padding-left: $timeline-dot-size + $timeline-arrow-size * 2.5;
-    padding-right: 15px;
+    padding-left: 60px !important;
+    padding-right: 15px !important;
 
     &.left-5, &.right-5 {
       left: 0;
+
+      .timeline-card::after {
+        left: -$timeline-arrow-size !important;
+        right: auto !important;
+        border-width: $timeline-arrow-size $timeline-arrow-size $timeline-arrow-size 0 !important;
+        border-color: transparent white transparent transparent !important;
+      }
     }
 
-    &::before {
-      left: $timeline-dot-size + $timeline-arrow-size * 0.8;
-      right: auto;
-      border-width: $timeline-arrow-size $timeline-arrow-size $timeline-arrow-size 0;
-      border-color: transparent $timeline-item-bg transparent transparent;
-    }
-
-    &::after {
-      left: $timeline-dot-size - ($timeline-dot-size / 2);
-      right: auto;
-    }
-  }
-
-  .timeline-add-item {
-    justify-content: flex-start;
-    padding-left: $timeline-dot-size + $timeline-arrow-size * 2.5 - ($timeline-dot-size / 2) - 1.5px;
-    padding-right: 15px;
-
-    &::before {
-      left: $timeline-dot-size - ($timeline-dot-size / 2);
-      transform: none;
+    .timeline-dot {
+      left: ($timeline-dot-size / 2) !important;
+      right: auto !important;
     }
   }
 }

@@ -275,12 +275,7 @@ public class OrganizationController : Controller
                 return RedirectToAction(nameof(ManageOrganizationUsers));
             }
 
-            var organization = await _organizationManager.GetOrganizationFromUser(currentUser);
-
-            if (organization == null)
-            {
-                return BadRequest();
-            }
+            var organization = _organizationManager.GetOrganizationFromUser(currentUser);
 
             // Check if user is the last user of that organization
             var organizationUsers = organization.OrganizationUsers;
@@ -350,7 +345,7 @@ public class OrganizationController : Controller
             newRecruitment.ExtraQuestions = extraQuestionGroup;
         }
 
-        var questionGroups = await _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment!.RecruitmentId);
+        var questionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
         return View(new RecruitmentViewModel()
         {
             RecruitmentId = recruitment.RecruitmentId,
@@ -557,66 +552,8 @@ public class OrganizationController : Controller
     [Route("ProjectPagina")] 
     public async Task<ViewResult> ProjectPagina(Guid panelId)
     {
-        var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
-        var projectPagina = await _panelManager.GetProjectPaginaDocumentFromPanelId(panelId);
-
-        if (projectPagina is null)
-        {
-            _organizationManager.AddDocumentToPanel("ProjectPagina", Encoding.UTF8.GetBytes($"\n"), ".txt",
-                panel.PanelId, DateTime.UtcNow, Visibility.Prive);
-
-            var documents = await _panelManager.GetDocumentsFromPanel(panel.PanelId);
-            var aanbevelingen = await _panelManager.GetRecommendations();
-            
-            return View(new ProjectPaginaDto
-            {
-                PanelId = panel.PanelId,
-                Documents = documents.Select(d => new DocumentViewModel
-                {
-                    DocumentId = d.DocumentId.ToString(),
-                    Title = d.Title,
-                    Content = _documentProcessor.ProcessDocument(d.Data, d.FileType ?? throw new InvalidOperationException(), false).GetAwaiter().GetResult(),
-                    Visibility = d.Visibility.ToString(),
-                    ReleaseDate = d.CreatedAt.ToShortDateString()
-                }),
-                Aanbevelingen = aanbevelingen.Select(a => new AanbevelingViewModel()
-                {
-                    Title = a.Title,
-                    Description = a.Description,
-                    DueDate = a.DueDate.ToShortDateString(),
-                    Votes = a.Votes.Count()
-                })
-            });
-        }
-
-        var content = _documentProcessor.ProcessDocument(projectPagina.Data, projectPagina.FileType ?? throw new InvalidOperationException(), false).GetAwaiter()
-            .GetResult();
-        var lines = content.Split('\n');
-        var title = lines[0];
-        var description = string.Join('\n', lines.Skip(1));
-        var documentss = await _panelManager.GetDocumentsFromPanel(panel.PanelId);
-        var aanbevelingenn = await _panelManager.GetRecommendations();
-
-        return View(new ProjectPaginaDto
-        {
-            PanelId = panel.PanelId,
-            Title = title,
-            Description = description,
-            Documents = documentss.Select(d => new DocumentViewModel
-            {
-                Title = d.Title,
-                Content = _documentProcessor.ProcessDocument(d.Data, d.FileType ?? throw new InvalidOperationException(), false).GetAwaiter().GetResult(),
-                Visibility = d.Visibility.ToString(),
-                ReleaseDate = d.CreatedAt.ToShortDateString()
-            }),
-            Aanbevelingen = aanbevelingenn.Select(a => new AanbevelingViewModel()
-            {
-                Title = a.Title,
-                Description = a.Description,
-                DueDate = a.DueDate.ToShortDateString(),
-                Votes = a.Votes.Count()
-            })
-        });
+        var panel = await _panelManager.GetByIdAsync(panelId);
+        return View(panel);
     }
 
 
@@ -626,7 +563,7 @@ public class OrganizationController : Controller
     {
         var recruitment = _recruitmentManager.GetRecruitmentWithPanelAndParticipants(emailViewModel.RecruitmentId).GetAwaiter().GetResult();
         var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
-        if (user == null || recruitment == null || recruitment.Panel == null || !recruitment.Panel.TenantId.Equals(user.TenantId) || emailViewModel.Subject == null || emailViewModel.Body == null)
+        if (user == null || recruitment == null || recruitment.Panel == null || !recruitment.Panel.TenantId.Equals(user.TenantId))
         {
             TempData["ErrorMessage"] = "Mail could not be sent because you do not have the correct authorization. Please try again with another account.";
             return RedirectToAction("Index", "Home");
@@ -655,14 +592,14 @@ public class OrganizationController : Controller
             return Unauthorized();
         }
 
-        var organization = await _organizationManager.GetOrganizationFromUser(user);
+        var organization = _organizationManager.GetOrganizationFromUser(user);
         if (organization == null)
         {
             return Unauthorized();
         }
 
         var succeeded =
-            await _organizationManager.ClearOrganizationAnswerQuestionsFromOrganizationAsync(organization.OrganizationId);
+            await _organizationManager.ClearOrganizationAnswerQuestionsFromOrganization(organization.OrganizationId);
 
         if (!succeeded)
         {
@@ -687,7 +624,7 @@ public class OrganizationController : Controller
     [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> Results(Guid organizationId)
     {
-        var organization = await _organizationManager.GetOrganizationClassByIdWithAnswerQuestions(organizationId);
+        var organization = await _organizationManager.GetOrganizationClassByIdWithAnswerQuestionsAsync(organizationId);
 
         if (organization == null)
         {
@@ -696,7 +633,7 @@ public class OrganizationController : Controller
 
         int totalScore = (int)organization.QuestionsAndAnswers
             .Where(a => a.Option != null)
-            .Sum(a => a.Option!.Weight)!;
+            .Sum(a => a.Option.Weight);
 
         string recommendation;
         string recommendationClass;
@@ -727,8 +664,8 @@ public class OrganizationController : Controller
                 .Select(a => new AnsweredQuestionViewModel
                 {
                     QuestionText = a.Question.QuestionText,
-                    SelectedOptionText = a.Option!.OptionText,
-                    Weight = (int)a.Option.Weight!
+                    SelectedOptionText = a.Option.OptionText,
+                    Weight = (int)a.Option.Weight
                 })
                 .ToList()
         };
@@ -739,17 +676,18 @@ public class OrganizationController : Controller
     [Route("TimeLine")]
     public IActionResult TimeLine(Guid panelId)
     {
-        var timeLine = _panelManager.GetTimeLineFromPanelId(panelId).GetAwaiter().GetResult();
+        var timeLine = _panelManager.GetTimeLineFromPanelId(panelId);
+        
         return View(timeLine);
     }
 
 
-    [Route("Mails/{recruitmentId}")]
-    public ViewResult Mails(Guid recruitmentId)
+    [Route("Mails/{RecruitmentId}")]
+    public ViewResult Mails(Guid RecruitmentId)
     {
         return View(new EmailViewModel()
         {
-            RecruitmentId = recruitmentId,
+            RecruitmentId = RecruitmentId,
         });
     }
 

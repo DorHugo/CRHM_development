@@ -8,18 +8,16 @@ public class Recruitment
     public Recruitment()
     {
         RecruitmentId = Guid.NewGuid();
-        DefaultQuestionsGroups = new List<QuestionGroup>();
-        Draws = new List<Draw>();
+        DefaultQuestionsGroups = new ();
     }
 
     public Recruitment(Guid recruitmentId, PanelClass panel, List<QuestionGroup> defaultQuestionsGroups,
-        QuestionGroup extraQuestions, List<Draw> draws)
+        QuestionGroup extraQuestions)
     {
         RecruitmentId = recruitmentId;
         Panel = panel;
         DefaultQuestionsGroups = defaultQuestionsGroups;
         ExtraQuestions = extraQuestions;
-        Draws = draws;
     }
 
     public Recruitment(PanelClass panel, List<QuestionGroup> defaultQuestionsGroups)
@@ -27,14 +25,12 @@ public class Recruitment
         RecruitmentId = Guid.NewGuid();
         Panel = panel;
         DefaultQuestionsGroups = defaultQuestionsGroups;
-        Draws = new List<Draw>();
     }
 
     [Key] [Required] public Guid RecruitmentId { get; set; }
     public PanelClass? Panel { get; set; }
     public string? Gemeente { get; set; }
-    public int? SizeOfRecruitment { get; set; }
+    public int? SizeOfRecruitment {get; set;}
     public List<QuestionGroup> DefaultQuestionsGroups { get; set; }
     public QuestionGroup? ExtraQuestions { get; set; }
-    public List<Draw> Draws { get; set; }
 }

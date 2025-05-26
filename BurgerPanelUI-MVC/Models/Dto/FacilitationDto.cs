@@ -15,4 +15,10 @@ public class FacilitationDto
 
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public Facilitation.MeetingType MeetingType { get; set; }
+    
+    public string? NameMeetingRoom { get; set; }
+    
+    public int? MeetingRoomCapacity { get; set; }
+    
+    public string? NameBuildingComplex { get; set; }
 }

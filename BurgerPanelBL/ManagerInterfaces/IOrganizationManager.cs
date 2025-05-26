@@ -22,6 +22,8 @@ public interface IOrganizationManager : IManager<OrganizationClass>
     ValueTask<Document?> GetDocumentById(Guid documentId);
     Task<int> GetAmountOfDocuments();
     void DeleteDocumentById(Guid documentId);
+    void ChangeDocument(Document document);
+    Task<IEnumerable<Document>> GetDocumentsForPanel(Guid panelId);
     Task ChangeDocumentAsync(Document document);
     Task<IEnumerable<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId);
     Task<OrganizationClass?> GetOrganizationFromUser(UserClass user);

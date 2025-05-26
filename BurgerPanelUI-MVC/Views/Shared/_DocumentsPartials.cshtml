@@ -1,0 +1,38 @@
+﻿@model IEnumerable<BurgerPanelDomain.ContentManagement.Document>
+
+<div class="card-body"> 
+<h2 class="card-title"><i class="fas fa-folder-open"></i> Documenten & Informatie</h2>
+<p class="intro-text">Alle publieke documenten met betrekking tot dit burgerpanel zijn hier beschikbaar:</p>
+
+
+@foreach (var document in Model)
+{
+    <div class="document-card card"> 
+        <div class="card-body"> 
+            <div class="d-flex flex-column flex-sm-row align-items-sm-start">
+                <div class="flex-grow-1 mb-3 mb-sm-0 me-sm-3">
+                    <div class="document-header"> 
+                        <i class="fas fa-file-pdf document-icon pdf"></i> 
+                        <div>
+                            <h3 class="document-title">@document.Title</h3> 
+                            <div class="document-meta"> 
+                                <span class="meta-badge"><i class="far fa-calendar-alt"></i> @document.CreatedAt.ToString("dd MMMM, yyyy")</span>
+                                <span class="meta-badge"><i class="far fa-file"></i> @document.FileType</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="document-excerpt">
+                        @document.Data
+                        <span class="read-more">Lees verder</span> 
+                    </p>
+                </div>
+                <div class="document-actions flex-shrink-0">
+                    <a href="#" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Download
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+</div>

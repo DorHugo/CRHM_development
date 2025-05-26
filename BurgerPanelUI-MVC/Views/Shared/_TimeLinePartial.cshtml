@@ -1,0 +1,79 @@
+﻿@model IEnumerable<BurgerPanelDomain.Panel.TimeLine>
+@{
+    int itemCount = 0;
+}
+<link rel="stylesheet" href="~/dist/TimeLineScss.css">
+<div class="card-body timeline-container">
+    <h2 class="card-title"><i class="fas fa-calendar-alt"></i> Tijdlijn & Proces</h2>
+    <p class="timeline-description">Het burgerpanel doorliep een zorgvuldig proces van 5 maanden, van selectie tot aanbevelingen. Hieronder ziet u de verschillende fasen:</p>
+    <div class="container py-5">
+        <div class="main-timeline-5" id="timeline">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model.OrderBy(d => d.PosTime))
+                {
+                    itemCount++;
+                    var sideClass = itemCount % 2 == 0 ? "left-5" : "right-5";
+                    var dotColorClass = "";
+                    var iconClass = "";
+                    
+                    if (item.PanelPhase != null)
+                    {
+                        dotColorClass = "phase-dot";
+                        iconClass = "fas fa-layer-group";
+                    }
+                    else if (item.Document != null)
+                    {
+                        dotColorClass = "document-dot";
+                        iconClass = "fas fa-file-alt";
+                    }
+                    else if (item.Facilitation != null)
+                    {
+                        dotColorClass = "facilitation-dot";
+                        iconClass = "fas fa-cogs";
+                    }
+
+                    <div class="timeline-5 @sideClass">
+                        <div class="card timeline-card">
+                            <div class="card-body p-4">
+                                <div class="timeline-header">
+                                    <h5 class="timeline-title">@item.Title</h5>
+                                    <span class="timeline-date">
+                                        <i class="fas fa-clock me-1"></i>
+                                        @item.PosTime.ToString("dd MMMM, yyyy")
+                                    </span>
+                                </div>
+
+                                <div class="timeline-badges">
+                                    @if (item.PanelPhase != null)
+                                    {
+                                        <span class="badge phase-badge">
+                                            <i class="@iconClass me-1"></i>Fase: @(item.PanelPhase.Phase.PhaseType.ToString() ?? "Onbekend")
+                                        </span>
+                                    }
+                                    else if (item.Document != null)
+                                    {
+                                        <span class="badge document-badge">
+                                            <i class="@iconClass me-1"></i>Verslag: @(item.Document.Title ?? "Onbekend")
+                                        </span>
+                                    }
+                                    else if (item.Facilitation != null)
+                                    {
+                                        <span class="badge facilitation-badge">
+                                            <i class="@iconClass me-1"></i>Faciliteit: @(item.Facilitation.Date.ToLongDateString())
+                                        </span>
+                                    }
+                                </div>
+
+                                <div class="timeline-content">
+                                    <p>@Html.Raw(item.Contect)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-dot @dotColorClass"></div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>

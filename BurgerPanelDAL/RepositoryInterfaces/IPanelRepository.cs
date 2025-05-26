@@ -36,5 +36,15 @@ public interface IPanelRepository : IRepository<PanelClass>
     Task<bool> CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem);
     Task<IEnumerable<TimeLine>> ReadTimeLineFromPanelIdAsync(Guid panelId);
     Task<bool> CreateTimeLineAsync(TimeLine newTimeLine);
+    IEnumerable<PhaseToDoItems> ReadToDoItemsFromPanelPhase(PanelPhase currentPhase);
+    void ChangePanelPhase(PanelPhase currentPhase);
+    IEnumerable<TimeLine>? ReadTimeLineFromPanelId(Guid panelId);
+    void CreateTimeLine(TimeLine newTimeLine);
+    Facilitation? GetFacilitationById(Guid bindingId);
+    Document? GetDocumentById(Guid bindingId);
+    PanelPhase? GetPanelPhaseById(Guid bindingId, Guid panelPanelId);
+    IEnumerable<Phase> ReadAllPhases();
+    void CreatePanelPhase(PanelPhase phaseToAdd);
+    IEnumerable<PanelClass> ReadPanelsFromOrganizationWithPanelPhases(Guid organizationId);
     Task SaveToDoItemChanges(PanelPhase panelPhase);
 }
