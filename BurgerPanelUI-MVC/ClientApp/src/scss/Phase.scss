@@ -1,9 +1,10 @@
-﻿// Variabelen (optioneel, maar handig)
-$primary-color: #0d6efd; // Bootstrap primary
-$secondary-color: #6c757d; // Bootstrap secondary
-$success-color: #198754; // Bootstrap success
-$info-color: #0dcaf0; // Bootstrap info
-$warning-color: #ffc107; // Bootstrap warning
+﻿@use "sass:math";
+
+$primary-color: #0d6efd;
+$secondary-color: #6c757d;
+$success-color: #198754;
+$info-color: #0dcaf0;
+$warning-color: #ffc107;
 $light-gray: #f8f9fa;
 $dark-gray: #343a42;
 $timeline-line-color: #e9ecef;
@@ -11,9 +12,9 @@ $timeline-dot-size: 20px;
 $timeline-dot-border-size: 3px;
 $content-padding: 20px;
 $arrow-size: 10px;
+$white: #ffffff;
 
 body {
-  // Voorkom horizontale scrollbar als animaties breedte toevoegen voor ze inkomen
   overflow-x: hidden;
 }
 
@@ -21,7 +22,7 @@ body {
   position: relative;
   margin: 50px 0;
 
-  &::before { // De verticale timeline lijn
+  &::before {
     content: '';
     position: absolute;
     top: 0;
@@ -37,9 +38,9 @@ body {
 .timeline-item {
   position: relative;
   margin-bottom: 50px;
-  width: 100%; // Volle breedte voor positionering van content
-  opacity: 0; // Start onzichtbaar voor animatie
-  transform: translateY(50px); // Start iets naar beneden voor animatie
+  width: 100%;
+  opacity: 0;
+  transform: translateY(50px);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 
   &.is-visible {
@@ -50,7 +51,7 @@ body {
   .timeline-dot {
     content: '';
     position: absolute;
-    top: $content-padding; // Lijn uit met bovenkant padding van content card
+    top: $content-padding;
     left: 50%;
     width: $timeline-dot-size;
     height: $timeline-dot-size;
@@ -58,10 +59,9 @@ body {
     border: $timeline-dot-border-size solid $primary-color;
     border-radius: 50%;
     transform: translateX(-50%);
-    z-index: 2; // Boven de lijn
+    z-index: 2;
   }
 
-  // Kleuren per fase (optioneel)
   &.phase-1 .timeline-dot { border-color: $primary-color; }
   &.phase-1 .timeline-content h3 i { color: $primary-color; }
 
@@ -74,56 +74,52 @@ body {
   &.phase-4 .timeline-dot { border-color: $warning-color; }
   &.phase-4 .timeline-content h3 i { color: $warning-color; }
 
-
   .timeline-content {
     position: relative;
-    width: calc(50% - 40px); // 50% min wat ruimte
+    width: calc(50% - 40px);
     padding: $content-padding;
-    background-color: white;
+    background-color: $white;
     border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 
-    // Pijltje naar de timeline
     &::before {
       content: '';
       position: absolute;
-      top: $content-padding + ($timeline-dot-size / 2) - ($timeline-dot-border-size) - ($arrow-size / 2);
+      top: $content-padding + math.div($timeline-dot-size, 2) - $timeline-dot-border-size - math.div($arrow-size, 2);
       width: 0;
       height: 0;
       border-style: solid;
     }
   }
 
-  // Oneven items (content links)
   &:nth-child(odd) {
     .timeline-content {
       float: left;
-      text-align: right; // Kan helpen met layout binnen de box
-      margin-right: calc(50% + 40px - 50% + 20px); // Correctie voor positionering links
+      text-align: right;
+      margin-right: 60px;
 
-      &::before { // Pijl naar rechts
+      &::before {
         right: -$arrow-size;
         border-width: $arrow-size $arrow-size $arrow-size 0;
-        border-color: transparent white transparent transparent;
+        border-color: transparent $white transparent transparent;
       }
     }
   }
 
-  // Even items (content rechts)
   &:nth-child(even) {
     .timeline-content {
       float: right;
-      text-align: left; // Kan helpen met layout binnen de box
-      margin-left: calc(50% + 40px - 50% + 20px); // Correctie voor positionering rechts
-      &::before { // Pijl naar links
+      text-align: left;
+      margin-left: 60px;
+
+      &::before {
         left: -$arrow-size;
         border-width: $arrow-size 0 $arrow-size $arrow-size;
-        border-color: transparent transparent transparent white;
+        border-color: transparent transparent transparent $white;
       }
     }
   }
 
-  // Clearfix voor de floats
   &::after {
     content: "";
     display: table;
@@ -131,32 +127,31 @@ body {
   }
 }
 
-// Responsive: Op kleinere schermen, alles onder elkaar
-@media (max-width: 991.98px) { // Bootstrap's lg breakpoint
+@media (max-width: 991.98px) {
   .timeline-container::before {
-    left: $timeline-dot-size / 2 + $timeline-dot-border-size; // Lijn links
+    left: math.div($timeline-dot-size, 2) + $timeline-dot-border-size;
     transform: none;
   }
 
   .timeline-item {
     .timeline-dot {
-      left: $timeline-dot-size / 2 + $timeline-dot-border-size; // Dot op de lijn links
+      left: math.div($timeline-dot-size, 2) + $timeline-dot-border-size;
       transform: none;
     }
 
     &:nth-child(odd) .timeline-content,
     &:nth-child(even) .timeline-content {
-      width: calc(100% - #{$timeline-dot-size} - #{$timeline-dot-border-size * 2} - 30px); // Volle breedte min dot en wat marge
-      float: none; // Geen float meer
-      margin-left: $timeline-dot-size + ($timeline-dot-border-size * 2) + 20px; // Rechts van de dot/lijn
+      width: calc(100% - #{$timeline-dot-size} - #{$timeline-dot-border-size * 2} - 30px);
+      float: none;
+      margin-left: $timeline-dot-size + ($timeline-dot-border-size * 2) + 20px;
       margin-right: 0;
-      text-align: left; // Altijd links uitgelijnd
+      text-align: left;
 
-      &::before { // Pijl altijd naar links (naar de lijn)
+      &::before {
         left: -$arrow-size;
         right: auto;
         border-width: $arrow-size 0 $arrow-size $arrow-size;
-        border-color: transparent transparent transparent white;
+        border-color: transparent transparent transparent $white;
       }
     }
   }

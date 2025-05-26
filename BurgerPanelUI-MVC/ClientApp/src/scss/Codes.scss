@@ -1,4 +1,6 @@
-﻿$primary-color: #007bff;
+﻿@use "sass:math";
+
+$primary-color: #007bff;
 $secondary-color: #6c757d;
 $info-color: #17a2b8;
 $success-color: #198754;
@@ -13,23 +15,22 @@ $summary-card-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
 $summary-card-radius: 0.65rem;
 $accent-border-color: $primary-color;
 
-$primary-color-lighter-58: #e6f2ff; // Benadering van lighten($primary-color, 58%)
-$primary-color-darker-15: #0056b3; // Benadering van darken($primary-color, 15%)
-$primary-color-lighter-25: #b3d7ff; // Benadering van lighten($primary-color, 25%)
+$primary-color-lighter-58: #e6f2ff;
+$primary-color-darker-15: #0056b3;
+$primary-color-lighter-25: #b3d7ff;
 
-$info-color-darker-8: #138496;   // Benadering van darken($info-color, 8%)
-$info-color-lighter-25: #a3dde5;  // Benadering van lighten($info-color, 25%)
-$info-color-lighter-40: #c1e7ed;  // Benadering van lighten($info-color, 40%)
-$info-color-darker-15: #117a8b;   // Benadering van darken($info-color, 15%)
-$info-color-lighter-30: #b2e2ea;  // Benadering van lighten($info-color, 30%)
+$info-color-darker-8: #138496;
+$info-color-lighter-25: #a3dde5;
+$info-color-lighter-40: #c1e7ed;
+$info-color-darker-15: #117a8b;
+$info-color-lighter-30: #b2e2ea;
 
-$secondary-color-darker-10: #545b62; // Benadering van darken($secondary-color, 10%)
-$secondary-color-lighter-48: #e1e4e6; // Benadering van lighten($secondary-color, 48%)
-$secondary-color-lighter-65: #eff0f1; // Benadering van lighten($secondary-color, 65%)
+$secondary-color-darker-10: #545b62;
+$secondary-color-lighter-48: #e1e4e6;
+$secondary-color-lighter-65: #eff0f1;
 
-$light-bg-darker-2: #f0f1f2;        // Benadering van darken($light-bg, 2%)
-$light-bg-darker-1-5: #f2f3f4;    // Benadering van darken($light-bg, 1.5%)
-
+$light-bg-darker-2: #f0f1f2;
+$light-bg-darker-1-5: #f2f3f4;
 
 .codes-page-container {
   background-color: $completed-page-bg;
@@ -52,10 +53,12 @@ $light-bg-darker-1-5: #f2f3f4;    // Benadering van darken($light-bg, 1.5%)
     color: $primary-color-darker-15;
     padding: 1rem 1.5rem;
     border-bottom: 1px solid $border-color-light;
+
     h2 {
       margin-bottom: 0;
       font-weight: 500;
       font-size: 1.3rem;
+
       i {
         margin-right: 0.5rem;
       }
@@ -74,6 +77,7 @@ $light-bg-darker-1-5: #f2f3f4;    // Benadering van darken($light-bg, 1.5%)
 
     .form-select {
       border-radius: 0.3rem;
+
       &:focus {
         border-color: $primary-color-lighter-25;
         box-shadow: 0 0 0 0.2rem rgba($primary-color, 0.2);
@@ -96,6 +100,7 @@ $light-bg-darker-1-5: #f2f3f4;    // Benadering van darken($light-bg, 1.5%)
         background-color: $info-color-darker-8;
         border-color: $info-color-darker-8;
       }
+
       &:disabled {
         background-color: $info-color-lighter-25;
         border-color: $info-color-lighter-25;
@@ -105,10 +110,12 @@ $light-bg-darker-1-5: #f2f3f4;    // Benadering van darken($light-bg, 1.5%)
 
   .download-button-container {
     padding-top: 0.5rem;
+
     .btn-download-codes {
       padding: 0.75rem 1.75rem;
       font-size: 1.05rem;
       font-weight: 500;
+
       i {
         margin-right: 0.5rem;
       }
@@ -125,7 +132,7 @@ $light-bg-darker-1-5: #f2f3f4;    // Benadering van darken($light-bg, 1.5%)
       max-height: 450px;
       overflow-y: auto;
       border: 1px dashed $secondary-color-lighter-65;
-      border-radius: $summary-card-radius / 2;
+      border-radius: math.div($summary-card-radius, 2);
       background-color: $light-bg-darker-1-5;
       padding: 1rem;
     }
@@ -150,7 +157,7 @@ $light-bg-darker-1-5: #f2f3f4;    // Benadering van darken($light-bg, 1.5%)
         font-size: 1rem;
         color: $primary-color;
         font-weight: 500;
-        word-break: break-all;
+        word-break: break-word;
         margin-right: 1rem;
       }
 
@@ -176,6 +183,7 @@ $light-bg-darker-1-5: #f2f3f4;    // Benadering van darken($light-bg, 1.5%)
         &.status-true {
           background-color: $danger-color;
         }
+
         &.status-false {
           background-color: $success-color;
         }
@@ -185,10 +193,12 @@ $light-bg-darker-1-5: #f2f3f4;    // Benadering van darken($light-bg, 1.5%)
     .placeholder-text {
       text-align: center;
       padding: 2rem 0;
+
       i {
         font-size: 2.5rem;
         color: $secondary-color-darker-10;
       }
+
       p {
         color: $secondary-color;
         font-size: 0.95rem;
@@ -201,21 +211,25 @@ $light-bg-darker-1-5: #f2f3f4;    // Benadering van darken($light-bg, 1.5%)
   .modal-content {
     border-radius: $summary-card-radius;
     border: none;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
   }
+
   .modal-header {
     background-color: $info-color-lighter-40;
     color: $info-color-darker-15;
     border-bottom: 1px solid $info-color-lighter-30;
     padding: 1rem 1.5rem;
+
     .modal-title {
       font-weight: 500;
       font-size: 1.2rem;
     }
   }
+
   .modal-body {
     padding: 1.5rem 2rem;
   }
+
   .modal-footer {
     background-color: $light-bg;
     border-top: 1px solid $border-color-light;
