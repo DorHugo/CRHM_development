@@ -1,16 +1,214 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    // ViewData["Title"] is al gezet in de Controller
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
-<div class="dropdown">
-    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-        Dropdown button
-    </button>
-    <ul class="dropdown-menu">
-        <li><a class="dropdown-item" href="#">Action</a></li>
-        <li><a class="dropdown-item" href="#">Another action</a></li>
-        <li><a class="dropdown-item" href="#">Something else here</a></li>
-    </ul>
+<div class="text-center">
+    <h1 class="display-4 page-title">Panellen</h1>
+</div>
+
+<div class="intro-text alert alert-info">
+    <h4 class="alert-heading">Navigatie Uitleg</h4>
+    <p>
+        Welkom op de panellen overzichtspagina! Hieronder vindt u een lijst van actieve en geplande projecten.
+        Elk project wordt weergegeven als een kaart met de belangrijkste informatie.
+    </p>
+    <p>
+        Om de details van een specifiek project te bekijken, klikt u op de knop "Bekijk Project" onderaan de projectkaart.
+        U wordt dan doorgestuurd naar de desbetreffende projectpagina. (<em>Momenteel is dit nog niet geïmplementeerd, maar de knoppen zijn aanwezig.</em>)
+    </p>
+</div>
+
+<div class="row">
+    <!-- Project 1: Hardcoded -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card project-card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Digitale Transformatie Onderwijs</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Stichting EduTech</h6>
+                <p class="card-text"><strong>Doelstelling:</strong> Het digitaliseren van lesmateriaal en administratieve processen voor basisscholen.</p>
+                <ul class="list-group list-group-flush mt-auto">
+                    <li class="list-group-item"><strong>Startdatum:</strong> 01-03-2023</li>
+                    <li class="list-group-item"><strong>Einddatum:</strong> 01-09-2024</li>
+                    <li class="list-group-item"><strong>Huidige Fase:</strong> Ontwikkeling</li>
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
+                @* <a asp-controller="Panellen" asp-action="Details" asp-route-id="1" class="btn btn-primary btn-sm">Bekijk Project</a> *@
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 2: Hardcoded -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card project-card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Duurzame Energie Opslag</h5>
+                <h6 class="card-subtitle mb-2 text-muted">GreenPower Innovaties</h6>
+                <p class="card-text"><strong>Doelstelling:</strong> Ontwikkeling van een nieuwe generatie batterijen voor grootschalige energieopslag.</p>
+                <ul class="list-group list-group-flush mt-auto">
+                    <li class="list-group-item"><strong>Startdatum:</strong> 15-05-2023</li>
+                    <li class="list-group-item"><strong>Einddatum:</strong> 15-11-2025</li>
+                    <li class="list-group-item"><strong>Huidige Fase:</strong> Onderzoek</li>
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
+                @* <a asp-controller="Panellen" asp-action="Details" asp-route-id="2" class="btn btn-primary btn-sm">Bekijk Project</a> *@
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 3: Hardcoded -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card project-card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">AI in de Zorg</h5>
+                <h6 class="card-subtitle mb-2 text-muted">MedAI B.V.</h6>
+                <p class="card-text"><strong>Doelstelling:</strong> Implementatie van AI-diagnostiek ter ondersteuning van radiologen.</p>
+                <ul class="list-group list-group-flush mt-auto">
+                    <li class="list-group-item"><strong>Startdatum:</strong> 01-01-2024</li>
+                    <li class="list-group-item"><strong>Einddatum:</strong> N.v.t.</li>
+                    <li class="list-group-item"><strong>Huidige Fase:</strong> Planning</li>
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 4: Hardcoded -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card project-card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Cybersecurity MKB</h5>
+                <h6 class="card-subtitle mb-2 text-muted">SecureBiz Solutions</h6>
+                <p class="card-text"><strong>Doelstelling:</strong> Een betaalbaar en toegankelijk cybersecuritypakket voor MKB-bedrijven.</p>
+                <ul class="list-group list-group-flush mt-auto">
+                    <li class="list-group-item"><strong>Startdatum:</strong> 10-08-2022</li>
+                    <li class="list-group-item"><strong>Einddatum:</strong> 10-02-2024</li>
+                    <li class="list-group-item"><strong>Huidige Fase:</strong> Afgerond</li>
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 5: Hardcoded -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card project-card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Slimme Stadslogistiek</h5>
+                <h6 class="card-subtitle mb-2 text-muted">CityFlow Logistics</h6>
+                <p class="card-text"><strong>Doelstelling:</strong> Optimaliseren van goederenvervoer in stedelijke gebieden met IoT.</p>
+                <ul class="list-group list-group-flush mt-auto">
+                    <li class="list-group-item"><strong>Startdatum:</strong> 01-06-2023</li>
+                    <li class="list-group-item"><strong>Einddatum:</strong> 01-12-2024</li>
+                    <li class="list-group-item"><strong>Huidige Fase:</strong> Testen</li>
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 6: Hardcoded -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card project-card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Virtuele Museum Ervaring</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Immersive Heritage</h6>
+                <p class="card-text"><strong>Doelstelling:</strong> Creëren van een interactieve VR-tour voor het Rijksmuseum.</p>
+                <ul class="list-group list-group-flush mt-auto">
+                    <li class="list-group-item"><strong>Startdatum:</strong> 01-09-2023</li>
+                    <li class="list-group-item"><strong>Einddatum:</strong> 01-03-2025</li>
+                    <li class="list-group-item"><strong>Huidige Fase:</strong> Concept</li>
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 7: Hardcoded -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card project-card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Gepersonaliseerd Leren Platform</h5>
+                <h6 class="card-subtitle mb-2 text-muted">LearnFlex Systems</h6>
+                <p class="card-text"><strong>Doelstelling:</strong> Een adaptief leerplatform dat zich aanpast aan de snelheid van de student.</p>
+                <ul class="list-group list-group-flush mt-auto">
+                    <li class="list-group-item"><strong>Startdatum:</strong> 20-04-2024</li>
+                    <li class="list-group-item"><strong>Einddatum:</strong> N.v.t.</li>
+                    <li class="list-group-item"><strong>Huidige Fase:</strong> Planning</li>
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 8: Hardcoded -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card project-card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Waterzuivering Innovatie</h5>
+                <h6 class="card-subtitle mb-2 text-muted">AquaPure Tech</h6>
+                <p class="card-text"><strong>Doelstelling:</strong> Ontwikkeling van een kostenefficiënte methode voor het verwijderen van microplastics.</p>
+                <ul class="list-group list-group-flush mt-auto">
+                    <li class="list-group-item"><strong>Startdatum:</strong> 05-07-2022</li>
+                    <li class="list-group-item"><strong>Einddatum:</strong> 05-01-2025</li>
+                    <li class="list-group-item"><strong>Huidige Fase:</strong> Ontwikkeling</li>
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 9: Hardcoded -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card project-card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Robotica in de Landbouw</h5>
+                <h6 class="card-subtitle mb-2 text-muted">AgriBotics Inc.</h6>
+                <p class="card-text"><strong>Doelstelling:</strong> Automatiseren van oogstprocessen middels autonome robots.</p>
+                <ul class="list-group list-group-flush mt-auto">
+                    <li class="list-group-item"><strong>Startdatum:</strong> 01-11-2023</li>
+                    <li class="list-group-item"><strong>Einddatum:</strong> 01-05-2026</li>
+                    <li class="list-group-item"><strong>Huidige Fase:</strong> Onderzoek</li>
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 10: Hardcoded -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card project-card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Community Platform Ouderen</h5>
+                <h6 class="card-subtitle mb-2 text-muted">SamenSterk Connect</h6>
+                <p class="card-text"><strong>Doelstelling:</strong> Een online platform om eenzaamheid onder ouderen te verminderen.</p>
+                <ul class="list-group list-group-flush mt-auto">
+                    <li class="list-group-item"><strong>Startdatum:</strong> 10-01-2023</li>
+                    <li class="list-group-item"><strong>Einddatum:</strong> 10-07-2024</li>
+                    <li class="list-group-item"><strong>Huidige Fase:</strong> Implementatie</li>
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
+            </div>
+        </div>
+    </div>
+
 </div>
