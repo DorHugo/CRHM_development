@@ -37,7 +37,7 @@
                                     </div>
                                     <div class="phase-item next-phase">
                                         <small class="phase-label">Volgende</small>
-                                        <span class="phase-name">@(currentPhaseIndex == phasesSorted.Count ? "-":phasesSorted[currentPhaseIndex+1].Phase.PhaseType.ToString())</span>
+                                        <span class="phase-name">@(currentPhaseIndex == phasesSorted.Count-1 ? "-":phasesSorted[currentPhaseIndex+1].Phase.PhaseType.ToString())</span>
                                     </div>
                                 </div>
 
@@ -50,7 +50,6 @@
                 </div>
             }
             <div class="col">
-                <!-- Veranderd: Nu opent deze link de modal in plaats van naar een andere pagina te gaan -->
                 <a href="#" class="panel-card-link add-panel-card" data-bs-toggle="modal" data-bs-target="#createPanelModal">
                     <div class="card panel-interactive-card h-100">
                         <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
@@ -67,7 +66,6 @@
         <div class="alert alert-info" role="alert">
             Er zijn momenteel geen panelen om te beheren.
         </div>
-        <!-- Toon ook de knop om een panel toe te voegen als er geen panelen zijn -->
         <div class="text-center mt-4">
             <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#createPanelModal">
                 <i class="fas fa-plus me-2"></i>Nieuw Panel Toevoegen
@@ -76,7 +74,6 @@
     }
 </div>
 
-<!-- Create Panel Modal -->
 <div class="modal fade" id="createPanelModal" tabindex="-1" aria-labelledby="createPanelModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">

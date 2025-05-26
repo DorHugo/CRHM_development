@@ -166,7 +166,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return Repository.ReadTimeLineFromPanelId(panelId);
     }
 
-    public void AddTimeLine(Guid panelId, string title, string context, DateTime posttime, Guid? bindingId, string bindingName)
+    public void AddTimeLine(Guid panelId, string title, string context, DateTime posttime, Guid? bindingId, string? bindingName)
     {
         PanelPhase phase = null;
         Facilitation facilitation = null;
@@ -244,6 +244,11 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     public Task<PanelClass?> GetPanelWithAllByIdAsync(Guid panelId)
     {
         return Repository.ReadPanelWithAllByIdAsync(panelId);
+    }
+
+    public void UpdateToDoTask(PanelPhase currentPhase)
+    {
+        throw new NotImplementedException();
     }
 
 

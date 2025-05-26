@@ -361,6 +361,8 @@ public class OrganizationsController : Controller
     public async Task<IActionResult> StartFinalLoting(Guid recruitmentId)
     {
         List<string> questionGroupIds = new List<string>();
+        
+        if (questionGroupIds == null) throw new ArgumentNullException(nameof(questionGroupIds));
 
         var questiongroups = await _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentId);
         var recruitmentSize = await _recruitmentManager.GetByIdAsync(recruitmentId);
@@ -369,7 +371,7 @@ public class OrganizationsController : Controller
         foreach (var questionGroup in questionGroups)
         {
             var amountForThatgroup = (recruitmentSize.SizeOfRecruitment * (questionGroup.Percentage / 100.0)) / 10;
-            var amountParticipating = questionGroup.Codes.Where(c => c.Participating).Count();
+            var amountParticipating = questionGroup.Codes.Count(c => c.Participating);
             if (amountParticipating < amountForThatgroup)
                 questionGroupIds.Add(questionGroup.QuestionGroupId.ToString());
         }
@@ -378,7 +380,10 @@ public class OrganizationsController : Controller
         /*if (!questionGroupIds.IsNullOrEmpty())
             return BadRequest(questionGroupIds);*/
         
-        var panel = await _recruitmentManager.GetPanelFromRecruitmentId(recruitmentId);
+        var recruitment = await _recruitmentManager.GetPanelFromRecruitmentId(recruitmentId);
+        if(recruitment == null || recruitment.Panel == null)
+            return BadRequest();
+        
         foreach (var codes in questionGroups)
         {
             var amountForThatgroup = (recruitmentSize.SizeOfRecruitment * (codes.Percentage / 100.0)) / 10;
@@ -394,10 +399,12 @@ public class OrganizationsController : Controller
                 var panelLidRole = await _userManager.GetPanelLidRoleAsync();
                 user.Roles = panelLidRole;
                 await _userManager.UpdateAsync(user);
-                await _panelManager.AddUserToPanelAsync(false, user, panel.Panel);
+                await _panelManager.AddUserToPanelAsync(false, user, recruitment.Panel);
             }
         }
-        _panelManager.SendMailsTooPanelParticipantsAsync(panel.Panel,
+        recruitment.IsFinished = true;
+        await _recruitmentManager.ChangeAsync(recruitment);
+        _panelManager.SendMailsTooPanelParticipantsAsync(recruitment.Panel,
             "Bevestiging deelname aan het burgerpanel",
             "Geachte [Naam],\n\nMet plezier informeren wij u dat u bent geselecteerd om deel te nemen aan ons burgerpanel. Wij heten u van harte welkom en danken u voor uw bereidheid om bij te dragen aan een representatieve en betrokken samenleving.\n\nAls panellid krijgt u de kans om uw mening te geven over uiteenlopende maatschappelijke thema’s. Uw deelname helpt ons beleid en besluitvorming beter af te stemmen op de wensen en behoeften van inwoners zoals uzelf.\n\nOp uw persoonlijke dashboard vindt u meer informatie over het burgerpanel en de eerstvolgende stappen:\n[userManager.GetUrlForView(\"PanelLid/Dashboard\")]\n\nWij kijken uit naar uw betrokken inbreng en danken u nogmaals voor uw deelname.\n\nMet vriendelijke groet,\nHet Burgerpanelteam\n[Naam organisatie]");
         return Ok();

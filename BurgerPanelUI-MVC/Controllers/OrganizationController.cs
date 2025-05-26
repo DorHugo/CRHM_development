@@ -1,20 +1,15 @@
-﻿using System.Text;
-using BurgerPanelBL;
-using BurgerPanelBL.GenericManager;
+﻿using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.ContentManagement;
-using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
-using BurgerPanelUI_MVC.Models.Dto;
+using Google.Apis.Util;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Diagnostics.Internal;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -22,34 +17,29 @@ namespace BurgerPanelUI_MVC.Controllers;
 [Route("{tenant}/[controller]")]
 public class OrganizationController : Controller
 {
-    private readonly IFacilitationManager _facilitationManager;
     private readonly IOrganizationManager _organizationManager;
     private readonly IPanelManager _panelManager;
     private readonly IQuestionManager _questionManager;
-    private readonly DocumentProcessor _documentProcessor;
     private readonly IRecruitmentManager _recruitmentManager;
     private readonly UserManager _userManager;
     private readonly RoleManager<Roles> _roleManager;
     private readonly ILogger _logger;
     private readonly IEmailSender _emailSender;
     private readonly IQuestionGroupManager _questionGroupManager;
+    private readonly IFacilitationManager _facilitationManager;
 
-    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager,
-        DocumentProcessor documentProcessor,
-        IPanelManager panelManager, IFacilitationManager facilitationManager, UserManager userManager,
-        IQuestionManager questionManager, IQuestionGroupManager questionGroupManager, RoleManager<Roles> roleManager,
-        LoggerFactory loggerFactory, IEmailSender emailSender)
+    public OrganizationController(IRecruitmentManager recruitmentManager, IOrganizationManager organizationManager, IPanelManager panelManager,UserManager userManager,
+        IQuestionManager questionManager, IQuestionGroupManager questionGroupManager, RoleManager<Roles> roleManager, LoggerFactory loggerFactory, IEmailSender emailSender, IFacilitationManager facilitationManager)
     {
         _recruitmentManager = recruitmentManager;
         _organizationManager = organizationManager;
         _panelManager = panelManager;
-        _facilitationManager = facilitationManager;
         _userManager = userManager;
         _questionManager = questionManager;
-        _documentProcessor = documentProcessor;
         _questionGroupManager = questionGroupManager;
         _roleManager = roleManager;
         _emailSender = emailSender;
+        _facilitationManager = facilitationManager;
         _questionGroupManager = questionGroupManager;
         _logger = new Logger<OrganizationController>(loggerFactory);
     }
@@ -78,6 +68,10 @@ public class OrganizationController : Controller
         {
             var organization = _organizationManager.GetOrganizationFromUser(
                 _userManager.GetUserAsync(User).GetAwaiter().GetResult() ?? throw new InvalidOperationException());
+            
+            if(organization == null)
+                return BadRequest();
+            
             var newUser = new UserClass(newUserModel.FirstName + " " + newUserModel.LastName, Guid.NewGuid().ToString(),
                 Role.Organisatie, true, newUserModel.Email, String.Empty,
                 await _roleManager.FindByNameAsync("Organisatie") ?? new OrganisatieRole());
@@ -307,7 +301,7 @@ public class OrganizationController : Controller
         return RedirectToAction(nameof(ManageOrganizationUsers));
     }
 
-    #endregion
+    #endregion  
     
   
     [Route("Rekruting")]
@@ -406,7 +400,7 @@ public class OrganizationController : Controller
 
     [Route("Dashboard")]
     [Authorize(Roles = "Organisatie")]
-    public async Task<IActionResult> Dashboard(Guid panelId)
+    public IActionResult Dashboard(Guid panelId)
     {
         Response.Cookies.Append("SelectedPanel", panelId.ToString(), new CookieOptions
         {
@@ -419,11 +413,41 @@ public class OrganizationController : Controller
         var panelWithPhasesAndTasks = _panelManager.GetPanelWithPhasesAndTasks(panelId).GetAwaiter().GetResult();
         var currentPhase = panelWithPhasesAndTasks?.GetCurrentPhase() ?? throw new Exception("No panel found");
 
-        
-        var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId).GetAwaiter().GetResult();
-        if(recruitment != null)
-            currentPhase.UpdateRekrutingToDoItems(recruitment);
-        
+        switch (currentPhase.Phase.PhaseType)
+        {
+            case PhaseType.Rekrutering:
+                var recruitment = _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId).GetAwaiter()
+                    .GetResult();
+                if (recruitment != null)
+                    currentPhase.UpdateRekrutingToDoItems(recruitment);
+                break;  
+            case PhaseType.InformatieProject:
+                var timelineCount = _panelManager.GetTimeLineFromPanelId(panelId)?.Count();
+                var postCount = 1;
+                var verslagCount = _organizationManager.GetDocumentsForPanel(panelId).GetAwaiter().GetResult().Count();
+
+                currentPhase.UpdateInforamtionProjectToDoItems(postCount > 0, verslagCount > 0, timelineCount > 0);
+                break;
+            case PhaseType.Faciliteren: 
+                var facilitations = _facilitationManager.GetFacilitationsFromPanelId(panelId).Count();
+                var votes = _panelManager.GetRecommendationsForPanel(panelId).GetAwaiter().GetResult();
+                var result = true;
+                
+                currentPhase.UpdateFaciliterenToDoItems(facilitations > 0, votes.Count(v => v.IsFinished) > 0, result);
+                break;
+            case PhaseType.Reflecteren: 
+                var enquete = _panelManager.GetEnqueteFromPanelId(panelId);
+                if (enquete == null)
+                {
+                    currentPhase.UpdateReflecterenToDoItems(false, false, false);
+                }
+                else
+                {
+                    currentPhase.UpdateReflecterenToDoItems(true, enquete.Questions.Any(), enquete.Published);
+                }
+                break;
+        }
+
         _panelManager.ChangePanelPhase(currentPhase);
         
         return View(new DashboardViewModel
@@ -475,6 +499,10 @@ public class OrganizationController : Controller
             return View();
         }
         var organization = _organizationManager.GetOrganizationFromUser(user);
+        
+        if(organization is null)
+            return View();
+        
         var panels = _panelManager.GetPanelsFromOrganizationWithPanelPhases(organization.OrganizationId);
         
         return View(panels);
@@ -484,6 +512,10 @@ public class OrganizationController : Controller
     public async Task<RedirectToActionResult> PublishEnquete(Guid enqueteId,EnqueteViewModel viewModel)
     {
         var enquete = await _panelManager.GetEnqueteById(enqueteId);
+        
+        if (enquete is null)
+            return RedirectToAction("Enquete", new {id = Guid.Empty});
+        
         enquete.Published = true;
         enquete.EndDate = viewModel.EndDate;
         enquete.StartDate = viewModel.StartDate;
@@ -528,7 +560,9 @@ public class OrganizationController : Controller
             TempData["ErrorMessage"] = "Mail could not be sent because you do not have the correct authorization. Please try again with another account.";
             return RedirectToAction("Index", "Home");
         }
-
+        if(emailViewModel.Subject is null || emailViewModel.Body is null)
+            return RedirectToAction("Index", "Home");
+        
         _recruitmentManager.SendMailsTooSelectedParticipants(recruitment, emailViewModel.Subject, emailViewModel.Body);
 
         return RedirectToAction("Mails", new { recruitmentId = emailViewModel.RecruitmentId });
@@ -543,7 +577,7 @@ public class OrganizationController : Controller
         {
             // If model validation fails, return to the form with existing data
             var questions = await _organizationManager.GetOrganizationQuestionsWithOptions();
-            return View("Questionnaire", questions.ToList());
+            return RedirectToAction("Questionnaire","Home", questions.ToList());
         }
 
         var user = await _userManager.GetUserAsync(User);

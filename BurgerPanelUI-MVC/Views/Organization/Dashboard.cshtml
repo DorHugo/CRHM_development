@@ -1,4 +1,6 @@
-﻿@using BurgerPanelDomain.Panel
+﻿@using System.Globalization
+@using BurgerPanelDomain.Panel
+@using Microsoft.AspNetCore.Mvc.TagHelpers
 @model BurgerPanelUI_MVC.Models.DashboardViewModel
 @{
     ViewData["Title"] = "Dashboard: Groene Stadsinitiatieven";
@@ -26,7 +28,7 @@
         <div class="phase-item-dash @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.EndDate != null ? "completed" : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.StartDate != null ? "active" : "upcoming"))">   
             <div class="phase-details">
                 <div class="phase-name-dash">Fase 1 - Rekruting</div>
-                <div class="phase-status-dash">Voltooid: 14 feb 2024</div>
+                <div class="phase-status-dash"> @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.EndDate!= null ? "Voltooi: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.EndDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL")) : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.StartDate != null ? "Actief sinds: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.StartDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : "Gepland"))</div>
             </div>
         </div>
         <div class="phase-connector-dash"></div>
@@ -34,7 +36,7 @@
             <div class="phase-icon"><i class="fas fa-play-circle"></i></div>
             <div class="phase-details">
                 <div class="phase-name-dash">Fase 2 - Informatie Project</div>
-                <div class="phase-status-dash">Actief sinds 15 feb 2024</div>
+                <div class="phase-status-dash"> @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.EndDate!= null ? "Voltooi: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.EndDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.StartDate != null ? "Actief sinds: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.StartDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : "Gepland"))</div>
             </div>
         </div>
         <div class="phase-connector-dash"></div>
@@ -43,7 +45,7 @@
             <div class="phase-icon"><i class="fas fa-hourglass-half"></i></div>
             <div class="phase-details">
                 <div class="phase-name-dash">Fase 3 - Faciliteiten</div>
-                <div class="phase-status-dash">Gepland</div>
+                <div class="phase-status-dash"> @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.EndDate!= null ? "Voltooi: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.EndDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.StartDate != null ? "Actief sinds: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.StartDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : "Gepland"))</div>
             </div>
         </div>
         <div class="phase-connector-dash"></div>
@@ -52,7 +54,7 @@
             <div class="phase-icon"><i class="fas fa-hourglass-start"></i></div>
             <div class="phase-details">
                 <div class="phase-name-dash">Fase 4 - Reflecteren</div>
-                <div class="phase-status-dash">Gepland</div>
+                <div class="phase-status-dash"> @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.EndDate!= null ? "Voltooi: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.EndDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.StartDate != null ? "Actief sinds: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.StartDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : "Gepland"))</div>
             </div>
         </div>
     </section>
@@ -62,7 +64,7 @@
             <section class="dashboard-section recent-activity-section">
                 <div class="section-header">
                     <h2 class="section-title h5"><i class="fas fa-history me-2 text-primary"></i>Openstaande voor Rekruting</h2>
-                    @if (Model.PhaseToDoItems.Count(q => !q.IsFinished) == 1)
+                    @if (Model.PhaseToDoItems.Count(q => !q.IsFinished) == 0)
                     {
                         <a href="@Url.Action("EndPhase","PanelManagement",new {panelId = Model.Panel.PanelId})" class="btn btn-link btn-sm" aria-disabled="false">Beeindig fasen</a>
                     }
