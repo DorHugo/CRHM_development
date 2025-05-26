@@ -9,6 +9,18 @@
       "PackagePath": "staticwebassets\\Logosamenbeslissen_AlleenLogo.png"
     },
     {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Announcements.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Announcements.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Announcements.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Announcements.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\AnnouncementsScss.css",
+      "PackagePath": "staticwebassets\\dist\\AnnouncementsScss.css"
+    },
+    {
       "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js",
       "PackagePath": "staticwebassets\\dist\\Codes.entry.js"
     },

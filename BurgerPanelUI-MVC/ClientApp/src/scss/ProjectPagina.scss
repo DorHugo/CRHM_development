@@ -864,3 +864,340 @@ $gray-800: #343a40;
     }
   }
 }
+// -----------------------------------------------------------------------------
+// !ANNOUNCEMENTS STYLING - Enhanced styling for the announcements partial
+// -----------------------------------------------------------------------------
+
+// Using existing variables from your SCSS
+$announcement-primary: $primary-color;
+$announcement-secondary: $secondary-color;
+$announcement-light: $light-gray;
+$announcement-medium: $medium-gray;
+$announcement-dark: $dark-gray;
+$announcement-text: $text-color;
+$announcement-spacing: $default-spacing;
+$announcement-radius: $card-border-radius;
+
+// New announcement-specific variables
+$announcement-accent-color: #2563eb; // Slightly different blue for variety
+$announcement-hover-transform: translateY(-2px);
+$announcement-shadow-base: 0 2px 8px rgba(0, 0, 0, 0.06);
+$announcement-shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.12);
+$announcement-border-width: 3px;
+$announcement-title-gradient: linear-gradient(135deg, $primary-color 0%, $announcement-accent-color 100%);
+
+.announcements-container {
+  padding: $announcement-spacing * 1.5 0;
+
+  .announcements-title {
+    font-size: 2rem;
+    font-weight: 700;
+    background: $announcement-title-gradient;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: $announcement-spacing * 2;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: $announcement-title-gradient;
+      border-radius: 2px;
+    }
+
+    i {
+      color: $announcement-primary;
+      margin-right: $announcement-spacing * 0.75;
+      font-size: 1.8rem;
+      vertical-align: middle;
+
+      // Add a subtle pulse animation
+      animation: pulse-subtle 2s ease-in-out infinite;
+    }
+  }
+
+  .announcements-list {
+    .announcement-card {
+      border: 1px solid $announcement-medium;
+      border-left: $announcement-border-width solid $announcement-secondary;
+      border-radius: $announcement-radius * 1.5;
+      background: linear-gradient(145deg, #ffffff 0%, #fafbfc 100%);
+      box-shadow: $announcement-shadow-base;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-bottom: $announcement-spacing * 1.2;
+      position: relative;
+      overflow: hidden;
+
+      // Subtle background pattern
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100px;
+        height: 100px;
+        background: radial-gradient(circle, rgba($announcement-primary, 0.03) 0%, transparent 70%);
+        border-radius: 50%;
+        transform: translate(30px, -30px);
+        pointer-events: none;
+      }
+
+      &:hover {
+        transform: $announcement-hover-transform;
+        box-shadow: $announcement-shadow-hover;
+        border-left-color: $announcement-primary;
+
+        .announcement-title {
+          color: $announcement-primary;
+        }
+
+        .read-more-link {
+          transform: translateX(5px);
+          color: $announcement-accent-color;
+        }
+      }
+
+      // Add priority indicator for urgent announcements (can be added via class)
+      &.announcement-urgent {
+        border-left-color: #ef4444;
+
+        &::after {
+          content: 'URGENT';
+          position: absolute;
+          top: 12px;
+          right: 12px;
+          background: linear-gradient(45deg, #ef4444, #dc2626);
+          color: white;
+          font-size: 0.7rem;
+          font-weight: 600;
+          padding: 2px 8px;
+          border-radius: 12px;
+          letter-spacing: 0.5px;
+        }
+      }
+
+      &.announcement-featured {
+        border-left-color: #f59e0b;
+        background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+
+        &::after {
+          content: '★ FEATURED';
+          position: absolute;
+          top: 12px;
+          right: 12px;
+          background: linear-gradient(45deg, #f59e0b, #d97706);
+          color: white;
+          font-size: 0.7rem;
+          font-weight: 600;
+          padding: 2px 8px;
+          border-radius: 12px;
+          letter-spacing: 0.5px;
+        }
+      }
+
+      .card-body {
+        padding: $announcement-spacing * 1.25;
+        position: relative;
+        z-index: 1;
+
+        .announcement-title {
+          font-size: 1.2rem;
+          font-weight: 600;
+          color: $announcement-dark;
+          margin-bottom: $announcement-spacing * 0.4;
+          transition: color 0.2s ease;
+          line-height: 1.3;
+
+          // Ensure text doesn't interfere with priority badges
+          padding-right: 80px;
+        }
+
+        .announcement-date {
+          display: flex;
+          align-items: center;
+          font-size: 0.85rem;
+          color: lighten($announcement-text, 30%);
+          margin-bottom: $announcement-spacing * 0.75;
+          font-weight: 500;
+
+          i {
+            margin-right: $announcement-spacing * 0.4;
+            color: $announcement-primary;
+            font-size: 0.85rem;
+          }
+        }
+
+        .announcement-message {
+          font-size: 0.95rem;
+          color: $announcement-text;
+          line-height: 1.5;
+          margin-bottom: $announcement-spacing * 1;
+
+          // Add subtle text shadow for better readability
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+        }
+
+        .read-more-link {
+          display: inline-flex;
+          align-items: center;
+          color: $announcement-primary;
+          font-weight: 600;
+          text-decoration: none;
+          font-size: 0.95rem;
+          transition: all 0.2s ease;
+          position: relative;
+          padding: 8px 0;
+
+          &::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, $announcement-primary, $announcement-accent-color);
+            transition: width 0.3s ease;
+          }
+
+          &:hover {
+            text-decoration: none;
+
+            &::before {
+              width: 100%;
+            }
+          }
+
+          i {
+            margin-left: $announcement-spacing * 0.4;
+            font-size: 0.8rem;
+            transition: transform 0.2s ease;
+          }
+        }
+      }
+    }
+  }
+
+  // Enhanced empty state
+  .alert-info {
+    border: none;
+    background: linear-gradient(135deg, #e0f2fe 0%, #e1f5fe 100%);
+    color: darken($announcement-primary, 10%);
+    border-radius: $announcement-radius * 1.5;
+    padding: $announcement-spacing * 1.5;
+    text-align: center;
+    font-size: 1rem;
+    box-shadow: $announcement-shadow-base;
+
+    i {
+      font-size: 1.3rem;
+      margin-right: $announcement-spacing * 0.5;
+      color: $announcement-primary;
+    }
+  }
+}
+
+// Animations
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+// Responsive enhancements
+@media (max-width: 767.98px) {
+  .announcements-container {
+    .announcements-title {
+      font-size: 1.6rem;
+      text-align: center;
+
+      &::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    .announcement-card {
+      .card-body {
+        padding: $announcement-spacing * 1.25;
+
+        .announcement-title {
+          font-size: 1.2rem;
+          padding-right: 80px; // Less padding on mobile
+        }
+      }
+
+      &.announcement-urgent,
+      &.announcement-featured {
+        &::after {
+          top: 8px;
+          right: 8px;
+          font-size: 0.65rem;
+          padding: 1px 6px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .announcements-container {
+    .announcement-card {
+      .card-body {
+        .announcement-title {
+          padding-right: 0;
+          margin-bottom: $announcement-spacing * 0.75;
+        }
+      }
+
+      &.announcement-urgent,
+      &.announcement-featured {
+        &::after {
+          position: relative;
+          top: 0;
+          right: 0;
+          display: inline-block;
+          margin-bottom: $announcement-spacing * 0.5;
+        }
+      }
+    }
+  }
+}
+
+// Dark mode support (if implemented)
+@media (prefers-color-scheme: dark) {
+  .announcements-container {
+    .announcement-card {
+      background: linear-gradient(145deg, #1f2937 0%, #111827 100%);
+      border-color: #374151;
+
+      .card-body {
+        .announcement-title {
+          color: #f9fafb;
+        }
+
+        .announcement-message {
+          color: #d1d5db;
+        }
+
+        .announcement-date {
+          color: #9ca3af;
+        }
+      }
+    }
+
+    .alert-info {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+      color: #dbeafe;
+    }
+  }
+}

@@ -1,21 +1,28 @@
-﻿namespace BurgerPanelDomain.ContentManagement;
+﻿using System.ComponentModel.DataAnnotations;
+using BurgerPanelDomain.Panel;
+
+namespace BurgerPanelDomain.ContentManagement;
 
 public class Announcement
 {
-    public Announcement(Guid announcementId, string title, string message, DateTime createdAt)
+    public Announcement( string title, string message, DateOnly createdAt, PanelClass panel)
     {
-        AnnouncementId = announcementId;
+        AnnouncementId = new Guid();
         Title = title;
         Message = message;
         CreatedAt = createdAt;
+        Panel = panel;
     }
 
     public Announcement()
     {
     }
 
-    private Guid AnnouncementId { get; set; }
-    private string Title { get; set; }
-    private string Message { get; set; }
-    private DateTime CreatedAt { get; set; }
+    public Guid AnnouncementId { get; set; }
+    [StringLength(255)]
+    public string Title { get; set; }
+    [StringLength(255)]
+    public string Message { get; set; }
+    public PanelClass Panel { get; set; }
+    public DateOnly CreatedAt { get; set; }
 }

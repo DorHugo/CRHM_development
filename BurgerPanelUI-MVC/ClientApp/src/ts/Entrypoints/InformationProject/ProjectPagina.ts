@@ -19,6 +19,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     loadDocumentsPartial()
                 } else if(target == "#resultaten") {
                     loadResultsPartial()
+                }else if(target == "#nieuws")
+                {
+                    loadAankondigenPartial()
                 }else{
                     const tabPane = document.querySelector(target);
                     if (tabPane) {
@@ -78,6 +81,22 @@ function loadDocumentsPartial() {
                 console.error('Error loading timeline:', error);
                 const ResultsSection = document.querySelector('#resultaten') as HTMLElement;
                 ResultsSection.classList.add('show', 'active');
+            });
+    }
+    function loadAankondigenPartial() {
+        const panelId = document.getElementById('PanelId') as HTMLInputElement;
+
+        fetch(`/api/Organizations/GetAnnouncements/${panelId.value}`)
+            .then(response => response.text())
+            .then(html => {
+                const tijdlijnSection = document.querySelector('#nieuws') as HTMLElement;
+                tijdlijnSection.innerHTML = html;
+                tijdlijnSection.classList.add('show', 'active');
+            })
+            .catch(error => {
+                console.error('Error loading timeline:', error);
+                const tijdlijnSection = document.querySelector('#nieuws') as HTMLElement;
+                tijdlijnSection.classList.add('show', 'active');
             });
     }
 });

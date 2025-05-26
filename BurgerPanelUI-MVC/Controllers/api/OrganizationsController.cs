@@ -596,4 +596,21 @@ public class OrganizationsController : Controller
     
         return PartialView("_ResultsPartial", recommendations);
     }
+      
+    [HttpGet("GetAnnouncements/{panelId}")]
+    public IActionResult AnnouncementsPartial(Guid panelId)
+    {
+        var announcements = _organizationManager.GetAnnouncementsFromPanel(panelId);
+    
+        return PartialView("_AnnouncementsPartial", announcements);
+    }    
+    [HttpPost("CreateAnnouncement")]
+    public async Task<IActionResult> CreateAnnouncement([FromBody] AnnouncementDto dto)
+    {
+        var panel = await _panelManager.GetByIdAsync(dto.PanelId);
+
+        await _organizationManager.AddNewAnnouncement(dto.Title, dto.Description, panel);
+
+        return Created();
+    }
 }

@@ -266,7 +266,10 @@ public class DataSeeder
             _context.PhaseToDoItems.Add(phasetoDoItem);
             _context.SaveChanges();
         }
-
+            
+        Announcement announcement = new Announcement("Welkom","Bij de beste panel ooit bitches",DateOnly.FromDateTime(DateTime.UtcNow),panel);
+        _context.Announcements.Add(announcement);
+        _context.SaveChanges();
         #endregion
 
         #region Recruitments Test

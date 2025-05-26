@@ -5,6 +5,7 @@ using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.User;
 using Microsoft.EntityFrameworkCore;
+using SQLitePCL;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
@@ -190,5 +191,16 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
     public async Task<IEnumerable<Document>> ReadDocumentsForPanel(Guid panelId)
     {
         return await Context.Documents.Include(d => d.Panel).Where(p => p.Panel.PanelId == panelId).ToListAsync();
+    }
+
+    public IEnumerable<Announcement> ReadAnnoucementsFromPanel(Guid panelId)
+    {
+        return Context.Announcements.Where(a => a.Panel.PanelId == panelId);
+    }
+
+    public Task CreateNewAnnouncement(Announcement newAnnouncement)
+    {
+        Context.Announcements.AddAsync(newAnnouncement);
+        return Context.SaveChangesAsync();
     }
 }

@@ -30,4 +30,6 @@ public interface IOrganizationRepository : IRepository<OrganizationClass>
     void UpdateDocument(Document document);
     void UpdateOrganizationQuestion(OrganizationQuestion organizationQuestion);
     Task<IEnumerable<Document>> ReadDocumentsForPanel(Guid panelId);
+    IEnumerable<Announcement> ReadAnnoucementsFromPanel(Guid panelId);
+    Task CreateNewAnnouncement(Announcement newAnnouncement);
 }
