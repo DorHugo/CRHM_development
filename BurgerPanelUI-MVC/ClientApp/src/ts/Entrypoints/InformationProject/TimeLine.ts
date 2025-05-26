@@ -28,7 +28,9 @@ bindingId: teVerbindenId.value              ,
         }
         console.log(PanelId.value);
         await PostRequestWithBody(`/api/Organizations/AddTimeLine/${PanelId.value}`, newTimeLine,false);
-        window.location.reload();
+        
+        //TODO verander naar invoeging idpv reloaden
+       // window.location.reload();
     
 })
 

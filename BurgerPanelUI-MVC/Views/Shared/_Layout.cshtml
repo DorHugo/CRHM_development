@@ -14,10 +14,10 @@
             <a class="navbar-brand me-3" asp-area="" asp-controller="Home" asp-action="Index">
                 <img
                     src="~/Logosamenbeslissen_AlleenLogo.png"
-                    height="35" 
-                    alt="BurgerPanel Logo" 
-                    loading="lazy" 
-                    class="d-inline-block align-text-top rounded-circle" />
+                    height="35"
+                    alt="BurgerPanel Logo"
+                    loading="lazy"
+                    class="d-inline-block align-text-top rounded-circle"/>
                 <span class="ms-1 fw-bold align-text-top ">Samen Beslissen</span>
             </a>
 
@@ -29,8 +29,7 @@
                 data-mdb-target="#navbarContent"
                 aria-controls="navbarContent"
                 aria-expanded="false"
-                aria-label="Toggle navigation"
-            >
+                aria-label="Toggle navigation">
                 <i class="fas fa-bars"></i>
             </button>
 
@@ -82,6 +81,7 @@
 <div class="layout-container">
     <main id="mainContent" class="main-content">
         @RenderBody()
+        <div id="alert"></div>
     </main>
 </div>
 
