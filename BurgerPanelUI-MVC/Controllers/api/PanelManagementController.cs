@@ -130,7 +130,7 @@ public class PanelManagementController : Controller
     }
     
     [HttpGet("GetFacilitations/{panelId}")]
-    public async Task<IActionResult> GetFacilitations(Guid panelId)
+    public IActionResult GetFacilitations(Guid panelId)
     {
         var faciliteiten = _facilitationManager.GetFacilitationsFromPanelId(panelId).ToList();
         return Ok(faciliteiten.Select(f => new 

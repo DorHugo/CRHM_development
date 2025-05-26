@@ -30,7 +30,7 @@ public class AdminsController : Controller
             await _organizationManager.GetOrganizationQuestionByGuidAsync(dto.Id);
         
         organizationQuestion.QuestionText = dto.QuestionText;
-        _organizationManager.ChangeOrganizationQuestion(organizationQuestion);
+        await _organizationManager.ChangeOrganizationQuestion(organizationQuestion);
         dto.Options.ForEach(option =>
         {
             var organizationOption = _optionManager.GetOrganizationOptionByGuid(option.OptionId).GetAwaiter().GetResult();

@@ -148,6 +148,14 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         await Context.SaveChangesAsync();
     }
 
+    public Task<PanelClass?> ReadPanelForProjectPagina(Guid panelId)
+    {
+        return Context.Panels
+            .Include(p => p.Phases).ThenInclude(p => p.Phase)//Voor currentPhase name te vinden
+            .Include(p => p.Organization).ThenInclude(p => p.ContactPersoon)//Voor organisatie naam en contact persoon
+            .SingleOrDefaultAsync(p => p.PanelId == panelId);
+    }
+
     public void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem)
     {
         Context.PhaseToDoItems.Add(phasetoDoItem);
@@ -299,7 +307,7 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     /// <returns>An IEnumerable of Recommendation</returns>
     public async Task<IEnumerable<Recommendation>> ReadRecommendationsFromPanelAsync(Guid panelId)
     {
-        return await Context.Recommendations.Where(r => r.PanelId == panelId).ToListAsync();
+        return await Context.Recommendations.Include(r => r.Votes).Where(r => r.PanelId == panelId).ToListAsync();
     }
 
     /// <summary>

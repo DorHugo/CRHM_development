@@ -1,19 +1,20 @@
-﻿@{
-    Layout = "_Layout"; // ASP.NET Core layout pagina
-    ViewData["Title"] = "Burgerpanel Verkeersveiligheid"; // Dynamische titel
+﻿@model BurgerPanelDomain.Panel.PanelClass
+@{
+    Layout = "_Layout"; 
+    ViewData["Title"] = "Burgerpanel Verkeersveiligheid"; 
 }
 <link rel="stylesheet" href="~/dist/ProjectPaginaScss.css"/>
+
 <div id="navbar-placeholder"></div>
 
 <div class="container panel-public-page my-5">
 
     <!-- Header van het specifieke panel -->
     <header class="panel-header text-center py-4 mb-5">
-        <h1 class="display-4">Burgerpanel: <span class="panel-name-highlight">Verkeersveiligheid Stadspark en Omgeving</span></h1>
-        <p class="lead">Samen werken we aan veiligere verkeerssituaties rondom het Stadspark, met aandacht voor fietsers, voetgangers en bewoners.</p>
+        <h1 class="display-4"><span class="panel-name-highlight">@Model.Topic</span></h1>
         <div class="panel-status mt-3">
             <strong>Status:</strong> 
-            <span class="badge badge-success p-2 text-white" style="background-color: #28a745;">Aanbevelingen gepubliceerd - Implementatie gestart</span>
+            <span class="badge badge-success p-2 text-white" style="background-color: #28a745;">@Model.GetCurrentPhase().Phase.PhaseType.ToString()</span>
         </div>
     </header>
 
@@ -31,15 +32,9 @@
         <section id="over-dit-panel" class="panel-section card mb-4 tab-pane fade show active">
             <div class="card-body">
                 <h2 class="card-title"><i class="fas fa-info-circle"></i> Over dit Burgerpanel</h2>
-                <p>Na verschillende meldingen van gevaarlijke verkeerssituaties rondom het Stadspark, heeft de gemeente besloten een burgerpanel op te richten. Het panel bestaat uit 100 willekeurig geselecteerde inwoners uit de omliggende wijken.</p>
-                <p><strong>Doelstelling:</strong> Het ontwikkelen van praktische aanbevelingen om de verkeersveiligheid in en rond het Stadspark te verbeteren, met speciale aandacht voor kwetsbare verkeersdeelnemers.</p>
-                <p><strong>Organisator:</strong> Gemeente Neerstad</p>
-                <p><strong>Contactpersoon:</strong> <a href="mailto:burgerpanel@neerstad.nl">Mevrouw J. van Dijk</a> (projectleider participatie)</p>
-                <div class="mt-4">
-                    <h5><i class="fas fa-map-marked-alt"></i> Betrokken gebied</h5>
-                    <img src="https://maps.googleapis.com/maps/api/staticmap?center=Stadspark,Neerstad&zoom=14&size=600x300&maptype=roadmap&markers=color:red%7CStadspark,Neerstad&key=YOUR_API_KEY" alt="Kaart van het gebied" class="img-fluid rounded border mt-2">
-                    <p class="mt-2"><small>Het gebied rondom het Stadspark waar de verkeersmaatregelen van toepassing zullen zijn.</small></p>
-                </div>
+                <p><strong>Doelstelling:</strong> @Model.Objective</p>
+                <p><strong>Organisator:</strong> @Model.Organization.Name</p>
+                <p><strong>Contactpersoon:</strong> <a href="mailto:burgerpanel@neerstad.nl">@Model.Organization.ContactPersoon.UserName</a> (projectleider participatie)</p>   
             </div>
         </section>
 
@@ -53,72 +48,8 @@
 
 </section>
 
-        <!-- Sectie: Resultaten & Aanbevelingen -->
         <section id="resultaten" class="panel-section card mb-4 tab-pane fade">
-            <div class="card-body">
-                <h2 class="card-title"><i class="fas fa-lightbulb"></i> Resultaten & Aanbevelingen</h2>
-                <p>Het burgerpanel heeft 15 aanbevelingen geformuleerd waarvan er 12 door het college zijn overgenomen. Hieronder een selectie:</p>
-                
-                <div class="aanbeveling-item card mb-3">
-                    <div class="card-header bg-light">
-                        <h5 class="mb-0">Aanbeveling 1: Verkeersdrempels op Parklaan</h5>
-                    </div>
-                    <div class="card-body">
-                        <p>Plaats verkeersdrempels op de Parklaan ter hoogte van de speeltuin en de school om de snelheid van auto's te beperken tot 30 km/u.</p>
-                        <p><strong>Stemresultaat:</strong> 92% Voor, 5% Tegen, 3% Onthouding</p>
-                    </div>
-                    <div class="card-footer">
-                        <strong>Status Opvolging:</strong> 
-                        <span class="badge badge-success p-2">Uitgevoerd (juni 2024)</span>
-                        <p class="mt-2 mb-0"><small>De verkeersdrempels zijn geplaatst en uit metingen blijkt dat de gemiddelde snelheid is gedaald naar 28 km/u.</small></p>
-                    </div>
-                </div>
-
-                <div class="aanbeveling-item card mb-3">
-                    <div class="card-header bg-light">
-                        <h5 class="mb-0">Aanbeveling 2: Fietsstraat Westerparkweg</h5>
-                    </div>
-                    <div class="card-body">
-                        <p>Omvormen van de Westerparkweg tot fietsstraat waar auto's te gast zijn, met duidelijke markeringen en bebording.</p>
-                        <p><strong>Stemresultaat:</strong> 85% Voor, 10% Tegen, 5% Onthouding</p>
-                    </div>
-                    <div class="card-footer">
-                        <strong>Status Opvolging:</strong> 
-                        <span class="badge badge-primary p-2">Gepland (sept 2024)</span>
-                        <p class="mt-2 mb-0"><small>Opgenomen in het uitvoeringsprogramma 2024. Voorbereidende werkzaamheden starten in augustus.</small></p>
-                    </div>
-                </div>
-
-                <div class="aanbeveling-item card mb-3">
-                    <div class="card-header bg-light">
-                        <h5 class="mb-0">Aanbeveling 3: Verkeerslicht kruising Parklaan/Dorpstraat</h5>
-                    </div>
-                    <div class="card-body">
-                        <p>Plaatsen van een verkeerslicht op de gevaarlijke kruising Parklaan/Dorpstraat met aparte fietsfase.</p>
-                        <p><strong>Stemresultaat:</strong> 78% Voor, 15% Tegen, 7% Onthouding</p>
-                    </div>
-                    <div class="card-footer">
-                        <strong>Status Opvolging:</strong> 
-                        <span class="badge badge-warning p-2">In onderzoek</span>
-                        <p class="mt-2 mb-0"><small>Technische haalbaarheidsstudie loopt. Budgettaire impact wordt nog berekend.</small></p>
-                    </div>
-                </div>
-
-                <div class="aanbeveling-item card mb-3">
-                    <div class="card-header bg-light">
-                        <h5 class="mb-0">Aanbeveling 7: Verbod op vrachtverkeer tijdens spits (niet overgenomen)</h5>
-                    </div>
-                    <div class="card-body">
-                        <p>Vrachtverkeer verbieden in de omgeving van het Stadspark tussen 7:30-9:30 en 16:00-18:00 uur.</p>
-                        <p><strong>Stemresultaat:</strong> 52% Voor, 45% Tegen, 3% Onthouding</p>
-                    </div>
-                    <div class="card-footer">
-                        <strong>Status Opvolging:</strong> 
-                        <span class="badge badge-secondary p-2">Niet uitgevoerd</span>
-                        <p class="mt-2 mb-0"><small>Niet overgenomen vanwege economische impact op lokale bedrijven. Alternatief: betere handhaving bestaande routes.</small></p>
-                    </div>
-                </div>
-            </div>
+        
         </section>
 
         <!-- Sectie: Nieuws & Updates -->

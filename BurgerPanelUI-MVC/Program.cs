@@ -192,8 +192,8 @@ using (var scope = app.Services.CreateScope())
         await userSeeder.SeedAsync(config);
         var dataSeeder = new DataSeeder(dbContext);
         await dataSeeder.Seed(config);
-        var webDataSeeder = new WebTextSeeder(dbContext);
-        await webDataSeeder.Seed();
+        var webDataSeeder = new WebTextSeeder(dbContext); 
+        webDataSeeder.Seed();
     }
 }
 

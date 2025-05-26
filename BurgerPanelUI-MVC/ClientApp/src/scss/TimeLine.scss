@@ -1,5 +1,4 @@
-﻿@use "sass:math";
-
+﻿﻿// Kleurenpalet
 $primary-color: #4361ee;
 $secondary-color: #3f37c9;
 $success-color: #4cc9f0;
@@ -8,6 +7,7 @@ $warning-color: #f72585;
 $light-color: #f8f9fa;
 $dark-color: #212529;
 
+// Timeline variabelen
 $timeline-line-color: rgba(67, 97, 238, 0.2);
 $timeline-line-width: 4px;
 $timeline-dot-size: 22px;
@@ -108,12 +108,12 @@ $breakpoint-md: 768px;
 
         .document-badge {
           background-color: rgba($success-color, 0.1);
-          color: rgba($success-color, 0.15);
+          color: darken($success-color, 15%);
         }
 
         .facilitation-badge {
           background-color: rgba($info-color, 0.1);
-          color: rgba($info-color, 0.15);
+          color: darken($info-color, 15%);
         }
       }
 
@@ -145,7 +145,7 @@ $breakpoint-md: 768px;
     padding-left: 0;
 
     .timeline-dot {
-      right: math.div($timeline-dot-size, 2);
+      right: -($timeline-dot-size / 2);
     }
 
     .timeline-card {
@@ -170,7 +170,7 @@ $breakpoint-md: 768px;
     padding-right: 0;
 
     .timeline-dot {
-      left: math.div($timeline-dot-size, 2);
+      left: -($timeline-dot-size / 2);
     }
 
     .timeline-card {
@@ -190,6 +190,7 @@ $breakpoint-md: 768px;
   }
 }
 
+// Dot kleuren op basis van item type
 .phase-dot {
   background-color: $primary-color;
   box-shadow: 0 0 0 4px rgba($primary-color, 0.2);
@@ -205,6 +206,7 @@ $breakpoint-md: 768px;
   box-shadow: 0 0 0 4px rgba($info-color, 0.2);
 }
 
+// Responsive design
 @media (max-width: $breakpoint-md) {
   .main-timeline-5 {
     &::before {
@@ -230,7 +232,7 @@ $breakpoint-md: 768px;
     }
 
     .timeline-dot {
-      left: math.div($timeline-dot-size, 2) !important;
+      left: ($timeline-dot-size / 2) !important;
       right: auto !important;
     }
   }

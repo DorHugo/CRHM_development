@@ -366,8 +366,8 @@ public class OrganizationController : Controller
                     Text = o.OptionText
                 }).ToList()
             }),
-            hasCodes = recruitment.DefaultQuestionsGroups.Any(q => q.Codes.Any()),
-            panelId = recruitment.Panel?.PanelId.ToString(),
+            HasCodes = recruitment.DefaultQuestionsGroups.Any(q => q.Codes.Any()),
+            PanelId = recruitment.Panel?.PanelId.ToString(),
         });
     }
         
@@ -544,7 +544,7 @@ public class OrganizationController : Controller
     [Route("ProjectPagina")]
     public async Task<ViewResult> ProjectPagina(Guid panelId)
     {
-        var panel = await _panelManager.GetByIdAsync(panelId);
+        var panel = await _panelManager.GetPanelForProjectPagina(panelId);
         return View(panel);
     }
 

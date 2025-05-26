@@ -289,7 +289,7 @@ public class OrganizationsController : Controller
     public async Task<IActionResult> GetAllQuestionGroups(Guid recruitmentId)
     {
         var defaultQuestionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitmentId);
-        var extraQuestionsGroup = _recruitmentManager.GetExtraQuestionFromRecruitmentId(recruitmentId);
+        var extraQuestionsGroup = await _recruitmentManager.GetExtraQuestionFromRecruitmentId(recruitmentId);
         return Ok();
     }
      
@@ -298,7 +298,7 @@ public class OrganizationsController : Controller
     #region Codes
 
     [HttpGet("GetNextOrPreviousTenCodes/{questionGroupId}/{currentPosition}")]
-    public async Task<ActionResult> GetNextTenCodes(Guid questionGroupId,int currentPosition)
+    public ActionResult GetNextTenCodes(Guid questionGroupId,int currentPosition)
     {
         var codes = _questionManager.GetNextTenCodesFromQuestionGroupId(questionGroupId, currentPosition);
         return Ok(codes.Select(c => new CodesDto()
@@ -567,7 +567,7 @@ public class OrganizationsController : Controller
     }
 
     [HttpPost("AddTimeLine/{panelId}")] 
-    public async Task<IActionResult> AddTimeLine(Guid panelId,[FromBody]TimeLineDto dto)
+    public IActionResult AddTimeLine(Guid panelId,[FromBody]TimeLineDto dto)
     {
         _panelManager.AddTimeLine(panelId,dto.title,dto.context,dto.postTime,dto.bindingId,dto.bindingName);
         return Created();
@@ -587,5 +587,13 @@ public class OrganizationsController : Controller
         var documents = await _panelManager.GetDocumentsFromPanel(panelId);
     
         return PartialView("_DocumentsPartials", documents);
+    }
+    
+    [HttpGet("GetResults/{panelId}")]
+    public async Task<IActionResult> ResultsPartial(Guid panelId)
+    {
+        var recommendations = await _panelManager.GetRecommendationsForPanel(panelId);
+    
+        return PartialView("_ResultsPartial", recommendations);
     }
 }

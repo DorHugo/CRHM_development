@@ -1,7 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using BurgerPanelDomain.Recruitment;
-
-namespace BurgerPanelUI_MVC.Models;
+﻿namespace BurgerPanelUI_MVC.Models;
 
 
 public class RecruitmentViewModel
@@ -16,8 +13,8 @@ public class RecruitmentViewModel
     public IEnumerable<QuestionGroupInfo>? ExtraQuestionGroups { get; set; }
     public IEnumerable<QuestionDto>? DefaultQuestions { get; set; }
     public IEnumerable<QuestionDto>? ExtraQuestions { get; set; }
-  public bool hasCodes {get; set;} = false;
-    public string? panelId {get; set;}
+    public bool HasCodes {get; set;}
+    public string? PanelId {get; set;}
 }
 
 

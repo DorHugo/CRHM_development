@@ -246,9 +246,9 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return Repository.ReadPanelWithAllByIdAsync(panelId);
     }
 
-    public void UpdateToDoTask(PanelPhase currentPhase)
+    public Task<PanelClass?> GetPanelForProjectPagina(Guid panelId)
     {
-        throw new NotImplementedException();
+        return Repository.ReadPanelForProjectPagina(panelId);
     }
 
 
