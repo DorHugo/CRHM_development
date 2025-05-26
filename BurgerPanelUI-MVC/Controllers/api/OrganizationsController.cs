@@ -569,7 +569,7 @@ public class OrganizationsController : Controller
     [HttpGet("GetTimeLine/{panelId}")]
     public IActionResult TimeLinePartial(Guid panelId)
     {
-        var timeLine = _panelManager.GetTimeLineFromPanelId(panelId);
+        var timeLine = _panelManager.GetTimeLineFromPanelId(panelId).GetAwaiter().GetResult();
     
         return PartialView("_TimeLinePartial", timeLine);
     }

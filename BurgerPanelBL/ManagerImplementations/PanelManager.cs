@@ -110,6 +110,8 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     /// <param name="dueDate"></param>
     /// <param name="votes"></param>
     /// <param name="panel"></param>
+    /// <param name="visibility"></param>
+    /// <param name="isFinished"></param>
     /// <returns>the updated panel</returns>
     public async Task<PanelClass> AddRecommendationToPanelAsync(string title, string description, DateTime dueDate, List<Vote> votes, PanelClass panel, string visibility, bool isFinished)
     {
@@ -221,29 +223,34 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     {
         return Repository.ReadTimeLineFromPanelIdAsync(panelId);
     }
-    
+
     /// <summary>
     /// Creates a new Timeline for a panel
     /// </summary>
     /// <param name="panelId"></param>
+    /// <param name="title"></param>
+    /// <param name="context"></param>
+    /// <param name="posttime"></param>
+    /// <param name="bindingId"></param>
+    /// <param name="bindingName"></param>
     public async Task AddTimeLine(Guid panelId, string title, string context, DateTime posttime, Guid? bindingId, string bindingName)
     {
-        PanelPhase phase = null;
-        Facilitation facilitation = null;
-        Document document = null;
+        PanelPhase? phase = null;
+        Facilitation? facilitation = null;
+        Document? document = null;
         var panel = GetByIdAsync(panelId).GetAwaiter().GetResult();
         if (bindingId != null)
         {
             switch (bindingName)
             {
-                case "Faciliteiten":facilitation = Repository.GetFacilitationById((Guid)bindingId); break; 
-                case "Verslag":document = Repository.GetDocumentById((Guid)bindingId); break;
-                case "fasen":phase = Repository.GetPanelPhaseById((Guid)bindingId,panel.PanelId); break;
+                case "Faciliteiten":facilitation = Repository.GetFacilitationById((Guid)bindingId)!; break; 
+                case "Verslag":document = Repository.GetDocumentById((Guid)bindingId)!; break;
+                case "fasen":phase = Repository.GetPanelPhaseById((Guid)bindingId,panel!.PanelId) ?? throw new InvalidOperationException(); break;
             }
         }
         var newTimeLine = new TimeLine
         {
-            Panel = panel,
+            Panel = panel ?? throw new InvalidOperationException(),
             Title = title,
             Contect = context,
             PosTime = posttime,

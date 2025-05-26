@@ -1,5 +1,6 @@
 ﻿using BurgerPanelBL.GenericManager;
 using BurgerPanelDomain.ContentManagement;
+using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
@@ -33,20 +34,19 @@ public interface IPanelManager : IManager<PanelClass>
     Task<IEnumerable<Document>> GetDocumentsFromPanel(Guid panelId);
     Task<IEnumerable<Recommendation>> GetRecommendations();
     Task<Document?> GetProjectPaginaDocumentFromPanelId(Guid panelId);
-    void UpdateRecommendation(Recommendation recommendation);
+    Task UpdateRecommendation(Recommendation recommendation);
     Task<IEnumerable<Recommendation>> GetRecommendationsForPanel(Guid panelId);
     Task<Enquete?> AddEnqueteAsync(bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate);
-    Task<Recommendation> AddVoteToRecommendationAsync(Vote vote, Recommendation recommendation);
-    IEnumerable<Vote> GetVotesForRecommendation(Recommendation recommendation);
+
+    Task<Recommendation> AddVoteToRecommendationAsync(VoteType voted, Guid recommendationId, Guid userId,
+        string? comment, Recommendation recommendation);
+    Task<IEnumerable<Vote>> GetVotesForRecommendation(Recommendation recommendation);
     Task<PanelClass?> GetPanelWithPhasesAndTasks(Guid panelId);
-    IEnumerable<PhaseToDoItems> GetToDoItemsFromPanelPhase(PanelPhase currentPhase);
+    Task<IEnumerable<PhaseToDoItems>> GetToDoItemsFromPanelPhase(PanelPhase currentPhase);
     void ChangePanelPhase(PanelPhase currentPhase);
     Task AddPhaseToDoItemAsync(ToDoItems todoItem, PanelPhase currentPhase);
     Task<IEnumerable<TimeLine>> GetTimeLineFromPanelId(Guid panelId);
-    Task AddTimeLine(Guid panelId);
-    void AddPhaseToDoItem(ToDoItems todoItem, PanelPhase currentPhase);
-    void AddTimeLine(Guid panelId,string title, string context, DateTime posttime,Guid? bindingId,string bindingName);
-    PanelClass AddPanel(string topic, string objective, DateOnly startDate, DateOnly endDate,OrganizationClass org);
+    Task AddTimeLine(Guid panelId,string title, string context, DateTime posttime,Guid? bindingId,string bindingName);
     IEnumerable<Phase> GetAllPhases();
     void AddPanelPhase(Phase phase, PanelClass panel);
     IEnumerable<PanelClass> GetPanelsFromOrganizationWithPanelPhases(Guid organizationId);

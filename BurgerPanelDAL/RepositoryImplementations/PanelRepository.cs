@@ -12,7 +12,7 @@ using Document = BurgerPanelDomain.ContentManagement.Document;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
+public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<PanelClass>(context), IPanelRepository
 {
     /// <summary>
     /// Reads a panel with all its navigation properties by id
@@ -22,7 +22,7 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     public async Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId)
     {
         return await DbSet.Include(p => p.Participants).Include(p => p.Recommendations).Include(p => p.Enquete)
-             .Include(p => p.Organization).Include(p => p.CurrentPhase).Include(p => p.Phases)
+             .Include(p => p.Organization).Include(p => p.Phases)
              .SingleOrDefaultAsync(p => p.PanelId.Equals(panelId));
     }
 
@@ -206,13 +206,13 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         await Context.TimeLines.AddAsync(newTimeLine);
         return await Context.SaveChangesAsync() > 0;
     }
-    
+
     public IEnumerable<TimeLine> ReadTimeLineFromPanelId(Guid panelId)
     {
         return Context.TimeLines.Include(d => d.Document)
             .Include(f => f.Facilitation)
             .Include(v => v.PanelPhase)
-            .ThenInclude(p => p.Phase)
+            .ThenInclude(p => p!.Phase)
             .Where(tl => tl.Panel.PanelId == panelId).ToList();
     }
 
@@ -258,17 +258,6 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
             .ThenInclude(p => p.Phase)
             .Where(p => p.Organization.OrganizationId == organizationId);
     }
-
-    public Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId)
-    {
-        return Context.Panels.Include(p => p.Participants)
-            .Include(p => p.Recommendations)
-            .Include(p => p.Enquete)
-            .Include(p => p.Organization)
-            .Include(p => p.Phases)
-            .SingleOrDefaultAsync(p => p.PanelId.Equals(panelId));
-    }
-    
 
     /// <summary>
     /// Returns a panel that a user is registered for (in a panelLid role)

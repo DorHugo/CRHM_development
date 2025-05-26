@@ -130,11 +130,6 @@ public class OrganizationManager(
         Repository.RemoveDocumentById(documentId);
     }
 
-    public void ChangeDocument(Document document)
-    {
-        throw new NotImplementedException();
-    }
-
     /// <summary>
     /// returns an organization from a tenant and a user
     /// </summary>
@@ -183,16 +178,10 @@ public class OrganizationManager(
         return Repository.ReadDocumentsForPanel(panelId);
  
     }
-    
-
-    public IEnumerable<Document> GetAllDocumentsFromPanel(string tenantId)
-    {
-        return Repository.ReadDocumentsForTenant(tenantId).GetAwaiter().GetResult().ToList();
-    }
 
     public Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId)
     {
-        return Repository.ReadDocumentsForTenant(tenantId);
+        return Repository.ReadDocumentsForTenantAsync(tenantId);
     }
     
     /// <summary>
