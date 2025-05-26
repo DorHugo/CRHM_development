@@ -30,7 +30,7 @@ saveButton.addEventListener("click", async (e) => {
             Page: page.value,
         })
     })
-    await PostRequestWithBody(`/api/Admins/UpdateTekst`,homePageList)
+    await PostRequestWithBody(`/api/Admins/UpdateTekst`,homePageList,false)
 })
 
 

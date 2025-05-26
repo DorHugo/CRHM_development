@@ -19,7 +19,7 @@ export async function saveText(title: string | null, description: string) {
         description: description,
     }
 
-    await PostRequestWithBody(`/api/Organizations/UpdateProjectPagine`, projectDto)
+    await PostRequestWithBody(`/api/Organizations/UpdateProjectPagine`, projectDto,false)
 }
 
 
