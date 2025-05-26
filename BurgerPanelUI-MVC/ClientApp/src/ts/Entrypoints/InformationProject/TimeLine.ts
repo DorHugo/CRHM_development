@@ -1,4 +1,4 @@
-﻿import {PostRequest, PostRequestWithBody} from "../../Modules/RestApi";
+﻿import {PostRequestWithBody} from "../../Modules/RestApi";
 import {laadInFaciliteiten, laadInFasen, laadInVerslag} from "../../Modules/TimeLineModule";
 
 const makeNewTimeLine = document.getElementById("createPost") as HTMLButtonElement;
@@ -23,7 +23,7 @@ makeNewTimeLine.addEventListener("click", async (e) => {
             title: title.value,
             context: context.value,
             postTime: date,
-bindingId: teVerbindenId.value              ,
+            bindingId: teVerbindenId.value              ,
             bindingName: gekozenVerbinding.value,
         }
         console.log(PanelId.value);

@@ -1,5 +1,5 @@
 @model List<BurgerPanelUI_MVC.Models.RecommendationResultViewModel>
-
+<div id="navbar-placeholder"></div>
 <div class="container mt-4">
     <h2 class="mb-4">Voting Results</h2>
 
@@ -7,102 +7,111 @@
     {
         <div class="alert alert-info">
             No finished recommendations found for this panel.
-    </div>
+        </div>
     }
     else
     {
-    <div class="row">
-         @for (int i = 0; i < Model.Count; i++)
-        {
-        var result = Model[i];
-        <div class="col-md-6 mb-4">
-        <div class="card h-100 shadow-sm">
-            <div class="card-header bg-light d-flex justify-content-between align-items-center">
-            <div>
-            <h5 class="card-title mb-0">@result.Recommendation.Title</h5>
-            <small class="text-muted">Due: @result.Recommendation.DueDate.ToString("d")</small>
-        </div>
-            <!-- Button to open modal -->
-    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#conclusionModal-@i">
-        Write Conclusion
-    </button>
-        </div>
-        <div class="card-body">
-            <p class="card-text">@result.Recommendation.Description</p>
+        <div class="row">
+            @foreach (var result in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="card-title mb-0">@result.Recommendation.Title</h5>
+                                <small class="text-muted">Due: @result.Recommendation.DueDate.ToString("d")</small>
+                            </div>
+                            <button type="button"
+                                    class="btn btn-primary btn-sm"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#conclusionModal"
+                                    data-recommendation-id="@result.Recommendation.RecommendationId"
+                                    data-panel-id="@result.Recommendation.PanelId">
+                                Write Conclusion
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">@result.Recommendation.Description</p>
 
-            <div class="mb-3">
-                <h6>Voting Results</h6>
-                <div class="progress mb-2" style="height: 25px;">
-                    <div class="progress-bar bg-success" role="progressbar"
-                         style="width: @result.YesPercentage%"
-                         aria-valuenow="@result.YesPercentage"
-                         aria-valuemin="0"
-                         aria-valuemax="100">
-                        Yes: @result.YesVotes (@result.YesPercentage%)
-                    </div>
-                </div>
-                <div class="progress mb-2" style="height: 25px;">
-                    <div class="progress-bar bg-danger" role="progressbar"
-                         style="width: @result.NoPercentage%"
-                         aria-valuenow="@result.NoPercentage"
-                         aria-valuemin="0"
-                         aria-valuemax="100">
-                        No: @result.NoVotes (@result.NoPercentage%)
-                    </div>
-                </div>
-                <div class="progress" style="height: 25px;">
-                    <div class="progress-bar bg-secondary" role="progressbar"
-                         style="width: @result.AbstainPercentage%"
-                         aria-valuenow="@result.AbstainPercentage"
-                         aria-valuemin="0"
-                         aria-valuemax="100">
-                        Abstain: @result.AbstainVotes (@result.AbstainPercentage%)
-                    </div>
-                </div>
-            </div>
+                            <div class="mb-3">
+                                <h6>Voting Results</h6>
+                                <div class="progress mb-2" style="height: 25px;">
+                                    <div class="progress-bar bg-success" role="progressbar"
+                                         style="width: @result.YesPercentage%"
+                                         aria-valuenow="@result.YesPercentage"
+                                         aria-valuemin="0"
+                                         aria-valuemax="100">
+                                        Yes: @result.YesVotes (@result.YesPercentage%)
+                                    </div>
+                                </div>
+                                <div class="progress mb-2" style="height: 25px;">
+                                    <div class="progress-bar bg-danger" role="progressbar"
+                                         style="width: @result.NoPercentage%"
+                                         aria-valuenow="@result.NoPercentage"
+                                         aria-valuemin="0"
+                                         aria-valuemax="100">
+                                        No: @result.NoVotes (@result.NoPercentage%)
+                                    </div>
+                                </div>
+                                <div class="progress" style="height: 25px;">
+                                    <div class="progress-bar bg-secondary" role="progressbar"
+                                         style="width: @result.AbstainPercentage%"
+                                         aria-valuenow="@result.AbstainPercentage"
+                                         aria-valuemin="0"
+                                         aria-valuemax="100">
+                                        Abstain: @result.AbstainVotes (@result.AbstainPercentage%)
+                                    </div>
+                                </div>
+                            </div>
 
-    <div class="d-flex justify-content-between align-items-center">
-        <span class="badge bg-info text-dark">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-info text-dark">
                                     Total Votes: @result.TotalVotes
                                 </span>
-        <span class="badge @(result.YesVotes > result.NoVotes ? "bg-success" : "bg-warning text-dark")">
+                                <span class="badge @(result.YesVotes > result.NoVotes ? "bg-success" : "bg-warning text-dark")">
                                     @(result.YesVotes > result.NoVotes ? "Approved" : "Not Approved")
                                 </span>
-    </div>
-        </div>
-            <div class="card-footer bg-transparent">
-                <small class="text-muted">
-                    Visibility: @result.Recommendation.Visibility
-                </small>
-            </div>
-        </div>
-        </div>
-
-        <!-- Modal -->
-        <div class="modal fade" id="conclusionModal-@i" tabindex="-1" aria-labelledby="conclusionModalLabel-@i" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <form method="post" action="/Recommendation/SaveConclusion">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="conclusionModalLabel-@i">Write Conclusion for "@result.Recommendation.Title"</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <!-- Geen RecommendationId hidden field ivm geen id -->
-                            <div class="mb-3">
-                                <label for="conclusionText-@i" class="form-label">Conclusion</label>
-                                <textarea class="form-control" id="conclusionText-@i" name="Conclusion" rows="5" placeholder="Write your conclusion here..."></textarea>
                             </div>
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <button type="submit" class="btn btn-primary">Save Conclusion</button>
+                        <div class="card-footer bg-transparent">
+                            <small class="text-muted">
+                                Visibility: @result.Recommendation.Visibility
+                            </small>
                         </div>
-                    </form>
+                    </div>
                 </div>
-            </div>
+            }
         </div>
-        }
-    </div>
     }
 </div>
+
+<!-- Shared Modal -->
+<div class="modal fade" id="conclusionModal" tabindex="-1" aria-labelledby="conclusionModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="conclusionModalLabel">Write Conclusion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="recommendationId" name="RecommendationId" />
+                <input type="hidden" id="panelId" name="PanelId" />
+                <div class="mb-3">
+                    <label for="conclusionText" class="form-label">Conclusion</label>
+                    <textarea class="form-control" id="conclusionText" name="Conclusion" rows="5" placeholder="Write your conclusion here..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary" id="saveConclusionButton">Save Conclusion</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="~/dist/ResultTs.entry.js" type="module"></script>
+}
+
+

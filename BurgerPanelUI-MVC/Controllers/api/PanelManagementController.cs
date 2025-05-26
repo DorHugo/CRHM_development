@@ -309,4 +309,22 @@ public class PanelManagementController : Controller
 
         return RedirectToAction("RecommendationPage");
     }
+    
+    [HttpPost("UpdateConclusionRecommendation/{recommendationId}/{panelId}/{conclusion}")]
+    public async Task<IActionResult> UpdateConclusionRecommendation(Guid recommendationId,Guid panelId,string conclusion)
+    {
+        var recommendations = await _panelManager.GetRecommendationsForPanel(panelId);
+        if (!recommendations.Any())
+            return NotFound("Recommendation not found."); 
+        
+        var recommendation = recommendations.ToList().FirstOrDefault(r => r.RecommendationId == recommendationId);
+        
+        if(recommendation == null)
+            return NotFound("Recommendation not found.");
+        
+        recommendation.Decision = conclusion;
+        _panelManager.UpdateRecommendation(recommendation);
+
+        return RedirectToAction("GetAllResults");
+    }
 }
