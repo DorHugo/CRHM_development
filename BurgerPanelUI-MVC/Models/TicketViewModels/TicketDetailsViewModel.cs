@@ -9,7 +9,7 @@ public class TicketDetailsViewModel
     {
     }
 
-    public TicketDetailsViewModel(Ticket ticket, string adminNotes)
+    public TicketDetailsViewModel(Ticket ticket, string? adminNotes)
     {
         Ticket = ticket;
         AdminNotes = adminNotes;

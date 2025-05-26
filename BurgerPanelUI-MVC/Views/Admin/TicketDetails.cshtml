@@ -43,38 +43,48 @@
                     
                     @if (Model.Ticket.Status != TicketStatus.Closed)
                     {
+                        <!-- UpdateTicket Form -->
                         <form asp-action="UpdateTicket" asp-route-id="@Model.Ticket.Id" method="post">
                             <div class="mb-3">
                                 <label asp-for="AdminNotes" class="form-label"></label>
                                 <textarea asp-for="AdminNotes" class="form-control" rows="4" 
-                                          placeholder="Add your notes about this ticket...">@Model.Ticket.AdminNotes</textarea>
+                  placeholder="Add your notes about this ticket...">@Model.Ticket.AdminNotes</textarea>
                                 <span asp-validation-for="AdminNotes" class="text-danger"></span>
                             </div>
-                            
+    
+                            <!-- Update Notes Button (INSIDE UpdateTicket form) -->
                             <div class="d-flex justify-content-between">
                                 <div>
-                                    @if (Model.Ticket.AssignedToUserId == null)
-                                    {
-                                        <form asp-action="ClaimTicket" asp-route-id="@Model.Ticket.Id" method="post" style="display: inline;">
-                                            <button type="submit" class="btn btn-success me-2">
-                                                <i class="fas fa-hand-paper me-1"></i>Claim Ticket
-                                            </button>
-                                        </form>
-                                    }
-                                    
-                                    <button type="submit" class="btn btn-primary">
+                                    <button type="submit" class="btn btn-primary me-2">
                                         <i class="fas fa-save me-1"></i>Update Notes
                                     </button>
                                 </div>
-                                
-                                <form asp-action="CloseTicket" asp-route-id="@Model.Ticket.Id" method="post" style="display: inline;">
-                                    <input type="hidden" name="adminNotes" id="closeNotes" />
-                                    <button type="button" class="btn btn-danger" onclick="closeTicketWithNotes()">
-                                        <i class="fas fa-times me-1"></i>Close Ticket
-                                    </button>
-                                </form>
                             </div>
                         </form>
+
+                        <!-- Separate forms for ClaimTicket and CloseTicket (OUTSIDE UpdateTicket form) -->
+                        <div class="d-flex justify-content-between mt-2">
+                            <div>
+                                @if (Model.Ticket.AssignedToUserId == null)
+                                {
+                                    <!-- ClaimTicket Form -->
+                                    <form asp-action="ClaimTicket" asp-route-id="@Model.Ticket.Id" method="post" style="display: inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-success me-2">
+                                            <i class="fas fa-hand-paper me-1"></i>Claim Ticket
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+    
+                            <!-- CloseTicket Form -->
+                            <form asp-action="CloseTicket" asp-route-id="@Model.Ticket.Id" method="post" style="display: inline;">
+                                <input type="hidden" name="adminNotes" id="closeNotes" />
+                                <button type="button" class="btn btn-danger" onclick="closeTicketWithNotes()">
+                                    <i class="fas fa-times me-1"></i>Close Ticket
+                                </button>
+                            </form>
+                        </div>
                     }
                     else
                     {

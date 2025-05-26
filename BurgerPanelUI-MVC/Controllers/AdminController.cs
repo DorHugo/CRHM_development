@@ -1,8 +1,10 @@
-﻿using BurgerPanelBL;
+﻿using System.Security.Authentication;
+using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Ticket;
 using BurgerPanelUI_MVC.Models.TicketViewModels;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers;
@@ -12,7 +14,8 @@ namespace BurgerPanelUI_MVC.Controllers;
 public class AdminController(
     IOrganizationManager organizationManager,
     ITicketManager ticketManager,
-    UserManager userManager)
+    UserManager userManager,
+    IEmailSender emailSender)
     : Controller
 {
     [HttpGet("[action]")]
@@ -70,8 +73,8 @@ public class AdminController(
             return RedirectToAction(nameof(Tickets));
         }
             
-        var currentUserId = userManager.GetUserId(User);
-        ticket.AssignedToUserId = currentUserId;
+        var currentUser = await userManager.GetUserAsync(User) ?? throw new AuthenticationException("User is not found.");
+        ticket.AssignedToUserId = currentUser.Id;
         ticket.Status = TicketStatus.Assigned;
         ticket.AssignedDate = DateTime.Now;
             
@@ -81,8 +84,102 @@ public class AdminController(
             TempData["Error"] = "Something went wrong when claiming the ticket. Please try again later.";
             return RedirectToAction(nameof(Tickets), new { id = ticket.Id });
         }
-                
+
+        if (currentUser.Email is null)
+        {
+            TempData["Error"] = "There needs to be an email coupled with your account in order to claim a ticket.";
+            return RedirectToAction(nameof(Tickets), new { id = ticket.Id });
+        }
+        
         TempData["Success"] = "Ticket has been successfully claimed!";
+        await emailSender.SendEmailAsync(currentUser.Email, "You have succesfully claimed a ticket!", $@"
+<!DOCTYPE html>
+<html lang=""nl"">
+<head>
+  <meta charset=""UTF-8"">
+  <title>Ticket Geclaimd Bevestiging</title>
+  <style>
+    body {{
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }}
+    .container {{
+      background-color: #ffffff;
+      width: 600px;
+      margin: 30px auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }}
+    .header {{
+      background-color: #28a745;
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+    }}
+    .header h1 {{
+      margin: 0;
+      font-size: 24px;
+    }}
+    .content {{
+      padding: 20px;
+      color: #333333;
+      line-height: 1.6;
+    }}
+    .ticket-info {{
+      background-color: #e9f7ef;
+      border-left: 4px solid #28a745;
+      padding: 15px;
+      margin: 20px 0;
+    }}
+    .ticket-info p {{
+      margin: 5px 0;
+    }}
+    .button {{
+      display: inline-block;
+      background-color: #28a745;
+      color: #ffffff !important;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      margin-top: 10px;
+    }}
+    .footer {{
+      background-color: #eeeeee;
+      text-align: center;
+      padding: 15px;
+      font-size: 12px;
+      color: #666666;
+    }}
+  </style>
+</head>
+<body>
+  <div class=""container"">
+    <div class=""header"">
+      <h1>Ticket succesvol geclaimd</h1>
+    </div>
+    <div class=""content"">
+      <p>Beste {currentUser.UserName},</p>
+      <p>Je hebt zojuist het volgende support ticket geclaimd:</p>
+      <div class=""ticket-info"">
+        <p><strong>Ticketnummer:</strong> {ticket.Id}</p>
+        <p><strong>Onderwerp:</strong> {ticket.Subject}</p>
+        <p><strong>Geclaimd door:</strong> {currentUser.UserName}</p>
+        <p><strong>Claimdatum:</strong> {DateTime.Now:dd-MM-yyyy HH:mm}</p>
+      </div>
+      <p>Alvast bedankt voor je inzet!</p>
+      <p>Met vriendelijke groet,<br>
+      Het Support Team</p>
+    </div>
+    <div class=""footer"">
+      Support Team &bull; E-mail: burgerpanelplatforminfo@gmail.com<br>
+      &copy; 2025 samenbeslissen.be Alle rechten voorbehouden.
+    </div>
+  </div>
+</body>
+</html>");
         return RedirectToAction(nameof(TicketDetails), new { id = ticket.Id });
     }
     

@@ -156,7 +156,7 @@ public class TenantMiddleware : IMiddleware
         {
             var redirectPath = "/" + tenantId + path;
             _logger.LogInformation($"Redirecting POST to include tenant: {redirectPath}");
-            context.Request.Path = redirectPath;
+            context.Request.Path = redirectPath; 
         }
 
         // Continue pipeline
