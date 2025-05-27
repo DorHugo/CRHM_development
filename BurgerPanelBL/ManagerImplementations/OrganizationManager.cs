@@ -174,6 +174,11 @@ public class OrganizationManager(
         return Repository.CreateNewAnnouncement(newAnnouncement);
     }
 
+    public OrganizationClass GetOrganizationWithEverythingFromOrganizationId(Guid organizationId)
+    {
+        return Repository.ReadOrganizationWithEverythingFromOrganizationId(organizationId);
+    }
+
     /// <summary>
     /// Updates an existing document
     /// </summary>

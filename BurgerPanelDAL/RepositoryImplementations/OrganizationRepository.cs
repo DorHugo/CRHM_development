@@ -224,4 +224,13 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
         Context.Announcements.AddAsync(newAnnouncement);
         return Context.SaveChangesAsync();
     }
+
+    public OrganizationClass ReadOrganizationWithEverythingFromOrganizationId(Guid organizationId)
+    {
+        return Context.Organizations
+            .Include(org => org.ContactPersoon)
+            .Include(org => org.OrganizationUsers)
+            .ThenInclude(ou => ou.User)
+            .SingleOrDefault(org => org.OrganizationId == organizationId)!;
+    }
 }

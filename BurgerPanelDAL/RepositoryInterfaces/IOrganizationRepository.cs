@@ -31,4 +31,5 @@ public interface IOrganizationRepository : IRepository<OrganizationClass>
     Task<IEnumerable<Document>> ReadDocumentsForPanel(Guid panelId);
     IEnumerable<Announcement> ReadAnnoucementsFromPanel(Guid panelId);
     Task CreateNewAnnouncement(Announcement newAnnouncement);
+    OrganizationClass ReadOrganizationWithEverythingFromOrganizationId(Guid organizationId);
 }
