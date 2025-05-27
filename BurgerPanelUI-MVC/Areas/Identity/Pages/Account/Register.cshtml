@@ -4,96 +4,119 @@
     ViewData["Title"] = "Register";
 }
 
-<h1>@ViewData["Title"]</h1>
+<div class="bg-light min-vh-100 d-flex align-items-center py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-header bg-dark text-white text-center py-4 rounded-top-4">
+                        <div class="mb-3">
+                            <i class="fas fa-building fs-1 text-white-50"></i>
+                        </div>
+                        <h1 class="h3 mb-1 fw-light">@ViewData["Title"]</h1>
+                        <p class="mb-0 text-white-75">Join us today</p>
+                    </div>
 
-<div class="row">
-    <div class="col-md-4">
-        <form method="post" asp-page="./Register" asp-route-tenantId="@Model.CurrentTenantId">
-            <input name="__RequestVerificationToken" type="hidden" value="@Html.AntiForgeryToken()"/>
-            <h2>Create a new account.</h2>
-            <hr/>
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true"
-                       placeholder="name@example.com"/>
-                <label asp-for="Input.Email">Email</label>
-                <span asp-validation-for="Input.Email" class="text-danger"></span>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true"
-                       placeholder="password"/>
-                <label asp-for="Input.Password">Password</label>
-                <span asp-validation-for="Input.Password" class="text-danger"></span>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password"
-                       aria-required="true" placeholder="password"/>
-                <label asp-for="Input.ConfirmPassword">Confirm Password</label>
-                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
-            </div>
-            <div class="form-floating mb-3">
-                <select asp-for="Input.UserType" class="form-control" aria-required="true" id="userTypeSelect">
-                    <option value="">Select User Type</option>
-                    <option value="Public">Public User</option>
-                    <option value="Organization">Organization</option>
-                </select>
-                <label asp-for="Input.UserType">User Type</label>
-                <span asp-validation-for="Input.UserType" class="text-danger"></span>
-            </div>
+                    <div class="card-body p-5">
+                        <form method="post" asp-page="./Register" asp-route-tenantId="@Model.CurrentTenantId">
+                            <input name="__RequestVerificationToken" type="hidden" value="@Html.AntiForgeryToken()"/>
 
-            <div id="organizationNameGroup" style="display: none;">
-                <div class="form-floating mb-3">
-                    <input asp-for="Input.OrganizationName" class="form-control"/>
-                    <label asp-for="Input.OrganizationName">Organization Name</label>
-                    <span asp-validation-for="Input.OrganizationName" class="text-danger"></span>
-                </div>
-            </div>
-            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
-        </form>
-    </div>
-    <div class="col-md-6 col-md-offset-2">
-        <section>
-            <h3>Use another service to register.</h3>
-            <hr/>
-            @{
-                if ((Model.ExternalLogins?.Count ?? 0) == 0)
-                {
-                    <div>
-                        <p>
-                            There are no external authentication services configured. See this <a
-                                href="https://go.microsoft.com/fwlink/?LinkID=532715">article
-                                about setting up this ASP.NET application to support logging in via external
-                                services</a>.
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger d-none"
+                                 role="alert"></div>
+
+                            <div class="form-floating mb-4">
+                                <input asp-for="Input.Email" class="form-control form-control-lg border-2"
+                                       autocomplete="username" aria-required="true" placeholder="name@example.com"/>
+                                <label asp-for="Input.Email" class="text-muted">
+                                    <i class="fas fa-envelope me-2"></i>Email Address
+                                </label>
+                                <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-floating mb-4">
+                                <input asp-for="Input.Password" class="form-control form-control-lg border-2"
+                                       autocomplete="new-password" aria-required="true" placeholder="password"
+                                       type="password"/>
+                                <label asp-for="Input.Password" class="text-muted">
+                                    <i class="fas fa-lock me-2"></i>Password
+                                </label>
+                                <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-floating mb-4">
+                                <input asp-for="Input.ConfirmPassword" class="form-control form-control-lg border-2"
+                                       autocomplete="new-password" aria-required="true" placeholder="password"
+                                       type="password"/>
+                                <label asp-for="Input.ConfirmPassword" class="text-muted">
+                                    <i class="fas fa-check-circle me-2"></i>Confirm Password
+                                </label>
+                                <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-floating mb-4">
+                                <select asp-for="Input.UserType" class="form-select form-select-lg border-2"
+                                        aria-required="true" id="userTypeSelect">
+                                    <option value="">Select User Type</option>
+                                    <option value="Public">Public User</option>
+                                    <option value="Organization">Organization</option>
+                                </select>
+                                <label asp-for="Input.UserType" class="text-muted">
+                                    <i class="fas fa-users me-2"></i>User Type
+                                </label>
+                                <span asp-validation-for="Input.UserType" class="text-danger small"></span>
+                            </div>
+
+                            <div class="row text-center mb-4 bg-light rounded-3 py-3 mx-1">
+                                <div class="col-6">
+                                    <div id="publicIcon" class="text-muted">
+                                        <i class="fas fa-user fs-2 mb-2"></i>
+                                        <div class="small fw-semibold">Public User</div>
+                                        <div class="small text-muted">Individual Account</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div id="orgIcon" class="text-muted">
+                                        <i class="fas fa-building fs-2 mb-2"></i>
+                                        <div class="small fw-semibold">Organization</div>
+                                        <div class="small text-muted">Organization Account</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="organizationNameGroup" class="d-none">
+                                <div class="form-floating mb-4">
+                                    <input asp-for="Input.OrganizationName"
+                                           class="form-control form-control-lg border-2"
+                                           placeholder="Organization Name"/>
+                                    <label asp-for="Input.OrganizationName" class="text-muted">
+                                        <i class="fas fa-building me-2"></i>Organization Name
+                                    </label>
+                                    <span asp-validation-for="Input.OrganizationName" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="d-grid mb-4">
+                                <button id="registerSubmit" type="submit" class="btn btn-dark btn-lg py-3 fw-semibold">
+                                    <i class="fas fa-user-plus me-2"></i>Create Account
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card-footer bg-light text-center py-3 rounded-bottom-4">
+                        <p class="mb-0 text-muted small">
+                            Already have an account?
+                            <a href="#" class="text-dark fw-semibold text-decoration-none">Sign In</a>
                         </p>
                     </div>
-                }
-                else
-                {
-                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl"
-                          method="post" class="form-horizontal">
-                        <div>
-                            <p>
-                                @foreach (var provider in Model.ExternalLogins!)
-                                {
-                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name"
-                                            title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
-                                }
-                            </p>
-                        </div>
-                    </form>
-                }
-            }
-        </section>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial"/>
-    <script>
-        document.getElementById('userTypeSelect').addEventListener('change', function () {
-            const orgNameGroup = document.getElementById('organizationNameGroup');
-            orgNameGroup.style.display = this.value === 'Organization' ? 'block' : 'none';
-            document.getElementById('Input_OrganizationName').required = this.value === 'Organization';
-        });
-    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="/dist/Register.entry.js"></script>
 }

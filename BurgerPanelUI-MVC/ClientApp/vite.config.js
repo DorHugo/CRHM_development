@@ -46,7 +46,7 @@ export default defineConfig({
                 ProjectPaginaScss:resolve(__dirname, 'src/scss/ProjectPagina.scss'),
                 AnnouncementsScss:resolve(__dirname, 'src/scss/Announcements.scss'),
                 Announcements:resolve(__dirname, 'src/ts/Entrypoints/InformationProject/Announcement.ts'),
-
+                Register:resolve(__dirname, 'src/ts/Register.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',

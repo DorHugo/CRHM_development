@@ -52,6 +52,7 @@
         <Content Remove="$(MpaRoot)**" />
         <None Remove="$(MpaRoot)**" />
         <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**" />
+        <None Include="wwwroot\dist\Register.js" />
     </ItemGroup>
 
     <ItemGroup>
