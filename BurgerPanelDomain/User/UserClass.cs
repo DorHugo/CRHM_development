@@ -34,7 +34,7 @@ public sealed class UserClass : IdentityUser
 
     [Key] public override string Id { get; set; }
 
-    [Required] public Role? Role { get; set; }
+    [Required] public Role Role { get; set; }
 
     public bool IsActive { get; set; } = true;
 
