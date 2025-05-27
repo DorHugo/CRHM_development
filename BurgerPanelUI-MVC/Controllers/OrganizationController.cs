@@ -5,7 +5,6 @@ using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
-using Google.Apis.Util;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -260,7 +259,7 @@ public class OrganizationController : Controller
             if (organization == null)
             {
                 TempData["ErrorMessage"] = "Organization not found.";
-                return RedirectToAction(nameof(ManageOrganizationUsers));
+                return RedirectToAction("MyOrganization");
             }
 
             // Check if user is the last user of that organization
@@ -524,7 +523,7 @@ public class OrganizationController : Controller
             return View();
         }
 
-        var organization = _organizationManager.GetOrganizationFromUser(user);
+        var organization = _organizationManager.GetOrganizationFromUser(user).GetAwaiter().GetResult();
 
         if (organization is null)
             return View();
