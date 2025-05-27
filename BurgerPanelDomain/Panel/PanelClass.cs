@@ -15,7 +15,7 @@ public class PanelClass : ITenanted
         Participants = participants;
         Phases = phases;
         Recommendations = recommendations;
-    }
+    }       
 
     public PanelClass(string topic, OrganizationClass organization)
     {

@@ -44,4 +44,5 @@ public interface IPanelRepository : IRepository<PanelClass>
     Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId);
     Task SaveToDoItemChanges(PanelPhase panelPhase);
     Task<PanelClass?> ReadPanelForProjectPagina(Guid panelId);
+    IEnumerable<PanelClass> ReadFirst10PanelsFromOrganizationWithPanelPhases();
 }

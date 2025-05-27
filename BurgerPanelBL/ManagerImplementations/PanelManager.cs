@@ -251,6 +251,11 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return Repository.ReadPanelForProjectPagina(panelId);
     }
 
+    public IEnumerable<PanelClass> GetFirs15PanelsWithOrganizationAndPhases()
+    {
+        return Repository.ReadFirst10PanelsFromOrganizationWithPanelPhases();
+    }
+
 
     /// <summary>
     /// gets the panel from a user that is also a panellid

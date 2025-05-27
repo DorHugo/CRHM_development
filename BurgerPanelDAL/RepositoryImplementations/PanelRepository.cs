@@ -156,6 +156,14 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
             .SingleOrDefaultAsync(p => p.PanelId == panelId);
     }
 
+    public IEnumerable<PanelClass> ReadFirst10PanelsFromOrganizationWithPanelPhases()
+    {
+        return Context.Panels.Take(15).Include(p => p.Organization).
+            Include(p => p.Phases)
+            .ThenInclude(p => p.Phase)
+            .IgnoreQueryFilters().ToList();
+    }
+
     public void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem)
     {
         Context.PhaseToDoItems.Add(phasetoDoItem);
