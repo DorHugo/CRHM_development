@@ -194,7 +194,6 @@ public class OrganizationsController(
     #region Rekruting
 
     [HttpPost("AddQuestionGroup")]
-    [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> AddQuestionGroup([FromBody] RecruitmentViewModel dto)
     {
         if (!ModelState.IsValid)
@@ -224,8 +223,8 @@ public class OrganizationsController(
             return BadRequest("No default questions provided.");
         foreach (var questionOption in dto.DefaultQuestions)
         {
-            if (string.IsNullOrEmpty(questionOption.QuestionText) || questionOption.OptionIds == null ||
-                !questionOption.OptionIds.Any()) return BadRequest("Invalid question or options provided.");
+            if (questionOption.OptionIds == null || !questionOption.OptionIds.Any()) 
+                return BadRequest("Invalid question or options provided.");
             var option = await optionManager.GetByIdAsync((Guid)questionOption.OptionIds.First().OptionIds!);
             var question = await questionManager.GetByIdAsync((Guid)questionOption.QuestionId!);
             var questionGroup = await questionGroupManager.GetByIdAsync(newQuestionGroup.QuestionGroupId);
@@ -239,8 +238,7 @@ public class OrganizationsController(
 
 
     [HttpPost("AddExtraQuestion/{recruitmentId}")]
-    [Authorize(Roles = "Organisatie")]
-    public async Task<ActionResult<Guid>> AddExtraQuestions(Guid recruitmentId, [FromBody] QuestionDto dto)
+    public async Task<ActionResult<Guid>> AddExtraQuestions(Guid recruitmentId,[FromBody] QuestionDto dto)
     {
         if (!ModelState.IsValid)
             return BadRequest();
@@ -428,7 +426,7 @@ public class OrganizationsController(
         if (recruitmentSize == null)
             return BadRequest("Recruitment not found");
 
-        var questionGroups = questiongroups as QuestionGroup[] ?? questiongroups.ToArray();
+        var questionGroups = questiongroups.ToList();
         foreach (var questionGroup in questionGroups)
         {
             var amountForThatgroup = recruitmentSize.SizeOfRecruitment * (questionGroup.Percentage / 100.0) / 10;
@@ -513,6 +511,7 @@ public class OrganizationsController(
     }
 
     #endregion
+    
 
     #region Enquete
 
@@ -588,4 +587,5 @@ public class OrganizationsController(
     }
 
     #endregion
+
 }
