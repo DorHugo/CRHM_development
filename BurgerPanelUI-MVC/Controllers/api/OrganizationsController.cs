@@ -588,7 +588,7 @@ public class OrganizationsController : Controller
     [HttpPost("AddTimeLine/{panelId}")] 
     public IActionResult AddTimeLine(Guid panelId,[FromBody]TimeLineDto dto)
     {
-        _panelManager.AddTimeLine(panelId,dto.title,dto.context,dto.postTime,dto.bindingId,dto.bindingName);
+        _panelManager.AddTimeLine(panelId,dto.Title,dto.Context,dto.PostTime,dto.BidningId,dto.BindingName);
         return Created();
     }
     
