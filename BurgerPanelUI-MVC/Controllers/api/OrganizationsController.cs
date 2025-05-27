@@ -554,37 +554,7 @@ public class OrganizationsController(
         await questionManager.RemoveAsync(question);
         return Ok();
     }
-
-    [HttpGet("GetEnqueteQuestionStats/{EnqueteId}")]
-    public async Task<IActionResult> GetEnqueteQuestionStats(Guid enqueteId)
-    {
-        var enquete = await panelManager.GetEnqueteById(enqueteId);
-
-        var questionStats = new List<QuestionStatsDto>();
-
-        enquete?.Questions.ForEach(async void (q) =>
-        {
-            var questionStat = new QuestionStatsDto
-            {
-                QuestionText = q.QuestionText,
-                QuestionId = q.QuestionId
-            };
-            foreach (var o in q.Options)
-            {
-                var option = new OptionStatsDto
-                {
-                    OptionText = o.OptionText,
-                    AmountChosen = await questionManager.GetAmountOptionChosenInEnqueteFromOptionId(o.OptionId)
-                };
-                questionStat.Options.Add(option);
-                questionStat.TotalAnswers += option.AmountChosen;
-            }
-
-            questionStats.Add(questionStat);
-        });
-
-        return Ok(questionStats);
-    }
+    
 
     #endregion
 

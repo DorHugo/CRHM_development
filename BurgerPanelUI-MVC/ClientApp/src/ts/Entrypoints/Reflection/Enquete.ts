@@ -1,5 +1,4 @@
 import {addOptionToList, submitQuestion} from "../../Modules/Questions";
-import {loadQuestionStats} from "../../Modules/EnqueteModule";
 
 let EnqueteId = document.getElementById("EnqueteId") as HTMLInputElement;
 
@@ -13,9 +12,7 @@ let addQuestion = document.getElementById("addQuestion") as HTMLButtonElement;
 let questionInput = document.getElementById("questionInput") as HTMLInputElement;
 let questionList = document.getElementById("questionList") as HTMLInputElement;
 
-//question inladen
-let loadQuestions = document.getElementById("loadQuestions") as HTMLDivElement;
-let questionStatContainer = document.getElementById('questionStatContainer') as HTMLDivElement;
+
 
 addOptionBtn.addEventListener("click", async (e) => {
     e.preventDefault();
@@ -33,8 +30,3 @@ addQuestion.addEventListener("click", async (e) => {
     questionInput.value = "";
 })
 
-loadQuestions.addEventListener('click', async (e) => {
-    e.preventDefault();
-
-    await loadQuestionStats(EnqueteId.value, questionStatContainer)
-})

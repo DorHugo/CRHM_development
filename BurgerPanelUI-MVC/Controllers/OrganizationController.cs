@@ -5,6 +5,7 @@ using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
+using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -475,16 +476,48 @@ public class OrganizationController : Controller
             _panelManager.AddEnqueteAsync(false, new List<Question>(), DateOnly.FromDateTime(DateTime.Now), null);
             enquete = newEnquete;
         }
+        var questionStats = new List<QuestionStatsDto>();
+        int totaalIngevuld = 0;
+        if (enquete.Published)
+        { 
+            questionStats = new List<QuestionStatsDto>();
 
+            enquete?.Questions.ForEach(async void (q) =>
+            {
+                totaalIngevuld = 0;
+                var questionStat = new QuestionStatsDto
+                {
+                    QuestionText = q.QuestionText,
+                    QuestionId = q.QuestionId
+                };
+                foreach (var o in q.Options)
+                {
+                    var option = new OptionStatsDto
+                    {
+                        OptionText = o.OptionText,
+                        AmountChosen = await _questionManager.GetAmountOptionChosenInEnqueteFromOptionId(o.OptionId)
+                    };
+                    totaalIngevuld += option.AmountChosen;
+                    questionStat.Options.Add(option);
+                    questionStat.TotalAnswers += option.AmountChosen;
+                }
+
+                questionStats.Add(questionStat);
+            });
+        }
+        var panelParticipants = _panelManager.GetPanelParticipantsFromPanelId(panelId);
+        
+        
         return View(new EnqueteViewModel
         {
             EnqueteId = enquete.EnqueteId.ToString(),
             Published = enquete.Published,
-            AantalIngevulde = 1,
-            AntalDoorgestuurt = 1,
+            AantalIngevulde = totaalIngevuld,
+            AntalDoorgestuurt = panelParticipants.Count(),
             EndDate = enquete.EndDate ?? enquete.StartDate,
             StartDate = enquete.StartDate,
-            Questions = enquete.Questions
+            Questions = enquete.Questions,
+            QuestionStats = questionStats
         });
     }
 

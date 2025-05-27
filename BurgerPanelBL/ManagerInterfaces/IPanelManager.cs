@@ -62,4 +62,5 @@ public interface IPanelManager : IManager<PanelClass>
     Task<PanelClass?> GetPanelWithAllByIdAsync(Guid panelId);
     Task<PanelClass?> GetPanelForProjectPagina(Guid panelId);
     Task<IEnumerable<PanelClass>> GetFirs15PanelsWithOrganizationAndPhases();
+    IEnumerable<PanelParticipant>  GetPanelParticipantsFromPanelId(Guid panelId);
 }

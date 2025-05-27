@@ -204,6 +204,11 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
             .IgnoreQueryFilters().ToListAsync();
     }
 
+    public IEnumerable<PanelParticipant> ReadPanelParticipantsFromPanelId(Guid panelId)
+    {
+        return Context.PanelParticipants.Where(p => p.Panel.PanelId == panelId).ToList();
+    }
+
     public async Task<IEnumerable<TimeLine>> ReadTimeLineFromPanelIdAsync(Guid panelId)
     {
         return await Context.TimeLines.Include(p => p.Panel).Where(tl => tl.Panel.PanelId == panelId).ToListAsync();

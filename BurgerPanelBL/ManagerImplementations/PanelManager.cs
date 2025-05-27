@@ -364,6 +364,11 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return Repository.ReadFirst10PanelsWithOrganizationAndPanelPhasesAsync();
     }
 
+    public IEnumerable<PanelParticipant>  GetPanelParticipantsFromPanelId(Guid panelId)
+    {
+        return Repository.ReadPanelParticipantsFromPanelId(panelId);
+    }
+
 
     /// <summary>
     ///     gets the panel from a user that is also a panellid
