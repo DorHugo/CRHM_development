@@ -233,7 +233,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     /// <param name="posttime"></param>
     /// <param name="bindingId"></param>
     /// <param name="bindingName"></param>
-    public async Task AddTimeLine(Guid panelId, string title, string context, DateTime posttime, Guid? bindingId, string bindingName)
+    public async Task AddTimeLine(Guid panelId, string title, string context, DateTime posttime, Guid? bindingId, string? bindingName)
     {
         PanelPhase? phase = null;
         Facilitation? facilitation = null;

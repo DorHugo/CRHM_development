@@ -46,7 +46,7 @@ public interface IPanelManager : IManager<PanelClass>
     void ChangePanelPhase(PanelPhase currentPhase);
     Task AddPhaseToDoItemAsync(ToDoItems todoItem, PanelPhase currentPhase);
     Task<IEnumerable<TimeLine>> GetTimeLineFromPanelId(Guid panelId);
-    Task AddTimeLine(Guid panelId,string title, string context, DateTime posttime,Guid? bindingId,string bindingName);
+    Task AddTimeLine(Guid panelId,string title, string context, DateTime posttime,Guid? bindingId,string? bindingName);
     PanelClass AddPanel(string topic, string objective, DateOnly startDate, DateOnly endDate,OrganizationClass org);
     IEnumerable<Phase> GetAllPhases();
     void AddPanelPhase(Phase phase, PanelClass panel);

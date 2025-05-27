@@ -21,6 +21,61 @@
     </div>
 }
 
+<!-- Force Loting Confirmation Modal -->
+<div class="modal fade" id="forceLotingModal" tabindex="-1" aria-labelledby="forceLotingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="forceLotingModalLabel">Bevestig Force Loting</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Weet je zeker dat je een geforceerde loting wilt uitvoeren? Er zullen de volgende aantallen worden geloot:</p>
+                
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Groep</th>
+                                <th>Aantal beschikbaar</th>
+                                <th>Aantal nodig</th>
+                                <th>Aantal dat geloot wordt</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.DefaultQuestionsGroups.Any())
+                            {
+                                foreach (var group in Model.DefaultQuestionsGroups)
+                                {
+                                    var needed = (int)Math.Round((Convert.ToDouble(group.Percentage ?? 0) / 100.0 * (Model.SizeOfRecruitment ?? 0) / 10));
+                                    var available = group.Codes.Count(c => c.Participating);
+                                    var toSelect = Math.Min(needed, available);
+                                    
+                                    <tr>
+                                        <td>@group.Name</td>
+                                        <td>@available</td>
+                                        <td>@needed</td>
+                                        <td class="@(toSelect < needed ? "text-warning" : "text-success") fw-bold">@toSelect</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="alert alert-warning mt-3">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Let op: Dit proces kan niet ongedaan gemaakt worden!
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button>
+                <button type="button" class="btn btn-danger" id="ForceFinalLotingButton">Force Loting Uitvoeren</button>
+            </div>
+        </div>  
+    </div>
+</div>
+
 <div class="@(showOverlay ? "content-blurred" : "")">
 @if (Model != null)
 {
@@ -39,9 +94,6 @@
                             <span class="text-muted">/</span>
                             <strong class="fs-4 mx-2" id="totalNeededCount">@Model.SizeOfRecruitment</strong>
                             <span class="text-muted">Totaal Aangemeld</span>
-                            <!--<div class="progress mt-2" style="height: 10px;">
-                                <div class="progress-bar" role="progressbar" style="width: %;" aria-valuenow="" aria-valuemin="0" aria-valuemax="@Model.SizeOfRecruitment"></div>
-                            </div> -->
                         </div>
 
                         <h6 class="text-muted mb-2">Status Deelgroepen (Klik om details te zien)</h6>
@@ -85,11 +137,9 @@
                 </div>
             </div>
 
-            <!-- === Paneel 2: Pie Chart & Extra Vragen === -->
             <div class="col-lg-5">
                 <div class="card shadow-sm h-100">
                     <div class="card-body d-flex flex-column">
-                        <!-- Pie Chart Area -->
                         <div id="PieChartContainer" class="text-center mb-3 pb-3 border-bottom">
                             <h6 class="text-muted mb-2">Details voor: <span id="selectedGroupNamePie" class="text-dark">Deelgroep Vrouw (18-30)</span></h6>
                             <div style="position: relative;
@@ -101,9 +151,9 @@
                             </div>
                         </div>
 
-                        <div class="mt-auto pt-3 text-center"> @* text-start vervangen door text-center *@
+                        <div class="mt-auto pt-3 text-center">
                             <input type="button" id="FinalLoting" class="btn btn-primary me-2" value="Final Loting"/>
-                            <!-- <input type="button" id="ForceLoting" class="btn btn-secondary" value="Force Loting" asp-area="" asp-controller="Organization" asp-action="ForceLoting" disabled /> -->
+                            <button type="button" id="ForceLoting" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#forceLotingModal">Force Loting</button>
                         </div>
                     </div>
                 </div>
@@ -112,8 +162,9 @@
     </div>
 }
 </div>
+
 @section Scripts
 {
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="~/dist/Loting.entry.js" type="module"></script>
+<script src="~/dist/Loting.entry.js" type="module"></script>    
 }

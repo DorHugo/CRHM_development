@@ -1,5 +1,5 @@
 ﻿import {GetRecruitmentId} from "./IdModules";
-import {GetRequest, PostRequestIfErrorReturn} from "./RestApi";
+import {GetRequest, PostRequest, PostRequestIfErrorReturn} from "./RestApi";
 import {LotingDto, RecruitmentDto, SelectOption} from "../Interfaces/IRecruitment"; // Added QuestionOption based on usage
 import {addPiechart, updatePiechart} from "./PieChartModule";
 
@@ -127,7 +127,10 @@ export async function startFinalLoting() {
     let response: string[] | null = await PostRequestIfErrorReturn(`/Default/api/Organizations/startFinalLoting/${recruitmentId}`);
     console.log(response)
 }
-
+export async function startForceFinalLoting() {
+    const recruitmentId = GetRecruitmentId();
+    await PostRequest(`/Default/api/Organizations/ForceFinalLoting/${recruitmentId}`);
+}
 export async function fillSelectWithOptions(option: SelectOption, selectElement: HTMLSelectElement): Promise<void> {
     selectElement.insertAdjacentHTML("beforeend", `<option value="${option.value}">${option.text}</option>`)
 }

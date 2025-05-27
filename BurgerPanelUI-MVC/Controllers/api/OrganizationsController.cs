@@ -1,12 +1,8 @@
 using System.Text;
 using BurgerPanelBL;
-using BurgerPanelBL.GenericManager;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelBL.ProvinciesInCijfersApi;
-using BurgerPanelDomain.ContentManagement;
-using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
-using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
@@ -32,7 +28,7 @@ public class OrganizationsController : Controller
     public OrganizationsController(IRecruitmentManager recruitmentManager,
         IOptionManager optionManager, IQuestionGroupManager questionGroupManager,
         IQuestionManager questionManager, ICodeManager codeManager, IPanelManager panelManager,
-        UserManager userManager, IOrganizationManager organizationManager, IProvincieInCijfersApiClient apiClient, LoggerFactory loggerFactory)
+        UserManager userManager, IOrganizationManager organizationManager, IProvincieInCijfersApiClient apiClient)
     {
         _recruitmentManager = recruitmentManager;
         _optionManager = optionManager;
@@ -43,9 +39,7 @@ public class OrganizationsController : Controller
         _userManager = userManager;
         _organizationManager = organizationManager;
         _apiClient = apiClient;
-        _logger = new(loggerFactory);
     }
-    private readonly Logger<OrganizationsController> _logger;
 
     private async Task<UnauthorizedResult?> ValidateTenant(Guid recruitmentId)
     {
@@ -143,7 +137,7 @@ public class OrganizationsController : Controller
         var newQuestionGroupRecruitmentId = dto.RecruitmentId;
         var newQuestionGroup = await _questionGroupManager.AddAsync(qg =>
         {
-            qg.Name = newQuestionGroupName;
+            qg.Name = newQuestionGroupName ?? "No Name Given";
             qg.Percentage = newQuestionGroupPercentage;
             qg.RecruitmentId = newQuestionGroupRecruitmentId;
             qg.isLotingGroup = true;
@@ -151,11 +145,23 @@ public class OrganizationsController : Controller
             qg.TenantId = tenantId;
         });
 
+        if(dto.DefaultQuestions == null || !dto.DefaultQuestions.Any())
+        {
+            return BadRequest("No default questions provided.");
+        }
         foreach (var questionOption in dto.DefaultQuestions)
         {
-            var option = await _optionManager.GetByIdAsync((Guid)questionOption.OptionIds.First().OptionIds);
-            var question = await _questionManager.GetByIdAsync((Guid)questionOption.QuestionId);
+            if(string.IsNullOrEmpty(questionOption.QuestionText) || questionOption.OptionIds == null || !questionOption.OptionIds.Any())
+            {
+                return BadRequest("Invalid question or options provided.");
+            }
+            var option = await _optionManager.GetByIdAsync((Guid)questionOption.OptionIds.First().OptionIds!);
+            var question = await _questionManager.GetByIdAsync((Guid)questionOption.QuestionId!);
             var questionGroup = await _questionGroupManager.GetByIdAsync(newQuestionGroup.QuestionGroupId);
+            if (question == null || option == null || questionGroup == null)
+            {
+                return BadRequest("Invalid question or option ID provided.");
+            }
             await _questionManager.AddNewUsedQuestionAsync(questionGroup, question, option, user);
         }
 
@@ -197,7 +203,7 @@ public class OrganizationsController : Controller
                 q.Options.Add(new Option
                 {
                     OptionId = Guid.NewGuid(),
-                    OptionText = optDto.Text
+                    OptionText = optDto.Text ?? "No Text Provided",
                 });
         });
 
@@ -212,6 +218,9 @@ public class OrganizationsController : Controller
             return BadRequest("Invalid question ID format");
            
         var question = await _questionManager.GetByIdAsync(questionGuid);
+        if(question == null)
+            return NotFound("Question not found");
+        
         var options = await _questionManager.GetOptionsByQuestionId(question.QuestionId);
         foreach (var option in options)
         {
@@ -227,6 +236,9 @@ public class OrganizationsController : Controller
     {
         
         var recruitment = await _recruitmentManager.GetByIdAsync(dto.RecruitmentId);
+        if(recruitment == null)
+            return NotFound("Recruitment not found");
+        
         recruitment.Gemeente = dto.Gemeente;
         recruitment.SizeOfRecruitment = dto.SizeOfRecruitment;
         await _recruitmentManager.ChangeAsync(recruitment);
@@ -237,10 +249,11 @@ public class OrganizationsController : Controller
     [HttpGet("GetQuestionGroupInformation/{questionGroupId}")]
     public async Task<IActionResult> GetQuestionGroupInformation(Guid questionGroupId)
     {
-        var UsedQuestion = await _questionManager.GetUsedQuestionsOfQuestionGroup(questionGroupId);
-        return Ok(UsedQuestion.Select(b => new RecruitmentViewModel()
+        var usedQuestion = await _questionManager.GetUsedQuestionsOfQuestionGroup(questionGroupId);
+        
+        return Ok(usedQuestion.Select(b => new RecruitmentViewModel()
         {
-            QuestionGroupName = b.QuestionGroup.Name,
+            QuestionGroupName = b.QuestionGroup?.Name,
             DefaultQuestions = new[]
             {
                 new QuestionDto()
@@ -284,14 +297,7 @@ public class OrganizationsController : Controller
     await _recruitmentManager.ChangeAsync(recruitment);
         return Ok();
     }
-
-    [HttpGet("GetAllQuestionGroups/{recruitmentId}")]
-    public async Task<IActionResult> GetAllQuestionGroups(Guid recruitmentId)
-    {
-        var defaultQuestionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitmentId);
-        var extraQuestionsGroup = await _recruitmentManager.GetExtraQuestionFromRecruitmentId(recruitmentId);
-        return Ok();
-    }
+    
      
     #endregion
 
@@ -335,7 +341,7 @@ public class OrganizationsController : Controller
 
         var buffer = Encoding.UTF8.GetBytes(csv.ToString());
 
-        return File(buffer, "text/csv", enumerable.First().QuestionGroup.Name + ".csv");
+        return File(buffer, "text/csv", enumerable.First().QuestionGroup?.Name + ".csv");
     }
 
     #endregion
@@ -366,6 +372,8 @@ public class OrganizationsController : Controller
 
         var questiongroups = await _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentId);
         var recruitmentSize = await _recruitmentManager.GetByIdAsync(recruitmentId);
+        if(recruitmentSize == null)
+            return BadRequest("Recruitment not found");
 
         var questionGroups = questiongroups as QuestionGroup[] ?? questiongroups.ToArray();
         foreach (var questionGroup in questionGroups)
@@ -376,9 +384,8 @@ public class OrganizationsController : Controller
                 questionGroupIds.Add(questionGroup.QuestionGroupId.ToString());
         }
         
-        //TODO wanneer finale oplevering dit uitcommenten
-        /*if (!questionGroupIds.IsNullOrEmpty())
-            return BadRequest(questionGroupIds);*/
+        if(!questionGroupIds.IsNullOrEmpty())
+            return BadRequest(questionGroupIds);
         
         var recruitment = await _recruitmentManager.GetPanelFromRecruitmentId(recruitmentId);
         if(recruitment == null || recruitment.Panel == null)
@@ -387,12 +394,14 @@ public class OrganizationsController : Controller
         foreach (var codes in questionGroups)
         {
             var amountForThatgroup = (recruitmentSize.SizeOfRecruitment * (codes.Percentage / 100.0)) / 10;
-            var randomItems = codes.Codes.Where(c => c.Participating).OrderBy(x => Guid.NewGuid())
-                .Take((int)amountForThatgroup).ToList();
+            var randomItems = codes.Codes.Where(c => c.Participating).OrderBy(x => x.Value)
+                .Take((int)amountForThatgroup!).ToList();
 
             foreach (var code in randomItems)
             {
                 var user = await _userManager.GetUserByCode(code);
+                if (user == null)
+                    continue;
                 var result = await _userManager.AddToRoleAsync(user,
                     "PanelLid");
                 if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
@@ -411,33 +420,42 @@ public class OrganizationsController : Controller
     }
     
     [HttpPost("ForceFinalLoting/{recruitmentId}")]
-    public async Task<IActionResult> ForceFinalLoting(string recruitmentId)
+    public async Task<IActionResult> ForceFinalLoting(Guid recruitmentId)
     {
-        if (!Guid.TryParse(recruitmentId, out Guid recruitmentGuid))
-        {
-            return BadRequest("Ongeldige RecruitmentId.");
-        }
 
 
-        var questiongroups = await _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
-        var currentSizeOfrecruitmentSize = await _recruitmentManager.GetCurrentSizeOfRecruitmentAsync(recruitmentGuid);
+        var questiongroups = await _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentId);
+        var currentSizeOfrecruitmentSize = await _recruitmentManager.GetCurrentSizeOfRecruitmentAsync(recruitmentId);
 
         foreach (var codes in questiongroups)
         {
             var amountForThatgroup = (currentSizeOfrecruitmentSize * (codes.Percentage / 100.0));
-            var randomItems = codes.Codes.Where(c => c.Participating).OrderBy(x => Guid.NewGuid())
-                .Take((int)amountForThatgroup).ToList();
+            var randomItems = codes.Codes.Where(c => c.Participating).OrderBy(x => x.Value)
+                .Take((int)amountForThatgroup!).ToList();
 
             foreach (var code in randomItems)
             {
                 var user = await _userManager.GetUserByCode(code);
+                if (user == null)
+                    continue;
                 var result = await _userManager.AddToRoleAsync(user,
                     "PanelLid");
                 if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
-                var recruitment = await _recruitmentManager.GetPanelFromRecruitmentId(recruitmentGuid);
-                await _panelManager.AddUserToPanelAsync(false, user, recruitment.Panel);
+                var recruitments = await _recruitmentManager.GetPanelFromRecruitmentId(recruitmentId);
+                if(recruitments == null || recruitments.Panel == null)
+                    return BadRequest();
+                
+                await _panelManager.AddUserToPanelAsync(false, user, recruitments.Panel);
             }
         }
+        
+        var recruitment = await _recruitmentManager.GetByIdAsync(recruitmentId);
+        if(recruitment == null)
+            return BadRequest();
+        
+        recruitment.IsFinished = true;
+        await _recruitmentManager.ChangeAsync(recruitment);
+        
 
         return Ok();
     }
@@ -450,8 +468,8 @@ public class OrganizationsController : Controller
         var newQuestion = await _questionManager.AddAsync(q =>
         {
             q.QuestionGroupId = questionGroupId;
-            q.QuestionText = dto.QuestionText;
-            q.Options = dto.OptionIds.Select(o => new Option { OptionText = o.Text }).ToList();
+            q.QuestionText = dto.QuestionText ?? "No Question Text Provided";
+            q.Options = dto.OptionIds?.Select(o => new Option { OptionText = o.Text }).ToList();
         });
 
         return Ok(newQuestion.QuestionId);
@@ -459,17 +477,20 @@ public class OrganizationsController : Controller
 
     #region Enquete
 
-    [HttpPost("AddEnqueteQuestion/{EnqueteId}")]
-    public async Task<ActionResult<Guid>> AddEnqueteQuestion(Guid EnqueteId,[FromBody] QuestionDto dto)
+    [HttpPost("AddEnqueteQuestion/{enqueteId}")]
+    public async Task<ActionResult<Guid>> AddEnqueteQuestion(Guid enqueteId,[FromBody] QuestionDto dto)
     {
         if (!ModelState.IsValid)
             return BadRequest();
 
-        var enquete = await _panelManager.GetEnqueteById(EnqueteId);
+        var enquete = await _panelManager.GetEnqueteById(enqueteId);
+        if(enquete == null)
+            return NotFound("Enquete not found");
+        
         var question = await _questionManager.AddAsync(q =>
         {
-            q.QuestionText    = dto.QuestionText;
-            q.Options         = dto.OptionIds.Select(o => new Option
+            q.QuestionText    = dto.QuestionText ?? "No Question Text Provided";
+            q.Options         = dto.OptionIds?.Select(o => new Option
             {
                 OptionText = o.Text
             }).ToList();
@@ -479,14 +500,17 @@ public class OrganizationsController : Controller
         return Ok(question.QuestionId);
     }
 
-    [HttpDelete("DeleteEnqueteQuestion/{QuestionId}")]
-    public async Task<ActionResult<Guid>> DeleteEnqueteQuestion(Guid QuestionId)
+    [HttpDelete("DeleteEnqueteQuestion/{questionId}")]
+    public async Task<ActionResult<Guid>> DeleteEnqueteQuestion(Guid questionId)
     {
         if (!ModelState.IsValid)
             return BadRequest();
 
-        var question = await _questionManager.GetByIdAsync(QuestionId);
-        var option = await _questionManager.GetOptionsByQuestionId(QuestionId);
+        var question = await _questionManager.GetByIdAsync(questionId);
+        if(question == null)
+            return NotFound("Question not found");
+        
+        var option = await _questionManager.GetOptionsByQuestionId(questionId);
         foreach (var option1 in option)
         {
             await _optionManager.RemoveAsync(option1);
@@ -528,21 +552,14 @@ public class OrganizationsController : Controller
     }
 
     #endregion
-    
-    [HttpPost("UpdateProjectPagine")]
-    public async Task<IActionResult> UpdateProjectPagine([FromBody]ProjectPaginaDto projectPagina)
-    {
-        var document = await _panelManager.GetProjectPaginaDocumentFromPanelId(projectPagina.PanelId);
-        document.Data = Encoding.UTF8.GetBytes($"{projectPagina.Title}\n{projectPagina.Description}");
-        await _organizationManager.ChangeDocumentAsync(document);
-
-        return Ok();
-    }
 
     [HttpPost("changePercentageQuestionGroup/{questionGroupId}/{Percentage}")]
     public async Task<IActionResult> ChangePercentageQuestionGroup(Guid questionGroupId, int percentage)
     {
         var questionGroup = await _questionGroupManager.GetByIdAsync(questionGroupId);
+        if (questionGroup == null)
+            return NotFound("Question group not found");
+        
         questionGroup.Percentage = percentage;
         await _questionGroupManager.ChangeAsync(questionGroup);
         return Ok();
@@ -552,6 +569,8 @@ public class OrganizationsController : Controller
     public async Task<IActionResult> DeleteQuestionGroup(Guid questionGroupId)
     {
         var questionGroup = await _questionGroupManager.GetByIdAsync(questionGroupId);
+        if (questionGroup == null)
+            return NotFound("Question group not found");
         await _questionGroupManager.RemoveAsync(questionGroup);
         return Ok();
     }
@@ -608,7 +627,8 @@ public class OrganizationsController : Controller
     public async Task<IActionResult> CreateAnnouncement([FromBody] AnnouncementDto dto)
     {
         var panel = await _panelManager.GetByIdAsync(dto.PanelId);
-
+        if(panel == null)
+            return NotFound("Panel not found");
         await _organizationManager.AddNewAnnouncement(dto.Title, dto.Description, panel);
 
         return Created();

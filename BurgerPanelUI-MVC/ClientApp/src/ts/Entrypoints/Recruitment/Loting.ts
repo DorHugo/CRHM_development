@@ -1,4 +1,4 @@
-﻿import {setupLotingPage, startFinalLoting, updateLotingGroup} from "../../Modules/LotingModule";
+﻿import {setupLotingPage, startFinalLoting, startForceFinalLoting, updateLotingGroup} from "../../Modules/LotingModule";
 
 setupLotingPage();
 
@@ -18,6 +18,11 @@ const finalLotingButton = document.getElementById("FinalLoting") as HTMLButtonEl
 finalLotingButton.addEventListener("click", async (e) => {
     e.preventDefault()
     await startFinalLoting();
-    window.location.href = ("../RecruitmentDashboard")
+})
+
+const ForceFinalLotingButton = document.getElementById("ForceFinalLotingButton") as HTMLButtonElement;
+ForceFinalLotingButton.addEventListener("click", async (e) => {
+    e.preventDefault()
+    await startForceFinalLoting();
 })
 
