@@ -61,7 +61,12 @@ public class PanelManagementController : Controller
             return resultValidation;
         }
 
-        var facilitation = await _facilitationManager.AddAsync(async f =>
+        if (panel == null)
+        {
+            return BadRequest();
+        }
+        
+        var facilitation = await _facilitationManager.AddAsync(async void (f) =>
         {
             f.Organization =  await _organizationManager.GetByIdAsync(organizationGuid);
             f.Panel = panel;
@@ -104,8 +109,11 @@ public class PanelManagementController : Controller
     public async Task<IActionResult> AddRecommendation(RecommendationDto dto)
     {
         var panel = await _panelManager.GetPanelWithParticipantsByTopic(dto.PanelName);
+        if (panel == null)
+        {
+            return NotFound();
+        }
         await _panelManager.AddRecommendationToPanelAsync(dto.Title, dto.Description, dto.DueDate, new List<Vote>(), panel, dto.Visibility, false);
-
         return Ok();
     }
 
@@ -132,8 +140,8 @@ public class PanelManagementController : Controller
     [HttpGet("GetFacilitations/{panelId}")]
     public IActionResult GetFacilitations(Guid panelId)
     {
-        var faciliteiten = _facilitationManager.GetFacilitationsFromPanelId(panelId).ToList();
-        return Ok(faciliteiten.Select(f => new 
+        var facilitations = _facilitationManager.GetFacilitationsFromPanelId(panelId).ToList();
+        return Ok(facilitations.Select(f => new 
         {
             SelectId = f.FacilitationId.ToString(),
             SelectName = f.Date.ToString("dd/MM/yyyy"),
@@ -157,9 +165,16 @@ public class PanelManagementController : Controller
     public async Task<IActionResult> CreatePanel([FromBody] CreatePanelDto dto)
     {
         var user = await _userManager.GetUserAsync(User);
-        var organization = _organizationManager.GetOrganizationFromUser(user);
-
-        var panel = _panelManager.AddPanel(dto.Topic, dto.Objective, dto.StartDate,dto.EndDate,organization);
+        var organization = await _organizationManager.GetOrganizationFromUser(user);
+        
+        var panel = await _panelManager.AddAsync(p =>
+        {
+            p.Topic = dto.Topic;
+            p.Objective = dto.Objective;
+            p.StartDate = dto.StartDate;
+            p.EndDate = dto.EndDate;
+            p.Organization = organization;
+        });
 
         var phases = _panelManager.GetAllPhases();
 
@@ -177,7 +192,7 @@ public class PanelManagementController : Controller
         
         foreach (var todoItem in currentPhase.Phase.PhaseTasks)
         {
-            _panelManager.AddPhaseToDoItem(todoItem,currentPhase);
+            await _panelManager.AddPhaseToDoItemAsync(todoItem,currentPhase);
         }
 
         return Ok(panel.PanelId);
@@ -187,6 +202,12 @@ public class PanelManagementController : Controller
     public async Task<IActionResult> GetPanel(Guid panelId)
     {
         var panel = await _panelManager.GetByIdAsync(panelId);
+
+        if (panel == null)
+        {
+            return NotFound();
+        }
+        
         return Ok(new CreatePanelDto
         {
             Topic = panel.Topic,
@@ -194,6 +215,7 @@ public class PanelManagementController : Controller
             StartDate = panel.StartDate,
             EndDate = panel.EndDate
         });
+
     }
     
     [HttpPost("UpdatePanel/{panelId}")]
@@ -227,15 +249,6 @@ public class PanelManagementController : Controller
         {
             return Unauthorized(); 
         }
-
-        var vote = new Vote
-        {
-            Voted = dto.Voted,
-            Comment = dto.Comment,  
-            RecommendationId = recGuid,
-            UserId = Guid.Parse(userIdClaim)
-        };
-
         var recommendation = (await _panelManager.GetRecommendations())
             .FirstOrDefault(r => r.RecommendationId == recGuid);
 
@@ -244,7 +257,8 @@ public class PanelManagementController : Controller
             return NotFound("Recommendation niet gevonden.");
         }
 
-        await _panelManager.AddVoteToRecommendationAsync(vote, recommendation);
+        recommendation = await _panelManager.AddVoteToRecommendationAsync(dto.Voted, recommendation.RecommendationId, Guid.Parse(userIdClaim), dto.Comment, recommendation);
+        var vote = recommendation.Votes.Last();
         return CreatedAtAction(nameof(AddVote), new { id = vote.VoteId }, vote);
     }
     
@@ -276,7 +290,7 @@ public class PanelManagementController : Controller
         var recommendation = (await _panelManager.GetRecommendations())
             .FirstOrDefault(r => r.RecommendationId == recGuid) ?? throw new InvalidOperationException();
 
-        var votes = _panelManager.GetVotesForRecommendation(recommendation).ToList();
+        var votes = (await _panelManager.GetVotesForRecommendation(recommendation)).ToList();
 
         var voteDisplayList = votes.Select(vote => new VoteDisplayViewModel
         {

@@ -14,18 +14,18 @@ using BurgerPanelDomain;
 using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Middleware;
 using BurgerPanelUI_MVC.Services;
+using DotNetEnv;
 /*using DotNetEnv;*/
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
-using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
 
-/*Env.Load("/etc/burgerpanel/.env");*/
+Env.Load("/etc/burgerpanel/.env");
 
 
 var builder = WebApplication.CreateBuilder(args);
-/*
+
 // === Secret Manager ophalen ===
 var smtpSettingsJson = await SecretManagerService.GetSecretAsync("smtp-settings");
 var smtpSettings = JsonSerializer.Deserialize<SmtpSettings>(smtpSettingsJson);
@@ -54,12 +54,12 @@ var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING"
 
 builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
     options.UseNpgsql(connectionString));
-*/
-var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
+
+/*ar connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
                        throw new InvalidOperationException(
                            "Connection string 'BurgerPanelDbContextConnection' not found.");
 builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
-    optionsbuilder.UseSqlite(connectionString));
+    optionsbuilder.UseSqlite(connectionString));*/
 
 
 // === Services en dependencies ===
@@ -119,6 +119,7 @@ builder.Services.AddHttpClient("Gemini", client =>
 builder.Services.AddScoped<TenantContext>();
 builder.Services.AddScoped<LoggerFactory>();
 builder.Services.AddScoped<UserManager>();
+builder.Services.AddScoped<IAiManager, AiManager>();
 builder.Services.AddScoped<IOptionRepository, OptionRepository>();
 builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
@@ -144,13 +145,14 @@ builder.Services.AddScoped<ITenantRepository, TenantRepository>();
 builder.Services.AddScoped<ITenantManager, TenantManager>();
 builder.Services.AddScoped<IWebTextStorageRepository, WebTextStorageRepository>();
 builder.Services.AddScoped<IWebTextStorageManager, WebTextStorageManager>();
+builder.Services.AddScoped<ITicketRepository, TicketRepository>();
+builder.Services.AddScoped<ITicketManager, TicketManager>();
 
-    
 builder.Services
     .AddTenantContext()
     .AddScoped<TenantMiddleware>();
 
-TenantContextAccessorExtensions.AddTenantContext(builder.Services);
+builder.Services.AddTenantContext();
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>

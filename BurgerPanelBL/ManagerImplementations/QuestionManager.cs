@@ -22,7 +22,7 @@ public class QuestionManager(
     public async Task AddQuestionGroupToUsedQuestionAsync(UsedQuestion question, QuestionGroup questionGroup)
     {
         question.QuestionGroup = questionGroup;
-        await usedQuestionRepository.CreateQuestionGroupToUsedQuestionAsync(question);
+        await usedQuestionRepository.CreateUsedQuestionAsync(question);
     }
     
     /// <summary>

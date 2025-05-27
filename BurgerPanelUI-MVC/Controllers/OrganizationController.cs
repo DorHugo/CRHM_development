@@ -56,8 +56,8 @@ public class OrganizationController : Controller
     {
         if (ModelState.IsValid)
         {
-            var organization = _organizationManager.GetOrganizationFromUser(
-                _userManager.GetUserAsync(User).GetAwaiter().GetResult() ?? throw new InvalidOperationException());
+            var organization = await _organizationManager.GetOrganizationFromUser(
+                await _userManager.GetUserAsync(User) ?? throw new InvalidOperationException());
 
             if (organization == null)
                 return BadRequest();
@@ -255,7 +255,13 @@ public class OrganizationController : Controller
                 return RedirectToAction("MyOrganization");
             }
 
-            var organization = _organizationManager.GetOrganizationFromUser(currentUser);
+            var organization = await _organizationManager.GetOrganizationFromUser(currentUser);
+
+            if (organization == null)
+            {
+                TempData["ErrorMessage"] = "Organization not found.";
+                return RedirectToAction(nameof(ManageOrganizationUsers));
+            }
 
             // Check if user is the last user of that organization
             var organizationUsers = organization.OrganizationUsers;
@@ -292,8 +298,8 @@ public class OrganizationController : Controller
     }
 
     #endregion
-
-
+    
+  
     [Route("Rekruting")]
     [Authorize(Roles = "Organisatie")]
     public async Task<ViewResult> Rekruting(Guid panelId)
@@ -312,7 +318,7 @@ public class OrganizationController : Controller
         if (recruitment == null)
         {
             var newRecruitment = await _recruitmentManager.AddAsync(r => { r.Panel = panel; });
-
+            
             var extraQuestionGroup = await _questionGroupManager.AddAsync(r =>
             {
                 r.RecruitmentId = newRecruitment.RecruitmentId;
@@ -321,11 +327,11 @@ public class OrganizationController : Controller
                 r.isExtraQuestions = true;
                 r.TenantId = user.TenantId;
             });
-
+            
             newRecruitment.ExtraQuestions = extraQuestionGroup;
         }
 
-        var questionGroups = _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
+        var questionGroups = await _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
         return View(new RecruitmentViewModel()
         {
             RecruitmentId = recruitment.RecruitmentId,
@@ -361,15 +367,22 @@ public class OrganizationController : Controller
             PanelId = recruitment.Panel?.PanelId.ToString(),
         });
     }
-
+        
     [Route("Loting")]
     [Authorize(Roles = "Organisatie")]
     public async Task<ViewResult> Loting(Guid panelId)
     {
         var recruitmentFromPanelId = await _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        return recruitmentFromPanelId == null ? View() : View(recruitmentFromPanelId);
-    }
+        if (recruitmentFromPanelId == null)
+        {
+            return View(new Recruitment());
+        }
 
+        var recruitment =
+            await _recruitmentManager.GetRecruitmentWithQuestionGroups(recruitmentFromPanelId.RecruitmentId);
+        return View(recruitment);
+    }
+    
 
     [Route("Codes")]
     [Authorize(Roles = "Organisatie")]
@@ -413,7 +426,7 @@ public class OrganizationController : Controller
                     currentPhase.UpdateRekrutingToDoItems(recruitment);
                 break;
             case PhaseType.InformatieProject:
-                var timelineCount = _panelManager.GetTimeLineFromPanelId(panelId)?.Count();
+                var timelineCount = _panelManager.GetTimeLineFromPanelId(panelId).GetAwaiter().GetResult().Count();
                 var postCount = 1;
                 var verslagCount = _organizationManager.GetDocumentsForPanel(panelId).GetAwaiter().GetResult().Count();
 
@@ -449,9 +462,10 @@ public class OrganizationController : Controller
             PhaseToDoItems = currentPhase.PhaseToDoItems
         });
     }
-
-
+    
+    
     [Route("Enquete")]
+    [Route("Enquete/{panelId}")]
     public ViewResult Enquete(Guid panelId)
     {
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
@@ -491,13 +505,13 @@ public class OrganizationController : Controller
             return View();
         }
 
-        var organization = _organizationManager.GetOrganizationFromUser(user);
+        var organization = _organizationManager.GetOrganizationFromUser(user).GetAwaiter().GetResult();
 
         if (organization is null)
             return View();
 
         var panels = _panelManager.GetPanelsFromOrganizationWithPanelPhases(organization.OrganizationId);
-
+        
         return View(panels);
     }
     
@@ -591,7 +605,7 @@ public class OrganizationController : Controller
     [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> SaveQuestionaireResult(QuestionnaireViewModel viewModel)
     {
-
+        
         if (!ModelState.IsValid)
         {
             // If model validation fails, return to the form with existing data
@@ -605,14 +619,15 @@ public class OrganizationController : Controller
             return Unauthorized();
         }
 
-        var organization = _organizationManager.GetOrganizationFromUser(user);
+        var organization = await _organizationManager.GetOrganizationFromUser(user);
         if (organization == null)
         {
             return Unauthorized();
         }
 
         var succeeded =
-            await _organizationManager.ClearOrganizationAnswerQuestionsFromOrganization(organization.OrganizationId);
+            await _organizationManager.ClearOrganizationAnswerQuestionsFromOrganizationAsync(
+                organization.OrganizationId);
 
         if (!succeeded)
         {
@@ -633,11 +648,12 @@ public class OrganizationController : Controller
         return RedirectToAction("Results", new { organizationId = organization.OrganizationId });
     }
 
+
     [Route("Results")]
     [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> Results(Guid organizationId)
     {
-        var organization = await _organizationManager.GetOrganizationClassByIdWithAnswerQuestionsAsync(organizationId);
+        var organization = await _organizationManager.GetOrganizationClassByIdWithAnswerQuestions(organizationId);
 
         if (organization == null)
         {
@@ -646,7 +662,7 @@ public class OrganizationController : Controller
 
         int totalScore = (int)organization.QuestionsAndAnswers
             .Where(a => a.Option != null)
-            .Sum(a => a.Option.Weight);
+            .Sum(a => a.Option!.Weight)!;
 
         string recommendation;
         string recommendationClass;
@@ -689,8 +705,7 @@ public class OrganizationController : Controller
     [Route("TimeLine")]
     public IActionResult TimeLine(Guid panelId)
     {
-        var timeLine = _panelManager.GetTimeLineFromPanelId(panelId);
-
+        var timeLine = _panelManager.GetTimeLineFromPanelId(panelId).GetAwaiter().GetResult();
         return View(timeLine);
     }
 
@@ -701,13 +716,14 @@ public class OrganizationController : Controller
         return View(annoucements);
     }
 
-    [Route("Mails/{RecruitmentId}")]
-    public ViewResult Mails(Guid RecruitmentId)
+    [Route("Mails/{recruitmentId}")]
+    public ViewResult Mails(Guid recruitmentId)
     {
         return View(new EmailViewModel()
         {
-            RecruitmentId = RecruitmentId,
+            RecruitmentId = recruitmentId,
         });
     }
-    
+
+   
 }

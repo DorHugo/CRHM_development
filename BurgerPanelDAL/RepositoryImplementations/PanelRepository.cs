@@ -12,13 +12,18 @@ using Document = BurgerPanelDomain.ContentManagement.Document;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
+public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<PanelClass>(context), IPanelRepository
 {
-    public PanelRepository(BurgerPanelDbContext context) : base(context)
+    /// <summary>
+    /// Reads a panel with all its navigation properties by id
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns>A Panel (nullable)</returns>
+    public async Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId)
     {
-        /* return await DbSet.Include(p => p.Participants).Include(p => p.Recommendations).Include(p => p.Enquete)
-             .Include(p => p.Organization).Include(p => p.CurrentPhase).Include(p => p.Phases)
-             .SingleOrDefaultAsync(p => p.PanelId.Equals(panelId));*/
+        return await DbSet.Include(p => p.Participants).Include(p => p.Recommendations).Include(p => p.Enquete)
+             .Include(p => p.Organization).Include(p => p.Phases)
+             .SingleOrDefaultAsync(p => p.PanelId.Equals(panelId));
     }
 
     /// <summary>
@@ -44,7 +49,7 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     /// Returns all the panels for a tenant
     /// </summary>
     /// <param name="tenantId"></param>
-    /// <returns></returns>
+    /// <returns>An IEnumerable of PanelClass</returns>
     public async Task<IEnumerable<PanelClass>> GetPanelsForTenantAsync(string tenantId)
     {
         return await Context.Panels.ToListAsync();
@@ -68,8 +73,13 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     {
         return await Context.Recommendations.ToListAsync();
     }
-
-    public async Task<Recommendation?> ReadRecommendationWithPanelById(Guid recommendationId)
+    
+    /// <summary>
+    /// Reads a single recommendation with its panel
+    /// </summary>
+    /// <param name="recommendationId"></param>
+    /// <returns>A recommendation (nullable)</returns>
+    public async Task<Recommendation?> ReadRecommendationWithPanelByIdAsync(Guid recommendationId)
     {
         return await Context.Recommendations.Include(r => r.Panel)
             .SingleOrDefaultAsync(r => r.RecommendationId.Equals(recommendationId));
@@ -90,7 +100,7 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     /// Adds a new recommendation to a panel
     /// </summary>
     /// <param name="recommendation"></param>
-    /// <returns>Returns whether the recommendation was added too the database</returns>
+    /// <returns>Returns whether the recommendation was added to the database</returns>
     public async Task<bool> CreateNewPanelRecommendationAsync(Recommendation recommendation)
     {
         Context.Recommendations.Add(recommendation);
@@ -112,7 +122,12 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         Context.Recommendations.Remove(recommendation);
         return await Context.SaveChangesAsync() > 0;
     }
-
+    
+    /// <summary>
+    /// Returns a single panel with its phases and tasks 
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns>A PanelClass (nullable)</returns>
     public async Task<PanelClass?> ReadPanelWithPhasesAndTasksAsync(Guid panelId)
     {
         return await Context.Panels.Include(ph => ph.Phases)
@@ -124,21 +139,35 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
             .SingleOrDefaultAsync(p => p.PanelId == panelId);
     }
 
-    public IEnumerable<PhaseToDoItems> ReadToDoItemsFromPanelPhase(PanelPhase currentPhase)
+    /// <summary>
+    /// Returns the ToDoItems of a panelPhase
+    /// </summary>
+    /// <param name="currentPhase"></param>
+    /// <returns>An IEnumerable of ToDoItems</returns>
+    public async Task<IEnumerable<PhaseToDoItems>> ReadToDoItemsFromPanelPhaseAsync(PanelPhase currentPhase)
     {
-        return Context.PhaseToDoItems
+        return await Context.PhaseToDoItems
             .Include(td => td.ToDoItems)
             .Where(p => p.PanelPhase.Phase.PhaseId == currentPhase.Phase.PhaseId &&
                         p.PanelPhase.Panel.PanelId == currentPhase.Panel.PanelId)
-            .ToList();
+            .ToListAsync();
     }
-
-    public void ChangePanelPhase(PanelPhase currentPhase)
+    
+    /// <summary>
+    /// Updates a PanelPhase
+    /// </summary>
+    /// <param name="currentPhase"></param>
+    /// <returns>Whether the update succeeded or not</returns>
+    public async Task<bool> UpdatePanelPhaseAsync(PanelPhase currentPhase)
     {
         Context.Update(currentPhase);
-        Context.SaveChanges();
+        return await Context.SaveChangesAsync() > 0;
     }
-
+    
+    /// <summary>
+    /// Updates the ToDoItems of a panelPhase
+    /// </summary>
+    /// <param name="panelPhase"></param>
     public async Task SaveToDoItemChanges(PanelPhase panelPhase)
     {
         var panelPhaseFromDb = await Context.PanelPhases.FindAsync(panelPhase.Panel.PanelId, panelPhase.Phase.PhaseId);
@@ -148,6 +177,21 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         await Context.SaveChangesAsync();
     }
 
+    /// <summary>
+    /// Creates a PhaseToDoItem
+    /// </summary>
+    /// <param name="phasetoDoItem"></param>
+    public async Task<bool> CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem)
+    {
+        await Context.PhaseToDoItems.AddAsync(phasetoDoItem);
+        return await Context.SaveChangesAsync() > 0;
+    }
+
+    /// <summary>
+    /// Reads the timeline for a panel
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns>An IEnumerable of TimeLine</returns>
     public Task<PanelClass?> ReadPanelForProjectPagina(Guid panelId)
     {
         return Context.Panels
@@ -164,10 +208,24 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
             .IgnoreQueryFilters().ToList();
     }
 
-    public void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem)
+    public Task<Recommendation?> ReadRecommendationWithPanelById(Guid recommendationId)
     {
-        Context.PhaseToDoItems.Add(phasetoDoItem);
-        Context.SaveChanges();
+        return Context.Recommendations.Include(r => r.Panel).SingleOrDefaultAsync(r => r.RecommendationId == recommendationId);
+    }
+
+    public async Task<IEnumerable<TimeLine>> ReadTimeLineFromPanelIdAsync(Guid panelId)
+    {
+        return await Context.TimeLines.Where(tl => tl.Panel.PanelId == panelId).ToListAsync();
+    }
+
+    /// <summary>
+    /// Creates a new timeline
+    /// </summary>
+    /// <param name="newTimeLine"></param>
+    public async Task<bool> CreateTimeLineAsync(TimeLine newTimeLine)
+    {
+        await Context.TimeLines.AddAsync(newTimeLine);
+        return await Context.SaveChangesAsync() > 0;
     }
 
     public IEnumerable<TimeLine> ReadTimeLineFromPanelId(Guid panelId)
@@ -175,14 +233,8 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         return Context.TimeLines.Include(d => d.Document)
             .Include(f => f.Facilitation)
             .Include(v => v.PanelPhase)
-            .ThenInclude(p => p.Phase)
+            .ThenInclude(p => p!.Phase)
             .Where(tl => tl.Panel.PanelId == panelId).ToList();
-    }
-
-    public void CreateTimeLine(TimeLine newTimeLine)
-    {
-        Context.TimeLines.Add(newTimeLine);
-        Context.SaveChanges();
     }
 
     /// <summary>
@@ -227,17 +279,6 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
             .ThenInclude(p => p.Phase)
             .Where(p => p.Organization.OrganizationId == organizationId);
     }
-
-    public Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId)
-    {
-        return Context.Panels.Include(p => p.Participants)
-            .Include(p => p.Recommendations)
-            .Include(p => p.Enquete)
-            .Include(p => p.Organization)
-            .Include(p => p.Phases)
-            .SingleOrDefaultAsync(p => p.PanelId.Equals(panelId));
-    }
-    
 
     /// <summary>
     /// Returns a panel that a user is registered for (in a panelLid role)
@@ -289,19 +330,28 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
         Context.Enquetes.Add(enquete);
         return await Context.SaveChangesAsync() > 0;
     }
-    public async Task<bool> UpdateRecommendation(Recommendation recommendation)
+
+    /// <summary>
+    /// Updates a recommendation
+    /// </summary>
+    /// <param name="recommendation"></param>
+    /// <returns>Whether the update succeeded or not</returns>
+    public async Task<bool> UpdateRecommendationAsync(Recommendation recommendation)
     {
         Context.Recommendations.Update(recommendation);
         return await Context.SaveChangesAsync() > 0;
     }
 
-    public void AddVote(Vote vote)
+    /// <summary>
+    /// Creates a new vote
+    /// </summary>
+    /// <param name="vote"></param>
+    public async Task<bool> AddVote(Vote vote)
     {
-        Context.Votes.Add(vote);
-        Context.SaveChanges();
+        await Context.Votes.AddAsync(vote);
+        return await Context.SaveChangesAsync() > 0;
     }
-
-
+    
     public void CreateEnquete(Enquete enquete)
     {
         Context.Enquetes.Add(enquete);
@@ -309,7 +359,7 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
     }
 
     /// <summary>
-    /// returns all of the recommendations for a panel
+    /// returns all the recommendations for a panel
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>An IEnumerable of Recommendation</returns>
@@ -343,9 +393,14 @@ public class PanelRepository : BaseRepository<PanelClass>, IPanelRepository
             .SingleOrDefaultAsync(e => e.Enquete!.EnqueteId == enqueteId);
     }
 
-    public IEnumerable<Vote> ReadVotesForRecommendation(Recommendation recommendation)
+    /// <summary>
+    /// Reads the votes for a recommendation
+    /// </summary>
+    /// <param name="recommendation"></param>
+    /// <returns>An IEnumerable of Vote</returns>
+    public async Task<IEnumerable<Vote>> ReadVotesForRecommendationAsync(Recommendation recommendation)
     {
-        return Context.Votes.Where(v => v.RecommendationId == recommendation.RecommendationId);
+        return await Context.Votes.Where(v => v.RecommendationId == recommendation.RecommendationId).ToListAsync();
     }
     
     /// <summary>

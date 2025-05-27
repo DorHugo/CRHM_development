@@ -10,7 +10,7 @@ public interface IRecruitmentRepository : IRepository<Recruitment>
     Task<Recruitment?> ReadExtraQuestionFromRecruitmentIdAsync(Guid recruitmentId);
     Task<Recruitment?> ReadPanelFromRecruitmentId(Guid recruitmentGuid);
     Task<Recruitment?> ReadRecruitmentFromCodeAsync(string code);
-    IEnumerable<QuestionGroup> ReadQuestionGroupsByRecruitmentId(Guid recruitmentId);
+    Task<IEnumerable<QuestionGroup>> ReadQuestionGroupsByRecruitmentIdAsync(Guid recruitmentId);
     Task<Recruitment?> ReadRecruitmentFromPanelIdWithCodes(Guid panelId);
     Task<Recruitment?> ReadRecruitmentWithPanelAndParticipants(Guid recruitmentId);
     Task<Recruitment?> ReadRecruitmentWithQuestionGroups(Guid recruitmentId);

@@ -12,10 +12,10 @@ public interface IRecruitmentManager : IManager<Recruitment>
     Recruitment GetRecruitmentWithPanel(Guid id = default);
     Task<Recruitment?> GetExtraQuestionFromRecruitmentId(Guid result);
     Task<Recruitment?> GetPanelFromRecruitmentId(Guid recruitmentGuid);
-    IEnumerable<QuestionGroup> GetQuestionGroupsByRecruitmentId(Guid recruitmentId);
+    Task<IEnumerable<QuestionGroup>> GetQuestionGroupsByRecruitmentId(Guid recruitmentId);
     void AddAnswersTooExtraQuestion(UserClass user, Dictionary<string, string> answers);
     Task<Recruitment?> GetRecruitmentFromCode(string code);
-    Task<int> GetCurrentSizeOfRecruitment(Guid recruitmentGuid);
+    Task<int> GetCurrentSizeOfRecruitmentAsync(Guid recruitmentGuid);
     Task<Recruitment?> GetRecruitmentFromPanelIdWithCodes(Guid panelId);
     Task<Recruitment?> GetRecruitmentWithPanelAndParticipants(Guid recruitmentId);
     Task<Recruitment?> GetRecruitmentWithQuestionGroups(Guid recruitmentId);
