@@ -45,6 +45,7 @@ export default defineConfig({
                 ResultTs: resolve(__dirname, 'src/ts/Entrypoints/Facilitations/Results.ts'),
                 ProjectPaginaScss: resolve(__dirname, 'src/scss/ProjectPagina.scss'),
                 AnnouncementsScss: resolve(__dirname, 'src/scss/Announcements.scss'),
+                PanelLidScss: resolve(__dirname, 'src/scss/PanelLidDashboard.scss'),
                 Announcements: resolve(__dirname, 'src/ts/Entrypoints/InformationProject/Announcement.ts'),
                 Register: resolve(__dirname, 'src/ts/Register.ts'),
             },

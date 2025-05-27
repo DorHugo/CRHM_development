@@ -1,300 +1,168 @@
-﻿@{
-    // ViewData["Title"] is al gezet in de Controller
-}
+﻿<link href="~/dist/PanelLidScss.css" rel="stylesheet" />
 
-<div class="text-center">
-    <h1 class="display-4 page-title">Panellen</h1>
+<div class="container mt-5 panel-dashboard-page">
+    <header class="mb-4 text-center">
+        <h1 class="display-4">Panel Duurzame Energie Transitie</h1>
+        <p class="lead">Ons doel is het adviseren over en versnellen van de overgang naar duurzame energiebronnen binnen de regio, met focus op burgerparticipatie en innovatie.</p>
+    </header>
+
+    <section class="top-actions-section text-center mb-5">
+        <h2 class="visually-hidden">Snelle Acties</h2>
+        <div class="d-inline-flex flex-wrap gap-3">
+            <a href="#" class="btn btn-primary btn-lg px-4">Naar Projectpagina</a>
+            <a href="#" class="btn btn-success btn-lg px-4">Naar Enquête</a>
+        </div>
+    </section>
+
+    <div class="row gy-4 mb-5">
+        <div class="col-md-4">
+            <section class="content-block h-100">
+                <h3 class="block-title">Recente Verslagen</h3>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Impact lokale energiecoöperaties</span>
+                            <small class="item-date">15 Oktober 2023</small>
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Analyse subsidiemogelijkheden</span>
+                            <small class="item-date">1 Oktober 2023</small>
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Samenvatting enquête burgers</span>
+                            <small class="item-date">5 September 2023</small>
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Evaluatie pilot warmtenet</span>
+                            <small class="item-date">20 Augustus 2023</small>
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Voortgangsrapportage Q2</span>
+                            <small class="item-date">1 Juli 2023</small>
+                        </a>
+                    </li>
+                </ul>
+                <div class="mt-auto pt-3 text-center">
+                    <a href="#" class="btn btn-sm btn-outline-primary">Meer Verslagen</a>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-md-4">
+            <section class="content-block h-100">
+                <h3 class="block-title">Nieuwste Posts</h3>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">De rol van waterstof in onze regio</span>
+                            <small class="item-date">22 November 2023</small>
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Tips voor energiebesparing thuis</span>
+                            <small class="item-date">10 November 2023</small>
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Update project 'Zon op Elk Dak'</span>
+                            <small class="item-date">28 Oktober 2023</small>
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Interview met een panel lid</span>
+                            <small class="item-date">12 Oktober 2023</small>
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Terugblik themavond isolatie</span>
+                            <small class="item-date">25 September 2023</small>
+                        </a>
+                    </li>
+                </ul>
+                <div class="mt-auto pt-3 text-center">
+                    <a href="#" class="btn btn-sm btn-outline-primary">Meer Posts</a>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-md-4">
+            <section class="content-block h-100">
+                <h3 class="block-title">Aankomende Gebeurtenissen</h3>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Workshop: Zonnepanelen Beginners</span>
+                            <small class="item-date">5 December 2023</small>
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Expert Sessie: Warmtepompen</span>
+                            <small class="item-date">18 December 2023</small>
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Bezoek Windmolenpark XYZ</span>
+                            <small class="item-date">10 Januari 2024</small>
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Panel Vergadering Q1 2024</span>
+                            <small class="item-date">22 Januari 2024</small>
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="item-link">
+                            <span class="item-title">Infoavond: Energiecoöperaties</span>
+                            <small class="item-date">7 Februari 2024</small>
+                        </a>
+                    </li>
+                </ul>
+                <div class="mt-auto pt-3 text-center">
+                    <a href="#" class="btn btn-sm btn-outline-primary">Meer Gebeurtenissen</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <section class="content-block recommendations">
+        <h2 class="block-title text-center mb-4">Lopende Aanbevelingen</h2>
+        <div class="list-group">
+            <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 px-md-4">
+                <div class="flex-grow-1 me-3">
+                    <h5 class="mb-1">Voorstel: Uitbreiding laadinfrastructuur elektrische auto's</h5>
+                    <small class="text-muted">Deadline: 30 December 2023</small>
+                </div>
+                <a href="#" class="btn btn-warning btn-md fw-bold flex-shrink-0">Nu Stemmen!</a>
+            </div>
+            <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 px-md-4">
+                <div class="flex-grow-1 me-3">
+                    <h5 class="mb-1">Aanbeveling: Stimuleringsfonds voor groene daken</h5>
+                    <small class="text-muted">Deadline: 15 Januari 2024</small>
+                </div>
+                <a href="#" class="btn btn-warning btn-md fw-bold flex-shrink-0">Nu Stemmen!</a>
+            </div>
+            <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 px-md-4">
+                <div class="flex-grow-1 me-3">
+                    <h5 class="mb-1">Idee: Pilotproject energieopslag in woonwijken</h5>
+                    <small class="text-muted">Deadline: 10 Februari 2024</small>
+                </div>
+                <a href="#" class="btn btn-warning btn-md fw-bold flex-shrink-0">Nu Stemmen!</a>
+            </div>
+        </div>
+    </section>
 </div>
-
-<div class="intro-text alert alert-info">
-    <h4 class="alert-heading">Navigatie Uitleg</h4>
-    <p>
-        Welkom op de panellen overzichtspagina! Hieronder vindt u een lijst van actieve en geplande projecten.
-        Elk project wordt weergegeven als een kaart met de belangrijkste informatie.
-    </p>
-    <p>
-        Om de details van een specifiek project te bekijken, klikt u op de knop "Bekijk Project" onderaan de
-        projectkaart.
-        U wordt dan doorgestuurd naar de desbetreffende projectpagina. (<em>Momenteel is dit nog niet geïmplementeerd,
-            maar de knoppen zijn aanwezig.</em>)
-    </p>
-</div>
-
-<div class="row">
-    <!-- Project 1: Hardcoded -->
-    <div class="col-md-6 col-lg-4 mb-4">
-        <div class="card project-card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Digitale Transformatie Onderwijs</h5>
-                <h6 class="card-subtitle mb-2 text-muted">Stichting EduTech</h6>
-                <p class="card-text"><strong>Doelstelling:</strong> Het digitaliseren van lesmateriaal en
-                    administratieve processen voor basisscholen.</p>
-                <div class="project-details-list mt-auto">
-                    <div class="project-detail-item">
-                        <span class="project-detail-text">
-                            Dit paneel loopt van <strong class="date-highlight">01-03-2023</strong> tot <strong
-                                class="date-highlight">01-09-2024</strong>.
-                        </span>
-                    </div>
-                    <div class="project-detail-item">
-                        <span class="project-detail-label">Ze zitten nu in volgende fasen:</span>
-                        <span class="project-detail-value"><span
-                                class="phase-value phase-ontwikkeling">Ontwikkeling</span></span>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer text-center">
-                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Project 2: Hardcoded -->
-    <div class="col-md-6 col-lg-4 mb-4">
-        <div class="card project-card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Duurzame Energie Opslag</h5>
-                <h6 class="card-subtitle mb-2 text-muted">GreenPower Innovaties</h6>
-                <p class="card-text"><strong>Doelstelling:</strong> Ontwikkeling van een nieuwe generatie batterijen
-                    voor grootschalige energieopslag.</p>
-                <div class="project-details-list mt-auto">
-                    <div class="project-detail-item">
-                        <span class="project-detail-text">
-                            Dit paneel loopt van <strong class="date-highlight">15-05-2023</strong> tot <strong
-                                class="date-highlight">15-11-2025</strong>.
-                        </span>
-                    </div>
-                    <div class="project-detail-item">
-                        <span class="project-detail-label">Ze zitten nu in volgende fasen:</span>
-                        <span class="project-detail-value"><span
-                                class="phase-value phase-onderzoek">Onderzoek</span></span>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer text-center">
-                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Project 3: Hardcoded -->
-    <div class="col-md-6 col-lg-4 mb-4">
-        <div class="card project-card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">AI in de Zorg</h5>
-                <h6 class="card-subtitle mb-2 text-muted">MedAI B.V.</h6>
-                <p class="card-text"><strong>Doelstelling:</strong> Implementatie van AI-diagnostiek ter ondersteuning
-                    van radiologen.</p>
-                <div class="project-details-list mt-auto">
-                    <div class="project-detail-item">
-                        <span class="project-detail-text">
-                            Dit paneel loopt sinds <strong class="date-highlight">01-01-2024</strong>.
-                        </span>
-                    </div>
-                    <div class="project-detail-item">
-                        <span class="project-detail-label">Ze zitten nu in volgende fasen:</span>
-                        <span class="project-detail-value"><span
-                                class="phase-value phase-planning">Planning</span></span>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer text-center">
-                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Project 4: Hardcoded -->
-    <div class="col-md-6 col-lg-4 mb-4">
-        <div class="card project-card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Cybersecurity MKB</h5>
-                <h6 class="card-subtitle mb-2 text-muted">SecureBiz Solutions</h6>
-                <p class="card-text"><strong>Doelstelling:</strong> Een betaalbaar en toegankelijk cybersecuritypakket
-                    voor MKB-bedrijven.</p>
-                <div class="project-details-list mt-auto">
-                    <div class="project-detail-item">
-                        <span class="project-detail-text">
-                            Dit paneel loopt van <strong class="date-highlight">10-08-2022</strong> tot <strong
-                                class="date-highlight">10-02-2024</strong>.
-                        </span>
-                    </div>
-                    <div class="project-detail-item">
-                        <span class="project-detail-label">Ze zitten nu in volgende fasen:</span>
-                        <span class="project-detail-value"><span
-                                class="phase-value phase-afgerond">Afgerond</span></span>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer text-center">
-                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Project 5: Hardcoded -->
-    <div class="col-md-6 col-lg-4 mb-4">
-        <div class="card project-card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Slimme Stadslogistiek</h5>
-                <h6 class="card-subtitle mb-2 text-muted">CityFlow Logistics</h6>
-                <p class="card-text"><strong>Doelstelling:</strong> Optimaliseren van goederenvervoer in stedelijke
-                    gebieden met IoT.</p>
-                <div class="project-details-list mt-auto">
-                    <div class="project-detail-item">
-                        <span class="project-detail-text">
-                            Dit paneel loopt van <strong class="date-highlight">01-06-2023</strong> tot <strong
-                                class="date-highlight">01-12-2024</strong>.
-                        </span>
-                    </div>
-                    <div class="project-detail-item">
-                        <span class="project-detail-label">Ze zitten nu in volgende fasen:</span>
-                        <span class="project-detail-value"><span class="phase-value phase-testen">Testen</span></span>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer text-center">
-                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Project 6: Hardcoded -->
-    <div class="col-md-6 col-lg-4 mb-4">
-        <div class="card project-card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Virtuele Museum Ervaring</h5>
-                <h6 class="card-subtitle mb-2 text-muted">Immersive Heritage</h6>
-                <p class="card-text"><strong>Doelstelling:</strong> Creëren van een interactieve VR-tour voor het
-                    Rijksmuseum.</p>
-                <div class="project-details-list mt-auto">
-                    <div class="project-detail-item">
-                        <span class="project-detail-text">
-                            Dit paneel loopt van <strong class="date-highlight">01-09-2023</strong> tot <strong
-                                class="date-highlight">01-03-2025</strong>.
-                        </span>
-                    </div>
-                    <div class="project-detail-item">
-                        <span class="project-detail-label">Ze zitten nu in volgende fasen:</span>
-                        <span class="project-detail-value"><span class="phase-value phase-concept">Concept</span></span>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer text-center">
-                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Project 7: Hardcoded -->
-    <div class="col-md-6 col-lg-4 mb-4">
-        <div class="card project-card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Gepersonaliseerd Leren Platform</h5>
-                <h6 class="card-subtitle mb-2 text-muted">LearnFlex Systems</h6>
-                <p class="card-text"><strong>Doelstelling:</strong> Een adaptief leerplatform dat zich aanpast aan de
-                    snelheid van de student.</p>
-                <div class="project-details-list mt-auto">
-                    <div class="project-detail-item">
-                        <span class="project-detail-text">
-                            Dit paneel loopt sinds <strong class="date-highlight">20-04-2024</strong>.
-                        </span>
-                    </div>
-                    <div class="project-detail-item">
-                        <span class="project-detail-label">Ze zitten nu in volgende fasen:</span>
-                        <span class="project-detail-value"><span
-                                class="phase-value phase-planning">Planning</span></span>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer text-center">
-                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Project 8: Hardcoded -->
-    <div class="col-md-6 col-lg-4 mb-4">
-        <div class="card project-card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Waterzuivering Innovatie</h5>
-                <h6 class="card-subtitle mb-2 text-muted">AquaPure Tech</h6>
-                <p class="card-text"><strong>Doelstelling:</strong> Ontwikkeling van een kostenefficiënte methode voor
-                    het verwijderen van microplastics.</p>
-                <div class="project-details-list mt-auto">
-                    <div class="project-detail-item">
-                        <span class="project-detail-text">
-                            Dit paneel loopt van <strong class="date-highlight">05-07-2022</strong> tot <strong
-                                class="date-highlight">05-01-2025</strong>.
-                        </span>
-                    </div>
-                    <div class="project-detail-item">
-                        <span class="project-detail-label">Ze zitten nu in volgende fasen:</span>
-                        <span class="project-detail-value"><span
-                                class="phase-value phase-ontwikkeling">Ontwikkeling</span></span>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer text-center">
-                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Project 9: Hardcoded -->
-    <div class="col-md-6 col-lg-4 mb-4">
-        <div class="card project-card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Robotica in de Landbouw</h5>
-                <h6 class="card-subtitle mb-2 text-muted">AgriBotics Inc.</h6>
-                <p class="card-text"><strong>Doelstelling:</strong> Automatiseren van oogstprocessen middels autonome
-                    robots.</p>
-                <div class="project-details-list mt-auto">
-                    <div class="project-detail-item">
-                        <span class="project-detail-text">
-                            Dit paneel loopt van <strong class="date-highlight">01-11-2023</strong> tot <strong
-                                class="date-highlight">01-05-2026</strong>.
-                        </span>
-                    </div>
-                    <div class="project-detail-item">
-                        <span class="project-detail-label">Ze zitten nu in volgende fasen:</span>
-                        <span class="project-detail-value"><span
-                                class="phase-value phase-onderzoek">Onderzoek</span></span>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer text-center">
-                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Project 10: Hardcoded -->
-    <div class="col-md-6 col-lg-4 mb-4">
-        <div class="card project-card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Community Platform Ouderen</h5>
-                <h6 class="card-subtitle mb-2 text-muted">SamenSterk Connect</h6>
-                <p class="card-text"><strong>Doelstelling:</strong> Een online platform om eenzaamheid onder ouderen te
-                    verminderen.</p>
-                <div class="project-details-list mt-auto">
-                    <div class="project-detail-item">
-                        <span class="project-detail-text">
-                            Dit paneel loopt van <strong class="date-highlight">10-01-2023</strong> tot <strong
-                                class="date-highlight">10-07-2024</strong>.
-                        </span>
-                    </div>
-                    <div class="project-detail-item">
-                        <span class="project-detail-label">Ze zitten nu in volgende fasen:</span>
-                        <span class="project-detail-value"><span
-                                class="phase-value phase-implementatie">Implementatie</span></span>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer text-center">
-                <a href="#" class="btn btn-primary btn-sm">Bekijk Project</a>
-            </div>
-        </div>
-    </div>
-
-</div>  
