@@ -62,6 +62,11 @@ public class OrganizationManager : BaseManager<OrganizationClass, IOrganizationR
     public Document AddDocumentToPanel(string title, byte[] data, string? fileType, Guid panelId, DateTime createdAt,
         Visibility visibility)
     {
+
+          if (createdAt == default(DateTime) || createdAt.Kind != DateTimeKind.Utc)
+        createdAt = DateTime.UtcNow;
+
+        
         var document = new Document
         {
             Title = title,
