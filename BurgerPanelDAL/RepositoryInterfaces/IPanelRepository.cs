@@ -36,15 +36,13 @@ public interface IPanelRepository : IRepository<PanelClass>
     Task<bool> CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem);
     Task<IEnumerable<TimeLine>> ReadTimeLineFromPanelIdAsync(Guid panelId);
     Task<bool> CreateTimeLineAsync(TimeLine newTimeLine);
-    IEnumerable<TimeLine>? ReadTimeLineFromPanelId(Guid panelId);
-    Facilitation? GetFacilitationById(Guid bindingId);
-    Document? GetDocumentById(Guid bindingId);
-    PanelPhase? GetPanelPhaseById(Guid bindingId, Guid panelPanelId);
-    IEnumerable<Phase> ReadAllPhases();
-    void CreatePanelPhase(PanelPhase phaseToAdd);
-    IEnumerable<PanelClass> ReadPanelsFromOrganizationWithPanelPhases(Guid organizationId);
+    Task<Facilitation?> GetFacilitationByIdAsync(Guid bindingId);
+    Task<Document?> GetDocumentByIdAsync(Guid bindingId);
+    Task<PanelPhase?> GetPanelPhaseByIdAsync(Guid bindingId, Guid panelId);
+    Task<IEnumerable<Phase>> ReadAllPhasesAsync();
+    Task<bool> CreatePanelPhaseAsync(PanelPhase phaseToAdd);
+    Task<IEnumerable<PanelClass>> ReadPanelsFromOrganizationWithPanelPhases(Guid organizationId);
     Task SaveToDoItemChanges(PanelPhase panelPhase);
     Task<PanelClass?> ReadPanelForProjectPagina(Guid panelId);
-    IEnumerable<PanelClass> ReadFirst10PanelsFromOrganizationWithPanelPhases();
-    Task<Recommendation?> ReadRecommendationWithPanelById(Guid recommendationId);
+    Task<IEnumerable<PanelClass>> ReadFirst10PanelsWithOrganizationAndPanelPhasesAsync();
 }

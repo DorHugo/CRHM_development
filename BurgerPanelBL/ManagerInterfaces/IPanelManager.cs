@@ -19,11 +19,14 @@ public interface IPanelManager : IManager<PanelClass>
     Task<PanelClass?> GetPanelFromPanelLidByUser(UserClass? user);
     Enquete? GetEnqueteFromPanelId(Guid panelId);
     Task<Enquete?> GetEnqueteById(Guid enqueteId);
-    Task<PanelClass?> GetPanelWithAllAndEnquete(Guid panelId, bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate);
+
+    Task<PanelClass?> GetPanelWithAllAndEnquete(Guid panelId, bool published, List<Question> questions,
+        DateOnly startDate, DateOnly? endDate);
+
     void ChangeEnquete(Enquete enquete);
     Task<PanelClass?> GetPanelFromEnquete(Guid enqueteEnqueteId);
     void SendMailsTooPanelParticipantsAsync(PanelClass panel, string subject, string body);
-    
+
     Task<Recommendation?> GetRecommendationWithPanelById(Guid recommendationId);
     Task RemoveRecommendationAsync(Guid recommendationId);
 
@@ -40,18 +43,23 @@ public interface IPanelManager : IManager<PanelClass>
 
     Task<Recommendation> AddVoteToRecommendationAsync(VoteType voted, Guid recommendationId, Guid userId,
         string? comment, Recommendation recommendation);
+
     Task<IEnumerable<Vote>> GetVotesForRecommendation(Recommendation recommendation);
     Task<PanelClass?> GetPanelWithPhasesAndTasks(Guid panelId);
     Task<IEnumerable<PhaseToDoItems>> GetToDoItemsFromPanelPhase(PanelPhase currentPhase);
     void ChangePanelPhase(PanelPhase currentPhase);
     Task AddPhaseToDoItemAsync(ToDoItems todoItem, PanelPhase currentPhase);
     Task<IEnumerable<TimeLine>> GetTimeLineFromPanelId(Guid panelId);
-    Task AddTimeLine(Guid panelId,string title, string context, DateTime posttime,Guid? bindingId,string? bindingName);
-    PanelClass AddPanel(string topic, string objective, DateOnly startDate, DateOnly endDate,OrganizationClass org);
-    IEnumerable<Phase> GetAllPhases();
+
+    Task AddTimeLine(Guid panelId, string title, string context, DateTime posttime, Guid? bindingId,
+        string? bindingName);
+
+    Task<PanelClass> AddPanelAsync(string topic, string objective, DateOnly startDate, DateOnly endDate,
+        OrganizationClass org);
+    Task<IEnumerable<Phase>> GetAllPhases();
     void AddPanelPhase(Phase phase, PanelClass panel);
-    IEnumerable<PanelClass> GetPanelsFromOrganizationWithPanelPhases(Guid organizationId);
+    Task<IEnumerable<PanelClass>> GetPanelsFromOrganizationWithPanelPhases(Guid organizationId);
     Task<PanelClass?> GetPanelWithAllByIdAsync(Guid panelId);
     Task<PanelClass?> GetPanelForProjectPagina(Guid panelId);
-    IEnumerable<PanelClass> GetFirs15PanelsWithOrganizationAndPhases();
+    Task<IEnumerable<PanelClass>> GetFirs15PanelsWithOrganizationAndPhases();
 }

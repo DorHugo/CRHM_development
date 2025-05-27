@@ -19,16 +19,14 @@ public interface IOrganizationManager : IManager<OrganizationClass>
     Document AddDocumentToPanel(string title, byte[] data, string? fileType, Guid panelId, DateTime createdAt,
         Visibility visibility);
 
-    Task<IEnumerable<Document>> GetDocumentsForTenant(string tenantId);
     ValueTask<Document?> GetDocumentById(Guid documentId);
-    Task<int> GetAmountOfDocuments();
     void DeleteDocumentById(Guid documentId);
     Task<IEnumerable<Document>> GetDocumentsForPanel(Guid panelId);
     Task ChangeDocumentAsync(Document document);
     Task<IEnumerable<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId);
     Task<OrganizationClass?> GetOrganizationFromUser(UserClass user);
     Task ChangeOrganizationQuestionAsync(OrganizationQuestion organizationQuestion);
-    IEnumerable<Announcement> GetAnnouncementsFromPanel(Guid panelId);
+    Task<IEnumerable<Announcement>> GetAnnouncementsFromPanel(Guid panelId);
     Task AddNewAnnouncement(string title, string description, PanelClass panel);
-    OrganizationClass GetOrganizationWithEverythingFromOrganizationId(Guid organizationId);
+    Task<OrganizationClass?> GetOrganizationWithEverythingFromOrganizationId(Guid organizationId);
 }

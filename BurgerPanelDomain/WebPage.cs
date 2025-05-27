@@ -3,5 +3,5 @@
 public enum WebPage
 {
     HomePage,
-    PhasePage,
+    PhasePage
 }

@@ -8,7 +8,8 @@ public class AdminTicketViewModel
     {
     }
 
-    public AdminTicketViewModel(List<Ticket> tickets, bool showAllTickets, int totalTickets, int unassignedTickets, int assignedTickets, int closedTickets)
+    public AdminTicketViewModel(List<Ticket> tickets, bool showAllTickets, int totalTickets, int unassignedTickets,
+        int assignedTickets, int closedTickets)
     {
         Tickets = tickets;
         ShowAllTickets = showAllTickets;

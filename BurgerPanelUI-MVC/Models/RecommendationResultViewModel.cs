@@ -9,6 +9,7 @@ public class RecommendationResultViewModel
     public int YesVotes { get; set; }
     public int NoVotes { get; set; }
     public int AbstainVotes { get; set; }
+
     public double YesPercentage
         => TotalVotes == 0 ? 0 : Math.Round(YesVotes * 100.0 / TotalVotes, 1);
 

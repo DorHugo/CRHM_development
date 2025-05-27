@@ -1,7 +1,7 @@
 ﻿@model BurgerPanelDomain.Panel.PanelClass
 @{
-    Layout = "_Layout"; 
-    ViewData["Title"] = "Burgerpanel Verkeersveiligheid"; 
+    Layout = "_Layout";
+    ViewData["Title"] = "Burgerpanel Verkeersveiligheid";
 }
 <link rel="stylesheet" href="~/dist/ProjectPaginaScss.css"/>
 
@@ -12,14 +12,16 @@
     <header class="panel-header text-center py-4 mb-5">
         <h1 class="display-4"><span class="panel-name-highlight">@Model.Topic</span></h1>
         <div class="panel-status mt-3">
-            <strong>Status:</strong> 
-            <span class="badge badge-success p-2 text-white" style="background-color: #28a745;">@Model.GetCurrentPhase().Phase.PhaseType.ToString()</span>
+            <strong>Status:</strong>
+            <span class="badge badge-success p-2 text-white"
+                  style="background-color: #28a745;">@Model.GetCurrentPhase().Phase.PhaseType.ToString()</span>
         </div>
     </header>
 
     <!-- Navigatie binnen de panelpagina -->
     <nav class="panel-nav nav nav-pills flex-column flex-sm-row mb-4">
-        <a class="flex-sm-fill text-sm-center nav-link active" href="#over-dit-panel" data-toggle="tab">Over dit Panel</a>
+        <a class="flex-sm-fill text-sm-center nav-link active" href="#over-dit-panel" data-toggle="tab">Over dit
+            Panel</a>
         <a class="flex-sm-fill text-sm-center nav-link" href="#tijdlijn" data-toggle="tab">Tijdlijn & Proces</a>
         <a class="flex-sm-fill text-sm-center nav-link" href="#documenten" data-toggle="tab">Documenten</a>
         <a class="flex-sm-fill text-sm-center nav-link" href="#resultaten" data-toggle="tab">Resultaten</a>
@@ -33,7 +35,9 @@
                 <h2 class="card-title"><i class="fas fa-info-circle"></i> Over dit Burgerpanel</h2>
                 <p><strong>Doelstelling:</strong> @Model.Objective</p>
                 <p><strong>Organisator:</strong> @Model.Organization.Name</p>
-                <p><strong>Contactpersoon:</strong> <a href="mailto:burgerpanel@neerstad.nl">@Model.Organization.ContactPersoon.UserName</a> (projectleider participatie)</p>   
+                <p><strong>Contactpersoon:</strong> <a
+                        href="mailto:burgerpanel@neerstad.nl">@Model.Organization.ContactPersoon.UserName</a>
+                    (projectleider participatie)</p>
             </div>
         </section>
 

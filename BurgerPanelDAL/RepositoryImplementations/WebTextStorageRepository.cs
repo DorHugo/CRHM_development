@@ -2,22 +2,28 @@
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain;
+using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class WebTextStorageRepository : BaseRepository<WebTextStorage>, IWebTextStorageRepository
+public class WebTextStorageRepository(BurgerPanelDbContext context)
+    : BaseRepository<WebTextStorage>(context), IWebTextStorageRepository
 {
-    public WebTextStorageRepository(BurgerPanelDbContext context) : base(context)
+    /// <summary>
+    /// Reads the text for the homepage
+    /// </summary>
+    /// <returns></returns>
+    public async Task<IEnumerable<WebTextStorage>> ReadHomePageTextAsync()
     {
+        return await Context.WebTextStorages.Where(wts => wts.WebPageType == WebPage.HomePage).ToListAsync();
     }
 
-    public IEnumerable<WebTextStorage> ReadHomePageText()
+    /// <summary>
+    /// Reads the text for the page of all the phases
+    /// </summary>
+    /// <returns></returns>
+    public async Task<IEnumerable<WebTextStorage>> ReadPhasePageTextAsync()
     {
-        return Context.WebTextStorages.Where(wts => wts.WebPageType == WebPage.HomePage);
-    }
-
-    public IEnumerable<WebTextStorage> ReadPhasePageText()
-    {
-        return Context.WebTextStorages.Where(wts => wts.WebPageType == WebPage.PhasePage);
+        return await Context.WebTextStorages.Where(wts => wts.WebPageType == WebPage.PhasePage).ToListAsync();
     }
 }

@@ -15,7 +15,7 @@ public class PanelClass : ITenanted
         Participants = participants;
         Phases = phases;
         Recommendations = recommendations;
-    }       
+    }
 
     public PanelClass(string topic, OrganizationClass organization)
     {
@@ -40,7 +40,7 @@ public class PanelClass : ITenanted
     public PanelClass()
     {
     }
-    
+
 
     [Key] [Required] public Guid PanelId { get; set; }
 
@@ -57,34 +57,30 @@ public class PanelClass : ITenanted
     public List<Recommendation> Recommendations { get; set; }
     public IEnumerable<Facilitation>? Facilitations { get; set; }
     public Enquete? Enquete { get; set; }
-    
 
-    [Required]
-    [StringLength(255)]
-    public string TenantId { get; set; }
+
+    [Required] [StringLength(255)] public string TenantId { get; set; }
 
     public PanelPhase GetCurrentPhase()
     {
         foreach (var panelPhase in Phases.OrderBy(p => p.Phase.PhaseType))
-        {
-            if(panelPhase.EndDate == null)
+            if (panelPhase.EndDate == null)
                 return panelPhase;
-        }
         return null;
     }
+
     public PanelPhase StartNextPhase()
     {
         var orderedPhases = Phases.OrderBy(p => p.Phase.PhaseType).ToList();
-        
-        for (int i = 0; i < orderedPhases.Count; i++)
-        {
+
+        for (var i = 0; i < orderedPhases.Count; i++)
             if (orderedPhases[i].EndDate == null)
             {
                 orderedPhases[i].EndDate = DateTime.UtcNow;
-                orderedPhases[i+1].StartDate = DateTime.UtcNow;
+                orderedPhases[i + 1].StartDate = DateTime.UtcNow;
                 return orderedPhases[i];
             }
-        }
+
         return null;
     }
 }

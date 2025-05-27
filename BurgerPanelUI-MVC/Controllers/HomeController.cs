@@ -7,80 +7,75 @@ using Newtonsoft.Json;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
-public class HomeController : Controller
+public class HomeController(
+    IOrganizationManager organizationManager,
+    IOptionManager optionManager,
+    IWebTextStorageManager webTextStorageManager,
+    IPanelManager panelManager)
+    : Controller
 {
-    private readonly IOrganizationManager _organizationManager;
-    private readonly IOptionManager _optionManager;
-    private readonly IWebTextStorageManager _webTextStorageManager;
-    private readonly IPanelManager _panelManager;
-    public HomeController(IOrganizationManager organizationManager, IOptionManager optionManager, IWebTextStorageManager webTextStorageManager, IPanelManager panelManager)
-    {
-        _organizationManager = organizationManager;
-        _optionManager = optionManager;
-        _webTextStorageManager = webTextStorageManager;
-        _panelManager = panelManager;
-    }
-
     public IActionResult Index()
     {
-        var webText = _webTextStorageManager.GetHomePageText();
+        var webText = webTextStorageManager.GetHomePageText().GetAwaiter().GetResult();
         return View(webText);
     }
-    
+
     public IActionResult Phase()
     {
-        var webText = _webTextStorageManager.GetPhasePageText();
+        var webText = webTextStorageManager.GetPhasePageText().GetAwaiter().GetResult();
         return View(webText);
     }
 
     public ActionResult Questionnaire()
     {
-        var questions = _organizationManager.GetOrganizationQuestionsWithOptions().GetAwaiter().GetResult();
+        var questions = organizationManager.GetOrganizationQuestionsWithOptions().GetAwaiter().GetResult();
         return View(questions.ToList());
     }
 
     public ViewResult ProjectPaginas()
     {
-        var panels = _panelManager.GetFirs15PanelsWithOrganizationAndPhases();
+        var panels = panelManager.GetFirs15PanelsWithOrganizationAndPhases().GetAwaiter().GetResult();
         return View(panels);
     }
-    
+
     public ActionResult ProjectPagina(Guid panelId)
     {
-        var panel =   _panelManager.GetPanelForProjectPagina(panelId).GetAwaiter().GetResult();
+        var panel = panelManager.GetPanelForProjectPagina(panelId).GetAwaiter().GetResult();
 
-        return View( panel);
+        return View(panel);
     }
-    
+
     public ViewResult Budget()
     {
         return View();
     }
-    
+
     [HttpPost]
-    public IActionResult Results([Bind]QuestionnaireViewModel viewModel)
+    public IActionResult Results([Bind] QuestionnaireViewModel viewModel)
     {
         if (!ModelState.IsValid)
         {
-            var questions = _organizationManager.GetOrganizationQuestionsWithOptions().GetAwaiter().GetResult();
+            var questions = organizationManager.GetOrganizationQuestionsWithOptions().GetAwaiter().GetResult();
             return View("Questionnaire", questions.ToList());
         }
-        
+
         var questionnaireAnswers = new List<OrganizationAnswerQuestion>();
         foreach (var questions in viewModel.Questions)
         {
-            var question =  _organizationManager.GetOrganizationQuestionByGuidAsync(questions.QuestionId).GetAwaiter().GetResult();
-            var option =  _optionManager.GetOrganizationOptionByGuid(questions.SelectedOptionId).GetAwaiter().GetResult();
+            var question = organizationManager.GetOrganizationQuestionByGuidAsync(questions.QuestionId).GetAwaiter()
+                .GetResult();
+            var option = optionManager.GetOrganizationOptionByGuid(questions.SelectedOptionId).GetAwaiter()
+                .GetResult();
             questionnaireAnswers.Add(new OrganizationAnswerQuestion
             {
                 Question = question,
                 Option = option
             });
         }
-        
-        int totalScore = (int)questionnaireAnswers
+
+        var totalScore = (int)questionnaireAnswers
             .Where(a => a.Option != null)
-            .Sum(a => a.Option.Weight);
+            .Sum(a => a.Option!.Weight)!;
 
         string recommendation;
         string recommendationClass;
@@ -111,8 +106,8 @@ public class HomeController : Controller
                 .Select(a => new AnsweredQuestionViewModel
                 {
                     QuestionText = a.Question.QuestionText,
-                    SelectedOptionText = a.Option.OptionText,
-                    Weight = (int)a.Option.Weight
+                    SelectedOptionText = a.Option!.OptionText,
+                    Weight = (int)a.Option.Weight!
                 })
                 .ToList(),
             Questions = viewModel.Questions
@@ -128,9 +123,10 @@ public class HomeController : Controller
         if (TempData["ResultsData"] is string serializedData)
         {
             var model = JsonConvert.DeserializeObject<ResultsViewModel>(serializedData);
-            TempData["ResultsData"] = serializedData; 
+            TempData["ResultsData"] = serializedData;
             return View(model);
         }
+
         return RedirectToAction("Questionnaire");
     }
 
@@ -145,6 +141,4 @@ public class HomeController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
-    
-    
 }

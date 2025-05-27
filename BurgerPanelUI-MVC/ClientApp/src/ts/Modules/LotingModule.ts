@@ -130,10 +130,12 @@ export async function startFinalLoting() {
 
     console.log(response)
 }
+
 export async function startForceFinalLoting() {
     const recruitmentId = GetRecruitmentId();
     await PostRequest(`/Default/api/Organizations/ForceFinalLoting/${recruitmentId}`);
 }
+
 export async function fillSelectWithOptions(option: SelectOption, selectElement: HTMLSelectElement): Promise<void> {
     selectElement.insertAdjacentHTML("beforeend", `<option value="${option.value}">${option.text}</option>`)
 }

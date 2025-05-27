@@ -5,7 +5,6 @@
 @using BurgerPanelDomain
 @using BurgerPanelDomain.ContentManagement
 @using BurgerPanelDomain.Panel
-@using Microsoft.AspNetCore.Mvc.TagHelpers
 @model IEnumerable<BurgerPanelDomain.ContentManagement.Document>
 @inject TenantContext TenantContext
 
@@ -100,9 +99,9 @@
 
                     <div class="mb-3">
                         <label class="form-label">Kies Panel</label>
-                        <input type="hidden" name="PanelId" value="@panel.PanelId" />
+                        <input type="hidden" name="PanelId" value="@panel.PanelId"/>
                         <select class="form-select" name="PanelId" disabled>
-                                <option value="@panel.PanelId">@panel.Topic</option>
+                            <option value="@panel.PanelId">@panel.Topic</option>
                         </select>
                     </div>
 

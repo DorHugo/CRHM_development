@@ -13,11 +13,11 @@ public class RecruitmentManager(
     IQuestionManager questionManager,
     IOptionRepository optionRepository,
     ICodeManager codeManager
-    )
+)
     : BaseManager<Recruitment, IRecruitmentRepository>(repository), IRecruitmentManager
 {
     /// <summary>
-    /// generates a select amount of codes for a questiongroup
+    ///     generates a select amount of codes for a questiongroup
     /// </summary>
     /// <param name="amount"></param>
     /// <param name="group"></param>
@@ -45,6 +45,7 @@ public class RecruitmentManager(
                     GroupId = group.QuestionGroupId
                 });
             }
+
             await codeManager.AddBatchAsync(codes);
             return true;
         }
@@ -53,9 +54,9 @@ public class RecruitmentManager(
             return false;
         }
     }
-    
+
     /// <summary>
-    /// Gets the recruitment with the panel for a user
+    ///     Gets the recruitment with the panel for a user
     /// </summary>
     /// <param name="userId"></param>
     /// <returns>A recruitment (nullable)</returns>
@@ -63,9 +64,9 @@ public class RecruitmentManager(
     {
         return Repository.ReadRecruitmentWithPanelByUserAsync(userId);
     }
-    
+
     /// <summary>
-    /// Sends a mail to the selected participants
+    ///     Sends a mail to the selected participants
     /// </summary>
     /// <param name="recruitment"></param>
     /// <param name="subject"></param>
@@ -77,9 +78,9 @@ public class RecruitmentManager(
                 emailSender.SendEmailAsync(participant.User.Email,
                     subject, body);
     }
-    
+
     /// <summary>
-    /// Gets a recruitment with its panel
+    ///     Gets a recruitment with its panel
     /// </summary>
     /// <param name="id"></param>
     /// <returns>A recruitment</returns>
@@ -87,9 +88,9 @@ public class RecruitmentManager(
     {
         return Repository.ReadRecruitmentWithPanel(id);
     }
-    
+
     /// <summary>
-    /// Gets the extra questions for a recruitment
+    ///     Gets the extra questions for a recruitment
     /// </summary>
     /// <param name="result"></param>
     /// <returns>A recruitment with the extra questions</returns>
@@ -99,7 +100,7 @@ public class RecruitmentManager(
     }
 
     /// <summary>
-    /// Gets the questionGroups from a recruitment
+    ///     Gets the questionGroups from a recruitment
     /// </summary>
     /// <param name="recruitmentId"></param>
     /// <returns>An IEnumerable of questionGroup</returns>
@@ -107,9 +108,9 @@ public class RecruitmentManager(
     {
         return Repository.ReadQuestionGroupsByRecruitmentIdAsync(recruitmentId);
     }
-    
+
     /// <summary>
-    /// Adds the answers to an extra question
+    ///     Adds the answers to an extra question
     /// </summary>
     /// <param name="user"></param>
     /// <param name="answers"></param>
@@ -124,7 +125,7 @@ public class RecruitmentManager(
                 var question = await questionManager.GetByIdAsync(Guid.TryParse(questionIdString, out var questionId)
                     ? questionId
                     : Guid.Empty);
-                question.Choices.Add(Guid.TryParse(user.Id, out var userId) ? userId : Guid.Empty,
+                question!.Choices.Add(Guid.TryParse(user.Id, out var userId) ? userId : Guid.Empty,
                     await optionRepository.ReadByIdAsync(Guid.TryParse(answerIdString, out var answerId)
                         ? answerId
                         : Guid.Empty) ?? throw new InvalidOperationException());
@@ -137,9 +138,9 @@ public class RecruitmentManager(
             // ignored
         }
     }
-    
+
     /// <summary>
-    /// Gets the recruitment for a code
+    ///     Gets the recruitment for a code
     /// </summary>
     /// <param name="code"></param>
     /// <returns>A recruitment (nullable)</returns>
@@ -147,9 +148,9 @@ public class RecruitmentManager(
     {
         return Repository.ReadRecruitmentFromCodeAsync(code);
     }
-    
+
     /// <summary>
-    /// Gets the current size of the recruitment
+    ///     Gets the current size of the recruitment
     /// </summary>
     /// <param name="recruitmentGuid"></param>
     /// <returns>The current size of a recruitment</returns>
@@ -161,9 +162,9 @@ public class RecruitmentManager(
             totalCurrentSize += questiongroup.Codes.Count(c => c.Participating);
         return totalCurrentSize;
     }
-    
+
     /// <summary>
-    /// Gets the recruitment for a panel id with codes
+    ///     Gets the recruitment for a panel id with codes
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>A recruitment (nullable)</returns>
@@ -171,9 +172,9 @@ public class RecruitmentManager(
     {
         return Repository.ReadRecruitmentFromPanelIdWithCodes(panelId);
     }
-    
+
     /// <summary>
-    /// Gets the recruitment with its panel and its participants
+    ///     Gets the recruitment with its panel and its participants
     /// </summary>
     /// <param name="recruitmentId"></param>
     /// <returns>A recruitment (nullable)</returns>
@@ -181,9 +182,9 @@ public class RecruitmentManager(
     {
         return Repository.ReadRecruitmentWithPanelAndParticipants(recruitmentId);
     }
-    
+
     /// <summary>
-    /// Gets a recruitment with its questionGroups
+    ///     Gets a recruitment with its questionGroups
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>A recruitment (nullable)</returns>
@@ -191,9 +192,9 @@ public class RecruitmentManager(
     {
         return Repository.ReadRecruitmentWithQuestionGroupsFromPanelId(panelId);
     }
-    
+
     /// <summary>
-    /// Gets the panel from the recruitment id
+    ///     Gets the panel from the recruitment id
     /// </summary>
     /// <param name="recruitmentGuid"></param>
     /// <returns>A recruitment (nullable)</returns>

@@ -1,10 +1,10 @@
 ﻿import {GetRequest} from "./RestApi";
 
-export async function CheckIfGemeenteExist(Gemeente: string):Promise<string> {
-    const gemeentes:Gemeentes[] = await GetRequest(`/api/Organizations/GetGemeentes`)
+export async function CheckIfGemeenteExist(Gemeente: string): Promise<string> {
+    const gemeentes: Gemeentes[] = await GetRequest(`/api/Organizations/GetGemeentes`)
     let gemmeenteCode = "";
-    gemeentes.forEach(g =>{
-        if(g.Name==Gemeente){
+    gemeentes.forEach(g => {
+        if (g.Name == Gemeente) {
             gemmeenteCode = g.ExternalCode;
         }
     })
@@ -12,14 +12,14 @@ export async function CheckIfGemeenteExist(Gemeente: string):Promise<string> {
 }
 
 interface Gemeentes {
-    ExternalCode:string;
-    Name:string;
+    ExternalCode: string;
+    Name: string;
 }
 
-export async function GetGroteGemeente(ExternalCode:string){
-    const grote:number = await GetRequest(`/api/Organizations/GetGroteGemeente/${ExternalCode}`);
+export async function GetGroteGemeente(ExternalCode: string) {
+    const grote: number = await GetRequest(`/api/Organizations/GetGroteGemeente/${ExternalCode}`);
     const groteGemeente = document.getElementById("GroteGemeente") as HTMLInputElement;
-    groteGemeente.value  = grote+"";
+    groteGemeente.value = grote + "";
     return grote;
 }
 

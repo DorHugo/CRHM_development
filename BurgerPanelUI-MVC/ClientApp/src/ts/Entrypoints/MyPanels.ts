@@ -11,17 +11,17 @@ const PanelList = document.getElementById("PanelsList") as HTMLDivElement;
 
 addPanelButton.addEventListener("click", async (e) => {
     e.preventDefault();
-    
-    if(validateForm()){
-        const newPanel:CreatePanelDto = {
-            topic:panelTopic.value,
-            objective:panelObjective.value,
-            startDate:startDate.value,
-            endDate:endDate.value,
+
+    if (validateForm()) {
+        const newPanel: CreatePanelDto = {
+            topic: panelTopic.value,
+            objective: panelObjective.value,
+            startDate: startDate.value,
+            endDate: endDate.value,
         }
-        
-        const panelId : string = await PostRequestWithBody(`/api/PanelManagement/CreatePanel`, newPanel,true)
-        
+
+        const panelId: string = await PostRequestWithBody(`/api/PanelManagement/CreatePanel`, newPanel, true)
+
         PanelList.insertAdjacentHTML("beforeend", `
         <div class="col">
                     <a class="panel-card-link" href="/Organization/Dashboard?panelId=${panelId}">
@@ -65,7 +65,7 @@ export interface CreatePanelDto {
 function validateForm() {
 
     let isValid = true;
-    
+
     resetValidation();
 
     if (!panelTopic.value.trim()) {

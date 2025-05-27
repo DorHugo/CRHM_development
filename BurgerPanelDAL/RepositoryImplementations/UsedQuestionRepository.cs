@@ -9,7 +9,7 @@ public class UsedQuestionRepository(BurgerPanelDbContext context)
     : BaseRepository<UsedQuestion>(context), IUsedQuestionRepository
 {
     /// <summary>
-    /// Creates a UsedQuestion
+    ///     Creates a UsedQuestion
     /// </summary>
     /// <param name="question"></param>
     /// <returns>Whether a UsedQuestion is created</returns>

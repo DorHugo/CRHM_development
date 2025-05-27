@@ -5,6 +5,6 @@ namespace BurgerPanelDAL.RepositoryInterfaces;
 
 public interface IWebTextStorageRepository : IRepository<WebTextStorage>
 {
-    IEnumerable<WebTextStorage> ReadHomePageText();
-    IEnumerable<WebTextStorage> ReadPhasePageText();
+    Task<IEnumerable<WebTextStorage>> ReadHomePageTextAsync();
+    Task<IEnumerable<WebTextStorage>> ReadPhasePageTextAsync();
 }

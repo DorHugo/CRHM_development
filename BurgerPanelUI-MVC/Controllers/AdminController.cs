@@ -26,19 +26,15 @@ public class AdminController(
         var questions = organizationManager.GetOrganizationQuestionsWithOptions().GetAwaiter().GetResult();
         return View(questions.ToList());
     }
-    
+
     [HttpGet("[action]")]
     public async Task<IActionResult> Tickets(bool showAll = false)
     {
         IEnumerable<Ticket> tickets;
         if (showAll)
-        {
             tickets = await ticketManager.GetAllTicketsWithAssignedUser();
-        }
         else
-        {
             tickets = await ticketManager.GetAllTicketsThatAreOpenWithoutAnAssignedUser();
-        }
 
         return View(new AdminTicketViewModel(tickets.ToList(), showAll, await ticketManager.CountTickets(),
             await ticketManager.CountTickets(TicketStatus.Open),
@@ -46,41 +42,36 @@ public class AdminController(
             await ticketManager.CountTickets(TicketStatus.InProgress),
             await ticketManager.CountTickets(TicketStatus.Closed)));
     }
-    
+
     [HttpGet("[action]/{id}")]
     public async Task<IActionResult> TicketDetails(Guid id)
     {
         var ticket = await ticketManager.GetTicketWithAssignedUser(id);
-        if (ticket == null)
-        {
-            return NotFound();
-        }
-        
+        if (ticket == null) return NotFound();
+
         return View(new TicketDetailsViewModel(ticket, ticket.AdminNotes));
     }
-    
+
     [HttpPost("[action]/{id}")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ClaimTicket(Guid id)
     {
         var ticket = await ticketManager.GetTicketWithAssignedUser(id);
-        if (ticket == null)
-        {
-            return NotFound();
-        }
-            
+        if (ticket == null) return NotFound();
+
         if (ticket.AssignedToUserId != null)
         {
             TempData["Error"] = "This ticket has already been claimed by another admin.";
             return RedirectToAction(nameof(Tickets));
         }
-            
-        var currentUser = await userManager.GetUserAsync(User) ?? throw new AuthenticationException("User is not found.");
+
+        var currentUser = await userManager.GetUserAsync(User) ??
+                          throw new AuthenticationException("User is not found.");
         ticket.AssignedToUserId = currentUser.Id;
         ticket.Status = TicketStatus.Assigned;
         ticket.AssignedDate = DateTime.Now;
-            
-        bool succeeded = await ticketManager.ChangeAsync(ticket);
+
+        var succeeded = await ticketManager.ChangeAsync(ticket);
         if (!succeeded)
         {
             TempData["Error"] = "Something went wrong when claiming the ticket. Please try again later.";
@@ -92,7 +83,7 @@ public class AdminController(
             TempData["Error"] = "There needs to be an email coupled with your account in order to claim a ticket.";
             return RedirectToAction(nameof(Tickets), new { id = ticket.Id });
         }
-        
+
         TempData["Success"] = "Ticket has been successfully claimed!";
         await emailSender.SendEmailAsync(currentUser.Email, "You have successfully claimed a ticket!", $@"
 <!DOCTYPE html>
@@ -184,74 +175,62 @@ public class AdminController(
 </html>");
         return RedirectToAction(nameof(TicketDetails), new { id = ticket.Id });
     }
-    
+
     [HttpPost("[action]/{id}")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> UpdateTicket(Guid id, TicketDetailsViewModel model)
     {
         var ticket = await ticketManager.GetByIdAsync(id);
-        if (ticket == null)
-        {
-            return NotFound();
-        }
-            
+        if (ticket == null) return NotFound();
+
         ticket.AdminNotes = model.AdminNotes;
         ticket.Status = TicketStatus.InProgress;
-            
-        bool succeeded = await ticketManager.ChangeAsync(ticket);
+
+        var succeeded = await ticketManager.ChangeAsync(ticket);
         if (!succeeded)
         {
             TempData["Error"] = "Something went wrong when updating the ticket. Please try again later.";
             return RedirectToAction(nameof(TicketDetails), new { id = ticket.Id });
         }
+
         TempData["Success"] = "Ticket has been updated successfully!";
         return RedirectToAction(nameof(TicketDetails), new { id = ticket.Id });
     }
-    
+
     [HttpPost("[action]/{id}")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CloseTicket(Guid id, string adminNotes = "")
     {
         var ticket = await ticketManager.GetByIdAsync(id);
-        if (ticket == null)
-        {
-            return NotFound();
-        }
-            
+        if (ticket == null) return NotFound();
+
         ticket.Status = TicketStatus.Closed;
         ticket.ClosedDate = DateTime.Now;
-        if (!string.IsNullOrEmpty(adminNotes))
-        {
-            ticket.AdminNotes = adminNotes;
-        }
-            
-        bool succeeded = await ticketManager.ChangeAsync(ticket);
+        if (!string.IsNullOrEmpty(adminNotes)) ticket.AdminNotes = adminNotes;
+
+        var succeeded = await ticketManager.ChangeAsync(ticket);
 
         if (!succeeded)
         {
             TempData["Error"] = "Something went wrong when closing the ticket. Please try again later.";
             return RedirectToAction(nameof(Tickets));
         }
-        
+
         TempData["Success"] = "Ticket has been closed successfully!";
         return RedirectToAction(nameof(Tickets));
     }
-    
+
     [HttpGet("[action]")]
     public async Task<IActionResult> Users(string searchTerm = "", int page = 1, int pageSize = 10)
     {
         var currentUser = await userManager.GetUserAsync(User);
-        if (currentUser == null)
-        {
-            return Unauthorized();
-        }
+        if (currentUser == null) return Unauthorized();
         var nonAdminUsers = await userManager.GetAllNonAdminUsers();
         if (!string.IsNullOrEmpty(searchTerm))
-        {
-            nonAdminUsers = nonAdminUsers.Where(u => u.UserName != null && u.Email != null && (u.UserName.Trim().Contains(searchTerm.Trim()) || 
-                u.Email.Trim().Contains(searchTerm.Trim()) ||
-                (u.PhoneNumber ?? string.Empty).Contains(searchTerm)));
-        }
+            nonAdminUsers = nonAdminUsers.Where(u => u.UserName != null && u.Email != null &&
+                                                     (u.UserName.Trim().Contains(searchTerm.Trim()) ||
+                                                      u.Email.Trim().Contains(searchTerm.Trim()) ||
+                                                      (u.PhoneNumber ?? string.Empty).Contains(searchTerm)));
 
         var userClasses = nonAdminUsers as UserClass[] ?? nonAdminUsers.ToArray();
         var users = userClasses
@@ -271,8 +250,8 @@ public class AdminController(
                 TwoFactorEnabled = u.TwoFactorEnabled
             });
 
-        int numberOfUsers = userClasses.Length;
-        
+        var numberOfUsers = userClasses.Length;
+
         var model = new AdminUsersViewModel
         {
             Users = users.ToList(),
@@ -282,10 +261,10 @@ public class AdminController(
             TotalUsers = numberOfUsers,
             TotalPages = (int)Math.Ceiling((double)numberOfUsers / pageSize)
         };
-        
+
         return View(model);
     }
-    
+
     [HttpPost("[action]")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SuspendUser(string userId, int days = 30)
@@ -308,17 +287,13 @@ public class AdminController(
         var result = await userManager.SetLockoutEndDateAsync(user, lockoutEnd);
 
         if (result.Succeeded)
-        {
             TempData["Success"] = $"User {user.UserName} has been suspended for {days} days.";
-        }
         else
-        {
             TempData["Error"] = "Failed to suspend user.";
-        }
 
         return RedirectToAction(nameof(Users));
     }
-    
+
     [HttpPost("[action]")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> UnsuspendUser(string userId)
@@ -333,17 +308,13 @@ public class AdminController(
         var result = await userManager.SetLockoutEndDateAsync(user, null);
 
         if (result.Succeeded)
-        {
             TempData["Success"] = $"User {user.UserName} has been unsuspended.";
-        }
         else
-        {
             TempData["Error"] = "Failed to unsuspend user.";
-        }
 
         return RedirectToAction(nameof(Users));
     }
-    
+
     [HttpPost("[action]")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteUser(string userId)
@@ -365,17 +336,13 @@ public class AdminController(
         var result = await userManager.DeleteAsync(user);
 
         if (result.Succeeded)
-        {
             TempData["Success"] = $"User {user.UserName} has been deleted successfully.";
-        }
         else
-        {
             TempData["Error"] = "Failed to delete user.";
-        }
 
         return RedirectToAction(nameof(Users));
     }
-    
+
     [HttpPost("[action]")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ResetUserPassword(string userId)
@@ -393,13 +360,9 @@ public class AdminController(
         var result = await userManager.ResetPasswordAsync(user, token, newPassword);
 
         if (result.Succeeded)
-        {
             TempData["Success"] = $"Password reset successful. New password: {newPassword}";
-        }
         else
-        {
             TempData["Error"] = "Failed to reset password.";
-        }
 
         return RedirectToAction(nameof(Users));
     }

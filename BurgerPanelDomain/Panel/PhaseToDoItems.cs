@@ -2,7 +2,7 @@
 
 public class PhaseToDoItems
 {
-    public PhaseToDoItems( PanelPhase panelPhase, ToDoItems toDoItems)
+    public PhaseToDoItems(PanelPhase panelPhase, ToDoItems toDoItems)
     {
         IsFinished = false;
         ToDoItems = toDoItems;
@@ -14,6 +14,6 @@ public class PhaseToDoItems
     }
 
     public bool IsFinished { get; set; }
-    public PanelPhase PanelPhase  { get; set; }
+    public PanelPhase PanelPhase { get; set; }
     public ToDoItems ToDoItems { get; set; }
 }

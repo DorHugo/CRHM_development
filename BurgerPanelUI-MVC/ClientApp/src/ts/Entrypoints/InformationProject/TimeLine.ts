@@ -17,21 +17,21 @@ makeNewTimeLine.addEventListener("click", async (e) => {
 
     const lastItem = timeline.lastElementChild as HTMLDivElement;
     const PanelId = document.getElementById("PanelId") as HTMLInputElement;
-        const date = datum.valueAsDate as Date
-       
-        const newTimeLine: ITimeLineDto = {
-            title: title.value,
-            context: context.value,
-            postTime: date,
-            bindingId: teVerbindenId.value              ,
-            bindingName: gekozenVerbinding.value,
-        }
-        console.log(PanelId.value);
-        await PostRequestWithBody(`/api/Organizations/AddTimeLine/${PanelId.value}`, newTimeLine,false);
-        
-        //TODO verander naar invoeging idpv reloaden
-       // window.location.reload();
-    
+    const date = datum.valueAsDate as Date
+
+    const newTimeLine: ITimeLineDto = {
+        title: title.value,
+        context: context.value,
+        postTime: date,
+        bindingId: teVerbindenId.value,
+        bindingName: gekozenVerbinding.value,
+    }
+    console.log(PanelId.value);
+    await PostRequestWithBody(`/api/Organizations/AddTimeLine/${PanelId.value}`, newTimeLine, false);
+
+    //TODO verander naar invoeging idpv reloaden
+    // window.location.reload();
+
 })
 
 const gekozenVerbinding = document.getElementById("gekozenVerbinding") as HTMLSelectElement;
@@ -40,9 +40,15 @@ gekozenVerbinding.addEventListener("change", async (e) => {
     e.preventDefault();
 
     switch (gekozenVerbinding.value) {
-        case "Faciliteiten": await laadInFaciliteiten(teVerbindenId); break;
-        case "Verslag": await laadInVerslag(teVerbindenId); break;
-        case "fasen": await laadInFasen(teVerbindenId); break;
+        case "Faciliteiten":
+            await laadInFaciliteiten(teVerbindenId);
+            break;
+        case "Verslag":
+            await laadInVerslag(teVerbindenId);
+            break;
+        case "fasen":
+            await laadInFasen(teVerbindenId);
+            break;
     }
 })
 

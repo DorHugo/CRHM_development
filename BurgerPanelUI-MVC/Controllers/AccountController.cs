@@ -63,10 +63,7 @@ public class AccountController(
     [Authorize]
     public async Task<IActionResult> CreateUser(SignupViewModel viewModel)
     {
-        if (viewModel.Code == null || viewModel.Email == null)
-        {
-            return RedirectToAction("LoginWithCode");
-        }
+        if (viewModel.Code == null || viewModel.Email == null) return RedirectToAction("LoginWithCode");
         var code = await codeManager.GetCodeByCodeString(viewModel.Code);
         if (code == null) return RedirectToAction("LoginWithCode");
 
@@ -96,7 +93,7 @@ public class AccountController(
             optionManager.GetByIdAsync(answer.OptionId).GetAwaiter().GetResult(),
             userManager.GetUserAsync(User).GetAwaiter().GetResult() ?? throw new InvalidOperationException()
         ));
-        
+
         await mailSender1.SendEmailAsync(viewModel.Email, "Bevestiging van uw aanmelding – Burgerpanel",
             $@"
 <!DOCTYPE html>

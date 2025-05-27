@@ -4,7 +4,7 @@ public class OrganizationQuestionDto
 {
     public Guid Id { get; set; }
     public string QuestionText { get; set; }
-    public List<OrganizationOptionsDto> Options { get; set; } = new List<OrganizationOptionsDto>();
+    public List<OrganizationOptionsDto> Options { get; set; } = new();
 }
 
 public class OrganizationOptionsDto

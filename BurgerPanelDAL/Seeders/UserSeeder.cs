@@ -4,35 +4,26 @@ using Microsoft.Extensions.Configuration;
 
 namespace BurgerPanelDAL.Seeders;
 
-public class UserSeeder
+public class UserSeeder(UserManager<UserClass> userManager, RoleManager<Roles> roleManager)
 {
-    private readonly RoleManager<Roles> _roleManager;
-    private readonly UserManager<UserClass> _userManager;
-
-    public UserSeeder(UserManager<UserClass> userManager, RoleManager<Roles> roleManager)
-    {
-        _userManager = userManager;
-        _roleManager = roleManager;
-    }
-
     public async Task SeedAsync(IConfiguration config)
     {
         #region RoleSeeding
 
         var adminRole = new AdminRole();
-        var result = await _roleManager.CreateAsync(adminRole);
+        var result = await roleManager.CreateAsync(adminRole);
         if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
 
         var burgerRole = new BurgerRole();
-        result = await _roleManager.CreateAsync(burgerRole);
+        result = await roleManager.CreateAsync(burgerRole);
         if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
 
         var panelLidRole = new PanelLidRole();
-        result = await _roleManager.CreateAsync(panelLidRole);
+        result = await roleManager.CreateAsync(panelLidRole);
         if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
 
         var organisatieRole = new OrganisatieRole();
-        result = await _roleManager.CreateAsync(organisatieRole);
+        result = await roleManager.CreateAsync(organisatieRole);
         if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
 
         #endregion
@@ -63,10 +54,10 @@ public class UserSeeder
             Role = Role.Admin
         };
 
-        result = await _userManager.CreateAsync(panelLid, "Test_123!");
+        result = await userManager.CreateAsync(panelLid, "Test_123!");
         if (result.Succeeded)
         {
-            result = await _userManager.AddToRoleAsync(panelLid,
+            result = await userManager.AddToRoleAsync(panelLid,
                 "Organisatie");
             if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
         }
@@ -75,10 +66,10 @@ public class UserSeeder
             throw new Exception(result.Errors.First().Description);
         }
 
-        result = await _userManager.CreateAsync(superAdmin, "Test_123!");
+        result = await userManager.CreateAsync(superAdmin, "Test_123!");
         if (result.Succeeded)
         {
-            result = await _userManager.AddToRoleAsync(superAdmin, "Admin");
+            result = await userManager.AddToRoleAsync(superAdmin, "Admin");
             if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
         }
         else

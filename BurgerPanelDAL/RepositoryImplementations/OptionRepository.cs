@@ -13,9 +13,9 @@ public class OptionRepository(BurgerPanelDbContext context) : BaseRepository<Opt
     {
         return await Context.OrganizationOptions.SingleAsync(oo => oo.OptionId.Equals(id));
     }
-    
+
     /// <summary>
-    /// Returns the text from the provided option
+    ///     Returns the text from the provided option
     /// </summary>
     /// <param name="optionId"></param>
     /// <returns>The optionText</returns>

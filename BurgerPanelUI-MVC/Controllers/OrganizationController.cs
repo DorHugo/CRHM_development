@@ -306,7 +306,7 @@ public class OrganizationController : Controller
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
         var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
 
-        if (user == null || !panel.TenantId.Equals(user.TenantId))
+        if (panel != null && (user == null || !panel.TenantId.Equals(user.TenantId)))
         {
             return View(new RecruitmentViewModel());
         }
@@ -324,7 +324,7 @@ public class OrganizationController : Controller
                 r.Name = "Extra Questions";
                 r.isLotingGroup = false;
                 r.isExtraQuestions = true;
-                r.TenantId = user.TenantId;
+                r.TenantId = user!.TenantId;
             });
             
             newRecruitment.ExtraQuestions = extraQuestionGroup;
@@ -421,13 +421,12 @@ public class OrganizationController : Controller
                 break;
             case PhaseType.InformatieProject:
                 var timelineCount = _panelManager.GetTimeLineFromPanelId(panelId).GetAwaiter().GetResult().Count();
-                var postCount = 1;
                 var verslagCount = _organizationManager.GetDocumentsForPanel(panelId).GetAwaiter().GetResult().Count();
 
-                currentPhase.UpdateInforamtionProjectToDoItems(postCount > 0, verslagCount > 0, timelineCount > 0);
+                currentPhase.UpdateInforamtionProjectToDoItems(true, verslagCount > 0, timelineCount > 0);
                 break;
             case PhaseType.Faciliteren:
-                var facilitations = _facilitationManager.GetFacilitationsFromPanelId(panelId).Count();
+                var facilitations = _facilitationManager.GetFacilitationsFromPanelId(panelId).GetAwaiter().GetResult().Count();
                 var votes = _panelManager.GetRecommendationsForPanel(panelId).GetAwaiter().GetResult();
                 var result = true;
 
@@ -471,7 +470,7 @@ public class OrganizationController : Controller
             {
                 Published = false
             };
-            panel.Enquete = newEnquete;
+            panel!.Enquete = newEnquete;
             _panelManager.ChangeAsync(panel);
             _panelManager.AddEnqueteAsync(false, new List<Question>(), DateOnly.FromDateTime(DateTime.Now), null);
             enquete = newEnquete;
@@ -504,7 +503,7 @@ public class OrganizationController : Controller
         if (organization is null)
             return View();
 
-        var panels = _panelManager.GetPanelsFromOrganizationWithPanelPhases(organization.OrganizationId);
+        var panels = _panelManager.GetPanelsFromOrganizationWithPanelPhases(organization.OrganizationId).GetAwaiter().GetResult();
         
         return View(panels);
     }
@@ -523,7 +522,7 @@ public class OrganizationController : Controller
         if (organization is null)
             return View();
 
-        var organizationAll = _organizationManager.GetOrganizationWithEverythingFromOrganizationId(organization.OrganizationId);
+        var organizationAll = _organizationManager.GetOrganizationWithEverythingFromOrganizationId(organization.OrganizationId).GetAwaiter().GetResult();
 
         return View(new UserManagementViewModel
         {
@@ -687,8 +686,8 @@ public class OrganizationController : Controller
                 .Select(a => new AnsweredQuestionViewModel
                 {
                     QuestionText = a.Question.QuestionText,
-                    SelectedOptionText = a.Option.OptionText,
-                    Weight = (int)a.Option.Weight
+                    SelectedOptionText = a.Option!.OptionText,
+                    Weight = (int)a.Option.Weight!
                 })
                 .ToList()
         };
@@ -706,7 +705,7 @@ public class OrganizationController : Controller
     [Route("Announcements")]
     public ViewResult Announcements(Guid panelId)
     {
-        var annoucements = _organizationManager.GetAnnouncementsFromPanel(panelId);
+        var annoucements = _organizationManager.GetAnnouncementsFromPanel(panelId).GetAwaiter().GetResult();
         return View(annoucements);
     }
 

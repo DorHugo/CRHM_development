@@ -5,41 +5,41 @@ import {showQuestionGroupInfo} from "./CodesModule";
 import {deleteQuestion} from "./Questions";
 import {Modal} from "bootstrap";
 
-export async function updateGemeenteEnGroteRecruitment(gemeente:string,grote:number) {
+export async function updateGemeenteEnGroteRecruitment(gemeente: string, grote: number) {
     let gemeenteEnGrote: RecruitmentDto = {
-        recruitmentId:GetRecruitmentId(),
+        recruitmentId: GetRecruitmentId(),
         gemeente: gemeente,
         sizeOfRecruitment: grote,
     };
 
-    await PostRequestWithBody(`/api/Organizations/UpdateGemeenteEnSizeOfRecruitment`,gemeenteEnGrote,false)
+    await PostRequestWithBody(`/api/Organizations/UpdateGemeenteEnSizeOfRecruitment`, gemeenteEnGrote, false)
 }
 
-export async function addQuestionGroup(name:string,percentage:number,grote:number,divElement:HTMLElement):Promise<string> {
+export async function addQuestionGroup(name: string, percentage: number, grote: number, divElement: HTMLElement): Promise<string> {
     let newQuestionGroup: RecruitmentDto = {
-        recruitmentId:GetRecruitmentId(),
-        questionGroupName:name,
-        questionGroupPercentage:percentage,
-        defaultQuestions:[]
+        recruitmentId: GetRecruitmentId(),
+        questionGroupName: name,
+        questionGroupPercentage: percentage,
+        defaultQuestions: []
     }
 
     await fillDefaultQuestions(newQuestionGroup);
-    let questionGroupID = await PostRequestWithBody(`/api/Organizations/AddQuestionGroup`,newQuestionGroup,true)
+    let questionGroupID = await PostRequestWithBody(`/api/Organizations/AddQuestionGroup`, newQuestionGroup, true)
 
-    await showNewQuestionGroup(newQuestionGroup,questionGroupID,divElement, grote);
-    
+    await showNewQuestionGroup(newQuestionGroup, questionGroupID, divElement, grote);
+
     // Link to show info modal
-    let element = document.getElementById(`${questionGroupID}`) as HTMLElement; 
+    let element = document.getElementById(`${questionGroupID}`) as HTMLElement;
     element.addEventListener('click', async (e) => {
         e.preventDefault();
         await showQuestionGroupInfo(questionGroupID);
     });
 
-    let percentageInput = document.getElementById(`perc-${questionGroupID}`) as HTMLInputElement; 
+    let percentageInput = document.getElementById(`perc-${questionGroupID}`) as HTMLInputElement;
     const PercentageFromTotal = document.getElementById(`totalPercentage-${questionGroupID}`) as HTMLLabelElement;
     percentageInput.addEventListener('change', async (e) => {
-        await changePercentageQuestionGroup(questionGroupID,percentageInput.value);
-        PercentageFromTotal.textContent = `(${berekenPercentageWaarde(grote,Number(percentageInput.value))} Deelnemers)`;
+        await changePercentageQuestionGroup(questionGroupID, percentageInput.value);
+        PercentageFromTotal.textContent = `(${berekenPercentageWaarde(grote, Number(percentageInput.value))} Deelnemers)`;
     });
 
     const groupDiv = document.getElementById(questionGroupID)?.closest('.d-flex');
@@ -58,6 +58,7 @@ export async function addQuestionGroup(name:string,percentage:number,grote:numbe
 
     return questionGroupID;
 }
+
 export function berekenPercentageWaarde(cijfer: number, percentage: number): number {
     if (isNaN(cijfer) || isNaN(percentage) || cijfer <= 0) {
         return 0;
@@ -66,7 +67,7 @@ export function berekenPercentageWaarde(cijfer: number, percentage: number): num
 }
 
 
-export async function fillDefaultQuestions(newQuestionGroup:RecruitmentDto) {
+export async function fillDefaultQuestions(newQuestionGroup: RecruitmentDto) {
     // --- Corrected Logic: Find checked radio for EACH question group ---
     newQuestionGroup.defaultQuestions = []; // Initialize/clear the array
     const questionCards = document.querySelectorAll<HTMLElement>('.question-card'); // Get all question containers
@@ -93,7 +94,7 @@ export async function fillDefaultQuestions(newQuestionGroup:RecruitmentDto) {
 
 
 // Updated HTML Generation function
-export async function showNewQuestionGroup(newQuestionGroup:RecruitmentDto, questionGroupId:string, divElement:HTMLElement, totalSize: number) {
+export async function showNewQuestionGroup(newQuestionGroup: RecruitmentDto, questionGroupId: string, divElement: HTMLElement, totalSize: number) {
     const calculatedParticipants = berekenPercentageWaarde(totalSize, newQuestionGroup.questionGroupPercentage ?? 0);
 
     // Use insertAdjacentHTML on the intended container (e.g., the <section id="QuestionGroups">)
@@ -150,7 +151,7 @@ export async function showNewQuestionGroup(newQuestionGroup:RecruitmentDto, ques
 }
 
 
-export function addQuestionGroupInfoToExisting(){
+export function addQuestionGroupInfoToExisting() {
     let questionGroups = document.querySelectorAll('.question-group-link');
 
     questionGroups.forEach(element => {
@@ -159,6 +160,7 @@ export function addQuestionGroupInfoToExisting(){
         element.addEventListener('click', handleQuestionGroupInfoClick); // Add the new listener
     });
 }
+
 // Define the handler function separately to allow removal
 async function handleQuestionGroupInfoClick(e: Event) {
     e.preventDefault(); // Prevent default link behavior
@@ -167,7 +169,7 @@ async function handleQuestionGroupInfoClick(e: Event) {
 }
 
 
-export function addDeleteButtonToExisting(url:string){
+export function addDeleteButtonToExisting(url: string) {
     let buttons = document.querySelectorAll('.delete-question') as NodeListOf<HTMLElement>;
     buttons.forEach(element => {
         element.addEventListener('click', async (e) => {
@@ -179,7 +181,7 @@ export function addDeleteButtonToExisting(url:string){
 }
 
 
-export async function resetQuestionGroup(NaamQuestionGroup:HTMLInputElement,PercentageQuestionGroup:HTMLInputElement){
+export async function resetQuestionGroup(NaamQuestionGroup: HTMLInputElement, PercentageQuestionGroup: HTMLInputElement) {
     // Find the 'no selection' radios and check them, uncheck others
     const questionCards = document.querySelectorAll<HTMLElement>('.question-card');
     questionCards.forEach(card => {
@@ -198,7 +200,7 @@ export async function resetQuestionGroup(NaamQuestionGroup:HTMLInputElement,Perc
 }
 
 
-export async function startRecruitment(gemeente:string,grote:number) {
+export async function startRecruitment(gemeente: string, grote: number) {
     const loadingScreen = document.getElementById("loadingModal") as HTMLElement;
     if (!loadingScreen) {
         console.error("Loading modal not found!");
@@ -214,7 +216,7 @@ export async function startRecruitment(gemeente:string,grote:number) {
     }
 
     try {
-        await PostRequestWithBody(`/api/Organizations/finishRekruitment`, recruitmentDto,false);
+        await PostRequestWithBody(`/api/Organizations/finishRekruitment`, recruitmentDto, false);
         window.location.reload()
     } catch (error) {
         console.error("Failed to finish recruitment:", error);
@@ -224,7 +226,7 @@ export async function startRecruitment(gemeente:string,grote:number) {
 }
 
 
-export async function changePercentageQuestionGroup(questionGroupId:string,percentage:string) {
+export async function changePercentageQuestionGroup(questionGroupId: string, percentage: string) {
     // Basic validation
     const percValue = parseFloat(percentage);
     if (isNaN(percValue) || percValue < 0 || percValue > 100) {
@@ -235,10 +237,11 @@ export async function changePercentageQuestionGroup(questionGroupId:string,perce
     await PostRequest(`/api/Organizations/changePercentageQuestionGroup/${questionGroupId}/${percValue}`);
 
 }
-export function addPercentageChangeTOexisting(listForPercentage: NodeListOf<HTMLInputElement>,grote:number) {
+
+export function addPercentageChangeTOexisting(listForPercentage: NodeListOf<HTMLInputElement>, grote: number) {
 
     listForPercentage.forEach((element: HTMLInputElement) => {
-        element.addEventListener('change',async(e )=>{
+        element.addEventListener('change', async (e) => {
             e.preventDefault();
             const questionGroupId = element.id.replace('perc-', '');
             const percentageFromTotalLabel = document.getElementById(`totalPercentage-${questionGroupId}`) as HTMLLabelElement | null; // Null check
@@ -248,10 +251,10 @@ export function addPercentageChangeTOexisting(listForPercentage: NodeListOf<HTML
             const totalSizeInput = document.getElementById('AantalDeelnemers') as HTMLInputElement;
             const grote = totalSizeInput ? parseInt(totalSizeInput.value, 10) : 0;
 
-            await changePercentageQuestionGroup(questionGroupId,element.value);
+            await changePercentageQuestionGroup(questionGroupId, element.value);
 
             if (percentageFromTotalLabel) {
-                percentageFromTotalLabel.textContent = `(${berekenPercentageWaarde(grote,Number(element.value))} Deelnemers)`;
+                percentageFromTotalLabel.textContent = `(${berekenPercentageWaarde(grote, Number(element.value))} Deelnemers)`;
             } else {
                 console.warn("Could not find total percentage label for:", questionGroupId);
             }
@@ -260,7 +263,7 @@ export function addPercentageChangeTOexisting(listForPercentage: NodeListOf<HTML
 }
 
 
-export async function deleteQuestionGroup(questionGroupId:string){
+export async function deleteQuestionGroup(questionGroupId: string) {
     try {
         await PostRequest(`/api/Organizations/deleteQuestionGroup/${questionGroupId}`);
         const questionGroupCard = document.getElementById(`group-${questionGroupId}`);
@@ -277,7 +280,7 @@ export async function deleteQuestionGroup(questionGroupId:string){
 }
 
 
-export function addDeleteQuestionGroup(listForDelete:NodeListOf<HTMLButtonElement>){
+export function addDeleteQuestionGroup(listForDelete: NodeListOf<HTMLButtonElement>) {
     listForDelete.forEach((element: HTMLButtonElement) => {
         element.addEventListener('click', async (e) => {
             e.preventDefault();

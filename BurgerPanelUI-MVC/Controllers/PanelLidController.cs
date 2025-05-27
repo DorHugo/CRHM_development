@@ -38,6 +38,7 @@ public class PanelLidController(
             _logger.LogWarning("No Document found. returning page without document");
             return View(new ProjectPaginaDto());
         }
+
         var content = documentProcessor.ProcessDocument(projectPagina.Data, projectPagina.FileType, false).GetAwaiter()
             .GetResult();
         var lines = content.Split('\n');
@@ -53,7 +54,9 @@ public class PanelLidController(
             Documents = documentss.Select(d => new DocumentViewModel
             {
                 Title = d.Title,
-                Content = documentProcessor.ProcessDocument(d.Data, d.FileType ?? throw new InvalidOperationException(), false).GetAwaiter().GetResult()
+                Content = documentProcessor
+                    .ProcessDocument(d.Data, d.FileType ?? throw new InvalidOperationException(), false).GetAwaiter()
+                    .GetResult()
             })
         });
     }

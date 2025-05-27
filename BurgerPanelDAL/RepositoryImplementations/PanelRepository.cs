@@ -1,11 +1,7 @@
-﻿using System.Reflection.Metadata;
-using BurgerPanelDAL.DBContext_package;
+﻿using BurgerPanelDAL.DBContext_package;
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
-using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Panel;
-using Microsoft.EntityFrameworkCore;
-using BurgerPanelDomain.Recruitment;
 using BurgerPanelDomain.User;
 using Microsoft.EntityFrameworkCore;
 using Document = BurgerPanelDomain.ContentManagement.Document;
@@ -15,19 +11,19 @@ namespace BurgerPanelDAL.RepositoryImplementations;
 public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<PanelClass>(context), IPanelRepository
 {
     /// <summary>
-    /// Reads a panel with all its navigation properties by id
+    ///     Reads a panel with all its navigation properties by id
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>A Panel (nullable)</returns>
     public async Task<PanelClass?> ReadPanelWithAllByIdAsync(Guid panelId)
     {
         return await DbSet.Include(p => p.Participants).Include(p => p.Recommendations).Include(p => p.Enquete)
-             .Include(p => p.Organization).Include(p => p.Phases)
-             .SingleOrDefaultAsync(p => p.PanelId.Equals(panelId));
+            .Include(p => p.Organization).Include(p => p.Phases)
+            .SingleOrDefaultAsync(p => p.PanelId.Equals(panelId));
     }
 
     /// <summary>
-    /// Returns the amount of panels in a tenant.
+    ///     Returns the amount of panels in a tenant.
     /// </summary>
     /// <returns>The amount of panels in a tenant</returns>
     public async Task<int> GetAmountOfPanelsAsync()
@@ -36,7 +32,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Reads all the documents in a panel
+    ///     Reads all the documents in a panel
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>Returns all the documents in a panel</returns>
@@ -46,7 +42,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Returns all the panels for a tenant
+    ///     Returns all the panels for a tenant
     /// </summary>
     /// <param name="tenantId"></param>
     /// <returns>An IEnumerable of PanelClass</returns>
@@ -56,7 +52,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Returns the panel that corresponds with the name
+    ///     Returns the panel that corresponds with the name
     /// </summary>
     /// <param name="topic"></param>
     /// <returns>A single Panel (nullable)</returns>
@@ -66,16 +62,16 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// gets all recommendations
+    ///     gets all recommendations
     /// </summary>
     /// <returns>An IEnumerable of Recommendation</returns>
     public async Task<IEnumerable<Recommendation>> ReadRecommendationsAsync()
     {
         return await Context.Recommendations.ToListAsync();
     }
-    
+
     /// <summary>
-    /// Reads a single recommendation with its panel
+    ///     Reads a single recommendation with its panel
     /// </summary>
     /// <param name="recommendationId"></param>
     /// <returns>A recommendation (nullable)</returns>
@@ -86,7 +82,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Adds a new PanelParticipant
+    ///     Adds a new PanelParticipant
     /// </summary>
     /// <param name="panelParticipant"></param>
     /// <returns>Returns whether the panelParticipant was succesfully added</returns>
@@ -97,7 +93,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Adds a new recommendation to a panel
+    ///     Adds a new recommendation to a panel
     /// </summary>
     /// <param name="recommendation"></param>
     /// <returns>Returns whether the recommendation was added to the database</returns>
@@ -108,23 +104,20 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Deletes a recommendation
+    ///     Deletes a recommendation
     /// </summary>
     /// <param name="recommendationId"></param>
     /// <returns>Returns whether the delete operation succeeded</returns>
     public async Task<bool> DeleteRecommendationAsync(Guid recommendationId)
     {
         var recommendation = await Context.Recommendations.FindAsync(recommendationId);
-        if (recommendation is null)
-        {
-            return false;
-        }
+        if (recommendation is null) return false;
         Context.Recommendations.Remove(recommendation);
         return await Context.SaveChangesAsync() > 0;
     }
-    
+
     /// <summary>
-    /// Returns a single panel with its phases and tasks 
+    ///     Returns a single panel with its phases and tasks
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>A PanelClass (nullable)</returns>
@@ -140,7 +133,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Returns the ToDoItems of a panelPhase
+    ///     Returns the ToDoItems of a panelPhase
     /// </summary>
     /// <param name="currentPhase"></param>
     /// <returns>An IEnumerable of ToDoItems</returns>
@@ -152,9 +145,9 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
                         p.PanelPhase.Panel.PanelId == currentPhase.Panel.PanelId)
             .ToListAsync();
     }
-    
+
     /// <summary>
-    /// Updates a PanelPhase
+    ///     Updates a PanelPhase
     /// </summary>
     /// <param name="currentPhase"></param>
     /// <returns>Whether the update succeeded or not</returns>
@@ -163,9 +156,9 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
         Context.Update(currentPhase);
         return await Context.SaveChangesAsync() > 0;
     }
-    
+
     /// <summary>
-    /// Updates the ToDoItems of a panelPhase
+    ///     Updates the ToDoItems of a panelPhase
     /// </summary>
     /// <param name="panelPhase"></param>
     public async Task SaveToDoItemChanges(PanelPhase panelPhase)
@@ -178,7 +171,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Creates a PhaseToDoItem
+    ///     Creates a PhaseToDoItem
     /// </summary>
     /// <param name="phasetoDoItem"></param>
     public async Task<bool> CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem)
@@ -188,29 +181,27 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Reads the timeline for a panel
+    ///     Reads the timeline for a panel
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>An IEnumerable of TimeLine</returns>
     public Task<PanelClass?> ReadPanelForProjectPagina(Guid panelId)
     {
         return Context.Panels
-            .Include(p => p.Phases).ThenInclude(p => p.Phase)//Voor currentPhase name te vinden
-            .Include(p => p.Organization).ThenInclude(p => p.ContactPersoon)//Voor organisatie naam en contact persoon
+            .Include(p => p.Phases).ThenInclude(p => p.Phase) //Voor currentPhase name te vinden
+            .Include(p => p.Organization).ThenInclude(p => p.ContactPersoon) //Voor organisatie naam en contact persoon
             .SingleOrDefaultAsync(p => p.PanelId == panelId);
     }
 
-    public IEnumerable<PanelClass> ReadFirst10PanelsFromOrganizationWithPanelPhases()
+    /// <summary>
+    ///     Reads the first 10 panels with its organization and panelphases
+    /// </summary>
+    /// <returns>An IEnumerable of Panel</returns>
+    public async Task<IEnumerable<PanelClass>> ReadFirst10PanelsWithOrganizationAndPanelPhasesAsync()
     {
-        return Context.Panels.Take(15).Include(p => p.Organization).
-            Include(p => p.Phases)
+        return await Context.Panels.Take(15).Include(p => p.Organization).Include(p => p.Phases)
             .ThenInclude(p => p.Phase)
-            .IgnoreQueryFilters().ToList();
-    }
-
-    public Task<Recommendation?> ReadRecommendationWithPanelById(Guid recommendationId)
-    {
-        return Context.Recommendations.Include(r => r.Panel).SingleOrDefaultAsync(r => r.RecommendationId == recommendationId);
+            .IgnoreQueryFilters().ToListAsync();
     }
 
     public async Task<IEnumerable<TimeLine>> ReadTimeLineFromPanelIdAsync(Guid panelId)
@@ -219,7 +210,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Creates a new timeline
+    ///     Creates a new timeline
     /// </summary>
     /// <param name="newTimeLine"></param>
     public async Task<bool> CreateTimeLineAsync(TimeLine newTimeLine)
@@ -228,60 +219,83 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
         return await Context.SaveChangesAsync() > 0;
     }
 
-    public IEnumerable<TimeLine> ReadTimeLineFromPanelId(Guid panelId)
-    {
-        return Context.TimeLines.Include(d => d.Document)
-            .Include(f => f.Facilitation)
-            .Include(v => v.PanelPhase)
-            .ThenInclude(p => p!.Phase)
-            .Where(tl => tl.Panel.PanelId == panelId).ToList();
-    }
-
     /// <summary>
-    /// Returns all panels from an organization
+    ///     Returns all panels from an organization
     /// </summary>
     /// <param name="organizationId"></param>
     /// <returns>An IEnumerable of panels from an organization</returns>
     public async Task<IEnumerable<PanelClass>> ReadPanelsFromOrganizationIdAsync(Guid organizationId)
     {
-            return await Context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToListAsync();
-    }
-    public Facilitation? GetFacilitationById(Guid bindingId)
-    {
-        return Context.Facilitations.SingleOrDefault(f => f.FacilitationId == bindingId);
-    }
-
-    public Document? GetDocumentById(Guid bindingId)
-    {
-        return Context.Documents.SingleOrDefault(f => f.DocumentId == bindingId);
-    }
-
-    public PanelPhase? GetPanelPhaseById(Guid bindingId, Guid panelPanelId)
-    {
-        return Context.PanelPhases.SingleOrDefault(f => f.Phase.PhaseId == bindingId && f.Panel.PanelId == panelPanelId);
-    }
-
-    public IEnumerable<Phase> ReadAllPhases()
-    {
-        return Context.Phases.ToList();
-    }
-
-    public void CreatePanelPhase(PanelPhase phaseToAdd)
-    {
-        Context.PanelPhases.Add(phaseToAdd);
-        Context.SaveChanges();
-    }
-
-    public IEnumerable<PanelClass> ReadPanelsFromOrganizationWithPanelPhases(Guid organizationId)
-    {
-        return Context.Panels
-            .Include(p => p.Phases)
-            .ThenInclude(p => p.Phase)
-            .Where(p => p.Organization.OrganizationId == organizationId);
+        return await Context.Panels.Where(panel => panel.Organization.OrganizationId == organizationId).ToListAsync();
     }
 
     /// <summary>
-    /// Returns a panel that a user is registered for (in a panelLid role)
+    ///     Gets a facilitation by its id
+    /// </summary>
+    /// <param name="bindingId"></param>
+    /// <returns>A facilitation (nullable)</returns>
+    public async Task<Facilitation?> GetFacilitationByIdAsync(Guid bindingId)
+    {
+        return await Context.Facilitations.FindAsync(bindingId);
+    }
+
+    /// <summary>
+    ///     Returns a document by its id
+    /// </summary>
+    /// <param name="bindingId"></param>
+    /// <returns>A document (nullable)</returns>
+    public async Task<Document?> GetDocumentByIdAsync(Guid bindingId)
+    {
+        return await Context.Documents.FindAsync(bindingId);
+    }
+
+    /// <summary>
+    ///     Gets a panelPhase by the panel id and phase id
+    /// </summary>
+    /// <param name="bindingId">Phase id</param>
+    /// <param name="panelId">panel id</param>
+    /// <returns>A single PanelPhase</returns>
+    public async Task<PanelPhase?> GetPanelPhaseByIdAsync(Guid bindingId, Guid panelId)
+    {
+        return await Context.PanelPhases.SingleOrDefaultAsync(f =>
+            f.Phase.PhaseId == bindingId && f.Panel.PanelId == panelId);
+    }
+
+    /// <summary>
+    ///     Reads all phases
+    /// </summary>
+    /// <returns>an IEnumerbale of Phase</returns>
+    public async Task<IEnumerable<Phase>> ReadAllPhasesAsync()
+    {
+        return await Context.Phases.ToListAsync();
+    }
+
+    /// <summary>
+    ///     Creates a new PanelPhase
+    /// </summary>
+    /// <param name="phaseToAdd"></param>
+    /// <returns>Whether the new panelPhase was successfully made</returns>
+    public async Task<bool> CreatePanelPhaseAsync(PanelPhase phaseToAdd)
+    {
+        await Context.PanelPhases.AddAsync(phaseToAdd);
+        return await Context.SaveChangesAsync() > 0;
+    }
+
+    /// <summary>
+    ///     Reads all panels from an organization with its panelPhases
+    /// </summary>
+    /// <param name="organizationId"></param>
+    /// <returns>An IEnumerable of Panel</returns>
+    public async Task<IEnumerable<PanelClass>> ReadPanelsFromOrganizationWithPanelPhases(Guid organizationId)
+    {
+        return await Context.Panels
+            .Include(p => p.Phases)
+            .ThenInclude(p => p.Phase)
+            .Where(p => p.Organization.OrganizationId == organizationId).ToListAsync();
+    }
+
+    /// <summary>
+    ///     Returns a panel that a user is registered for (in a panelLid role)
     /// </summary>
     /// <param name="user"></param>
     /// <returns>The panel that the user is participating in</returns>
@@ -295,7 +309,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Returns the enquete from a panel
+    ///     Returns the enquete from a panel
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>An Enquete (nullable)</returns>
@@ -308,7 +322,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Returns an enquete by ID
+    ///     Returns an enquete by Id
     /// </summary>
     /// <param name="enqueteId"></param>
     /// <returns>An enquete</returns>
@@ -321,7 +335,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Adds a new Enquete in the database
+    ///     Adds a new Enquete in the database
     /// </summary>
     /// <param name="enquete"></param>
     /// <returns>Whether the add operation succeeded</returns>
@@ -332,7 +346,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Updates a recommendation
+    ///     Updates a recommendation
     /// </summary>
     /// <param name="recommendation"></param>
     /// <returns>Whether the update succeeded or not</returns>
@@ -343,7 +357,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Creates a new vote
+    ///     Creates a new vote
     /// </summary>
     /// <param name="vote"></param>
     public async Task<bool> AddVote(Vote vote)
@@ -351,15 +365,9 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
         await Context.Votes.AddAsync(vote);
         return await Context.SaveChangesAsync() > 0;
     }
-    
-    public void CreateEnquete(Enquete enquete)
-    {
-        Context.Enquetes.Add(enquete);
-        Context.SaveChanges(); 
-    }
 
     /// <summary>
-    /// returns all the recommendations for a panel
+    ///     returns all the recommendations for a panel
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>An IEnumerable of Recommendation</returns>
@@ -369,7 +377,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Updates an enquete
+    ///     Updates an enquete
     /// </summary>
     /// <param name="enquete"></param>
     /// <returns>Returns whether the update succeeded or not</returns>
@@ -380,7 +388,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Reads the panel that is coupled on an enquete
+    ///     Reads the panel that is coupled on an enquete
     /// </summary>
     /// <param name="enqueteId"></param>
     /// <returns>The panel that is linked to an enquete</returns>
@@ -394,7 +402,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Reads the votes for a recommendation
+    ///     Reads the votes for a recommendation
     /// </summary>
     /// <param name="recommendation"></param>
     /// <returns>An IEnumerable of Vote</returns>
@@ -402,9 +410,9 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     {
         return await Context.Votes.Where(v => v.RecommendationId == recommendation.RecommendationId).ToListAsync();
     }
-    
+
     /// <summary>
-    /// Returns all the documents for a panel
+    ///     Returns all the documents for a panel
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>Returns the documents from a panel</returns>
@@ -414,7 +422,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     }
 
     /// <summary>
-    /// Reads the document that has to be displayed on a projectpagina from a panel
+    ///     Reads the document that has to be displayed on a projectpagina from a panel
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>A single document that can be displayed on the ProjectPagina (nullable)</returns>

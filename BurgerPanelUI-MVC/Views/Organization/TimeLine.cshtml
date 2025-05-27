@@ -1,8 +1,8 @@
 ﻿@model IEnumerable<BurgerPanelDomain.Panel.TimeLine>
 @{
-    ViewBag.Title = "Tijdlijn";
-    Layout = "_Layout";
-    int itemCount = 0;
+  ViewBag.Title = "Tijdlijn";
+  Layout = "_Layout";
+  var itemCount = 0;
 }
 <div id="navbar-placeholder"></div>
 <link rel="stylesheet" href="~/dist/TimeLineScss.css">
@@ -11,9 +11,10 @@
   <div class="container py-5">
     <div class="timeline-header">
       <h1 class="timeline-main-title"><i class="fas fa-calendar-alt me-3"></i>Tijdlijn</h1>
-      <p class="timeline-description">Het burgerpanel doorliep een zorgvuldig proces van 5 maanden, van selectie tot aanbevelingen.</p>
+      <p class="timeline-description">Het burgerpanel doorliep een zorgvuldig proces van 5 maanden, van selectie tot
+        aanbevelingen.</p>
     </div>
-    
+
     <div class="main-timeline-5" id="timeline">
       @if (Model != null && Model.Any())
       {
@@ -23,21 +24,21 @@
           var sideClass = itemCount % 2 == 0 ? "left-5" : "right-5";
           var dotColorClass = "";
           var iconClass = "";
-          
+
           if (item.PanelPhase != null)
           {
-              dotColorClass = "phase-dot";
-              iconClass = "fas fa-layer-group";
+            dotColorClass = "phase-dot";
+            iconClass = "fas fa-layer-group";
           }
           else if (item.Document != null)
           {
-              dotColorClass = "document-dot";
-              iconClass = "fas fa-file-alt";
+            dotColorClass = "document-dot";
+            iconClass = "fas fa-file-alt";
           }
           else if (item.Facilitation != null)
           {
-              dotColorClass = "facilitation-dot";
-              iconClass = "fas fa-cogs";
+            dotColorClass = "facilitation-dot";
+            iconClass = "fas fa-cogs";
           }
 
           <div class="timeline-5 @sideClass">
@@ -82,11 +83,12 @@
         }
       }
     </div>
-    
+
     <div class="timeline-add-item">
       <div class="add-item-card">
         <div class="card-body">
-          <button type="button" class="btn btn-primary add-item-btn" data-bs-toggle="modal" data-bs-target="#addTimeLineItemModal" title="Nieuw item toevoegen">
+          <button type="button" class="btn btn-primary add-item-btn" data-bs-toggle="modal"
+                  data-bs-target="#addTimeLineItemModal" title="Nieuw item toevoegen">
             <i class="fas fa-plus-circle me-2"></i>Voeg nieuwe tijdlijn post toe
           </button>
         </div>
@@ -95,11 +97,13 @@
   </div>
 </section>
 
-<div class="modal fade" id="addTimeLineItemModal" tabindex="-1" aria-labelledby="addTimeLineItemModalLabel" aria-hidden="true">
+<div class="modal fade" id="addTimeLineItemModal" tabindex="-1" aria-labelledby="addTimeLineItemModalLabel"
+     aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="addTimeLineItemModalLabel"><i class="fas fa-plus-circle me-2"></i>Nieuw Tijdlijn Item</h5>
+        <h5 class="modal-title" id="addTimeLineItemModalLabel"><i class="fas fa-plus-circle me-2"></i>Nieuw Tijdlijn
+          Item</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">

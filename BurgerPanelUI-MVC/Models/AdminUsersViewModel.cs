@@ -29,7 +29,8 @@ public class UserViewModel
     {
     }
 
-    public UserViewModel(string id, string userName, string email, string phoneNumber, bool emailConfirmed, bool phoneNumberConfirmed, DateTimeOffset? lockoutEnd, int accessFailedCount, bool twoFactorEnabled)
+    public UserViewModel(string id, string userName, string email, string phoneNumber, bool emailConfirmed,
+        bool phoneNumberConfirmed, DateTimeOffset? lockoutEnd, int accessFailedCount, bool twoFactorEnabled)
     {
         Id = id;
         UserName = userName;
@@ -51,6 +52,6 @@ public class UserViewModel
     public DateTimeOffset? LockoutEnd { get; set; }
     public int AccessFailedCount { get; set; }
     public bool TwoFactorEnabled { get; set; }
-    
+
     public bool IsSuspended => LockoutEnd.HasValue && LockoutEnd > DateTimeOffset.UtcNow;
 }

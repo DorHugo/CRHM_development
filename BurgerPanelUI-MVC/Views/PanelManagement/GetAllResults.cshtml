@@ -68,7 +68,8 @@
                                 <span class="badge bg-info text-dark">
                                     Total Votes: @result.TotalVotes
                                 </span>
-                                <span class="badge @(result.YesVotes > result.NoVotes ? "bg-success" : "bg-warning text-dark")">
+                                <span
+                                    class="badge @(result.YesVotes > result.NoVotes ? "bg-success" : "bg-warning text-dark")">
                                     @(result.YesVotes > result.NoVotes ? "Approved" : "Not Approved")
                                 </span>
                             </div>
@@ -94,11 +95,12 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <input type="hidden" id="recommendationId" name="RecommendationId" />
-                <input type="hidden" id="panelId" name="PanelId" />
+                <input type="hidden" id="recommendationId" name="RecommendationId"/>
+                <input type="hidden" id="panelId" name="PanelId"/>
                 <div class="mb-3">
                     <label for="conclusionText" class="form-label">Conclusion</label>
-                    <textarea class="form-control" id="conclusionText" name="Conclusion" rows="5" placeholder="Write your conclusion here..."></textarea>
+                    <textarea class="form-control" id="conclusionText" name="Conclusion" rows="5"
+                              placeholder="Write your conclusion here..."></textarea>
                 </div>
             </div>
             <div class="modal-footer">

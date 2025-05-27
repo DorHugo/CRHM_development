@@ -1,12 +1,12 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // Voorkom standaard gedrag van tab links
-    document.querySelectorAll('.panel-nav .nav-link').forEach(function(link) {
-        link.addEventListener('click', function(e) {
+    document.querySelectorAll('.panel-nav .nav-link').forEach(function (link) {
+        link.addEventListener('click', function (e) {
             e.preventDefault();
-            document.querySelectorAll('.panel-nav .nav-link').forEach(function(el) {
+            document.querySelectorAll('.panel-nav .nav-link').forEach(function (el) {
                 el.classList.remove('active');
             });
-            document.querySelectorAll('.tab-pane').forEach(function(el) {
+            document.querySelectorAll('.tab-pane').forEach(function (el) {
                 el.classList.remove('show', 'active');
             });
             link.classList.add('active');
@@ -15,14 +15,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Speciale behandeling voor tijdlijn tab
                 if (target === '#tijdlijn') {
                     loadTimelinePartial();
-                } else if(target === '#documenten'){
+                } else if (target === '#documenten') {
                     loadDocumentsPartial()
-                } else if(target == "#resultaten") {
+                } else if (target == "#resultaten") {
                     loadResultsPartial()
-                }else if(target == "#nieuws")
-                {
+                } else if (target == "#nieuws") {
                     loadAankondigenPartial()
-                }else{
+                } else {
                     const tabPane = document.querySelector(target);
                     if (tabPane) {
                         tabPane.classList.add('show', 'active');
@@ -50,22 +49,22 @@ document.addEventListener('DOMContentLoaded', function() {
             });
     }
 
-function loadDocumentsPartial() {
-    const panelId = document.getElementById('PanelId') as HTMLInputElement;
+    function loadDocumentsPartial() {
+        const panelId = document.getElementById('PanelId') as HTMLInputElement;
 
-    fetch(`/api/Organizations/GetDocuments/${panelId.value}`)
-        .then(response => response.text())
-        .then(html => {
-            const DocumentsSection = document.querySelector('#documenten') as HTMLElement;
-            DocumentsSection.innerHTML = html;
-            DocumentsSection.classList.add('show', 'active');
-        })
-        .catch(error => {
-            console.error('Error loading timeline:', error);
-            const DocumentsSection = document.querySelector('#documenten') as HTMLElement;
-            DocumentsSection.classList.add('show', 'active');
-        });
-}
+        fetch(`/api/Organizations/GetDocuments/${panelId.value}`)
+            .then(response => response.text())
+            .then(html => {
+                const DocumentsSection = document.querySelector('#documenten') as HTMLElement;
+                DocumentsSection.innerHTML = html;
+                DocumentsSection.classList.add('show', 'active');
+            })
+            .catch(error => {
+                console.error('Error loading timeline:', error);
+                const DocumentsSection = document.querySelector('#documenten') as HTMLElement;
+                DocumentsSection.classList.add('show', 'active');
+            });
+    }
 
     function loadResultsPartial() {
         const panelId = document.getElementById('PanelId') as HTMLInputElement;
@@ -83,6 +82,7 @@ function loadDocumentsPartial() {
                 ResultsSection.classList.add('show', 'active');
             });
     }
+
     function loadAankondigenPartial() {
         const panelId = document.getElementById('PanelId') as HTMLInputElement;
 

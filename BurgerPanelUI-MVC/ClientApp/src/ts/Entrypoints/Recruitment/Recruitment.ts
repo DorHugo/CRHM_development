@@ -25,34 +25,32 @@ const aantalDeelnemersError = document.getElementById("AantalDeelnemerError") as
 
 GemeenteEnSize.addEventListener("click", async (e) => {
     e.preventDefault();
-    let gemeenteCode:string = await CheckIfGemeenteExist(Gemeente.value)
-    if(gemeenteCode != null && gemeenteCode != ""){
+    let gemeenteCode: string = await CheckIfGemeenteExist(Gemeente.value)
+    if (gemeenteCode != null && gemeenteCode != "") {
         Gemeente.classList.remove('is-invalid');
         Gemeente.classList.add('is-valid');
         gemeenteErrorDiv.textContent = '';
-        
-        if(await GetGroteGemeente(gemeenteCode) < Number(AantalDeelnemers.value)){
+
+        if (await GetGroteGemeente(gemeenteCode) < Number(AantalDeelnemers.value)) {
             AantalDeelnemers.classList.remove('is-valid');
             AantalDeelnemers.classList.add('is-invalid');
             aantalDeelnemersError.textContent = 'Je kan niet meer mensen loten dan de grote van de gemeente!';
 
-            AantalDeelnemers.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            AantalDeelnemers.scrollIntoView({behavior: 'smooth', block: 'center'});
 
             AantalDeelnemers.focus()
-        }else{
+        } else {
             AantalDeelnemers.classList.remove('is-invalid');
             AantalDeelnemers.classList.add('is-valid');
             aantalDeelnemersError.textContent = '';
-            await updateGemeenteEnGroteRecruitment(Gemeente.value.trim(),Number(AantalDeelnemers.value));   
+            await updateGemeenteEnGroteRecruitment(Gemeente.value.trim(), Number(AantalDeelnemers.value));
         }
-    }
-    else
-    {
+    } else {
         Gemeente.classList.remove('is-valid');
         Gemeente.classList.add('is-invalid');
         gemeenteErrorDiv.textContent = 'Gemeente niet gevonden!';
 
-        Gemeente.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        Gemeente.scrollIntoView({behavior: 'smooth', block: 'center'});
 
         Gemeente.focus()
     }
@@ -70,30 +68,28 @@ const NaamQuestionGroupError = document.getElementById("NaamQuestionGroupError")
 addQuestionGroupButton.addEventListener("click", async (e) => {
     e.preventDefault();
     console.log((NaamQuestionGroup.value.length));
-    if(NaamQuestionGroup.value.length > 0){
+    if (NaamQuestionGroup.value.length > 0) {
         NaamQuestionGroup.classList.remove('is-invalid');
         NaamQuestionGroup.classList.add('is-valid');
         NaamQuestionGroupError.textContent = '';
-        if(PercentageQuestionGroup.value.length < 0 || Number.isNaN(PercentageQuestionGroup.value) || Number(PercentageQuestionGroup.value)>100) {
+        if (PercentageQuestionGroup.value.length < 0 || Number.isNaN(PercentageQuestionGroup.value) || Number(PercentageQuestionGroup.value) > 100) {
             PercentageQuestionGroup.classList.remove('is-valid');
             PercentageQuestionGroup.classList.add('is-invalid');
             PercentageQuestionGroupError.textContent = 'Voor een geldig aantal in!';
-            PercentageQuestionGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            PercentageQuestionGroup.scrollIntoView({behavior: 'smooth', block: 'center'});
             PercentageQuestionGroup.focus()
-        }else{
+        } else {
             PercentageQuestionGroup.classList.remove('is-invalid');
             PercentageQuestionGroup.classList.add('is-valid');
             PercentageQuestionGroupError.textContent = '';
             let id: string = await addQuestionGroup(NaamQuestionGroup.value, Number(PercentageQuestionGroup.value), Number(AantalDeelnemers.value), QuestionGroups)
             await resetQuestionGroup(NaamQuestionGroup, PercentageQuestionGroup)
         }
-    }
-    else
-    {
+    } else {
         NaamQuestionGroup.classList.remove('is-valid');
         NaamQuestionGroup.classList.add('is-invalid');
         NaamQuestionGroupError.textContent = 'Je moet een naam invullen!';
-        NaamQuestionGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        NaamQuestionGroup.scrollIntoView({behavior: 'smooth', block: 'center'});
         NaamQuestionGroup.focus()
     }
 })
@@ -113,15 +109,15 @@ const questionList = document.getElementById("questionList") as HTMLInputElement
 addOptionBtn.addEventListener("click", async (e) => {
     e.preventDefault();
 
-    await addOptionToList(optionInput.value,optionsContainer)
+    await addOptionToList(optionInput.value, optionsContainer)
     optionInput.value = "";
 })
 
 addQuestion.addEventListener("click", async (e) => {
     e.preventDefault();
 
-    await submitQuestion(questionInput.value,`/${TenantId.value}/api/Organizations/AddExtraQuestion/${GetRecruitmentId()}`,
-        questionList,optionsContainer,`/${TenantId.value}/api/Organizations/DeleteExtraQuestion`)
+    await submitQuestion(questionInput.value, `/${TenantId.value}/api/Organizations/AddExtraQuestion/${GetRecruitmentId()}`,
+        questionList, optionsContainer, `/${TenantId.value}/api/Organizations/DeleteExtraQuestion`)
 
     optionInput.value = "";
     questionInput.value = "";
@@ -133,11 +129,11 @@ const SubmitRecruitment = document.getElementById("SubmitRecruitment") as HTMLBu
 
 SubmitRecruitment.addEventListener("click", async (e) => {
     e.preventDefault()
-    await startRecruitment(Gemeente.value,Number(AantalDeelnemers.value));
+    await startRecruitment(Gemeente.value, Number(AantalDeelnemers.value));
 })
 
 const listForPercentage = document.querySelectorAll(".percentageGroups") as NodeListOf<HTMLInputElement>;
-addPercentageChangeTOexisting(listForPercentage,Number(AantalDeelnemers.value))
+addPercentageChangeTOexisting(listForPercentage, Number(AantalDeelnemers.value))
 
 const listOfDelete = document.querySelectorAll(".deleteQuestionGroup") as NodeListOf<HTMLButtonElement>;
 
@@ -148,15 +144,15 @@ addQuestionGroupInfoToExisting()
 
 const optionsPlaceholder = optionsContainer.querySelector('.options-placeholder') as HTMLElement;
 
-if(addOptionBtn && optionInput && optionsContainer && optionsPlaceholder) {
-    const observer = new MutationObserver(function(mutations) {
+if (addOptionBtn && optionInput && optionsContainer && optionsPlaceholder) {
+    const observer = new MutationObserver(function (mutations) {
         if (Array.from(optionsContainer.children).some(child => child !== optionsPlaceholder)) {
             optionsPlaceholder.style.display = 'none';
         } else {
             optionsPlaceholder.style.display = 'block';
         }
     });
-    observer.observe(optionsContainer, { childList: true });
+    observer.observe(optionsContainer, {childList: true});
 }
 
 

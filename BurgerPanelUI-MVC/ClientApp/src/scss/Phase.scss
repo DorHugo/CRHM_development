@@ -62,17 +62,37 @@ body {
     z-index: 2;
   }
 
-  &.phase-1 .timeline-dot { border-color: $primary-color; }
-  &.phase-1 .timeline-content h3 i { color: $primary-color; }
+  &.phase-1 .timeline-dot {
+    border-color: $primary-color;
+  }
 
-  &.phase-2 .timeline-dot { border-color: $info-color; }
-  &.phase-2 .timeline-content h3 i { color: $info-color; }
+  &.phase-1 .timeline-content h3 i {
+    color: $primary-color;
+  }
 
-  &.phase-3 .timeline-dot { border-color: $success-color; }
-  &.phase-3 .timeline-content h3 i { color: $success-color; }
+  &.phase-2 .timeline-dot {
+    border-color: $info-color;
+  }
 
-  &.phase-4 .timeline-dot { border-color: $warning-color; }
-  &.phase-4 .timeline-content h3 i { color: $warning-color; }
+  &.phase-2 .timeline-content h3 i {
+    color: $info-color;
+  }
+
+  &.phase-3 .timeline-dot {
+    border-color: $success-color;
+  }
+
+  &.phase-3 .timeline-content h3 i {
+    color: $success-color;
+  }
+
+  &.phase-4 .timeline-dot {
+    border-color: $warning-color;
+  }
+
+  &.phase-4 .timeline-content h3 i {
+    color: $warning-color;
+  }
 
   .timeline-content {
     position: relative;

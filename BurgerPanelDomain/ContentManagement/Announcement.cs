@@ -5,7 +5,7 @@ namespace BurgerPanelDomain.ContentManagement;
 
 public class Announcement
 {
-    public Announcement( string title, string message, DateOnly createdAt, PanelClass panel)
+    public Announcement(string title, string message, DateOnly createdAt, PanelClass panel)
     {
         AnnouncementId = new Guid();
         Title = title;
@@ -19,10 +19,11 @@ public class Announcement
     }
 
     public Guid AnnouncementId { get; set; }
-    [StringLength(255)]
-    public string Title { get; set; }
-    [StringLength(255)]
-    public string Message { get; set; }
+
+    [StringLength(255)] public string Title { get; set; }
+
+    [StringLength(255)] public string Message { get; set; }
+
     public PanelClass Panel { get; set; }
     public DateOnly CreatedAt { get; set; }
 }

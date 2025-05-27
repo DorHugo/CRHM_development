@@ -1,9 +1,8 @@
-@using Microsoft.AspNetCore.Mvc.TagHelpers
 @model BurgerPanelUI_MVC.Models.RecommendationSettingsViewModel
 
 @{
-ViewData["Title"] = "Aanbeveling Instellingen";
-var currentTenant = ViewContext.RouteData.Values["tenant"]?.ToString() ?? "Default";
+    ViewData["Title"] = "Aanbeveling Instellingen";
+    var currentTenant = ViewContext.RouteData.Values["tenant"]?.ToString() ?? "Default";
 }
 
 <div class="container mt-5">
@@ -17,8 +16,9 @@ var currentTenant = ViewContext.RouteData.Values["tenant"]?.ToString() ?? "Defau
         </div>
     }
 
-    <form id="settingsForm" asp-action="Settings" asp-route-recId="@Model.RecommendationId" asp-route-tenant="Default" method="post">
-        <input type="hidden" name="RecommendationId" value="@Model.RecommendationId" />
+    <form id="settingsForm" asp-action="Settings" asp-route-recId="@Model.RecommendationId" asp-route-tenant="Default"
+          method="post">
+        <input type="hidden" name="RecommendationId" value="@Model.RecommendationId"/>
 
         <div class="mb-3">
             <label for="Visibility" class="form-label">Zichtbaarheid</label>
@@ -31,7 +31,7 @@ var currentTenant = ViewContext.RouteData.Values["tenant"]?.ToString() ?? "Defau
 
         <div class="mb-3">
             <label for="dueDate" class="form-label">Deadline</label>
-            <input type="date" class="form-control" id="dueDate" name="DueDate" required />
+            <input type="date" class="form-control" id="dueDate" name="DueDate" required/>
         </div>
 
         <div class="d-flex gap-2 flex-wrap">
@@ -41,7 +41,8 @@ var currentTenant = ViewContext.RouteData.Values["tenant"]?.ToString() ?? "Defau
             <button type="button" id="btnViewVotes" class="btn btn-secondary" data-rec-id="@Model.RecommendationId">
                 <i class="bi bi-eye"></i> Bekijk stemmen
             </button>
-            <button type="button" id="btnFinishRec" class="btn btn-outline-danger" data-rec-id="@Model.RecommendationId" data-tenant="@currentTenant">
+            <button type="button" id="btnFinishRec" class="btn btn-outline-danger" data-rec-id="@Model.RecommendationId"
+                    data-tenant="@currentTenant">
                 <i class="bi bi-circle"></i> Beeïndig stemmen
             </button>
         </div>

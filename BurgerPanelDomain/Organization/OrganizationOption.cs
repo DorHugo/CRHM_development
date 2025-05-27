@@ -17,6 +17,6 @@ public class OrganizationOption : Option
     public OrganizationOption()
     {
     }
-    
+
     public int? Weight { get; set; }
 }

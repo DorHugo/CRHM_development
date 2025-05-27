@@ -11,14 +11,16 @@ public class WebTextStorage
         WebPageType = webPageType;
         WebTextStorageId = Guid.NewGuid();
     }
+
     public WebTextStorage()
     {
         WebTextStorageId = Guid.NewGuid();
     }
 
     public Guid WebTextStorageId { get; set; }
-    [Required]
-    public string NameId { get; set; }
+
+    [Required] public string NameId { get; set; }
+
     public WebPage WebPageType { get; set; }
     public string Tekst { get; set; }
 }

@@ -19,7 +19,7 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
     : IdentityDbContext<UserClass>(options)
 {
     public DbSet<OrganizationClass> Organizations { get; set; }
-    
+
     public DbSet<OrganizationQuestion> OrganizationQuestions { get; set; }
     public DbSet<Tenant> Tenants { get; set; }
     public DbSet<UserClass> Users { get; set; }
@@ -31,7 +31,7 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
     public DbSet<UsedQuestion> UsedQuestions { get; set; }
     public DbSet<QuestionGroup> QuestionGroups { get; set; }
     public DbSet<Announcement> Announcements { get; set; }
-    
+
     public DbSet<Phase> Phases { get; set; }
     public DbSet<Enquete> Enquetes { get; set; }
     public DbSet<WebTextStorage> WebTextStorages { get; set; }
@@ -82,26 +82,26 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
         builder.ApplyConfigurationsFromAssembly(typeof(BurgerPanelDbContext).Assembly);
 
         base.OnModelCreating(builder);
-        
+
         builder.Entity<Ticket>(entity =>
         {
             entity.HasKey(t => t.Id);
             entity.Property(t => t.CreatedDate).HasDefaultValueSql("GETDATE()");
             entity.Property(t => t.Status).HasDefaultValue(TicketStatus.Open);
-                
+
             entity.HasOne(t => t.AssignedToUser)
                 .WithMany()
                 .HasForeignKey(t => t.AssignedToUserId)
                 .OnDelete(DeleteBehavior.SetNull);
         });
-        
+
         builder.Entity<OrganizationClass>(entity =>
         {
             entity.HasKey(o => o.OrganizationId);
 
             entity.HasMany(o => o.QuestionsAndAnswers)
                 .WithOne(a => a.Organization)
-                .HasForeignKey("OrganizationId")  
+                .HasForeignKey("OrganizationId")
                 .IsRequired();
         });
 
@@ -114,12 +114,12 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
         builder.Entity<TimeLine>().Property<Guid?>("FacilitationId");
 
         builder.Entity<WebTextStorage>().HasKey(td => td.WebTextStorageId);
-        
+
 
         builder.Entity<TimeLine>().HasOne(td => td.Panel)
             .WithMany()
             .HasForeignKey("PanelId");
-        
+
         builder.Entity<TimeLine>().HasOne(td => td.Document)
             .WithMany()
             .HasForeignKey("DocumentId")
@@ -127,7 +127,7 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
 
         builder.Entity<TimeLine>().HasOne(td => td.PanelPhase)
             .WithMany()
-            .HasForeignKey("PhaseId","PhasePanelId")
+            .HasForeignKey("PhaseId", "PhasePanelId")
             .IsRequired(false);
 
         builder.Entity<TimeLine>().HasOne(td => td.Facilitation)
@@ -141,7 +141,7 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
         builder.Entity<Announcement>().HasOne(td => td.Panel)
             .WithMany()
             .HasForeignKey("PanelId");
-        
+
         builder.Entity<OrganizationAnswerQuestion>(entity =>
         {
             entity.HasKey("QuestionId", "OrganizationId");
@@ -155,9 +155,8 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
                 .WithMany()
                 .HasForeignKey("OptionId")
                 .IsRequired(false);
-
         });
-        
+
         builder.Entity<PanelPhase>(builder =>
         {
             builder.Property<Guid>("PanelId");
@@ -173,37 +172,35 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
                 .HasForeignKey("PhaseId");
         });
 
-    
 
-        
         builder.Entity<Option>(opt =>
         {
             opt.ToTable("Options");
             opt.HasKey(o => o.OptionId);
-        
+
             opt.Property(o => o.OptionText)
                 .IsRequired(false)
                 .HasMaxLength(500);
 
             opt.Property(o => o.Order)
                 .HasColumnName("OrderIndex")
-                .IsRequired(false); 
+                .IsRequired(false);
         });
-        
+
         builder.Entity<OrganizationOption>(oo =>
         {
             oo.ToTable("OrganizationOptions");
 
             oo
-                .HasOne<OrganizationQuestion>()                    
-                .WithMany(q => q.Options)                          
-                .HasForeignKey("OrganizationQuestionId")           
+                .HasOne<OrganizationQuestion>()
+                .WithMany(q => q.Options)
+                .HasForeignKey("OrganizationQuestionId")
                 .OnDelete(DeleteBehavior.Cascade);
 
             oo.Property(o => o.Weight)
                 .IsRequired(false);
         });
-        
+
         builder.Entity<OrganizationQuestion>(q =>
         {
             q.ToTable("OrganizationQuestions");
@@ -214,20 +211,20 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
                 .HasMaxLength(1000);
 
             q.HasMany(x => x.Options)
-                .WithOne()                                        
+                .WithOne()
                 .HasForeignKey("OrganizationQuestionId");
         });
-        
+
         builder.Entity<PanelClass>(entity =>
         {
             entity.HasKey(p => p.PanelId);
-            
+
             entity.HasOne(p => p.Enquete)
                 .WithOne()
                 .HasForeignKey<Enquete>("PanelId")
                 .IsRequired(false);
         });
-        
+
         builder.Entity<Enquete>()
             .HasKey(e => e.EnqueteId);
 
@@ -236,15 +233,11 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
             .WithOne(q => q.Enquete)
             .HasForeignKey("EnqueteId")
             .IsRequired(false);
-        
+
         builder.Entity<Enquete>()
             .Property<Guid>("PanelId");
-        
-        builder.Entity<Phase>(entity =>
-        {
-            entity.HasKey(ph => ph.PhaseId);
-            
-        });
+
+        builder.Entity<Phase>(entity => { entity.HasKey(ph => ph.PhaseId); });
         builder.Entity<PhaseToDoItems>(entity =>
         {
             entity.Property<Guid>("PanelId");
@@ -255,7 +248,7 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
 
             entity.HasOne(e => e.PanelPhase)
                 .WithMany(p => p.PhaseToDoItems)
-                .HasForeignKey("PanelId", "PhaseId"); 
+                .HasForeignKey("PanelId", "PhaseId");
 
             entity.HasOne(e => e.ToDoItems)
                 .WithMany()
@@ -322,14 +315,14 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
             .HasOne(uq => uq.Option)
             .WithMany()
             .HasForeignKey("OptionId");
-        
+
         builder.Entity<UsedQuestion>()
             .HasOne(os => os.User)
             .WithMany()
             .HasForeignKey("UserId")
             .IsRequired(false)
             .OnDelete(DeleteBehavior.SetNull);
-        
+
 
         builder.Entity<Question>()
             .HasOne(q => q.QuestionGroup)
@@ -345,21 +338,21 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
         builder.Entity<QuestionGroup>(entity =>
         {
             entity.HasKey(qg => qg.QuestionGroupId);
-    
+
             entity.HasOne(qg => qg.Recruitment)
                 .WithMany(r => r.DefaultQuestionsGroups)
                 .HasForeignKey(qg => qg.RecruitmentId)
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.Restrict);
         });
-        
+
         builder.Entity<Recruitment>(entity =>
         {
             entity.HasKey(r => r.RecruitmentId);
-    
+
             entity.HasOne(r => r.ExtraQuestions)
-                .WithOne() 
-                .HasForeignKey<QuestionGroup>("ExtraQuestionsRecruitmentId") 
+                .WithOne()
+                .HasForeignKey<QuestionGroup>("ExtraQuestionsRecruitmentId")
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.SetNull);
         });
@@ -437,10 +430,7 @@ public class TenantIdValueGenerator : ValueGenerator<string>
 
     public override string Next(EntityEntry entry)
     {
-        if (entry is { Entity: ITenanted, Context: BurgerPanelDbContext appDbContext })
-        {
-            return appDbContext.TenantId;
-        }
+        if (entry is { Entity: ITenanted, Context: BurgerPanelDbContext appDbContext }) return appDbContext.TenantId;
 
         throw new InvalidOperationException("Could not generate a new TenantId");
     }

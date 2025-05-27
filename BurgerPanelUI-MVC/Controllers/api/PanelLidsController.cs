@@ -23,8 +23,8 @@ public class PanelLidsController : Controller
         dto.ForEach(async void (q) =>
         {
             await _questionManager.AddNewUsedQuestionAsync(
-            
-                null, _questionManager.GetByIdAsync((Guid)q.QuestionId!).GetAwaiter().GetResult(), _optionManager.GetByIdAsync((Guid)q.OptionIds!.First().OptionIds!).GetAwaiter().GetResult(), null
+                null, _questionManager.GetByIdAsync((Guid)q.QuestionId!).GetAwaiter().GetResult(),
+                _optionManager.GetByIdAsync((Guid)q.OptionIds!.First().OptionIds!).GetAwaiter().GetResult(), null
             );
         });
         return Ok();

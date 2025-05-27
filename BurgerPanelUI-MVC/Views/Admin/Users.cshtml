@@ -48,7 +48,7 @@
                     <span class="input-group-text">
                         <i class="fas fa-search"></i>
                     </span>
-                    <input type="text" name="searchTerm" value="@Model.SearchTerm" 
+                    <input type="text" name="searchTerm" value="@Model.SearchTerm"
                            class="form-control" placeholder="Search by username, email, or phone...">
                     <button type="submit" class="btn btn-primary">Search</button>
                     @if (!string.IsNullOrEmpty(Model.SearchTerm))
@@ -65,10 +65,18 @@
                     Show: @Model.PageSize per page
                 </button>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, pageSize = 5 })">5 per page</a></li>
-                    <li><a class="dropdown-item" href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, pageSize = 10 })">10 per page</a></li>
-                    <li><a class="dropdown-item" href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, pageSize = 25 })">25 per page</a></li>
-                    <li><a class="dropdown-item" href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, pageSize = 50 })">50 per page</a></li>
+                    <li><a class="dropdown-item"
+                           href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, pageSize = 5 })">5 per
+                            page</a></li>
+                    <li><a class="dropdown-item"
+                           href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, pageSize = 10 })">10 per
+                            page</a></li>
+                    <li><a class="dropdown-item"
+                           href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, pageSize = 25 })">25 per
+                            page</a></li>
+                    <li><a class="dropdown-item"
+                           href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, pageSize = 50 })">50 per
+                            page</a></li>
                 </ul>
             </div>
         </div>
@@ -82,140 +90,150 @@
                 <div class="table-responsive">
                     <table class="table table-hover mb-0">
                         <thead class="table-dark">
-                            <tr>
-                                <th scope="col">User Info</th>
-                                <th scope="col">Contact</th>
-                                <th scope="col">Status</th>
-                                <th scope="col" class="text-center">Actions</th>
-                            </tr>
+                        <tr>
+                            <th scope="col">User Info</th>
+                            <th scope="col">Contact</th>
+                            <th scope="col">Status</th>
+                            <th scope="col" class="text-center">Actions</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            @foreach (var user in Model.Users)
-                            {
-                                <tr class="@(user.IsSuspended ? "table-warning" : "")">
-                                    <td>
-                                        <div class="d-flex align-items-center">
-                                            <div class="avatar-sm bg-primary rounded-circle d-flex align-items-center justify-content-center me-3">
-                                                <i class="fas fa-user text-white"></i>
-                                            </div>
-                                            <div>
-                                                <h6 class="mb-0">@user.UserName</h6>
-                                                <small class="text-muted">ID: @user.Id.Substring(0, 8)...</small>
-                                            </div>
+                        @foreach (var user in Model.Users)
+                        {
+                            <tr class="@(user.IsSuspended ? "table-warning" : "")">
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div
+                                            class="avatar-sm bg-primary rounded-circle d-flex align-items-center justify-content-center me-3">
+                                            <i class="fas fa-user text-white"></i>
                                         </div>
-                                    </td>
-                                    <td>
                                         <div>
-                                            <div class="d-flex align-items-center mb-1">
-                                                <i class="fas fa-envelope me-2 text-muted"></i>
-                                                <span class="@(user.EmailConfirmed ? "text-success" : "text-danger")">
+                                            <h6 class="mb-0">@user.UserName</h6>
+                                            <small class="text-muted">ID: @user.Id.Substring(0, 8)...</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div>
+                                        <div class="d-flex align-items-center mb-1">
+                                            <i class="fas fa-envelope me-2 text-muted"></i>
+                                            <span class="@(user.EmailConfirmed ? "text-success" : "text-danger")">
                                                     @(user.Email ?? "No email")
                                                 </span>
-                                                @if (user.EmailConfirmed)
-                                                {
-                                                    <i class="fas fa-check-circle text-success ms-1" title="Email Confirmed"></i>
-                                                }
-                                            </div>
-                                            @if (!string.IsNullOrEmpty(user.PhoneNumber))
+                                            @if (user.EmailConfirmed)
                                             {
-                                                <div class="d-flex align-items-center">
-                                                    <i class="fas fa-phone me-2 text-muted"></i>
-                                                    <span class="@(user.PhoneNumberConfirmed ? "text-success" : "text-danger")">
-                                                        @user.PhoneNumber
-                                                    </span>
-                                                    @if (user.PhoneNumberConfirmed)
-                                                    {
-                                                        <i class="fas fa-check-circle text-success ms-1" title="Phone Confirmed"></i>
-                                                    }
-                                                </div>
+                                                <i class="fas fa-check-circle text-success ms-1"
+                                                   title="Email Confirmed"></i>
                                             }
                                         </div>
-                                    </td>
-                                    <td>
-                                        @if (user.IsSuspended)
+                                        @if (!string.IsNullOrEmpty(user.PhoneNumber))
                                         {
-                                            <span class="badge bg-warning">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-phone me-2 text-muted"></i>
+                                                <span
+                                                    class="@(user.PhoneNumberConfirmed ? "text-success" : "text-danger")">
+                                                        @user.PhoneNumber
+                                                    </span>
+                                                @if (user.PhoneNumberConfirmed)
+                                                {
+                                                    <i class="fas fa-check-circle text-success ms-1"
+                                                       title="Phone Confirmed"></i>
+                                                }
+                                            </div>
+                                        }
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (user.IsSuspended)
+                                    {
+                                        <span class="badge bg-warning">
                                                 <i class="fas fa-ban me-1"></i>
                                                 Suspended
                                             </span>
-                                            <br>
-                                            <small class="text-muted">
-                                                Until: @user.LockoutEnd?.ToString("MMM dd, yyyy")
-                                            </small>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-success">
+                                        <br>
+                                        <small class="text-muted">
+                                            Until: @user.LockoutEnd?.ToString("MMM dd, yyyy")
+                                        </small>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">
                                                 <i class="fas fa-check me-1"></i>
                                                 Active
                                             </span>
-                                        }
-                                        
-                                        @if (user.AccessFailedCount > 0)
-                                        {
-                                            <br>
-                                            <small class="text-warning">
-                                                <i class="fas fa-exclamation-triangle me-1"></i>
-                                                @user.AccessFailedCount failed attempts
-                                            </small>
-                                        }
-                                    </td>
-                                    <td>
-                                        <div class="btn-group" role="group">
-                                            <button type="button" class="btn btn-sm btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">
-                                                <i class="fas fa-cog me-1"></i>
-                                                Actions
-                                            </button>
-                                            <ul class="dropdown-menu">
-                                                @if (user.IsSuspended)
-                                                {
-                                                    <li>
-                                                        <form method="post" asp-action="UnsuspendUser" class="d-inline">
-                                                            <input type="hidden" name="userId" value="@user.Id">
-                                                            @Html.AntiForgeryToken()
-                                                            <button type="submit" class="dropdown-item text-success">
-                                                                <i class="fas fa-unlock me-2"></i>
-                                                                Unsuspend
-                                                            </button>
-                                                        </form>
-                                                    </li>
-                                                }
-                                                else
-                                                {
-                                                    <li>
-                                                        <button type="button" class="dropdown-item text-warning" data-bs-toggle="modal" data-bs-target="#suspendModal" 
-                                                                data-user-id="@user.Id" data-user-name="@user.UserName">
-                                                            <i class="fas fa-ban me-2"></i>
-                                                            Suspend
-                                                        </button>
-                                                    </li>
-                                                }
-                                                
+                                    }
+
+                                    @if (user.AccessFailedCount > 0)
+                                    {
+                                        <br>
+                                        <small class="text-warning">
+                                            <i class="fas fa-exclamation-triangle me-1"></i>
+                                            @user.AccessFailedCount failed attempts
+                                        </small>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <button type="button" class="btn btn-sm btn-outline-primary dropdown-toggle"
+                                                data-bs-toggle="dropdown">
+                                            <i class="fas fa-cog me-1"></i>
+                                            Actions
+                                        </button>
+                                        <ul class="dropdown-menu">
+                                            @if (user.IsSuspended)
+                                            {
                                                 <li>
-                                                    <form method="post" asp-action="ResetUserPassword" class="d-inline">
+                                                    <form method="post" asp-action="UnsuspendUser" class="d-inline">
                                                         <input type="hidden" name="userId" value="@user.Id">
                                                         @Html.AntiForgeryToken()
-                                                        <button type="submit" class="dropdown-item text-info" onclick="return confirm('Reset password for @user.UserName? A new password will be generated.')">
-                                                            <i class="fas fa-key me-2"></i>
-                                                            Reset Password
+                                                        <button type="submit" class="dropdown-item text-success">
+                                                            <i class="fas fa-unlock me-2"></i>
+                                                            Unsuspend
                                                         </button>
                                                     </form>
                                                 </li>
-                                                
-                                                <li><hr class="dropdown-divider"></li>
-                                                
+                                            }
+                                            else
+                                            {
                                                 <li>
-                                                    <button type="button" class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"
+                                                    <button type="button" class="dropdown-item text-warning"
+                                                            data-bs-toggle="modal" data-bs-target="#suspendModal"
                                                             data-user-id="@user.Id" data-user-name="@user.UserName">
-                                                        <i class="fas fa-trash me-2"></i>
-                                                        Delete User
+                                                        <i class="fas fa-ban me-2"></i>
+                                                        Suspend
                                                     </button>
                                                 </li>
-                                            </ul>
-                                        </div>
-                                    </td>
-                                </tr>
-                            }
+                                            }
+
+                                            <li>
+                                                <form method="post" asp-action="ResetUserPassword" class="d-inline">
+                                                    <input type="hidden" name="userId" value="@user.Id">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="dropdown-item text-info"
+                                                            onclick="return confirm('Reset password for @user.UserName? A new password will be generated.')">
+                                                        <i class="fas fa-key me-2"></i>
+                                                        Reset Password
+                                                    </button>
+                                                </form>
+                                            </li>
+
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+
+                                            <li>
+                                                <button type="button" class="dropdown-item text-danger"
+                                                        data-bs-toggle="modal" data-bs-target="#deleteModal"
+                                                        data-user-id="@user.Id" data-user-name="@user.UserName">
+                                                    <i class="fas fa-trash me-2"></i>
+                                                    Delete User
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
                         </tbody>
                     </table>
                 </div>
@@ -241,20 +259,23 @@
         <nav aria-label="User pagination" class="mt-4">
             <ul class="pagination justify-content-center">
                 <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
-                    <a class="page-link" href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, page = Model.CurrentPage - 1, pageSize = Model.PageSize })">
+                    <a class="page-link"
+                       href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, page = Model.CurrentPage - 1, pageSize = Model.PageSize })">
                         <i class="fas fa-chevron-left"></i>
                     </a>
                 </li>
 
-                @for (int i = Math.Max(1, Model.CurrentPage - 2); i <= Math.Min(Model.TotalPages, Model.CurrentPage + 2); i++)
+                @for (var i = Math.Max(1, Model.CurrentPage - 2); i <= Math.Min(Model.TotalPages, Model.CurrentPage + 2); i++)
                 {
                     <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
-                        <a class="page-link" href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, page = i, pageSize = Model.PageSize })">@i</a>
+                        <a class="page-link"
+                           href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, page = i, pageSize = Model.PageSize })">@i</a>
                     </li>
                 }
 
                 <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
-                    <a class="page-link" href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, page = Model.CurrentPage + 1, pageSize = Model.PageSize })">
+                    <a class="page-link"
+                       href="@Url.Action("Users", new { searchTerm = Model.SearchTerm, page = Model.CurrentPage + 1, pageSize = Model.PageSize })">
                         <i class="fas fa-chevron-right"></i>
                     </a>
                 </li>
@@ -278,12 +299,12 @@
                 <div class="modal-body">
                     <input type="hidden" name="userId" id="suspendUserId">
                     @Html.AntiForgeryToken()
-                    
+
                     <div class="alert alert-warning">
                         <i class="fas fa-exclamation-triangle me-2"></i>
                         You are about to suspend user <strong id="suspendUserName"></strong>
                     </div>
-                    
+
                     <div class="mb-3">
                         <label for="suspendDays" class="form-label">Suspension Duration</label>
                         <select name="days" id="suspendDays" class="form-select">
@@ -323,12 +344,12 @@
                 <div class="modal-body">
                     <input type="hidden" name="userId" id="deleteUserId">
                     @Html.AntiForgeryToken()
-                    
+
                     <div class="alert alert-danger">
                         <i class="fas fa-exclamation-triangle me-2"></i>
                         <strong>Warning!</strong> This action cannot be undone.
                     </div>
-                    
+
                     <p>You are about to permanently delete user <strong id="deleteUserName"></strong>.</p>
                     <p>All user data will be permanently removed from the system.</p>
                 </div>
@@ -351,7 +372,7 @@
             const button = event.relatedTarget;
             const userId = button.getAttribute('data-user-id');
             const userName = button.getAttribute('data-user-name');
-            
+
             document.getElementById('suspendUserId').value = userId;
             document.getElementById('suspendUserName').textContent = userName;
         });
@@ -361,15 +382,15 @@
             const button = event.relatedTarget;
             const userId = button.getAttribute('data-user-id');
             const userName = button.getAttribute('data-user-name');
-            
+
             document.getElementById('deleteUserId').value = userId;
             document.getElementById('deleteUserName').textContent = userName;
         });
 
         // Auto-hide alerts after 5 seconds
-        setTimeout(function() {
+        setTimeout(function () {
             const alerts = document.querySelectorAll('.alert-dismissible');
-            alerts.forEach(function(alert) {
+            alerts.forEach(function (alert) {
                 const bsAlert = new bootstrap.Alert(alert);
                 bsAlert.close();
             });

@@ -1,4 +1,6 @@
-﻿﻿// Kleurenpalet
+﻿﻿
+
+// Kleurenpalet
 $primary-color: #4361ee;
 $secondary-color: #3f37c9;
 $success-color: #4cc9f0;
@@ -159,7 +161,7 @@ $breakpoint-md: 768px;
         border-style: solid;
         border-width: $timeline-arrow-size 0 $timeline-arrow-size $timeline-arrow-size;
         border-color: transparent transparent transparent white;
-        filter: drop-shadow(2px 0 2px rgba(0,0,0,0.1));
+        filter: drop-shadow(2px 0 2px rgba(0, 0, 0, 0.1));
       }
     }
   }
@@ -184,7 +186,7 @@ $breakpoint-md: 768px;
         border-style: solid;
         border-width: $timeline-arrow-size $timeline-arrow-size $timeline-arrow-size 0;
         border-color: transparent white transparent transparent;
-        filter: drop-shadow(-2px 0 2px rgba(0,0,0,0.1));
+        filter: drop-shadow(-2px 0 2px rgba(0, 0, 0, 0.1));
       }
     }
   }

@@ -6,7 +6,6 @@ using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelBL.ProvinciesInCijfersApi;
 using BurgerPanelDAL;
 using BurgerPanelDAL.DBContext_package;
-using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryImplementations;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDAL.Seeders;
@@ -192,7 +191,7 @@ using (var scope = app.Services.CreateScope())
         await userSeeder.SeedAsync(config);
         var dataSeeder = new DataSeeder(dbContext);
         await dataSeeder.Seed(config);
-        var webDataSeeder = new WebTextSeeder(dbContext); 
+        var webDataSeeder = new WebTextSeeder(dbContext);
         webDataSeeder.Seed();
     }
 }

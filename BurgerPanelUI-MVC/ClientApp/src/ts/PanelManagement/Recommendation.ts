@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
             DueDate: formData.get("DueDate"),
             PanelId: panelId,
             PanelName: panelName,
-            Visibility: formData.get("Visibility")?.toString() 
+            Visibility: formData.get("Visibility")?.toString()
         };
 
 
@@ -215,8 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 alert("Instellingen succesvol opgeslagen.");
                 const tenant = window.location.pathname.split('/')[1];
                 window.location.href = `/${tenant}/PanelManagement/RecommendationPage`;
-            }
-         else {
+            } else {
                 const errorText = await response.text();
                 alert("Opslaan mislukt: " + errorText);
             }

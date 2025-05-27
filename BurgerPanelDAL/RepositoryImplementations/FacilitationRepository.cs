@@ -18,18 +18,13 @@ public class FacilitationRepository(BurgerPanelDbContext context)
         return await DbSet.Include(f => f.Panel).ToListAsync();
     }
 
-    public void RemoveFacilitationById(Guid organizationId)
+    /// <summary>
+    ///     Returns the facilitation's from a panel
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns>An IEnumerable of facilitation</returns>
+    public async Task<IEnumerable<Facilitation>> ReadFacilitationsFromPanelIdAsync(Guid panelId)
     {
-        throw new NotImplementedException();
-    }
-
-    public Task<List<Facilitation>> ReadFacilitationsWithPanels()
-    {
-        throw new NotImplementedException();
-    }
-
-    public IEnumerable<Facilitation> ReadFacilitationsFromPanelId(Guid panelId)
-    {
-        return Context.Facilitations.Where(f => f.PanelId == panelId);
+        return await Context.Facilitations.Where(f => f.PanelId == panelId).ToListAsync();
     }
 }

@@ -62,10 +62,7 @@ public sealed class UserManager(
             viewRoute = viewRoute.Substring(1, viewRoute.Length - 1);
 
         var request = httpContextAccessor.HttpContext?.Request;
-        if (request == null)
-        {
-            return string.Empty;
-        }
+        if (request == null) return string.Empty;
         return $"{request.Scheme}://{request.Host}/" + viewRoute;
     }
 

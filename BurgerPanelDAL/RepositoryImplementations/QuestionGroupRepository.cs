@@ -10,7 +10,7 @@ public class QuestionGroupRepository(BurgerPanelDbContext context)
     : BaseRepository<QuestionGroup>(context), IQuestionGroupRepository
 {
     /// <summary>
-    /// Returns all the questiongroups that are loting groups from a recruitment
+    ///     Returns all the questiongroups that are loting groups from a recruitment
     /// </summary>
     /// <param name="recruitmentId"></param>
     /// <returns>An IEnumerable of Questiongroup</returns>
@@ -20,9 +20,9 @@ public class QuestionGroupRepository(BurgerPanelDbContext context)
             .Where(q => q.isLotingGroup)
             .ToListAsync();
     }
-    
+
     /// <summary>
-    /// Returns a questiongroup that contains the given code
+    ///     Returns a questiongroup that contains the given code
     /// </summary>
     /// <param name="code"></param>
     /// <returns>A single questiongroup (nullable)</returns>
@@ -32,7 +32,7 @@ public class QuestionGroupRepository(BurgerPanelDbContext context)
     }
 
     /// <summary>
-    /// Returns all the extra questions in a recruimtent
+    ///     Returns all the extra questions in a recruimtent
     /// </summary>
     /// <param name="recruitmentId"></param>
     /// <returns>A single questionGroup with extra questions</returns>
@@ -43,9 +43,9 @@ public class QuestionGroupRepository(BurgerPanelDbContext context)
             .ThenInclude(o => o.Options)
             .FirstOrDefaultAsync(q => q.RecruitmentId == recruitmentId && q.isExtraQuestions);
     }
-    
+
     /// <summary>
-    /// Reads all questiongroups with questions and options
+    ///     Reads all questiongroups with questions and options
     /// </summary>
     /// <returns>An IEnumerable of all questionGroups with options and questions</returns>
     public async Task<IEnumerable<QuestionGroup>> ReadAllQuestionGroupsWithQuestionAndOptionsAsync()

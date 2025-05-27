@@ -10,7 +10,7 @@ public class TenantManager(ITenantRepository repository)
     : BaseManager<Tenant, ITenantRepository>(repository), ITenantManager
 {
     /// <summary>
-    /// Gets the tenant by its id
+    ///     Gets the tenant by its id
     /// </summary>
     /// <param name="id"></param>
     /// <returns>A Tenant (nullable)</returns>
@@ -18,9 +18,9 @@ public class TenantManager(ITenantRepository repository)
     {
         return Repository.ReadByTenantIdAsync(id);
     }
-    
+
     /// <summary>
-    /// Gets all tenants
+    ///     Gets all tenants
     /// </summary>
     /// <returns>A list of tenant</returns>
     public Task<List<Tenant>> GetAll()

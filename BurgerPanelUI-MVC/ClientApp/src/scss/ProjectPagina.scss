@@ -1,4 +1,5 @@
 ﻿﻿
+
 // Kleuren (pas deze aan naar de huisstijl)
 $primary-color: #007bff; // Bootstrap's default primary, kan aangepast
 $secondary-color: #6c757d; // Bootstrap's default secondary
@@ -49,6 +50,7 @@ body {
 
 a {
   color: $link-color;
+
   &:hover {
     color: $link-hover-color;
     text-decoration: none; // Bootstrap doet dit al, maar voor de zekerheid
@@ -113,6 +115,7 @@ a {
         font-weight: 500;
       }
     }
+
     // Responsive aanpassing voor row layout
     &.flex-sm-row .nav-link {
       margin-bottom: 0;
@@ -124,7 +127,7 @@ a {
 .panel-section {
   &.card {
     border: 1px solid $medium-gray;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     border-radius: $card-border-radius;
 
     .card-title {
@@ -180,7 +183,7 @@ a {
         // Achtergrondkleur wordt door Bootstrap .bg-* klassen bepaald
         // Fallback als geen .bg-* klasse aanwezig is
         background-color: $timeline-icon-default-bg;
-        box-shadow: 0 0 0 3px #fff, inset 0 2px 0 rgba(0,0,0,.08), 0 3px 0 4px rgba(0,0,0,.05);
+        box-shadow: 0 0 0 3px #fff, inset 0 2px 0 rgba(0, 0, 0, .08), 0 3px 0 4px rgba(0, 0, 0, .05);
 
         i {
           font-size: 1.1rem;
@@ -199,18 +202,22 @@ a {
           font-weight: 500;
           color: $dark-gray;
         }
+
         span.text-muted {
           font-size: 0.85rem;
           display: block;
           margin-bottom: $default-spacing * 0.5;
         }
+
         p {
           margin-bottom: $default-spacing * 0.75;
           font-size: 0.95rem;
+
           &:last-child {
             margin-bottom: 0;
           }
         }
+
         .btn {
           margin-top: $default-spacing * 0.5;
         }
@@ -359,7 +366,7 @@ a {
 
           &:hover {
             transform: translateY(-1px);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
           }
         }
       }
@@ -383,25 +390,31 @@ a {
     &.card {
       border-left: 4px solid $primary-color; // Accent aan de linkerkant
     }
+
     .card-header {
       background-color: $light-gray;
       border-bottom: 1px solid $medium-gray;
+
       h5 {
         font-weight: 500;
         color: $dark-gray;
       }
     }
+
     .card-body {
       p strong { // Stemresultaat
         font-weight: 500;
       }
     }
+
     .card-footer {
       background-color: transparent;
       border-top: 1px solid $medium-gray;
+
       .badge {
         font-size: 0.85rem;
       }
+
       small {
         color: ($text-color, 30%);
         display: block; // Zorgt dat de <p> met small goed toont
@@ -416,19 +429,24 @@ a {
     &:not(:last-child) { // Voegt alleen border toe als het niet de laatste is
       border-bottom: 1px solid $medium-gray;
     }
+
     .news-title {
       font-weight: 500;
       color: $primary-color;
+
       &:hover {
         color: $link-hover-color;
       }
     }
+
     .news-date {
       font-size: 0.85rem;
+
       i {
         margin-right: 4px;
       }
     }
+
     .share-buttons {
       .btn {
         padding: 0.25rem 0.5rem;
@@ -521,7 +539,7 @@ body {
   &.documenten-sectie {
     background-color: $white;
     border-radius: $border-radius * 2; // Slightly larger radius for main section card
-    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.05);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
 
     > .card-body {
       padding: $base-spacing * 1.5 $base-spacing * 2; // More padding for the overall section
@@ -557,7 +575,7 @@ body {
   background-color: $white;
 
   &:hover {
-    box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.075);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.075);
     transform: translateY(-2px);
     border-left-color: $primary-color; // Highlight on hover
   }
@@ -566,18 +584,38 @@ body {
   // For now, let's assume the icon class can drive this for demo purposes
   &--pdf {
     border-left-color: $danger-color;
-    &:hover { border-left-color: darken($danger-color, 10%); }
-    .document-icon.pdf { color: $danger-color; }
+
+    &:hover {
+      border-left-color: darken($danger-color, 10%);
+    }
+
+    .document-icon.pdf {
+      color: $danger-color;
+    }
   }
+
   &--video {
     border-left-color: $info-color;
-    &:hover { border-left-color: darken($info-color, 10%); }
-    .document-icon.video { color: $info-color; }
+
+    &:hover {
+      border-left-color: darken($info-color, 10%);
+    }
+
+    .document-icon.video {
+      color: $info-color;
+    }
   }
+
   &--presentation {
     border-left-color: $presentation-color;
-    &:hover { border-left-color: darken($presentation-color, 10%); }
-    .document-icon.presentation { color: $presentation-color; }
+
+    &:hover {
+      border-left-color: darken($presentation-color, 10%);
+    }
+
+    .document-icon.presentation {
+      color: $presentation-color;
+    }
   }
 
 
@@ -598,9 +636,17 @@ body {
   margin-top: $base-spacing * 0.25; // Align better with title
   flex-shrink: 0; // Prevent icon from shrinking
 
-  &.pdf { color: $danger-color; }
-  &.video { color: $info-color; }
-  &.presentation { color: $presentation-color; }
+  &.pdf {
+    color: $danger-color;
+  }
+
+  &.video {
+    color: $info-color;
+  }
+
+  &.presentation {
+    color: $presentation-color;
+  }
 }
 
 .document-title {
@@ -701,17 +747,30 @@ body {
   }
 
   // Specific button color consistency (some Bootstrap default outlines might not use the exact same hue)
-  .btn-outline-secondary { &:hover { color: $white; } } // Ensure text is white on hover for outline
-  .btn-outline-success { &:hover { color: $white; } }
+  .btn-outline-secondary {
+    &:hover {
+      color: $white;
+    }
+  }
+
+  // Ensure text is white on hover for outline
+  .btn-outline-success {
+    &:hover {
+      color: $white;
+    }
+  }
+
   .btn-outline-warning {
     color: darken($warning-color, 25%);
     border-color: $warning-color;
+
     &:hover {
       color: $dark-gray; // Warning hover text color
       background-color: $warning-color;
       border-color: $warning-color;
     }
   }
+
   .btn-warning.text-white { // ensure this specific combo works
     color: $white !important; // if text-white class is used
     &:hover {
@@ -864,6 +923,7 @@ $gray-800: #343a40;
     }
   }
 }
+
 // -----------------------------------------------------------------------------
 // !ANNOUNCEMENTS STYLING - Enhanced styling for the announcements partial
 // -----------------------------------------------------------------------------

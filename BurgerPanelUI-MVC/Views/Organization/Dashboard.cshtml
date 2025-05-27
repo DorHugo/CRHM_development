@@ -1,6 +1,5 @@
 ﻿@using System.Globalization
 @using BurgerPanelDomain.Panel
-@using Microsoft.AspNetCore.Mvc.TagHelpers
 @model BurgerPanelUI_MVC.Models.DashboardViewModel
 @{
     ViewData["Title"] = "Dashboard: Groene Stadsinitiatieven";
@@ -19,42 +18,60 @@
         </div>
         <div class="col-md-auto">
             <div class="btn-group" role="group" aria-label="Panel Actions">
-                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#createPanelModal" id="openModal"><i class="fas fa-cog me-1"></i> Instellingen</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                        data-bs-target="#createPanelModal" id="openModal"><i class="fas fa-cog me-1"></i> Instellingen
+                </button>
             </div>
         </div>
     </header>
 
     <section class="phases-strip mb-4 mb-md-5">
-        <div class="phase-item-dash @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.EndDate != null ? "completed" : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.StartDate != null ? "active" : "upcoming"))">   
+        <div
+            class="phase-item-dash @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.EndDate != null ? "completed" : Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.StartDate != null ? "active" : "upcoming")">
             <div class="phase-details">
                 <div class="phase-name-dash">Fase 1 - Rekruting</div>
-                <div class="phase-status-dash"> @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.EndDate!= null ? "Voltooi: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.EndDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL")) : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.StartDate != null ? "Actief sinds: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.StartDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : "Gepland"))</div>
+                <div
+                    class="phase-status-dash">
+                    @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.EndDate != null ? "Voltooi: " + Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.EndDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL")) : Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.StartDate != null ? "Actief sinds: " + Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Rekrutering)?.StartDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL")) : "Gepland")
+                </div>
             </div>
         </div>
         <div class="phase-connector-dash"></div>
-        <div class="phase-item-dash @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.EndDate != null ? "completed" : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.StartDate != null ? "active" : "upcoming"))">        
+        <div
+            class="phase-item-dash @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.EndDate != null ? "completed" : Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.StartDate != null ? "active" : "upcoming")">
             <div class="phase-icon"><i class="fas fa-play-circle"></i></div>
             <div class="phase-details">
                 <div class="phase-name-dash">Fase 2 - Informatie Project</div>
-                <div class="phase-status-dash"> @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.EndDate!= null ? "Voltooi: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.EndDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.StartDate != null ? "Actief sinds: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.StartDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : "Gepland"))</div>
+                <div
+                    class="phase-status-dash">
+                    @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.EndDate != null ? "Voltooi: " + Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.EndDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL")) : Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.StartDate != null ? "Actief sinds: " + Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.InformatieProject)?.StartDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL")) : "Gepland")
+                </div>
             </div>
         </div>
         <div class="phase-connector-dash"></div>
-        <div class="phase-item-dash @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.EndDate != null ? "completed" : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.StartDate != null ? "active" : "upcoming"))">          
+        <div
+            class="phase-item-dash @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.EndDate != null ? "completed" : Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.StartDate != null ? "active" : "upcoming")">
             <div class="phase-icon"><i class="fas fa-play-circle"></i></div>
             <div class="phase-icon"><i class="fas fa-hourglass-half"></i></div>
             <div class="phase-details">
                 <div class="phase-name-dash">Fase 3 - Faciliteiten</div>
-                <div class="phase-status-dash"> @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.EndDate!= null ? "Voltooi: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.EndDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.StartDate != null ? "Actief sinds: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.StartDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : "Gepland"))</div>
+                <div
+                    class="phase-status-dash">
+                    @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.EndDate != null ? "Voltooi: " + Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.EndDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL")) : Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.StartDate != null ? "Actief sinds: " + Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Faciliteren)?.StartDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL")) : "Gepland")
+                </div>
             </div>
         </div>
         <div class="phase-connector-dash"></div>
-        <div class="phase-item-dash @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.EndDate != null ? "completed" : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.StartDate != null ? "active" : "upcoming"))">        
+        <div
+            class="phase-item-dash @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.EndDate != null ? "completed" : Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.StartDate != null ? "active" : "upcoming")">
             <div class="phase-icon"><i class="fas fa-play-circle"></i></div>
             <div class="phase-icon"><i class="fas fa-hourglass-start"></i></div>
             <div class="phase-details">
                 <div class="phase-name-dash">Fase 4 - Reflecteren</div>
-                <div class="phase-status-dash"> @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.EndDate!= null ? "Voltooi: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.EndDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : (Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.StartDate != null ? "Actief sinds: "+Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.StartDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL"))  : "Gepland"))</div>
+                <div
+                    class="phase-status-dash">
+                    @(Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.EndDate != null ? "Voltooi: " + Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.EndDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL")) : Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.StartDate != null ? "Actief sinds: " + Model.Panel.Phases.SingleOrDefault(q => q.Phase.PhaseType == PhaseType.Reflecteren)?.StartDate.Value.ToString("d MMMM yyyy", new CultureInfo("nl-NL")) : "Gepland")
+                </div>
             </div>
         </div>
     </section>
@@ -63,14 +80,17 @@
         <div class="col-lg-7 col-xl-8">
             <section class="dashboard-section recent-activity-section">
                 <div class="section-header">
-                    <h2 class="section-title h5"><i class="fas fa-history me-2 text-primary"></i>Openstaande voor Rekruting</h2>
+                    <h2 class="section-title h5"><i class="fas fa-history me-2 text-primary"></i>Openstaande voor
+                        Rekruting</h2>
                     @if (Model.PhaseToDoItems.Count(q => !q.IsFinished) == 0)
                     {
-                        <a href="@Url.Action("EndPhase","PanelManagement",new {panelId = Model.Panel.PanelId})" class="btn btn-link btn-sm" aria-disabled="false">Beeindig fasen</a>
+                        <a href="@Url.Action("EndPhase", "PanelManagement", new { panelId = Model.Panel.PanelId })"
+                           class="btn btn-link btn-sm" aria-disabled="false">Beeindig fasen</a>
                     }
                     else
                     {
-                        <a href="@Url.Action("EndPhase","PanelManagement",new {panelId = Model.Panel.PanelId})" class="btn btn-link btn-sm disabled" aria-disabled="true">Beeindig fasen</a>
+                        <a href="@Url.Action("EndPhase", "PanelManagement", new { panelId = Model.Panel.PanelId })"
+                           class="btn btn-link btn-sm disabled" aria-disabled="true">Beeindig fasen</a>
                     }
                 </div>
                 <div class="tasks-list mt-3">
@@ -83,7 +103,8 @@
                                     <div class="task-title">@tasks.ToDoItems.TaskText</div>
                                 </div>
                                 <div class="task-status-indicator">
-                                    <i class="fas fa-check-circle text-success task-completed-icon fa-lg" title="Taak voltooid"></i>
+                                    <i class="fas fa-check-circle text-success task-completed-icon fa-lg"
+                                       title="Taak voltooid"></i>
                                 </div>
                             </div>
                         }
@@ -94,7 +115,8 @@
                                     <div class="task-title">@tasks.ToDoItems.TaskText</div>
                                 </div>
                                 <div class="task-status-indicator">
-                                    <button class="btn btn-sm btn-outline-success task-complete-btn" title="Taak voltooien">
+                                    <button class="btn btn-sm btn-outline-success task-complete-btn"
+                                            title="Taak voltooien">
                                         <i class="fas fa-check"></i>
                                     </button>
                                 </div>
@@ -108,7 +130,8 @@
         <div class="col-lg-5 col-xl-4">
             <section class="dashboard-section quick-stats-section">
                 <div class="section-header">
-                    <h2 class="section-title h5"><i class="fas fa-chart-pie me-2 text-primary"></i>Snelle Statistieken</h2>
+                    <h2 class="section-title h5"><i class="fas fa-chart-pie me-2 text-primary"></i>Snelle Statistieken
+                    </h2>
                 </div>
                 <div class="stat-item">
                     <div class="stat-label">
@@ -116,7 +139,8 @@
                     </div>
                     <div class="stat-value">128</div>
                     <div class="progress stat-progress" style="height: 6px;">
-                        <div class="progress-bar bg-info" role="progressbar" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 65%;" aria-valuenow="65"
+                             aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                 </div>
                 <div class="stat-item">
@@ -125,7 +149,8 @@
                     </div>
                     <div class="stat-value">74</div>
                     <div class="progress stat-progress" style="height: 6px;">
-                        <div class="progress-bar bg-success" role="progressbar" style="width: 88%;" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div>
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 88%;" aria-valuenow="88"
+                             aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                 </div>
                 <div class="stat-item">
@@ -134,7 +159,8 @@
                     </div>
                     <div class="stat-value">350+</div>
                     <div class="progress stat-progress" style="height: 6px;">
-                        <div class="progress-bar" role="progressbar" style="width: 40%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+                        <div class="progress-bar" role="progressbar" style="width: 40%;" aria-valuenow="40"
+                             aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                 </div>
                 <div class="stat-item">
@@ -143,7 +169,8 @@
                     </div>
                     <div class="stat-value">12</div>
                     <div class="progress stat-progress" style="height: 6px;">
-                        <div class="progress-bar bg-warning" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: 25%;" aria-valuenow="25"
+                             aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                 </div>
             </section>
@@ -156,22 +183,25 @@
         <div class="modal-content">
             <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title" id="createPanelModalLabel">Nieuw Burgerpanel Aanmaken</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <form id="createPanelForm">
                     <div class="mb-3">
                         <label for="panelTopic" class="form-label">Onderwerp van het panel*</label>
-                        <input type="text" class="form-control" id="panelTopic" placeholder="Bijv. Duurzaamheid in de gemeente" required>
+                        <input type="text" class="form-control" id="panelTopic"
+                               placeholder="Bijv. Duurzaamheid in de gemeente" required>
                         <div class="invalid-feedback">Vul alstublieft een onderwerp in.</div>
                     </div>
-                    
+
                     <div class="mb-3">
                         <label for="panelObjective" class="form-label">Doelstelling*</label>
-                        <textarea class="form-control" id="panelObjective" rows="3" placeholder="Beschrijf het doel van dit burgerpanel" required></textarea>
+                        <textarea class="form-control" id="panelObjective" rows="3"
+                                  placeholder="Beschrijf het doel van dit burgerpanel" required></textarea>
                         <div class="invalid-feedback">Vul alstublieft een doelstelling in.</div>
                     </div>
-                    
+
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="startDate" class="form-label">Startdatum*</label>
@@ -193,7 +223,7 @@
         </div>
     </div>
 </div>
-<link rel="stylesheet" href="~/dist/PanelDashboard.css" />
+<link rel="stylesheet" href="~/dist/PanelDashboard.css"/>
 
 @section Scripts
 {

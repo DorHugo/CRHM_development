@@ -1,4 +1,4 @@
-document.getElementById('btnFinishRec')?.addEventListener('click', async function() {
+document.getElementById('btnFinishRec')?.addEventListener('click', async function () {
     const button = this as HTMLButtonElement;
     const recId = button.dataset.recId;
     const tenant = button.dataset.tenant;

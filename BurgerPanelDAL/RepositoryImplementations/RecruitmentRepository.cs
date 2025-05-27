@@ -10,7 +10,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     : BaseRepository<Recruitment>(context), IRecruitmentRepository
 {
     /// <summary>
-    /// returns the recruitment that a user is in together with the recruitment's panel
+    ///     returns the recruitment that a user is in together with the recruitment's panel
     /// </summary>
     /// <param name="userId"></param>
     /// <returns>A Recruitment (nullable)</returns>
@@ -22,7 +22,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     }
 
     /// <summary>
-    /// returns the recruitment with its panel
+    ///     returns the recruitment with its panel
     /// </summary>
     /// <param name="id"></param>
     /// <returns>A recruitment</returns>
@@ -34,7 +34,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     }
 
     /// <summary>
-    /// returns the recruitment with extra questions and their options
+    ///     returns the recruitment with extra questions and their options
     /// </summary>
     /// <param name="recruitmentId"></param>
     /// <returns>A recruitment (nullable)</returns>
@@ -48,17 +48,14 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     }
 
     /// <summary>
-    /// returns a recruitment with its extra questions, options, panel, defaultQuestionGroup and codes
+    ///     returns a recruitment with its extra questions, options, panel, defaultQuestionGroup and codes
     /// </summary>
     /// <param name="code"></param>
     /// <returns>A recruitment (nullable)</returns>
     public Task<Recruitment?> ReadRecruitmentFromCodeAsync(string code)
     {
         var codeClass = Context.Codes.SingleOrDefault(q => q.Value == code);
-        if (codeClass == null)
-        {
-            return Task.FromResult<Recruitment?>(null);
-        }
+        if (codeClass == null) return Task.FromResult<Recruitment?>(null);
         return Context.Recruitments
             .AsSplitQuery()
             .Include(r => r.ExtraQuestions)
@@ -76,7 +73,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     }
 
     /// <summary>
-    /// Reads the questionGroups of a recruitment that are also lotingGroups
+    ///     Reads the questionGroups of a recruitment that are also lotingGroups
     /// </summary>
     /// <param name="recruitmentId"></param>
     /// <returns>An IEnumerable of QuestionGroup</returns>
@@ -89,7 +86,7 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     }
 
     /// <summary>
-    /// returns recruitment with codes, extra questions and panel
+    ///     returns recruitment with codes, extra questions and panel
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>A single recruitment</returns>
@@ -104,16 +101,14 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
             .SingleOrDefaultAsync(p => p.Panel != null && p.Panel.PanelId == panelId);
 
         if (recruitment != null)
-        {
             recruitment.DefaultQuestionsGroups =
                 recruitment.DefaultQuestionsGroups.Where(r => r.isLotingGroup).ToList();
-        }
 
         return recruitment;
     }
-    
+
     /// <summary>
-    /// returns the recruitment with its panel and the participants of that panel
+    ///     returns the recruitment with its panel and the participants of that panel
     /// </summary>
     /// <param name="recruitmentId"></param>
     /// <returns>A recruitment (nullable)</returns>
@@ -125,9 +120,9 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
             .ThenInclude(u => u.User)
             .SingleOrDefaultAsync(a => a.RecruitmentId == recruitmentId);
     }
-    
+
     /// <summary>
-    /// returns a recruitment with its default questionGroups
+    ///     returns a recruitment with its default questionGroups
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>A single recruitment (nullable)</returns>
@@ -139,9 +134,9 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
             .Include(p => p.Panel)
             .FirstOrDefaultAsync(qg => qg.Panel.PanelId == panelId);
     }
-    
+
     /// <summary>
-    /// returns the panel with its participants from a recruitment
+    ///     returns the panel with its participants from a recruitment
     /// </summary>
     /// <param name="recruitmentGuid"></param>
     /// <returns>A single recruitment (nullable)</returns>

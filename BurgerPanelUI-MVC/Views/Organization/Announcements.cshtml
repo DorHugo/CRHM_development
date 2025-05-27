@@ -5,7 +5,7 @@
 }
 <div id="navbar-placeholder"></div>
 
-<link rel="stylesheet" href="~/dist/AnnouncementsScss.css" />
+<link rel="stylesheet" href="~/dist/AnnouncementsScss.css"/>
 <div class="announcements-container">
     <h1>Announcements</h1>
 
@@ -30,7 +30,8 @@
 </div>
 
 <!-- Modal -->
-<div class="modal fade" id="announcementModal" tabindex="-1" aria-labelledby="announcementModalLabel" aria-hidden="true">
+<div class="modal fade" id="announcementModal" tabindex="-1" aria-labelledby="announcementModalLabel"
+     aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -38,18 +39,22 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                    <div class="form-group mb-3">
-                        <label for="newAnnoucementTitle" class="form-label">Title</label>
-                        <input type="text" class="form-control" id="newAnnoucementTitle" name="title" maxlength="255" required>
-                    </div>
-                    <div class="form-group mb-3">
-                        <label for="newAnnoucementDescription" class="form-label">Message</label>
-                        <textarea class="form-control" id="newAnnoucementDescription" name="message" maxlength="255" required rows="5"></textarea>
-                    </div>
+                <div class="form-group mb-3">
+                    <label for="newAnnoucementTitle" class="form-label">Title</label>
+                    <input type="text" class="form-control" id="newAnnoucementTitle" name="title" maxlength="255"
+                           required>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="newAnnoucementDescription" class="form-label">Message</label>
+                    <textarea class="form-control" id="newAnnoucementDescription" name="message" maxlength="255"
+                              required rows="5"></textarea>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" class="btn btn-primary" form="newAnnoucementButton" id="newAnnoucementButton">Create</button>
+                <button type="submit" class="btn btn-primary" form="newAnnoucementButton" id="newAnnoucementButton">
+                    Create
+                </button>
             </div>
         </div>
     </div>

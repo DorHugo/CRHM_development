@@ -19,8 +19,9 @@ public class Vote
 
     [Key] [Required] public Guid VoteId { get; set; }
     [Required] public VoteType Voted { get; set; }
-    [MaxLength(65)]
-    public string? Comment { get; set; }  
+
+    [MaxLength(65)] public string? Comment { get; set; }
+
     [Required] public Guid RecommendationId { get; set; }
     [Required] public Guid UserId { get; set; }
 }

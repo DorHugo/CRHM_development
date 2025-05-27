@@ -5,14 +5,14 @@ using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.User;
 using Microsoft.EntityFrameworkCore;
-using SQLitePCL;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class OrganizationRepository(BurgerPanelDbContext context) : BaseRepository<OrganizationClass>(context), IOrganizationRepository
+public class OrganizationRepository(BurgerPanelDbContext context)
+    : BaseRepository<OrganizationClass>(context), IOrganizationRepository
 {
     /// <summary>
-    /// Reads organizationQuestion by guid
+    ///     Reads organizationQuestion by guid
     /// </summary>
     /// <param name="id"></param>
     /// <returns>An OrganizationQuestion</returns>
@@ -22,7 +22,7 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
     }
 
     /// <summary>
-    /// Returns a single organization or null if it is not found with its answers and questions
+    ///     Returns a single organization or null if it is not found with its answers and questions
     /// </summary>
     /// <param name="id"></param>
     /// <returns>An organizationClass (nullable)</returns>
@@ -32,9 +32,9 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
             .Include(o => o.QuestionsAndAnswers).ThenInclude(oo => oo.Option)
             .SingleOrDefaultAsync(o => o.OrganizationId.Equals(id));
     }
-    
+
     /// <summary>
-    /// Creates an OrganizationAnswerQuestion
+    ///     Creates an OrganizationAnswerQuestion
     /// </summary>
     /// <param name="organizationAnswerQuestion"></param>
     /// <returns>Whether the creation succeeded or not</returns>
@@ -43,20 +43,21 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
         await Context.OrganizationAnswerQuestions.AddAsync(organizationAnswerQuestion);
         return await Context.SaveChangesAsync() > 0;
     }
-    
+
     /// <summary>
-    /// Deletes all OrganizationAnswerQuestions from an organization
+    ///     Deletes all OrganizationAnswerQuestions from an organization
     /// </summary>
     /// <param name="organizationId"></param>
     /// <returns>Whether the deletion succeeded or not</returns>
     public async Task<bool> ClearOrganizationAnswerQuestionsFromOrganizationAsync(Guid organizationId)
     {
-        Context.OrganizationAnswerQuestions.RemoveRange(Context.OrganizationAnswerQuestions.Where(oaq => oaq.Organization.OrganizationId.Equals(organizationId)));
+        Context.OrganizationAnswerQuestions.RemoveRange(
+            Context.OrganizationAnswerQuestions.Where(oaq => oaq.Organization.OrganizationId.Equals(organizationId)));
         return await Context.SaveChangesAsync() > 0;
     }
-    
+
     /// <summary>
-    /// Gets an IEnumerable of all OrganizationQuestion with its options
+    ///     Gets an IEnumerable of all OrganizationQuestion with its options
     /// </summary>
     /// <returns>An IEnumerable of OrganizationQuestion</returns>
     public async Task<IEnumerable<OrganizationQuestion>> ReadOrganizationQuestionsWithOptionsAsync()
@@ -65,12 +66,13 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
     }
 
     /// <summary>
-    /// Reads an organization from the current logged in 
+    ///     Reads an organization from the current logged in
     /// </summary>
     /// <param name="tenantId"></param>
     /// <param name="userId"></param>
     /// <returns>An organization that includes it OrganizationUsers</returns>
-    public async Task<IEnumerable<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId, Guid userId)
+    public async Task<IEnumerable<OrganizationClass>> ReadOrganizationFromTenantAndUserAsync(string tenantId,
+        Guid userId)
     {
         return await DbSet.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User).Where(tenant =>
                 tenant.TenantId == tenantId && tenant.OrganizationUsers.Any(ou => ou.User.Id.Equals(userId.ToString())))
@@ -78,7 +80,7 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
     }
 
     /// <summary>
-    /// Reads one organization that is not active and has the given organizationId. Tenant is not checked.
+    ///     Reads one organization that is not active and has the given organizationId. Tenant is not checked.
     /// </summary>
     /// <param name="id"></param>
     /// <returns>One organization with the ContactPerson (AKA organization owner)</returns>
@@ -87,9 +89,9 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
         return await DbSet.Include(o => o.ContactPersoon).IgnoreQueryFilters().AsNoTracking()
             .SingleOrDefaultAsync(o => o.OrganizationId == id && !o.IsActive);
     }
-    
+
     /// <summary>
-    /// Reads all organizations, not filtered by tenant, together with there contact person.
+    ///     Reads all organizations, not filtered by tenant, together with there contact person.
     /// </summary>
     /// <returns>All organizations with their ContactPerson (organization owner)</returns>
     public async Task<IEnumerable<OrganizationClass>> ReadOrganizationsThatAreNotActiveWithContactPersonAsync()
@@ -97,20 +99,9 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
         return await DbSet.Include(o => o.ContactPersoon).Where(o => !o.IsActive).IgnoreQueryFilters().AsNoTracking()
             .ToListAsync();
     }
-    
-    /// <summary>
-    /// Reads all the documents for a tenant.
-    /// </summary>
-    /// <param name="tenantId"></param>
-    /// <returns>An IEnumerable of document</returns>
-    public async Task<IEnumerable<Document>> ReadDocumentsForTenantAsync(string tenantId)
-    {
-        return await Context.Documents.Include(document => document.Panel)
-            .Where(doc => doc.Panel.TenantId.Equals(tenantId)).ToListAsync();
-    }
 
     /// <summary>
-    /// Creates a document
+    ///     Creates a document
     /// </summary>
     /// <param name="document"></param>
     /// <returns>The newly created Document</returns>
@@ -120,18 +111,18 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
         await Context.SaveChangesAsync();
         return result.Entity;
     }
-    
+
     /// <summary>
-    /// Reads the amount of documents in a tenant.
+    ///     Reads the amount of documents in a tenant.
     /// </summary>
     /// <returns>The amount of documents</returns>
-    public async Task<int> ReadAmountOfDocumentsAsync()    
+    public async Task<int> ReadAmountOfDocumentsAsync()
     {
         return await Context.Documents.CountAsync();
     }
 
     /// <summary>
-    /// Returns a document read by the document id
+    ///     Returns a document read by the document id
     /// </summary>
     /// <param name="documentId"></param>
     /// <returns>A single document</returns>
@@ -139,9 +130,9 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
     {
         return await Context.Documents.FindAsync(documentId);
     }
-    
+
     /// <summary>
-    /// Deletes a document by its id
+    ///     Deletes a document by its id
     /// </summary>
     /// <param name="documentId"></param>
     /// <returns>Whether the delete operation succeeded or not</returns>
@@ -153,17 +144,18 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
     }
 
     /// <summary>
-    /// Returns the organization that the user is assigned too. Can be null.
+    ///     Returns the organization that the user is assigned too. Can be null.
     /// </summary>
     /// <param name="user"></param>
     /// <returns>The organization that the user is assigned too</returns>
     public async Task<OrganizationClass?> ReadOrganizationFromUserAsync(UserClass user)
     {
-        return await Context.Organizations.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User).SingleOrDefaultAsync(orgUser => orgUser.OrganizationUsers.Any(a => a.User == user));
+        return await Context.Organizations.Include(o => o.OrganizationUsers).ThenInclude(ou => ou.User)
+            .SingleOrDefaultAsync(orgUser => orgUser.OrganizationUsers.Any(a => a.User == user));
     }
-    
+
     /// <summary>
-    /// Updates the document
+    ///     Updates the document
     /// </summary>
     /// <param name="document"></param>
     /// <returns>Whether the update succeeded</returns>
@@ -174,7 +166,7 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
     }
 
     /// <summary>
-    /// Updates an OrganizationQuestion
+    ///     Updates an OrganizationQuestion
     /// </summary>
     /// <param name="organizationQuestion"></param>
     /// <returns>Whether the update succeeded or not</returns>
@@ -184,53 +176,48 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
         return await Context.SaveChangesAsync() > 0;
     }
 
-    public Task<Document> CreateDocumentToPanel(Document document)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<int> ReadAmountOfDocuments()
-    {
-        throw new NotImplementedException();
-    }
-
-    public Document ReadDocumentById(Guid documentId)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void UpdateDocument(Document document)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void UpdateOrganizationQuestion(OrganizationQuestion organizationQuestion)
-    {
-        throw new NotImplementedException();
-    }
-
-    public async Task<IEnumerable<Document>> ReadDocumentsForPanel(Guid panelId)
+    /// <summary>
+    ///     Reads all documents for a panel
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns>An IEnumerable of Document</returns>
+    public async Task<IEnumerable<Document>> ReadDocumentsForPanelAsync(Guid panelId)
     {
         return await Context.Documents.Include(d => d.Panel).Where(p => p.Panel.PanelId == panelId).ToListAsync();
     }
 
-    public IEnumerable<Announcement> ReadAnnoucementsFromPanel(Guid panelId)
+    /// <summary>
+    ///     Reads all announcements for a panel
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns>An IEnumerable of Announcement</returns>
+    public async Task<IEnumerable<Announcement>> ReadAnnoucementsFromPanelAsync(Guid panelId)
     {
-        return Context.Announcements.Include(p => p.Panel).Where(a => a.Panel.PanelId == panelId);
+        return await Context.Announcements.Include(p => p.Panel).Where(a => a.Panel.PanelId == panelId).ToListAsync();
     }
 
-    public Task CreateNewAnnouncement(Announcement newAnnouncement)
+    /// <summary>
+    ///     Creates a new announcement
+    /// </summary>
+    /// <param name="newAnnouncement"></param>
+    /// <returns>A task (nothing)</returns>
+    public Task CreateNewAnnouncementAsync(Announcement newAnnouncement)
     {
         Context.Announcements.AddAsync(newAnnouncement);
         return Context.SaveChangesAsync();
     }
 
-    public OrganizationClass ReadOrganizationWithEverythingFromOrganizationId(Guid organizationId)
+    /// <summary>
+    ///     Reads an organization from the database with all navigation properties
+    /// </summary>
+    /// <param name="organizationId"></param>
+    /// <returns>An organization (nullable)</returns>
+    public async Task<OrganizationClass?> ReadOrganizationWithEverythingFromOrganizationIdAsync(Guid organizationId)
     {
-        return Context.Organizations
+        return await Context.Organizations
             .Include(org => org.ContactPersoon)
             .Include(org => org.OrganizationUsers)
             .ThenInclude(ou => ou.User)
-            .SingleOrDefault(org => org.OrganizationId == organizationId)!;
+            .SingleOrDefaultAsync(org => org.OrganizationId == organizationId);
     }
 }

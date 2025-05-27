@@ -1,8 +1,7 @@
 @{
-ViewData["Title"] = "Aanbevelingenbeheer";
+    ViewData["Title"] = "Aanbevelingenbeheer";
 }
-@using BurgerPanelDomain.Panel
-@model IEnumerable<Recommendation>
+@model IEnumerable<BurgerPanelDomain.Panel.Recommendation>
 <div id="navbar-placeholder"></div>
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -15,68 +14,70 @@ ViewData["Title"] = "Aanbevelingenbeheer";
 
     @if (Model.Any())
     {
-    <div class="table-responsive rounded shadow-sm">
-        <table class="table table-bordered table-hover align-middle mb-0">
-            <thead class="table-light text-center">
-            <tr>
-                <th>Titel</th>
-                <th>Panel</th>
-                <th>Zichtbaarheid</th>
-                <th>Deadline</th>
-                <th>Stemmen</th>
-                <th>Acties</th>
-            </tr>
-            </thead>
-            <tbody class="text-center">
-            @foreach (var item in Model)
-            {
-            var stemCount = ViewBag.VoteCounts.ContainsKey(item.RecommendationId)
-            ? ViewBag.VoteCounts[item.RecommendationId]
-            : 0;
-            <tr>
-                <td>@item.Title</td>
-                <td>@item.Panel.Topic</td>
-                <td>@item.Visibility</td>
-                <td>@item.DueDate.ToShortDateString()</td>
-                <td>@stemCount</td>
-                <td>
-                    <div class="d-flex justify-content-center gap-2">
-                        <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 px-2"
-                                data-id="@item.RecommendationId" id="btnRemove">
-                            <i class="bi bi-trash3"></i> Verwijder
-                        </button>
+        <div class="table-responsive rounded shadow-sm">
+            <table class="table table-bordered table-hover align-middle mb-0">
+                <thead class="table-light text-center">
+                <tr>
+                    <th>Titel</th>
+                    <th>Panel</th>
+                    <th>Zichtbaarheid</th>
+                    <th>Deadline</th>
+                    <th>Stemmen</th>
+                    <th>Acties</th>
+                </tr>
+                </thead>
+                <tbody class="text-center">
+                @foreach (var item in Model)
+                {
+                    var stemCount = ViewBag.VoteCounts.ContainsKey(item.RecommendationId)
+                        ? ViewBag.VoteCounts[item.RecommendationId]
+                        : 0;
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>@item.Panel.Topic</td>
+                        <td>@item.Visibility</td>
+                        <td>@item.DueDate.ToShortDateString()</td>
+                        <td>@stemCount</td>
+                        <td>
+                            <div class="d-flex justify-content-center gap-2">
+                                <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 px-2"
+                                        data-id="@item.RecommendationId" id="btnRemove">
+                                    <i class="bi bi-trash3"></i> Verwijder
+                                </button>
 
-                        <button class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 px-2"
-                                id="btnBekijk" data-id="@item.RecommendationId" data-bs-toggle="modal" data-bs-target="#detailsModal">
-                            <i class="bi bi-eye"></i> Bekijk
-                        </button>
+                                <button class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 px-2"
+                                        id="btnBekijk" data-id="@item.RecommendationId" data-bs-toggle="modal"
+                                        data-bs-target="#detailsModal">
+                                    <i class="bi bi-eye"></i> Bekijk
+                                </button>
 
-                        <button class="btn btn-sm btn-outline-success d-flex align-items-center gap-1 px-2"
-                                data-id="@item.RecommendationId" id="btnVote">
-                            <i class="bi bi-hand-index"></i> Stem
-                        </button>
+                                <button class="btn btn-sm btn-outline-success d-flex align-items-center gap-1 px-2"
+                                        data-id="@item.RecommendationId" id="btnVote">
+                                    <i class="bi bi-hand-index"></i> Stem
+                                </button>
 
-                        <button class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 px-2"
-                                data-id="@item.RecommendationId" id="btnSettings">
-                            <i class="bi bi-gear"></i> Instellingen
-                        </button>
-                    </div>
-                </td>
-            </tr>
-            }
-            </tbody>
-        </table>
-    </div>
+                                <button class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 px-2"
+                                        data-id="@item.RecommendationId" id="btnSettings">
+                                    <i class="bi bi-gear"></i> Instellingen
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
     }
     else
     {
-    <div class="alert alert-info mt-4">
-        Er zijn nog geen aanbevelingen beschikbaar.
-    </div>
+        <div class="alert alert-info mt-4">
+            Er zijn nog geen aanbevelingen beschikbaar.
+        </div>
     }
 </div>
 
-<div class="modal fade" id="addRecommendationModal" tabindex="-1" aria-labelledby="addRecommendationModalLabel" aria-hidden="true">
+<div class="modal fade" id="addRecommendationModal" tabindex="-1" aria-labelledby="addRecommendationModalLabel"
+     aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content shadow-lg rounded-3">
             <form id="addRecommendationForm">
@@ -88,7 +89,7 @@ ViewData["Title"] = "Aanbevelingenbeheer";
 
                     <div class="mb-3">
                         <label class="form-label">Titel van de aanbeveling</label>
-                        <input type="text" class="form-control" name="Title" required />
+                        <input type="text" class="form-control" name="Title" required/>
                     </div>
 
                     <div class="mb-3">
@@ -98,7 +99,7 @@ ViewData["Title"] = "Aanbevelingenbeheer";
 
                     <div class="mb-3">
                         <label class="form-label">Deadline</label>
-                        <input type="date" class="form-control" name="DueDate" required />
+                        <input type="date" class="form-control" name="DueDate" required/>
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="Visibility">Zichtbaarheid</label>
@@ -114,7 +115,7 @@ ViewData["Title"] = "Aanbevelingenbeheer";
                             <option value="">-- Selecteer een panel --</option>
                             @foreach (var panel in ViewBag.Panels)
                             {
-                            <option value="@panel.PanelId">@panel.Topic</option>
+                                <option value="@panel.PanelId">@panel.Topic</option>
                             }
                         </select>
                     </div>
@@ -140,5 +141,5 @@ ViewData["Title"] = "Aanbevelingenbeheer";
 </div>
 
 @section Scripts {
-<script src="~/dist/Recommendation.entry.js" type="module"></script>
+    <script src="~/dist/Recommendation.entry.js" type="module"></script>
 }

@@ -1,5 +1,4 @@
 ﻿using BurgerPanelBL.ManagerImplementations;
-using BurgerPanelDomain.Ticket;
 
 namespace BurgerPanelBL.ManagerInterfaces;
 

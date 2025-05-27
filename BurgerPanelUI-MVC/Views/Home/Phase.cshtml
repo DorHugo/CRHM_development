@@ -2,10 +2,10 @@
 @{
     ViewBag.Title = "Uitleg Fasen Burgerpanel Platform";
     Layout = "_Layout";
-    bool isAdmin = User.IsInRole("Admin");
+    var isAdmin = User.IsInRole("Admin");
 }
 
-<link rel="stylesheet" href="~/dist/PhaseScss.css" />
+<link rel="stylesheet" href="~/dist/PhaseScss.css"/>
 @if (isAdmin)
 {
     <input type="hidden" value="@Model.First().WebPageType.ToString()" id="currentPage">
@@ -26,11 +26,14 @@
         {
             <div class="form-group mb-3">
                 <label class="fw-bold d-block mb-1">Intro Title</label>
-                <input type="text" class="form-control form-control-lg loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.intro.Title")?.Tekst ?? "")" data-nameid="platformUitleg.intro.Title">
+                <input type="text" class="form-control form-control-lg loadedInInputs"
+                       value="@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.intro.Title")?.Tekst ?? "")"
+                       data-nameid="platformUitleg.intro.Title">
             </div>
             <div class="form-group mb-3">
                 <label class="fw-bold d-block mb-1">Intro Body</label>
-                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="platformUitleg.intro.Body">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.intro.Body")?.Tekst ?? "")</textarea>
+                <textarea class="form-control loadedInTextArea" rows="3"
+                          data-nameid="platformUitleg.intro.Body">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.intro.Body")?.Tekst ?? "")</textarea>
             </div>
         }
         else
@@ -48,7 +51,9 @@
         {
             <div class="form-group mb-3 text-center">
                 <label class="fw-bold d-block mb-1">Phases Main Title</label>
-                <input type="text" class="form-control form-control-lg mx-auto loadedInInputs" style="max-width: 600px;" value="@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phases.MainTitle")?.Tekst ?? "")" data-nameid="platformUitleg.phases.MainTitle">
+                <input type="text" class="form-control form-control-lg mx-auto loadedInInputs" style="max-width: 600px;"
+                       value="@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phases.MainTitle")?.Tekst ?? "")"
+                       data-nameid="platformUitleg.phases.MainTitle">
             </div>
         }
         else
@@ -66,15 +71,19 @@
                         {
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase 1 Title</label>
-                                <input type="text" class="form-control loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase1.Title")?.Tekst ?? "")" data-nameid="platformUitleg.phase1.Title">
+                                <input type="text" class="form-control loadedInInputs"
+                                       value="@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase1.Title")?.Tekst ?? "")"
+                                       data-nameid="platformUitleg.phase1.Title">
                             </div>
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase 1 Body</label>
-                                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="platformUitleg.phase1.Body">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase1.Body")?.Tekst ?? "")</textarea>
+                                <textarea class="form-control loadedInTextArea" rows="3"
+                                          data-nameid="platformUitleg.phase1.Body">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase1.Body")?.Tekst ?? "")</textarea>
                             </div>
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase 1 Extra</label>
-                                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="platformUitleg.phase1.Body.Extra">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase1.Body.Extra")?.Tekst ?? "")</textarea>
+                                <textarea class="form-control loadedInTextArea" rows="3"
+                                          data-nameid="platformUitleg.phase1.Body.Extra">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase1.Body.Extra")?.Tekst ?? "")</textarea>
                             </div>
                         }
                         else
@@ -102,15 +111,19 @@
                         {
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase 2 Title</label>
-                                <input type="text" class="form-control loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase2.Title")?.Tekst ?? "")" data-nameid="platformUitleg.phase2.Title">
+                                <input type="text" class="form-control loadedInInputs"
+                                       value="@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase2.Title")?.Tekst ?? "")"
+                                       data-nameid="platformUitleg.phase2.Title">
                             </div>
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase 2 Body</label>
-                                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="platformUitleg.phase2.Body">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase2.Body")?.Tekst ?? "")</textarea>
+                                <textarea class="form-control loadedInTextArea" rows="3"
+                                          data-nameid="platformUitleg.phase2.Body">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase2.Body")?.Tekst ?? "")</textarea>
                             </div>
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase 2 Extra</label>
-                                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="platformUitleg.phase2.Body.Extra">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase2.Body.Extra")?.Tekst ?? "")</textarea>
+                                <textarea class="form-control loadedInTextArea" rows="3"
+                                          data-nameid="platformUitleg.phase2.Body.Extra">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase2.Body.Extra")?.Tekst ?? "")</textarea>
                             </div>
                         }
                         else
@@ -138,15 +151,19 @@
                         {
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase 3 Title</label>
-                                <input type="text" class="form-control loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase3.Title")?.Tekst ?? "")" data-nameid="platformUitleg.phase3.Title">
+                                <input type="text" class="form-control loadedInInputs"
+                                       value="@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase3.Title")?.Tekst ?? "")"
+                                       data-nameid="platformUitleg.phase3.Title">
                             </div>
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase 3 Body</label>
-                                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="platformUitleg.phase3.Body">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase3.Body")?.Tekst ?? "")</textarea>
+                                <textarea class="form-control loadedInTextArea" rows="3"
+                                          data-nameid="platformUitleg.phase3.Body">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase3.Body")?.Tekst ?? "")</textarea>
                             </div>
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase 3 Extra</label>
-                                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="platformUitleg.phase3.Body.Extra">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase3.Body.Extra")?.Tekst ?? "")</textarea>
+                                <textarea class="form-control loadedInTextArea" rows="3"
+                                          data-nameid="platformUitleg.phase3.Body.Extra">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase3.Body.Extra")?.Tekst ?? "")</textarea>
                             </div>
                         }
                         else
@@ -174,15 +191,19 @@
                         {
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase 4 Title</label>
-                                <input type="text" class="form-control loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase4.Title")?.Tekst ?? "")" data-nameid="platformUitleg.phase4.Title">
+                                <input type="text" class="form-control loadedInInputs"
+                                       value="@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase4.Title")?.Tekst ?? "")"
+                                       data-nameid="platformUitleg.phase4.Title">
                             </div>
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase 4 Body</label>
-                                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="platformUitleg.phase4.Body">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase4.Body")?.Tekst ?? "")</textarea>
+                                <textarea class="form-control loadedInTextArea" rows="3"
+                                          data-nameid="platformUitleg.phase4.Body">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase4.Body")?.Tekst ?? "")</textarea>
                             </div>
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase 4 Extra</label>
-                                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="platformUitleg.phase4.Body.Extra">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase4.Body.Extra")?.Tekst ?? "")</textarea>
+                                <textarea class="form-control loadedInTextArea" rows="3"
+                                          data-nameid="platformUitleg.phase4.Body.Extra">@(Model.SingleOrDefault(wts => wts.NameId == "platformUitleg.phase4.Body.Extra")?.Tekst ?? "")</textarea>
                             </div>
                         }
                         else
@@ -202,7 +223,7 @@
             </div>
         </div>
     </section>
-    
+
     <div class="text-center mt-5 mb-5">
         <a href="@Url.Action("Index", "Home")" class="btn btn-outline-primary btn-lg">
             <i class="bi bi-house-fill me-2"></i>Terug naar Home
@@ -238,6 +259,5 @@
     @if (isAdmin)
     {
         <script src="~/dist/SaveTekst.entry.js" type="module"></script>
-
     }
 }

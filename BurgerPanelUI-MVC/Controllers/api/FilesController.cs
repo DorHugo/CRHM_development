@@ -49,10 +49,7 @@ public class FilesController( /*CloudStorageService cloudStorageService,*/Docume
     public Task<IActionResult> GetFile(Guid id)
     {
         var doc = organizationManager.GetDocumentById(id).GetAwaiter().GetResult();
-        if (doc == null)
-        {
-            return Task.FromResult<IActionResult>(NotFound());
-        }
+        if (doc == null) return Task.FromResult<IActionResult>(NotFound());
         var (extension, mimeType) = doc.FileType!.ToLower() switch
         {
             ".pdf" => (".pdf", "application/pdf"),

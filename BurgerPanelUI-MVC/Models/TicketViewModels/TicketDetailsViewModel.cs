@@ -16,7 +16,7 @@ public class TicketDetailsViewModel
     }
 
     public Ticket Ticket { get; set; }
-        
+
     [StringLength(1000, ErrorMessage = "Notes cannot exceed 1000 characters")]
     [Display(Name = "Admin Notes")]
     public string? AdminNotes { get; set; }

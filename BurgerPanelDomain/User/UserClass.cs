@@ -6,7 +6,7 @@ namespace BurgerPanelDomain.User;
 
 public sealed class UserClass : IdentityUser
 {
-    public UserClass(string userName, string id, Role role, 
+    public UserClass(string userName, string id, Role role,
         bool isActive, string email, string personalCode, Roles roles) : base(userName)
     {
         Roles = roles;
@@ -34,10 +34,10 @@ public sealed class UserClass : IdentityUser
 
     [Key] public override string Id { get; set; }
 
-    [Required] public Role Role { get; set; }
+    [Required] public Role? Role { get; set; }
 
     public bool IsActive { get; set; } = true;
-    
+
     public Roles Roles { get; set; }
     public string? PersonalCode { get; set; }
 

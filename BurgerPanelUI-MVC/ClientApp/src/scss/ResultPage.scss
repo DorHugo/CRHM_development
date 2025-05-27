@@ -53,6 +53,7 @@ $info: #0dcaf0;
         .gauge-value {
         }
       }
+
       .score-range {
         small {
           font-size: 0.85em;
@@ -64,11 +65,13 @@ $info: #0dcaf0;
       .recommendation-box {
         .recommendation-title {
           font-weight: 600;
+
           i.bi {
             font-size: 1.2em;
             vertical-align: middle;
           }
         }
+
         .recommendation-text {
           font-size: 1rem;
           line-height: 1.6;
@@ -87,6 +90,7 @@ $info: #0dcaf0;
       th {
         font-weight: 500;
       }
+
       .badge {
         padding: 0.5em 0.8em;
       }
@@ -97,11 +101,13 @@ $info: #0dcaf0;
     .explanation-item {
       .item-title {
         font-weight: 500;
+
         i.bi {
           font-size: 1.1em;
           vertical-align: middle;
         }
       }
+
       .item-text {
         color: $secondary-color;
       }

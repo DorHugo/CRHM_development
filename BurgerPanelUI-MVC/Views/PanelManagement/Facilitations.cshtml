@@ -1,11 +1,10 @@
-@using BurgerPanelDomain.ContentManagement
+@using BurgerPanelDomain
 @using BurgerPanelDomain.Panel
-@using Microsoft.AspNetCore.Mvc.TagHelpers
 @model List<BurgerPanelDomain.Panel.Facilitation>
-@inject BurgerPanelDomain.TenantContext TenantContext
+@inject TenantContext TenantContext
 
 @{
-ViewData["Title"] = "Bijeenkomsten Beheer";
+    ViewData["Title"] = "Bijeenkomsten Beheer";
 }
 <div id="navbar-placeholder"></div>
 
@@ -13,10 +12,10 @@ ViewData["Title"] = "Bijeenkomsten Beheer";
     <div class="d-flex flex-row align-items-center gap-3 px-2 py-3 border rounded timeline-bar">
         @foreach (var facilitation in Model.OrderBy(f => f.Date))
         {
-        <div class="text-center">
-            <div class="badge bg-primary p-2">@facilitation.Date.ToString("dd-MM")</div>
-            <small class="d-block">@facilitation.Panel?.Topic</small>
-        </div>
+            <div class="text-center">
+                <div class="badge bg-primary p-2">@facilitation.Date.ToString("dd-MM")</div>
+                <small class="d-block">@facilitation.Panel?.Topic</small>
+            </div>
         }
     </div>
 </div>
@@ -60,7 +59,8 @@ ViewData["Title"] = "Bijeenkomsten Beheer";
                         <td>@item.Date.ToShortDateString()</td>
                         <td>@item.Duration</td>
                         <td>
-                            <span class="badge bg-@(item.Meeting == Facilitation.MeetingType.Online ? "success" : item.Meeting == Facilitation.MeetingType.Hybride ? "warning" : "danger")">
+                            <span
+                                class="badge bg-@(item.Meeting == Facilitation.MeetingType.Online ? "success" : item.Meeting == Facilitation.MeetingType.Hybride ? "warning" : "danger")">
                                 @item.Meeting
                             </span>
                         </td>
@@ -68,12 +68,13 @@ ViewData["Title"] = "Bijeenkomsten Beheer";
                             <div class="d-flex justify-content-center gap-2">
                                 @if (item.Meeting == Facilitation.MeetingType.Fysiek)
                                 {
-                                    <button class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 px-2"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#locationModal"
-                                            data-room="@item.NameMeetingRoom"
-                                            data-capacity="@item.MeetingRoomCapacity"
-                                            data-complex="@item.NameBuildingComplex">
+                                    <button
+                                        class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 px-2"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#locationModal"
+                                        data-room="@item.NameMeetingRoom"
+                                        data-capacity="@item.MeetingRoomCapacity"
+                                        data-complex="@item.NameBuildingComplex">
                                         <i class="bi bi-geo-alt-fill"></i> Locatie
                                     </button>
                                 }
@@ -112,7 +113,8 @@ ViewData["Title"] = "Bijeenkomsten Beheer";
     </div>
 </div>
 
-<div class="modal fade" id="addFacilitationModal" tabindex="-1" aria-labelledby="addFacilitationModalLabel" aria-hidden="true">
+<div class="modal fade" id="addFacilitationModal" tabindex="-1" aria-labelledby="addFacilitationModalLabel"
+     aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content shadow-lg rounded-3">
             <form id="addFacilitationForm">
@@ -122,7 +124,7 @@ ViewData["Title"] = "Bijeenkomsten Beheer";
                 </div>
                 <div class="modal-body">
 
-                    <input type="hidden" id="OrganizationId" name="OrganizationId" value="@ViewBag.OrganizationId" />
+                    <input type="hidden" id="OrganizationId" name="OrganizationId" value="@ViewBag.OrganizationId"/>
 
                     <div class="mb-3">
                         <label class="form-label">Panelnaam</label>
@@ -130,7 +132,7 @@ ViewData["Title"] = "Bijeenkomsten Beheer";
                             <option value="">-- Kies een panel --</option>
                             @foreach (var panel in ViewBag.Panels)
                             {
-                            <option value="@panel.Topic">@panel.Topic</option>
+                                <option value="@panel.Topic">@panel.Topic</option>
                             }
                         </select>
                     </div>
@@ -143,19 +145,19 @@ ViewData["Title"] = "Bijeenkomsten Beheer";
                             <option value="Online">Online</option>
                         </select>
                     </div>
-                    
+
                     <div id="physicalFields" style="display:none; margin-top:1rem;">
                         <div class="mb-3">
                             <label class="form-label">Naam vergaderzaal</label>
-                            <input type="text" class="form-control" name="RoomName" />
+                            <input type="text" class="form-control" name="RoomName"/>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Capaciteit</label>
-                            <input type="number" class="form-control" name="Capacity" min="1" />
+                            <input type="number" class="form-control" name="Capacity" min="1"/>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Complexnaam</label>
-                            <input type="text" class="form-control" name="ComplexName" />
+                            <input type="text" class="form-control" name="ComplexName"/>
                         </div>
                     </div>
 
@@ -178,8 +180,8 @@ ViewData["Title"] = "Bijeenkomsten Beheer";
         </div>
     </div>
 </div>
-<input type="hidden" id="TenantId" value="@TenantContext.Tenant?.Id" />
+<input type="hidden" id="TenantId" value="@TenantContext.Tenant?.Id"/>
 
 @section Scripts {
-<script src="~/dist/Facilitation.entry.js" type="module"></script>
+    <script src="~/dist/Facilitation.entry.js" type="module"></script>
 }

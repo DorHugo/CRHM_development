@@ -1,6 +1,5 @@
 ﻿using System.Net.Http.Json;
 using BurgerPanelBL.ManagerInterfaces;
-using BurgerPanelDomain.Ticket;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
@@ -26,7 +25,7 @@ public class AiManager(
     ];
 
     /// <summary>
-    /// Summarizes a document
+    ///     Summarizes a document
     /// </summary>
     /// <param name="documentText"></param>
     /// <returns>The summarization of the document</returns>
@@ -38,9 +37,9 @@ public class AiManager(
 
         return await GetAiResponseWithFallback(prompt);
     }
-    
+
     /// <summary>
-    /// This returns the AI response to the description of the ticket. This is used to determine the priority of the ticket
+    ///     This returns the AI response to the description of the ticket. This is used to determine the priority of the ticket
     /// </summary>
     /// <param name="description"></param>
     /// <returns></returns>
@@ -85,15 +84,22 @@ Please only output valid JSON. For example:
         logger.LogError("All AI services failed");
         return "Unable to generate summary";
     }
-    
+
     /// <summary>
-    /// used to parse the json of the AI that gets the priority of a ticket
+    ///     used to parse the json of the AI that gets the priority of a ticket
     /// </summary>
     public class SentimentResult
     {
-        public string Priority { get; set; }
-        public decimal Score   { get; set; }
-        public string Explanation { get; set; }
+        public SentimentResult(decimal score, string priority, string explanation)
+        {
+            Score = score;
+            Priority = priority;
+            Explanation = explanation;
+        }
+
+        public required string Priority { get; set; }
+        public decimal Score { get; set; }
+        public required string Explanation { get; set; }
     }
 }
 
@@ -111,7 +117,7 @@ public class OllamaService : IAiService
     public string ServiceName => "Ollama";
 
     /// <summary>
-    /// Gets the response of the local AI
+    ///     Gets the response of the local AI
     /// </summary>
     /// <param name="prompt"></param>
     /// <returns>The response of the local AI</returns>
@@ -158,7 +164,7 @@ public class GeminiService : IAiService
     public string ServiceName => "Gemini";
 
     /// <summary>
-    /// Gets the response of gemini 2.0 flash
+    ///     Gets the response of gemini 2.0 flash
     /// </summary>
     /// <param name="prompt"></param>
     /// <returns>Returns the response of gemini</returns>

@@ -5,19 +5,24 @@ using BurgerPanelDomain;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
-public class WebTextStorageManager : BaseManager<WebTextStorage,IWebTextStorageRepository>, IWebTextStorageManager
+public class WebTextStorageManager(IWebTextStorageRepository repository)
+    : BaseManager<WebTextStorage, IWebTextStorageRepository>(repository), IWebTextStorageManager
 {
-    public WebTextStorageManager(IWebTextStorageRepository repository) : base(repository)
+    /// <summary>
+    /// Gets the text for the home page
+    /// </summary>
+    /// <returns>An IEnumerable of WebTextStorage</returns>
+    public Task<IEnumerable<WebTextStorage>> GetHomePageText()
     {
+        return Repository.ReadHomePageTextAsync();
     }
 
-    public IEnumerable<WebTextStorage> GetHomePageText()
+    /// <summary>
+    /// Gets the text for the phase page
+    /// </summary>
+    /// <returns>An IEnumerable of WebTextStorage</returns>
+    public Task<IEnumerable<WebTextStorage>> GetPhasePageText()
     {
-        return Repository.ReadHomePageText();
-    }
-
-    public IEnumerable<WebTextStorage> GetPhasePageText()
-    {
-        return Repository.ReadPhasePageText();
+        return Repository.ReadPhasePageTextAsync();
     }
 }

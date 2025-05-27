@@ -30,11 +30,12 @@
                           asp-route-tenant="@tenant"
                           asp-route-EnqueteId="@Model.EnqueteId"
                           onsubmit="return confirm('Weet je zeker dat je deze enquête wilt publiceren? Na publicatie kunnen geen vragen of datums meer worden gewijzigd.');">
-                        
+
                         <div class="row mb-3 justify-content-center">
                             <div class="col-md-5">
                                 <label asp-for="StartDate" class="form-label fw-bold">Start Datum:</label>
-                                <input asp-for="StartDate" type="date" class="form-control" asp-format="{0:yyyy-MM-dd}"/>
+                                <input asp-for="StartDate" type="date" class="form-control"
+                                       asp-format="{0:yyyy-MM-dd}"/>
                                 <span asp-validation-for="StartDate"
                                       class="text-danger small"></span>
                             </div>

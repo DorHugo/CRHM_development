@@ -6,10 +6,7 @@ public class RecommendationSettingsViewModel
 {
     public Guid RecommendationId { get; set; }
 
-    [Required]
-    public string Visibility { get; set; } 
+    [Required] public string Visibility { get; set; }
 
-    [Required]
-    [DataType(DataType.Date)]
-    public DateTime DueDate { get; set; }
+    [Required] [DataType(DataType.Date)] public DateTime DueDate { get; set; }
 }

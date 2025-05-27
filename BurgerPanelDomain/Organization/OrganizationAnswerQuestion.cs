@@ -4,13 +4,8 @@ namespace BurgerPanelDomain.Organization;
 
 public class OrganizationAnswerQuestion
 {
-    [Key]
-    public OrganizationQuestion Question { get; set; }
-    public OrganizationOption? Option { get; set; }
-    [Key]
-    public OrganizationClass  Organization { get; set; }
-
-    public OrganizationAnswerQuestion(OrganizationQuestion question, OrganizationOption option, OrganizationClass organization)
+    public OrganizationAnswerQuestion(OrganizationQuestion question, OrganizationOption option,
+        OrganizationClass organization)
     {
         Question = question;
         Option = option;
@@ -20,4 +15,10 @@ public class OrganizationAnswerQuestion
     public OrganizationAnswerQuestion()
     {
     }
+
+    [Key] public OrganizationQuestion Question { get; set; }
+
+    public OrganizationOption? Option { get; set; }
+
+    [Key] public OrganizationClass Organization { get; set; }
 }

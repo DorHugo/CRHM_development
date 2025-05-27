@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    meetingTypeSelect?.addEventListener('change', function() {
+    meetingTypeSelect?.addEventListener('change', function () {
         if (physicalFields == null) {
             return;
         }

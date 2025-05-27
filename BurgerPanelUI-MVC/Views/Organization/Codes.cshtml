@@ -25,13 +25,15 @@
                                 </select>
                             </div>
                             <div class="col-md-9">
-                                <label for="ChosenQuestionGroup" class="form-label">Selecteer een Loting Criterium</label>
+                                <label for="ChosenQuestionGroup" class="form-label">Selecteer een Loting
+                                    Criterium</label>
                                 <select id="ChosenQuestionGroup" class="form-select form-select-lg" disabled>
                                     <option value="" selected disabled>Selecteer eerst een rekrutering</option>
                                 </select>
                             </div>
                             <div class="col-md-3 d-flex align-items-end">
-                                <button class="btn btn-info-qg w-100" id="InfoButton" disabled data-bs-toggle="modal" data-bs-target="#questionGroupModal">
+                                <button class="btn btn-info-qg w-100" id="InfoButton" disabled data-bs-toggle="modal"
+                                        data-bs-target="#questionGroupModal">
                                     <i class="bi bi-info-circle"></i> Info
                                 </button>
                             </div>
@@ -41,31 +43,37 @@
                             <button id="DownloadButton" class="btn btn-primary btn-download-codes" disabled>
                                 <i class="bi bi-download"></i>
                                 <span id="buttonText">Codes downloaden</span>
-                                <span id="loadingSpinner" class="spinner-border spinner-border-sm d-none ms-2" role="status"></span>
+                                <span id="loadingSpinner" class="spinner-border spinner-border-sm d-none ms-2"
+                                      role="status"></span>
                             </button>
                         </div>
                     </div>
 
                     <div class="card-footer codes-card-footer">
                         @* Herintroduceer de Bootstrap Carousel structuur *@
-                        <div id="CodesCarousel" class="carousel slide" data-bs-ride="false" data-bs-interval="false"> @* id gewijzigd, interval false *@
-                            <div class="carousel-inner" > @* ID voor JS target *@
+                        <div id="CodesCarousel" class="carousel slide" data-bs-ride="false"
+                             data-bs-interval="false"> @* id gewijzigd, interval false *@
+                            <div class="carousel-inner"> @* ID voor JS target *@
                                 <!-- Placeholder wordt hier geplaatst door JS als er geen items zijn -->
-                                <div class="carousel-item active" id="CodesList"> @* Start met een actieve placeholder OF eerste item *@
+                                <div class="carousel-item active"
+                                     id="CodesList"> @* Start met een actieve placeholder OF eerste item *@
                                     <div class="placeholder-text">
                                         <i class="bi bi-upc-scan"></i>
-                                        <p class="mt-2">Selecteer een rekrutering en loting criterium om codes te tonen.</p>
+                                        <p class="mt-2">Selecteer een rekrutering en loting criterium om codes te
+                                            tonen.</p>
                                     </div>
                                 </div>
-                          
+
                             </div>
 
                             @* Carousel Controls (Vorige/Volgende knoppen) *@
                             <div class="carousel-navigation-buttons mt-3"> @* mt-3 toegevoegd voor ruimte *@
-                                <button id="prev" class="btn btn-outline-secondary btn-carousel-nav" type="button"  disabled>
+                                <button id="prev" class="btn btn-outline-secondary btn-carousel-nav" type="button"
+                                        disabled>
                                     <i class="bi bi-chevron-left"></i> Vorige
                                 </button>
-                                <button id="next" class="btn btn-outline-secondary btn-carousel-nav" type="button" disabled>
+                                <button id="next" class="btn btn-outline-secondary btn-carousel-nav" type="button"
+                                        disabled>
                                     Volgende <i class="bi bi-chevron-right"></i>
                                 </button>
                             </div>

@@ -18,21 +18,21 @@ public class FacilitationManager(IFaciliationRepository repository, IFaciliation
     }
 
     /// <summary>
-    ///     Returns all facilitations with panel
+    ///     Returns all facilitation's with panel
     /// </summary>
     /// <returns>an IEnumerable of facilitation with their panels</returns>
     public Task<IEnumerable<Facilitation>> GetFacilitationsWithPanels()
     {
         return Repository.ReadAllFacilitationsWithPanels();
     }
-
-    public void DeleteFacilitationById(Guid facilitationId)
+    
+    /// <summary>
+    /// Gets all facilitation's from a panel
+    /// </summary>
+    /// <param name="panelId"></param>
+    /// <returns></returns>
+    public Task<IEnumerable<Facilitation>> GetFacilitationsFromPanelId(Guid panelId)
     {
-        throw new NotImplementedException();
-    }
-
-    public IEnumerable<Facilitation> GetFacilitationsFromPanelId(Guid panelId)
-    {
-        return Repository.ReadFacilitationsFromPanelId(panelId);
+        return Repository.ReadFacilitationsFromPanelIdAsync(panelId);
     }
 }

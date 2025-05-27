@@ -41,7 +41,7 @@ public class MultiTenantSigninManager(
         {
             if (user.Role != null &&
                 !identity.HasClaim(c => c.Type == ClaimTypes.Role && c.Value == user.Role.ToString()))
-                identity.AddClaim(new Claim(ClaimTypes.Role, user.Role.ToString()));
+                identity.AddClaim(new Claim(ClaimTypes.Role, user.Role.ToString()!));
 
             if (!string.IsNullOrEmpty(user.TenantId) &&
                 !identity.HasClaim(c => c.Type == "TenantId" && c.Value == user.TenantId))

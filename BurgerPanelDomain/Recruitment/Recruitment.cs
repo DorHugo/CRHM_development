@@ -8,7 +8,7 @@ public class Recruitment
     public Recruitment()
     {
         RecruitmentId = Guid.NewGuid();
-        DefaultQuestionsGroups = new ();
+        DefaultQuestionsGroups = new List<QuestionGroup>();
         IsFinished = false;
     }
 
@@ -33,9 +33,10 @@ public class Recruitment
     [Key] [Required] public Guid RecruitmentId { get; set; }
     public PanelClass? Panel { get; set; }
     public bool IsFinished { get; set; }
-    [StringLength(255)]
-    public string? Gemeente { get; set; }
-    public int? SizeOfRecruitment {get; set;}
+
+    [StringLength(255)] public string? Gemeente { get; set; }
+
+    public int? SizeOfRecruitment { get; set; }
     public List<QuestionGroup> DefaultQuestionsGroups { get; set; }
     public QuestionGroup? ExtraQuestions { get; set; }
 }

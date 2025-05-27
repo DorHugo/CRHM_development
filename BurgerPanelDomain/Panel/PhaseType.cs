@@ -5,5 +5,5 @@ public enum PhaseType
     Rekrutering,
     InformatieProject,
     Faciliteren,
-    Reflecteren,
+    Reflecteren
 }

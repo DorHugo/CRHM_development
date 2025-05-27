@@ -14,7 +14,7 @@ public class ProvincieInCijfersManager(
 
     public async Task<string> GetGemeenteCode(string gemeenteNaam)
     {
-        List<GemeentesValueItem> gemeentes = await _apiClient.GetGemeentes();
+        var gemeentes = await _apiClient.GetGemeentes();
         var gemeente = gemeentes.Find(item => item.Name == gemeenteNaam);
         if (gemeente == null)
         {

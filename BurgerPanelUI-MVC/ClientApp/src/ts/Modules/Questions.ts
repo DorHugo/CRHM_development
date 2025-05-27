@@ -51,7 +51,7 @@ export async function submitQuestion(questionText: string, url: string, element:
         optionIds: optionsList
     };
 
-    let questionId: string = await PostRequestWithBody(`${url}`, newQuestion,true)
+    let questionId: string = await PostRequestWithBody(`${url}`, newQuestion, true)
     const questionElement = document.createElement('div');
     questionElement.id = `${questionId}`;
     questionElement.className = 'mb-3';

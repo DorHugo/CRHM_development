@@ -2,10 +2,10 @@
 @{
     ViewBag.Title = "Platform voor Burgerpanels";
     Layout = "_Layout";
-    bool isAdmin = User.IsInRole("Admin");
+    var isAdmin = User.IsInRole("Admin");
 }
 
-<link rel="stylesheet" href="~/dist/HomePaginaScss.css" />
+<link rel="stylesheet" href="~/dist/HomePaginaScss.css"/>
 
 @if (isAdmin)
 {
@@ -26,11 +26,14 @@
         {
             <div class="form-group mb-3">
                 <label class="text-white fw-bold d-block mb-1">Header Title</label>
-                <input type="text" class="form-control form-control-lg loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "head.Title")?.Tekst ?? "")" data-nameid="head.Title">
+                <input type="text" class="form-control form-control-lg loadedInInputs"
+                       value="@(Model.SingleOrDefault(wts => wts.NameId == "head.Title")?.Tekst ?? "")"
+                       data-nameid="head.Title">
             </div>
             <div class="form-group mb-3">
                 <label class="text-white fw-bold d-block mb-1">Header Body</label>
-                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="head.Body">@(Model.SingleOrDefault(wts => wts.NameId == "head.Body")?.Tekst ?? "")</textarea>
+                <textarea class="form-control loadedInTextArea" rows="3"
+                          data-nameid="head.Body">@(Model.SingleOrDefault(wts => wts.NameId == "head.Body")?.Tekst ?? "")</textarea>
             </div>
         }
         else
@@ -48,18 +51,22 @@
     <div class="container">
         <div class="row align-items-center gx-lg-5">
             <div class="col-lg-6 mb-4 mb-lg-0">
-                <img src="~/HomePagina.png" alt="Illustratie van een burgerpanel discussie" class="img-fluid rounded shadow-sm">
+                <img src="~/HomePagina.png" alt="Illustratie van een burgerpanel discussie"
+                     class="img-fluid rounded shadow-sm">
             </div>
             <div class="col-lg-6">
                 @if (isAdmin)
                 {
                     <div class="form-group mb-3">
                         <label class="fw-bold d-block mb-1">More Info Title</label>
-                        <input type="text" class="form-control form-control-lg loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "moreInfo.Title")?.Tekst ?? "")" data-nameid="moreInfo.Title">
+                        <input type="text" class="form-control form-control-lg loadedInInputs"
+                               value="@(Model.SingleOrDefault(wts => wts.NameId == "moreInfo.Title")?.Tekst ?? "")"
+                               data-nameid="moreInfo.Title">
                     </div>
                     <div class="form-group mb-3">
                         <label class="fw-bold d-block mb-1">More Info Body</label>
-                        <textarea class="form-control loadedInTextArea" rows="3" data-nameid="moreInfo.Body">@(Model.SingleOrDefault(wts => wts.NameId == "moreInfo.Body")?.Tekst ?? "")</textarea>
+                        <textarea class="form-control loadedInTextArea" rows="3"
+                                  data-nameid="moreInfo.Body">@(Model.SingleOrDefault(wts => wts.NameId == "moreInfo.Body")?.Tekst ?? "")</textarea>
                     </div>
                 }
                 else
@@ -81,18 +88,21 @@
             {
                 <div class="form-group mb-3">
                     <label class="fw-bold d-block mb-1">Section Title</label>
-                    <input type="text" class="form-control form-control-lg mx-auto" style="max-width: 600px;" value="Hoe Ons Platform U Helpt" data-nameid="section.Title">
+                    <input type="text" class="form-control form-control-lg mx-auto" style="max-width: 600px;"
+                           value="Hoe Ons Platform U Helpt" data-nameid="section.Title">
                 </div>
                 <div class="form-group mb-3">
                     <label class="fw-bold d-block mb-1">Section Description</label>
-                    <textarea class="form-control mx-auto" style="max-width: 600px;" rows="2" data-nameid="section.Description">Dit platform is ontworpen om u stap voor stap te begeleiden, van de eerste verkenning tot de succesvolle uitvoering en opvolging van uw burgerpanel.</textarea>
+                    <textarea class="form-control mx-auto" style="max-width: 600px;" rows="2"
+                              data-nameid="section.Description">Dit platform is ontworpen om u stap voor stap te begeleiden, van de eerste verkenning tot de succesvolle uitvoering en opvolging van uw burgerpanel.</textarea>
                 </div>
             }
             else
             {
                 <h2 class="display-6 fw-bold">Hoe Ons Platform U Helpt</h2>
                 <p class="lead text-muted col-lg-8 mx-auto">
-                    Dit platform is ontworpen om u stap voor stap te begeleiden, van de eerste verkenning tot de succesvolle uitvoering en opvolging van uw burgerpanel.
+                    Dit platform is ontworpen om u stap voor stap te begeleiden, van de eerste verkenning tot de
+                    succesvolle uitvoering en opvolging van uw burgerpanel.
                 </p>
             }
         </div>
@@ -107,11 +117,14 @@
                         {
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase Title</label>
-                                <input type="text" class="form-control loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "phase.Title")?.Tekst ?? "")" data-nameid="phase.Title">
+                                <input type="text" class="form-control loadedInInputs"
+                                       value="@(Model.SingleOrDefault(wts => wts.NameId == "phase.Title")?.Tekst ?? "")"
+                                       data-nameid="phase.Title">
                             </div>
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Phase Body</label>
-                                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="phase.Body">@(Model.SingleOrDefault(wts => wts.NameId == "phase.Body")?.Tekst ?? "")</textarea>
+                                <textarea class="form-control loadedInTextArea" rows="3"
+                                          data-nameid="phase.Body">@(Model.SingleOrDefault(wts => wts.NameId == "phase.Body")?.Tekst ?? "")</textarea>
                             </div>
                         }
                         else
@@ -121,8 +134,9 @@
                                 @(Model.SingleOrDefault(wts => wts.NameId == "phase.Body")?.Tekst ?? "Text Not Found")
                             </p>
                         }
-                        <a href="@Url.Action("Phase" )" class="btn btn-outline-secondary">
-                            @(Model.SingleOrDefault(wts => wts.NameId == "phase.Footer")?.Tekst ?? "Text Not Found")<i class="bi bi-arrow-right-short"></i>
+                        <a href="@Url.Action("Phase")" class="btn btn-outline-secondary">
+                            @(Model.SingleOrDefault(wts => wts.NameId == "phase.Footer")?.Tekst ?? "Text Not Found")<i
+                                class="bi bi-arrow-right-short"></i>
                         </a>
                     </div>
                 </div>
@@ -137,11 +151,14 @@
                         {
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Questionnaire Title</label>
-                                <input type="text" class="form-control loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "questionnaire.Title")?.Tekst ?? "")" data-nameid="questionnaire.Title">
+                                <input type="text" class="form-control loadedInInputs"
+                                       value="@(Model.SingleOrDefault(wts => wts.NameId == "questionnaire.Title")?.Tekst ?? "")"
+                                       data-nameid="questionnaire.Title">
                             </div>
                             <div class="form-group mb-3">
                                 <label class="fw-bold d-block mb-1">Questionnaire Body</label>
-                                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="questionnaire.Body">@(Model.SingleOrDefault(wts => wts.NameId == "questionnaire.Body")?.Tekst ?? "")</textarea>
+                                <textarea class="form-control loadedInTextArea" rows="3"
+                                          data-nameid="questionnaire.Body">@(Model.SingleOrDefault(wts => wts.NameId == "questionnaire.Body")?.Tekst ?? "")</textarea>
                             </div>
                         }
                         else
@@ -152,7 +169,8 @@
                             </p>
                         }
                         <a href="@Url.Action("Questionnaire", "Home")" class="btn btn-success btn-pulse">
-                            @(Model.SingleOrDefault(wts => wts.NameId == "questionnaire.Footer")?.Tekst ?? "Text Not Found") <i class="bi bi-clipboard2-check-fill ms-2"></i>
+                            @(Model.SingleOrDefault(wts => wts.NameId == "questionnaire.Footer")?.Tekst ?? "Text Not Found") <i
+                                class="bi bi-clipboard2-check-fill ms-2"></i>
                         </a>
                     </div>
                 </div>
@@ -167,18 +185,23 @@
         {
             <div class="form-group mb-3 mx-auto" style="max-width: 800px;">
                 <label class="fw-bold d-block mb-1">Footer Title</label>
-                <input type="text" class="form-control form-control-lg loadedInInputs" value="@(Model.SingleOrDefault(wts => wts.NameId == "footer.Title")?.Tekst ?? "")" data-nameid="footer.Title">
+                <input type="text" class="form-control form-control-lg loadedInInputs"
+                       value="@(Model.SingleOrDefault(wts => wts.NameId == "footer.Title")?.Tekst ?? "")"
+                       data-nameid="footer.Title">
             </div>
             <div class="form-group mb-3 mx-auto" style="max-width: 800px;">
                 <label class="fw-bold d-block mb-1">Footer Body</label>
-                <textarea class="form-control loadedInTextArea" rows="3" data-nameid="footer.Body">@(Model.SingleOrDefault(wts => wts.NameId == "footer.Body")?.Tekst ?? "")</textarea>
+                <textarea class="form-control loadedInTextArea" rows="3"
+                          data-nameid="footer.Body">@(Model.SingleOrDefault(wts => wts.NameId == "footer.Body")?.Tekst ?? "")</textarea>
             </div>
         }
         else
         {
-            <h2 class="display-6 fw-bold mb-3">@(Model.SingleOrDefault(wts => wts.NameId == "footer.Title")?.Tekst ?? "Text Not Found") <i class="bi bi-clipboard2-check-fill ms-2"></i></h2>
+            <h2 class="display-6 fw-bold mb-3">@(Model.SingleOrDefault(wts => wts.NameId == "footer.Title")?.Tekst ?? "Text Not Found") <i
+                    class="bi bi-clipboard2-check-fill ms-2"></i></h2>
             <p class="lead text-muted col-lg-8 mx-auto mb-4">
-                @(Model.SingleOrDefault(wts => wts.NameId == "footer.Body")?.Tekst ?? "Text Not Found") <i class="bi bi-clipboard2-check-fill ms-2"></i>
+                @(Model.SingleOrDefault(wts => wts.NameId == "footer.Body")?.Tekst ?? "Text Not Found") <i
+                    class="bi bi-clipboard2-check-fill ms-2"></i>
             </p>
         }
     </div>

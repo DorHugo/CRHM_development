@@ -1,6 +1,5 @@
 ﻿@model IEnumerable<BurgerPanelDomain.Panel.PanelClass>
 @{
-
 }
 
 <div class="text-center">
@@ -14,8 +13,10 @@
         Elk project wordt weergegeven als een kaart met de belangrijkste informatie.
     </p>
     <p>
-        Om de details van een specifiek project te bekijken, klikt u op de knop "Bekijk Project" onderaan de projectkaart.
-        U wordt dan doorgestuurd naar de desbetreffende projectpagina. (<em>Momenteel is dit nog niet geïmplementeerd, maar de knoppen zijn aanwezig.</em>)
+        Om de details van een specifiek project te bekijken, klikt u op de knop "Bekijk Project" onderaan de
+        projectkaart.
+        U wordt dan doorgestuurd naar de desbetreffende projectpagina. (<em>Momenteel is dit nog niet geïmplementeerd,
+            maar de knoppen zijn aanwezig.</em>)
     </p>
 </div>
 
@@ -25,8 +26,8 @@
         foreach (var panel in Model)
         {
             var currentPhase = panel.GetCurrentPhase();
-            string phaseName = "Onbekend";
-            string phaseClassIdentifier = "onbekend"; // Default identifier for SCSS class
+            var phaseName = "Onbekend";
+            var phaseClassIdentifier = "onbekend"; // Default identifier for SCSS class
 
             if (currentPhase != null && currentPhase.Phase != null)
             {
@@ -37,7 +38,7 @@
             }
 
             string dateDisplayString;
-            if (panel.EndDate == default(DateOnly) || panel.EndDate.ToString("dd-MM-yyyy") == "01-01-0001" /* Check for uninitialized DateOnly */ )
+            if (panel.EndDate == default || panel.EndDate.ToString("dd-MM-yyyy") == "01-01-0001" /* Check for uninitialized DateOnly */)
             {
                 dateDisplayString = $"Dit paneel loopt sinds <strong class=\"date-highlight\">{panel.StartDate.ToString("dd-MM-yyyy")}</strong>.";
             }
@@ -51,8 +52,10 @@
                     <div class="card-body d-flex flex-column">
                         <h5 class="card-title">@panel.Topic</h5>
                         <h6 class="card-subtitle mb-2 text-muted">@(panel.Organization?.Name ?? "N.v.t.")</h6>
-                        <p class="card-text"><strong>Doelstelling:</strong> @(string.IsNullOrEmpty(panel.Objective) ? "Nog geen doelstelling gedefinieerd." : panel.Objective)</p>
-                        
+                        <p class="card-text">
+                            <strong>Doelstelling:</strong> @(string.IsNullOrEmpty(panel.Objective) ? "Nog geen doelstelling gedefinieerd." : panel.Objective)
+                        </p>
+
                         <div class="project-details-list mt-auto">
                             <div class="project-detail-item">
                                 <span class="project-detail-text">
@@ -68,7 +71,8 @@
                         </div>
                     </div>
                     <div class="card-footer text-center">
-                        <a class="btn btn-primary btn-sm" asp-action="ProjectPagina" asp-route-panelId="@panel.PanelId">Bekijk Project</a>
+                        <a class="btn btn-primary btn-sm" asp-action="ProjectPagina" asp-route-panelId="@panel.PanelId">Bekijk
+                            Project</a>
                     </div>
                 </div>
             </div>

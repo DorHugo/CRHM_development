@@ -6,14 +6,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class TenantRepository : BaseRepository<Tenant>, ITenantRepository
+public class TenantRepository(BurgerPanelDbContext context) : BaseRepository<Tenant>(context), ITenantRepository
 {
-    public TenantRepository(BurgerPanelDbContext context) : base(context)
-    {
-    }
-    
     /// <summary>
-    /// Returns a tenant that is found in the database
+    ///     Returns a tenant that is found in the database
     /// </summary>
     /// <param name="id"></param>
     /// <returns>A single tenant (nullable)</returns>
@@ -21,9 +17,9 @@ public class TenantRepository : BaseRepository<Tenant>, ITenantRepository
     {
         return await Context.Tenants.SingleOrDefaultAsync(t => t.Id.Equals(id));
     }
-    
+
     /// <summary>
-    /// returns all tenants 
+    ///     returns all tenants
     /// </summary>
     /// <returns>IQueryable of tenant</returns>
     public IQueryable<Tenant> ReadAll()
