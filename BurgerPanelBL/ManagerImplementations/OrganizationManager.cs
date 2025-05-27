@@ -3,6 +3,7 @@ using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
+using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.User;
 
 namespace BurgerPanelBL.ManagerImplementations;
@@ -158,6 +159,18 @@ public class OrganizationManager(
     public async Task ChangeOrganizationQuestionAsync(OrganizationQuestion organizationQuestion)
     {
         await Repository.UpdateOrganizationQuestionAsync(organizationQuestion);
+    }
+
+    public IEnumerable<Announcement> GetAnnouncementsFromPanel(Guid panelId)
+    {
+        return Repository.ReadAnnoucementsFromPanel(panelId);
+    }
+
+    public Task AddNewAnnouncement(string title, string description, PanelClass panel)
+    {
+        var newAnnouncement = new Announcement(title, description,DateOnly.FromDateTime(DateTime.UtcNow), panel);
+
+        return Repository.CreateNewAnnouncement(newAnnouncement);
     }
 
     /// <summary>

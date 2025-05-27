@@ -14,7 +14,7 @@ public class WebTextSeeder
         _context = context;
     }
 
-    public async Task Seed()
+    public void Seed()
     {
         var headTitle = new WebTextStorage("head.Title", "Welkom bij het Platform voor Burgerpanels", WebPage.HomePage);
         var headBody = new WebTextStorage("head.Body",

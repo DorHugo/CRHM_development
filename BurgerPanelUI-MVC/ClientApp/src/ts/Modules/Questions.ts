@@ -1,5 +1,5 @@
 ﻿import {OptionsDto, QuestionDto} from "../Interfaces/IRecruitment";
-import {DeleteRequest, PostRequestWithBodyAndReturnBody} from "./RestApi";
+import {DeleteRequest, PostRequestWithBody} from "./RestApi";
 
 let optionsList: OptionsDto[] = []
 
@@ -51,7 +51,7 @@ export async function submitQuestion(questionText: string, url: string, element:
         optionIds: optionsList
     };
 
-    let questionId: string = await PostRequestWithBodyAndReturnBody(`${url}`, newQuestion)
+    let questionId: string = await PostRequestWithBody(`${url}`, newQuestion,true)
     const questionElement = document.createElement('div');
     questionElement.id = `${questionId}`;
     questionElement.className = 'mb-3';

@@ -34,6 +34,6 @@ savePanel.addEventListener("click", async (e) => {
         endDate:endDate.value,
     }
     
-    await PostRequestWithBody(`/api/PanelManagement/UpdatePanel/${PanelId.value}`, UpdatedPanel);
+    await PostRequestWithBody(`/api/PanelManagement/UpdatePanel/${PanelId.value}`, UpdatedPanel,false);
     
 })

@@ -29,7 +29,7 @@ public class Recommendation
     public string Description { get; set; }
     public DateTime DueDate { get; set; }
     public string Visibility { get; set; }
-    
+    public string? Decision { get; set; }
     public Boolean IsFinished { get; set; }
 
     public ICollection<Vote> Votes { get; set; }

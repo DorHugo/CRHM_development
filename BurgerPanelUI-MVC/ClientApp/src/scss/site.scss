@@ -1,11 +1,28 @@
-﻿// Behouden: Variabelen
-$button-bg-color: #1b6ec2; // Als je dit nog gebruikt voor andere buttons
-$light-bg-darker-1-5: #f2f3f4;    // Benadering van darken($light-bg, 1.5%)
+﻿// Variabelen
+$button-bg-color: #1b6ec2;
+$light-bg-darker-1-5: #f2f3f4; // Algemene achtergrond pagina
 
-// Behouden: Basis body en html stijlen (als ze algemeen zijn en niet specifiek voor de oude sidebar layout)
+// Kleuren voor fase badges (geïnspireerd op Bootstrap thema kleuren, lichtere varianten)
+$phase-ontwikkeling-bg: #cfe2ff;   // Bootstrap $blue-100
+$phase-ontwikkeling-text: #052c65; // Bootstrap $blue-800 / $blue-900
+$phase-onderzoek-bg: #ffe6b9;     // Bootstrap $orange-100 / $yellow-200
+$phase-onderzoek-text: #664d03;   // Bootstrap $orange-800 / $yellow-800
+$phase-planning-bg: #e9ecef;      // Bootstrap $gray-200
+$phase-planning-text: #343a40;    // Bootstrap $gray-700 / $gray-800
+$phase-afgerond-bg: #d1e7dd;      // Bootstrap $green-100
+$phase-afgerond-text: #0a3622;    // Bootstrap $green-800 / $green-900
+$phase-testen-bg: #e0cffc;        // Bootstrap $purple-100 / $indigo-100
+$phase-testen-text: #30105c;      // Bootstrap $purple-800 / $indigo-800
+$phase-concept-bg: #fff3cd;       // Bootstrap $yellow-100
+$phase-concept-text: #664d03;     // Bootstrap $yellow-800
+$phase-implementatie-bg: #cff4fc; // Bootstrap $cyan-100
+$phase-implementatie-text: #032830; // Bootstrap $cyan-800 / $cyan-900
+
+
+// Basis body en html stijlen
 html, body {
   background-color: $light-bg-darker-1-5;
-  height: 100%; // Kan nuttig zijn voor full-height layouts, maar evalueer of het nodig is
+  height: 100%;
   margin: 0;
 }
 .progress-bar {
@@ -17,157 +34,91 @@ html, body {
   padding-left: 8px;
 }
 body {
-  display: flex; // Dit impliceert een flex-gebaseerde hoofdlayout.
-  flex-direction: column; // Typisch voor header-content-footer.
-  font-size: 14px; // Algemene font-size.
-  // LET OP: De body als flex container kan invloed hebben op hoe de offcanvas backdrop zich gedraagt
-  // of hoe andere full-screen elementen werken. Als je problemen ziet, overweeg dan body niet flex te maken.
+  display: flex;
+  flex-direction: column;
+  font-size: 14px; // Standaard fallback
 }
 
 @media (min-width: 768px) {
   body {
-    font-size: 16px; // Algemene responsive font-size.
+    font-size: 16px; // Iets groter op grotere schermen
   }
 }
 
-// Behouden: Navbar styling (als dit je hoofdnavbar is, niet de sidebar)
-.navbar { // Gaat er vanuit dat dit je MDB top navbar is
-  z-index: 1040; // Standaard Bootstrap z-index voor navbars
-  position: fixed; // Als je hoofdnavbar fixed is
+// Navbar styling
+.navbar {
+  z-index: 1040;
+  position: fixed;
   width: 100%;
   top: 0;
 }
 
-// VERWIJDERD: .main-wrapper (was waarschijnlijk voor oude sidebar layout)
-/*
-.main-wrapper {
+// Main content area
+#main-content,
+.main-content {
   flex: 1;
-  display: flex;
-  flex-direction: row;
-  margin-top: 56px;
-}
-*/
-
-// AANGEPAST: #main-content / .main-content
-// We verwijderen de margin-left die voor de oude sidebar was.
-// De margin-top is alleen nodig als je een fixed top navbar hebt.
-#main-content, // Als je deze ID nog gebruikt voor je hoofd content area
-.main-content { // Als je deze class nog gebruikt
-  flex: 1; // Als body display:flex is, neemt dit de resterende ruimte in.
-  padding: 1rem; // Algemene padding voor content.
-
-  // Margin-top alleen als .navbar fixed is:
-  // Als .navbar de class 'fixed-top' heeft, of position:fixed,
-  // dan heb je hier margin-top nodig om content eronder te laten beginnen.
-  // De waarde (56px) moet overeenkomen met de hoogte van je .navbar.
-  // Als je .navbar niet fixed is, kan dit weg.
-  margin-top: 56px;
-
-  // VERWIJDERD: margin-left en media query voor margin-left
-  // @media (max-width: 767.98px) { margin-left: 0; }
-  // @media (min-width: 768px) { margin-left: 250px; }
-  // &.expanded { margin-left: 0; }
+  padding: 1.5rem; // Iets meer padding
+  margin-top: 56px; // Hoogte van de fixed navbar
 }
 
-// Behouden: Algemene link en button stijlen
-a.navbar-brand { // Voor je MDB navbar brand
+// Algemene link en button stijlen
+a.navbar-brand {
   white-space: normal;
   text-align: center;
   word-break: break-word;
 }
 
 a {
-  color: #0077cc; // Algemene link kleur
+  color: #0077cc;
 }
 
-.btn-primary { // Als je deze class nog gebruikt naast MDB buttons
+.btn-primary {
   color: #fff;
   background-color: $button-bg-color;
   border-color: #1861ac;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+  &:hover {
+    background-color: #145a9e; // Iets donkerder bij hover
+    border-color: #12508d;
+    box-shadow: 0 0 0 0.2rem rgba(58, 133, 197, 0.5);
+  }
 }
 
-// Behouden: Styling voor actieve nav-pills (kan ook nuttig zijn buiten de sidebar)
+// Nav-pills styling
 .nav-pills .nav-link.active,
 .nav-pills .show > .nav-link {
-  // Deze kleuren worden mogelijk al door MDB of je offcanvas specifieke CSS bepaald.
-  // Evalueer of deze algemene regel nodig is of conflicteert.
-  // color: #fff;
-  // background-color: $button-bg-color;
-  // border-color: #1861ac;
+  // Standaard Bootstrap styling wordt hier meestal gehandhaafd
 }
 
-// Behouden: Algemene utility classes
-.border-top {
-  border-top: 1px solid #e5e5e5;
-}
+// Utility classes
+.border-top { border-top: 1px solid #e5e5e5; }
+.border-bottom { border-bottom: 1px solid #e5e5e5; }
+.box-shadow { box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05); }
+button.accept-policy { font-size: 1rem; line-height: inherit; }
 
-.border-bottom {
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.box-shadow {
-  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
-}
-
-button.accept-policy { // Specifieke button, behouden als je hem gebruikt
-  font-size: 1rem;
-  line-height: inherit;
-}
-
-// Behouden: Basis footer styling
-.footer { // Algemene footer
+// Footer styling
+.footer {
   background-color: #f8f9fa;
   border-top: 1px solid #ddd;
   padding: 1rem;
   text-align: center;
-  position: relative; // Kan nuttig zijn, maar 'relative' zonder top/left/etc. doet niet veel.
-  // Als de footer aan de onderkant moet plakken, overweeg `margin-top: auto;` als body flex is.
+  position: relative;
   z-index: 1020;
-  // VERWIJDERD: margin-left en media query voor margin-left gerelateerd aan oude sidebar
-  // @media (min-width: 768px) { margin-left: 250px; ... }
-  // &.expanded { margin-left: 0; }
+  margin-top: auto;
 }
 
+// Layout container
+.layout-container { display: flex; flex: 1; width: 100%; }
+#sidebar ul { font-family: Calibri, ui-serif; }
 
-// Behouden: .layout-container (als dit de hoofd wrapper is onder de body)
-.layout-container {
-  display: flex; // Als dit een flex container is
-  flex: 1; // Om ruimte op te vullen als body ook flex is
-  width: 100%;
-}
-
-// VERWIJDERD: .sidebar (oude sidebar styling)
-/*
-.sidebar {
-  // ... alle oude sidebar regels ...
-}
-*/
-
-// VERWIJDERD: .toggle-sidebar-btn (oude toggle knop styling)
-/*
-.toggle-sidebar-btn {
-  // ... alle oude toggle knop regels ...
-}
-*/
-
-// VERWIJDERD: #sidebar ul en #sidebar ul li (oude sidebar specifieke list styling)
-/*
-#sidebar ul { ... }
-#sidebar ul li { ... }
-*/
-
-#sidebar ul {
-  font-family: Calibri, ui-serif;
-}
-
-// Behouden: Algemene hover effecten en component-specifieke stijlen (als ze los staan van de oude sidebar)
+// Algemene hover effecten en component-specifieke stijlen
 .btn-outline-danger:hover,
 .btn-outline-primary:hover {
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
   transform: scale(1.03);
   transition: all 0.2s ease-in-out;
 }
-
 
 .stat-card {
   background-color: #f8f9fa;
@@ -176,113 +127,195 @@ button.accept-policy { // Specifieke button, behouden als je hem gebruikt
   transition: transform 0.2s ease;
   text-align: center;
 }
-
-.stat-card:hover {
-  transform: scale(1.02);
-}
-
-.stat-number {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #0d6efd;
-}
-
-.custom-alert {
-  max-width: 600px;
-  text-align: center;
-  font-size: 1.1rem;
-  line-height: 1.6;
-  padding: 1.25rem 2rem;
-  border-radius: 0.75rem;
-}
-
-.custom-alert strong {
-  font-weight: 600;
-  margin: 0 0.25rem;
-}
-
-.stat-label {
-  font-size: 0.95rem;
-  color: #6c757d;
-  margin-top: 0.4rem;
-}
-
-
+.stat-card:hover { transform: scale(1.02); }
+.stat-number { font-size: 1.8rem; font-weight: 700; color: #0d6efd; }
+.custom-alert { max-width: 600px; text-align: center; font-size: 1.1rem; line-height: 1.6; padding: 1.25rem 2rem; border-radius: 0.75rem; }
+.custom-alert strong { font-weight: 600; margin: 0 0.25rem; }
+.stat-label { font-size: 0.95rem; color: #6c757d; margin-top: 0.4rem; }
 .qr-mini {
-  transition: transform 0.2s;
-  border: 1px solid #dee2e6;
-  border-radius: 4px;
-  padding: 2px;
-  background: white;
-
-  &:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  }
+  transition: transform 0.2s; border: 1px solid #dee2e6; border-radius: 4px; padding: 2px; background: white;
+  &:hover { transform: scale(1.05); box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
 }
 
-// In je hoofd SCSS bestand (bijv. site.scss)
-
+// Navbar link hover/focus effect
 .navbar {
   .navbar-nav .nav-link {
-    position: relative; // Nodig voor de absolute positionering van de pseudo-element pseudo-element
-    text-decoration: none; // Verwijder eventuele standaard onderlijning
-    transition: color 0.2s ease-in-out; // Behoud de kleurovergang
+    position: relative; text-decoration: none; transition: color 0.2s ease-in-out;
+    &:not(.disabled):not(.dropdown-toggle) {
+      &::after { content: ''; position: absolute; width: 100%; transform: scaleX(0); height: 2px; bottom: -4px; left: 0; background-color: #0056b3; transform-origin: bottom right; transition: transform 0.25s ease-out; }
+      &:hover::after, &:focus::after { transform: scaleX(1); transform-origin: bottom left; }
+      &:hover, &:focus { color: #0056b3; }
+    }
+  }
+  .dropdown-menu .dropdown-item {
+    position: relative; text-decoration: none; transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+    &::after { content: ''; position: absolute; width: 100%; transform: scaleX(0); height: 1px; bottom: 2px; left: 0; background-color: currentColor; transform-origin: bottom right; transition: transform 0.25s ease-out; }
+    &:hover, &:focus { background-color: #e9ecef; color: #0056b3; &::after { transform: scaleX(1); transform-origin: bottom left; } }
+  }
+}
 
-    &:not(.disabled):not(.dropdown-toggle) { // Niet toepassen op disabled links of dropdown toggles
-      &::after { // Dit wordt onze onderlijn
-        content: '';
-        position: absolute;
-        width: 100%;
-        transform: scaleX(0); // Begin onzichtbaar (0 breedte)
-        height: 2px; // Dikte van de lijn
-        bottom: -4px; // Positie onder de tekst (pas aan voor gewenste afstand)
-        left: 0;
-        background-color: #0056b3; // Kleur van de lijn (pas aan naar je accentkleur)
-        transform-origin: bottom right; // Animatie start van rechts
-        transition: transform 0.25s ease-out; // Animatie snelheid
-      }
+// Overlay lock styling
+.overlay-lock {
+  animation: fadeIn 0.3s ease-out; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.5); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 1040;
+  .lock-content { animation: slideUp 0.3s ease-out; text-align: center; max-width: 350px; padding: 2rem; border: 1px solid rgba(0, 0, 0, 0.1); background-color: white; border-radius: 0.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    i { display: block; margin-bottom: 1.5rem; }
+  }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.content-blurred { filter: blur(2px); opacity: 0.9; pointer-events: none; #navbar-placeholder { filter: none !important; pointer-events: auto !important; } }
 
-      &:hover::after,
-      &:focus::after { // Ook op focus voor toegankelijkheid
-        transform: scaleX(1); // Maak lijn zichtbaar (volledige breedte)
-        transform-origin: bottom left; // Animatie eindigt links
-      }
+// ----------------------------------------------------
+// Introductietekst Styling
+// ----------------------------------------------------
+.intro-text.alert-info {
+  background-color: #e6f3ff; // Nog iets lichter blauw
+  border-color: #b3d9ff;
+  color: #003366; // Goed contrasterende tekstkleur
+  border-left: 4px solid $button-bg-color; // Accentlijn links
+  border-radius: 0.375rem; // Standaard Bootstrap radius
+  margin-bottom: 2.5rem; // Meer ruimte onder de intro
+  padding: 1.25rem 1.5rem;
 
-      &:hover,
-      &:focus {
-        color: #0056b3; // Kleurverandering van tekst bij hover/focus
-      }
+  .alert-heading {
+    color: inherit;
+    font-weight: 500; // Iets minder zwaar dan standaard h4
+    font-size: 1.2rem; // Iets groter
+  }
+  p {
+    font-size: 0.95rem; // Net iets kleiner dan body font
+    line-height: 1.6;
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  em {
+    font-size: 0.9em; // Kleinere italic tekst
+    color: #004d99;
+  }
+}
+
+
+// ----------------------------------------------------
+// VERNIEUWDE STIJLEN VOOR PROJECT CARDS (Panellen pagina)
+// ----------------------------------------------------
+.project-card {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0; // Subtiele, iets donkerdere rand
+  border-radius: 0.6rem;     // Zachtere, iets grotere afronding
+  box-shadow: 0 3px 5px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.06); // Zachte, gelaagde schaduw
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 12px rgba(0,0,0,0.08), 0 3px 6px rgba(0,0,0,0.07); // Iets meer uitgesproken hover schaduw
+  }
+
+  .card-body {
+    padding: 1.5rem; // Meer interne witruimte
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .card-title {
+    font-size: 1.3rem; // Iets groter
+    font-weight: 600;  // Medium-bold
+    color: #1a2530;    // Donker, maar niet puur zwart
+    margin-bottom: 0.3rem; // Minder ruimte tot subtitle
+  }
+
+  .card-subtitle {
+    font-size: 0.875rem;
+    color: #6c757d;     // Bootstrap $text-muted
+    margin-bottom: 1.25rem; // Meer ruimte tot doelstelling
+    font-weight: 400;
+  }
+
+  .card-text { // Voor de 'Doelstelling'
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #454f58;     // Iets lichter dan standaard tekst
+    margin-bottom: 1.25rem;
+  }
+
+  .project-details-list {
+    margin-top: auto;             // Duwt de lijst naar de bodem
+    padding-top: 1rem;            // Ruimte boven de details
+    border-top: 1px solid #f0f0f0; // Zeer lichte scheidingslijn
+  }
+
+  .project-detail-item {
+    display: flex;
+    justify-content: space-between; // Label links, waarde rechts (vooral voor fase)
+    align-items: center;            // Verticaal centreren van label en waarde
+    padding: 0.4rem 0;              // Verticale padding per item, iets meer voor leesbaarheid
+    font-size: 0.875rem;            // ca. 14px
+    line-height: 1.5;
+
+    &:last-child {
+      padding-bottom: 0; // Geen padding onder het laatste item in de lijst
     }
   }
 
-  // Optioneel: Onderlijning voor dropdown items (iets subtieler)
-  .dropdown-menu .dropdown-item {
-    position: relative;
-    text-decoration: none;
-    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  .project-detail-text { // Voor de "Dit paneel loopt van..." tekst
+    color: #586069;     // Zelfde kleur als labels voor consistentie
+    font-weight: 400;   // Normaal gewicht
+    flex-grow: 1;       // Zorgt dat de tekst de beschikbare ruimte inneemt
+    text-align: left;   // Standaard, maar expliciet
+  }
 
-    &::after {
-      content: '';
-      position: absolute;
-      width: 100%;
-      transform: scaleX(0);
-      height: 1px; // Dunnere lijn voor dropdown items
-      bottom: 2px; // Iets dichterbij voor dropdown
-      left: 0;
-      background-color: currentColor; // Gebruik de huidige tekstkleur voor de lijn
-      transform-origin: bottom right;
-      transition: transform 0.25s ease-out;
+  .date-highlight {     // Voor de start- en einddatums in de tekst
+    font-weight: 600;   // Maak datums iets vetter
+    color: #2e353c;     // Zelfde kleur als detail values
+  }
+
+  .project-detail-label { // Voor "Ze zitten nu in volgende fasen:"
+    color: #586069;
+    font-weight: 500;
+    margin-right: 0.75em; // Iets meer ruimte tussen label en fase-badge
+    flex-shrink: 0;       // Voorkomt dat het label krimpt
+    white-space: nowrap;  // Voorkomt dat dit label over meerdere regels breekt
+  }
+
+  .project-detail-value { // Container voor de phase-badge
+    color: #2e353c;
+    text-align: right;
+    font-weight: 400;
+    flex-shrink: 0; // Voorkomt dat de badge krimpt
+
+    .phase-value { // Styling voor de fase 'badge'
+      display: inline-block;
+      padding: 0.25em 0.65em;
+      font-size: 0.9em;
+      font-weight: 500;
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+      vertical-align: baseline;
+      border-radius: 0.3rem;
+
+      &.phase-ontwikkeling { background-color: $phase-ontwikkeling-bg; color: $phase-ontwikkeling-text; }
+      &.phase-onderzoek    { background-color: $phase-onderzoek-bg;    color: $phase-onderzoek-text; }
+      &.phase-planning     { background-color: $phase-planning-bg;     color: $phase-planning-text; }
+      &.phase-afgerond     { background-color: $phase-afgerond-bg;     color: $phase-afgerond-text; }
+      &.phase-testen       { background-color: $phase-testen-bg;       color: $phase-testen-text; }
+      &.phase-concept      { background-color: $phase-concept-bg;      color: $phase-concept-text; }
+      &.phase-implementatie{ background-color: $phase-implementatie-bg; color: $phase-implementatie-text; }
     }
+  }
 
-    &:hover, &:focus {
-      background-color: #e9ecef;
-      color: #0056b3;
+  .card-footer {
+    background-color: #fcfcfc;
+    border-top: 1px solid #f0f0f0;
+    padding: 0.85rem 1.5rem;
 
-      &::after {
-        transform: scaleX(1);
-        transform-origin: bottom left;
-      }
+    .btn-primary.btn-sm {
+      font-size: 0.875rem;
+      padding: 0.4rem 1rem;
     }
   }
 }
+// Einde vernieuwde stijlen voor project cards

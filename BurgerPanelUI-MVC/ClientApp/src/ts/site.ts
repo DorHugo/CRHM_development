@@ -19,3 +19,5 @@ async function loadNavbar(){
         navbarPlaceHolder.innerHTML = html;
     }
 }
+
+

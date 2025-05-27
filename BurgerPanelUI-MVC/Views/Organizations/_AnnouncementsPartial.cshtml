@@ -1,0 +1,40 @@
+﻿@model IEnumerable<BurgerPanelDomain.ContentManagement.Announcement>
+
+<div class="announcements-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="announcements-title">
+            <i class="fas fa-bullhorn me-2"></i>Nieuws & Updates
+        </h2>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="announcements-list">
+            @foreach (var announcement in Model.OrderByDescending(a => a.CreatedAt))
+            {
+                <div class="announcement-card card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <h3 class="announcement-title h5">@announcement.Title</h3>
+                            <span class="announcement-date text-muted small">
+                                <i class="far fa-calendar-alt me-1"></i>
+                                @announcement.CreatedAt.ToString("dd MMMM yyyy")
+                            </span>
+                        </div>
+                        <p class="announcement-message mt-2 mb-3">@announcement.Message</p>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="#" class="read-more-link">Lees verder <i class="fas fa-chevron-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>Er zijn momenteel geen aankondigingen.
+        </div>
+    }
+</div>

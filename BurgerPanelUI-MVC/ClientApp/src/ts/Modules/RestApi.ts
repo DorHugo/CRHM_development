@@ -1,4 +1,7 @@
-﻿    export async function PostRequestWithBody(url:string,body:any) {
+﻿import { Alert } from 'bootstrap';
+
+
+export async function PostRequestWithBody(url:string,body:any,response:boolean) {
         let post = await fetch(`${url}`, {
             method: "POST",
             headers: {
@@ -8,10 +11,11 @@
             body: JSON.stringify(body),
         });
         if(!post.ok){
-            console.log("error status :"+post.status);
-            console.log("Check if url wrong"+post.url);
+            await showError("Oei er is een foutje verlopen bij het verzenden van deze gegevens, als dit nog gebeurt kan je via hier [LINK] een admin contacteren")
         } 
-        return post.json();
+        if(response){
+            return await post.json();
+        }
     }
 export async function PostRequest(url:string){
     let post = await fetch(`${url}`, {
@@ -20,20 +24,8 @@ export async function PostRequest(url:string){
     if(!post.ok){
         console.log("error status :"+post.statusText);
         console.log("Check if url wrong"+post.url);
+        await showError("Oei er is een foutje verlopen bij het verzenden van deze gegevens, als dit nog gebeurt kan je via hier [LINK] een admin contacteren")
     }
-}
-
-export async function PostRequestWithBodyAndReturnBody(url:string,body:any){
-    let post = await fetch(`${url}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-    });
-    if(!post.ok){
-       console.log("error status :"+post.statusText);
-       console.log("Check if url wrong"+post.url);
-    }
-    return await post.json();
 }
 
 export async function PostRequestIfErrorReturn(url:string):Promise<any>{
@@ -52,6 +44,7 @@ export async function GetRequest(url:string){
     if(!response.ok){
         console.log("error status :"+response.status);
         console.log("Check if url wrong"+response.url);
+        await showError("Het ziet er naar uit dat het inladen van sommige items niet is gelukt, als dit nog gebeurt kan je via hier [LINK] een admin contacteren")
     }
     
     return await response.json();
@@ -67,5 +60,23 @@ export async function DeleteRequest(url:string){
     if(!response.ok){
         console.log("error status :"+response.status);
         console.log("Check if url wrong"+response.url);
+        await showError("Het zien er naar uit dat het verwijderen van niet is gelukt, als dit nog gebeurt kan je via hier [LINK] een admin contacteren")
     }
 }
+
+export async function showError(message:string):Promise<any> {
+    const errordiv = document.getElementById("alert") as HTMLDivElement;
+
+    errordiv.innerHTML += `<div class="alert alert-warning alert-dismissible fade show" role="alert">
+  <strong>Probleem!</strong> ${message}
+  <button type="button" class="btn-close" id="closeAlertBtn"></button>
+</div>`
+    document.getElementById('closeAlertBtn')?.addEventListener('click', () => {
+        const alertNode = document.querySelector('.alert');
+        if (alertNode) {
+            const bsAlert = Alert.getOrCreateInstance(alertNode);
+            bsAlert.close();
+        }
+    });
+}
+

@@ -109,7 +109,7 @@ public class PanelManagementController(
         {
             foreach (var vote in panelManager.GetVotesForRecommendation(finishedRec).GetAwaiter().GetResult())
             {
-                finishedRec.Votes.Add(vote);
+                finishedRec.Votes.Add(vote);    
             }
         } 
         var viewModel = finishedRecs.Select(r => new RecommendationResultViewModel

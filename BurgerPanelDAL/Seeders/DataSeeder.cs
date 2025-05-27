@@ -22,7 +22,7 @@ public class DataSeeder
     //TODO implement criteria
     public async Task Seed(IConfiguration config)
     {
-        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException("TenantId is null");
+        var tenantId = config["AvailableTenants:Tenants:0:Id"] ?? throw new ArgumentNullException(nameof(config),"tenant is null");
 
         await _context.Tenants.AddAsync(new Tenant(tenantId, tenantId));
 
@@ -175,10 +175,9 @@ public class DataSeeder
 
         var informatePhaseTask = new List<ToDoItems>
         {
-            new ToDoItems("Maak je project Pagina aan", true),
-            new ToDoItems("Publish je project Pagina", true),
             new ToDoItems("Maak je eerste Posts", true),
-            new ToDoItems("Maak je eerste verslagen", true),
+            new ToDoItems("Maak je eerste verslag", true),
+            new ToDoItems("Voeg je eerste time line post toe", true),
         };
         var projectpaginaPhase = new Phase
         {
@@ -195,7 +194,7 @@ public class DataSeeder
 
         var faciliterenPhaseTask = new List<ToDoItems>
         {
-            new ToDoItems("Plan je eerste bij eenkomst ", true),
+            new ToDoItems("Plan je eerste bij eenkomst", true),
             new ToDoItems("Hou je eerste voting", true),
             new ToDoItems("Publiceer de eerste resultaten van een voting", true),
         };
@@ -210,7 +209,7 @@ public class DataSeeder
 
         #endregion
 
-        #region Reflecteren
+                #region Reflecteren
 
         var reflecterenPhaseTask = new List<ToDoItems>
         {
@@ -267,7 +266,10 @@ public class DataSeeder
             _context.PhaseToDoItems.Add(phasetoDoItem);
             _context.SaveChanges();
         }
-
+            
+        Announcement announcement = new Announcement("Welkom","Bij de beste panel ooit bitches",DateOnly.FromDateTime(DateTime.UtcNow),panel);
+        _context.Announcements.Add(announcement);
+        _context.SaveChanges();
         #endregion
 
         #region Recruitments Test

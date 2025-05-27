@@ -42,7 +42,11 @@ export default defineConfig({
                 TimeLineScss:resolve(__dirname, 'src/scss/TimeLine.scss'),
                 TimeLine:resolve(__dirname, 'src/ts/Entrypoints/InformationProject/TimeLine.ts'),
                 DashboardPanels:resolve(__dirname, 'src/ts/Entrypoints/Dashboard.ts'),
+                ResultTs:resolve(__dirname, 'src/ts/Entrypoints/Facilitations/Results.ts'),
                 ProjectPaginaScss:resolve(__dirname, 'src/scss/ProjectPagina.scss'),
+                AnnouncementsScss:resolve(__dirname, 'src/scss/Announcements.scss'),
+                Announcements:resolve(__dirname, 'src/ts/Entrypoints/InformationProject/Announcement.ts'),
+
             },
             output: {
                 entryFileNames: '[name].entry.js',

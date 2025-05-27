@@ -10,7 +10,7 @@
 <input type="hidden" id="recruitmentId" value="@Model.RecruitmentId" />
 <link rel="stylesheet" href="~/dist/Rekrutingscss.css">
 
-@if (Model.hasCodes)
+@if (Model.HasCodes)
 {
     <div class="recruitment-completed-page-container">
     <div class="container">
@@ -112,11 +112,11 @@
                 <div class="text-center completed-page-actions">
                     @if (Model.RecruitmentId != Guid.Empty)
                     {
-                        <a href="@Url.Action("Codes", "Organization", new { panelId = Model.panelId })" class="btn btn-primary me-sm-3 mb-3 mb-sm-0">
+                        <a href="@Url.Action("Codes", "Organization", new { panelId = Model.PanelId })" class="btn btn-primary me-sm-3 mb-3 mb-sm-0">
                             <i class="bi bi-qr-code-scan"></i>Ga Naar Codes
                         </a>
                     }
-                    <a href="@Url.Action("Loting", "Organization", new { panelId = Model.panelId })" class="btn btn-outline-secondary mb-3 mb-sm-0">
+                    <a href="@Url.Action("Loting", "Organization", new { panelId = Model.PanelId })" class="btn btn-outline-secondary mb-3 mb-sm-0">
                         <i class="bi bi-speedometer2"></i>Ga Naar Dashboard
                     </a>
                 </div>

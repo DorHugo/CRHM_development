@@ -56,7 +56,7 @@ submitModal.addEventListener('click', async (event) => {
         Options:options,
     }
     
-    await PostRequestWithBody("/api/Admins/UpdateQuestionnaire",updateOrganizationQuestion);
+    await PostRequestWithBody("/api/Admins/UpdateQuestionnaire",updateOrganizationQuestion,false);
 })
 
 export interface OrganizationQuestion {

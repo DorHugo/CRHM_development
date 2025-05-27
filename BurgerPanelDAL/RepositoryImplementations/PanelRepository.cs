@@ -193,6 +193,23 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     /// <param name="panelId"></param>
     /// <returns>An IEnumerable of TimeLine</returns>
     public async Task<IEnumerable<TimeLine>> ReadTimeLineFromPanelIdAsync(Guid panelId)
+    public Task<PanelClass?> ReadPanelForProjectPagina(Guid panelId)
+    {
+        return Context.Panels
+            .Include(p => p.Phases).ThenInclude(p => p.Phase)//Voor currentPhase name te vinden
+            .Include(p => p.Organization).ThenInclude(p => p.ContactPersoon)//Voor organisatie naam en contact persoon
+            .SingleOrDefaultAsync(p => p.PanelId == panelId);
+    }
+
+    public IEnumerable<PanelClass> ReadFirst10PanelsFromOrganizationWithPanelPhases()
+    {
+        return Context.Panels.Take(15).Include(p => p.Organization).
+            Include(p => p.Phases)
+            .ThenInclude(p => p.Phase)
+            .IgnoreQueryFilters().ToList();
+    }
+
+    public void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem)
     {
         return await Context.TimeLines.Where(tl => tl.Panel.PanelId == panelId).ToListAsync();
     }
@@ -344,7 +361,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     /// <returns>An IEnumerable of Recommendation</returns>
     public async Task<IEnumerable<Recommendation>> ReadRecommendationsFromPanelAsync(Guid panelId)
     {
-        return await Context.Recommendations.Where(r => r.PanelId == panelId).ToListAsync();
+        return await Context.Recommendations.Include(r => r.Votes).Where(r => r.PanelId == panelId).ToListAsync();
     }
 
     /// <summary>

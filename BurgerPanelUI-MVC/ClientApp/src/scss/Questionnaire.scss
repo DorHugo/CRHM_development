@@ -1,45 +1,40 @@
-﻿// Variabelen (pas aan naar je huisstijl)
-$primary-color: #007bff;     // Bootstrap blauw, of eigen kleur
-$secondary-color: #6c757d;  // Bootstrap grijs
-$light-gray: #f8f9fa;       // Lichte achtergrond/border
-$border-color: #dee2e6;     // Standaard border
-$text-color: #212529;       // Standaard tekstkleur
-$question-title-color: $primary-color; // Kleur voor "Vraag X"
+﻿$primary-color: #007bff;
+$secondary-color: #6c757d;
+$light-gray: #f8f9fa;
+$border-color: #dee2e6;
+$text-color: #212529;
+$question-title-color: $primary-color;
 
 $option-hover-bg: #e9ecef;
 $option-selected-bg: $primary-color;
 $option-selected-text: white;
 
 $form-bg: #ffffff;
-$form-padding: 2rem;                // Algemene padding voor het formulier
-$question-block-spacing: 2.5rem;    // Ruimte tussen vraagblokken
-$border-radius: 0.5rem;             // Iets rondere hoeken
+$form-padding: 2rem;
+$question-block-spacing: 2.5rem;
+$border-radius: 0.5rem;
 
-// Titel boven het formulier
 .questionnaire-main-title {
-  color: $text-color; // Of $primary-color als je wilt
-  font-weight: 600;   // Maak het wat zwaarder
+  color: $text-color;
+  font-weight: 600;
 }
 
-// Stijl voor de introductietekst
 .questionnaire-intro-text {
   font-size: 1rem;
-  color: $secondary-color; // Maakt het iets subtieler dan de hoofdtekst
-  line-height: 1.7;       // Goede leesbaarheid
+  color: $secondary-color;
+  line-height: 1.7;
 }
 
-// ++ NIEUWE SCSS VOOR HOVER EFFECT ('pop-up') ++
-// Pas deze class toe op de .question-block div in je HTML: <div class="question-block blabla">
 .questionblock-popup {
-  position: relative; // Noodzakelijk voor z-index en transform
-  z-index: 1;         // Basis z-index zodat :hover erboven kan komen
+  position: relative;
+  z-index: 1;
   transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
   cursor: pointer;
 
   &:hover {
     transform: translateY(-6px);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0,0,0,0.08);
-    z-index: 2; 
+    z-index: 2;
   }
 }
 
@@ -47,20 +42,17 @@ $border-radius: 0.5rem;             // Iets rondere hoeken
   background-color: $form-bg;
   padding: $form-padding;
   border-radius: $border-radius;
-  box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.08); // Schaduw voor het hele formulier
+  box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.08);
   color: $text-color;
 
   .question-block {
-    // De .blabla class wordt in de HTML toegevoegd aan dit element
-    // voor het hover effect.
-
     padding-bottom: $question-block-spacing;
     margin-bottom: $question-block-spacing;
     border-bottom: 1px solid $light-gray;
 
     &:last-of-type {
       margin-bottom: 0;
-      padding-bottom: $form-padding; // Behoud padding voor ruimte boven submit knop
+      padding-bottom: $form-padding;
       border-bottom: none;
     }
 
@@ -93,7 +85,7 @@ $border-radius: 0.5rem;             // Iets rondere hoeken
         input[type="radio"].visually-hidden:checked + .option-label {
           background-color: $option-selected-bg;
           color: $option-selected-text;
-          border-color: $option-selected-bg, 10%; // Correctie SASS functie
+          border-color: $option-selected-bg;
           font-weight: 500;
         }
       }
@@ -110,7 +102,7 @@ $border-radius: 0.5rem;             // Iets rondere hoeken
 
         &:hover {
           background-color: $option-hover-bg;
-          border-color: $border-color, 10%; // Correctie SASS functie (of lighten, afhankelijk van effect)
+          border-color: $border-color;
         }
       }
     }

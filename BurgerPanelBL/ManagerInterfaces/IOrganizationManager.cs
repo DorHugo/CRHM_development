@@ -27,4 +27,7 @@ public interface IOrganizationManager : IManager<OrganizationClass>
     Task<IEnumerable<OrganizationClass>> GetOrganizationFromTenant(string tenantId, Guid userId);
     Task<OrganizationClass?> GetOrganizationFromUser(UserClass user);
     Task ChangeOrganizationQuestionAsync(OrganizationQuestion organizationQuestion);
+    Task ChangeOrganizationQuestion(OrganizationQuestion organizationQuestion);
+    IEnumerable<Announcement> GetAnnouncementsFromPanel(Guid panelId);
+    Task AddNewAnnouncement(string title, string description, PanelClass panel);
 }

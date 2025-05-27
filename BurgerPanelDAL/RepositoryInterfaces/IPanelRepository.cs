@@ -44,4 +44,6 @@ public interface IPanelRepository : IRepository<PanelClass>
     void CreatePanelPhase(PanelPhase phaseToAdd);
     IEnumerable<PanelClass> ReadPanelsFromOrganizationWithPanelPhases(Guid organizationId);
     Task SaveToDoItemChanges(PanelPhase panelPhase);
+    Task<PanelClass?> ReadPanelForProjectPagina(Guid panelId);
+    IEnumerable<PanelClass> ReadFirst10PanelsFromOrganizationWithPanelPhases();
 }

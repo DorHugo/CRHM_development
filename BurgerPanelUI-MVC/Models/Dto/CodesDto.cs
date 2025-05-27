@@ -1,7 +1,7 @@
-﻿namespace BurgerPanelUI_MVC.Models;
+﻿namespace BurgerPanelUI_MVC.Models.Dto;
 
-public class CodesDto
-{
-    public string Code { get; set; }
-    public bool Used { get; set; }
-}
+    public class CodesDto
+    {
+        public string? Code { get; set; }
+        public bool Used { get; set; }
+    }

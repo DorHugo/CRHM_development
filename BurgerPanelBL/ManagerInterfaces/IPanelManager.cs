@@ -47,8 +47,11 @@ public interface IPanelManager : IManager<PanelClass>
     Task AddPhaseToDoItemAsync(ToDoItems todoItem, PanelPhase currentPhase);
     Task<IEnumerable<TimeLine>> GetTimeLineFromPanelId(Guid panelId);
     Task AddTimeLine(Guid panelId,string title, string context, DateTime posttime,Guid? bindingId,string bindingName);
+    PanelClass AddPanel(string topic, string objective, DateOnly startDate, DateOnly endDate,OrganizationClass org);
     IEnumerable<Phase> GetAllPhases();
     void AddPanelPhase(Phase phase, PanelClass panel);
     IEnumerable<PanelClass> GetPanelsFromOrganizationWithPanelPhases(Guid organizationId);
     Task<PanelClass?> GetPanelWithAllByIdAsync(Guid panelId);
+    Task<PanelClass?> GetPanelForProjectPagina(Guid panelId);
+    IEnumerable<PanelClass> GetFirs15PanelsWithOrganizationAndPhases();
 }

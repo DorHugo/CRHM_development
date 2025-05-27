@@ -20,7 +20,7 @@ addPanelButton.addEventListener("click", async (e) => {
             endDate:endDate.value,
         }
         
-        const panelId : string = await PostRequestWithBody(`/api/PanelManagement/CreatePanel`, newPanel)
+        const panelId : string = await PostRequestWithBody(`/api/PanelManagement/CreatePanel`, newPanel,true)
         
         PanelList.insertAdjacentHTML("beforeend", `
         <div class="col">

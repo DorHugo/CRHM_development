@@ -83,7 +83,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     /// <returns>A recommendation (nullable)</returns>
     public Task<Recommendation?> GetRecommendationWithPanelById(Guid recommendationId)
     {
-        return Repository.ReadRecommendationWithPanelByIdAsync(recommendationId);
+        return Repository.ReadRecommendationWithPanelById(recommendationId);
     }
 
     /// <summary>
@@ -270,6 +270,19 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     {
         await Repository.DeleteRecommendationAsync(recommendationId);
     }
+    public PanelClass AddPanel(string topic, string objective, DateOnly startDate, DateOnly endDate,OrganizationClass org)
+    {
+        PanelClass panel = new PanelClass
+        {
+            Topic = topic,
+            Objective = objective,
+            StartDate = startDate,
+            EndDate = endDate,
+            Organization = org
+        };
+        
+        return Repository.CreateAsync(panel).GetAwaiter().GetResult();
+    }
 
     public IEnumerable<Phase> GetAllPhases()
     {
@@ -297,6 +310,16 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     public Task<PanelClass?> GetPanelWithAllByIdAsync(Guid panelId)
     {
         return Repository.ReadPanelWithAllByIdAsync(panelId);
+    }
+
+    public Task<PanelClass?> GetPanelForProjectPagina(Guid panelId)
+    {
+        return Repository.ReadPanelForProjectPagina(panelId);
+    }
+
+    public IEnumerable<PanelClass> GetFirs15PanelsWithOrganizationAndPhases()
+    {
+        return Repository.ReadFirst10PanelsFromOrganizationWithPanelPhases();
     }
 
 

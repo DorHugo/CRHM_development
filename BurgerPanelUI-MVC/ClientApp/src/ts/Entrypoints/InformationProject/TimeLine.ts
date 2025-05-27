@@ -1,4 +1,4 @@
-﻿import {PostRequest, PostRequestWithBody} from "../../Modules/RestApi";
+﻿import {PostRequestWithBody} from "../../Modules/RestApi";
 import {laadInFaciliteiten, laadInFasen, laadInVerslag} from "../../Modules/TimeLineModule";
 
 const makeNewTimeLine = document.getElementById("createPost") as HTMLButtonElement;
@@ -23,12 +23,14 @@ makeNewTimeLine.addEventListener("click", async (e) => {
             title: title.value,
             context: context.value,
             postTime: date,
-bindingId: teVerbindenId.value              ,
+            bindingId: teVerbindenId.value              ,
             bindingName: gekozenVerbinding.value,
         }
         console.log(PanelId.value);
-        await PostRequestWithBody(`/api/Organizations/AddTimeLine/${PanelId.value}`, newTimeLine);
-        window.location.reload();
+        await PostRequestWithBody(`/api/Organizations/AddTimeLine/${PanelId.value}`, newTimeLine,false);
+        
+        //TODO verander naar invoeging idpv reloaden
+       // window.location.reload();
     
 })
 

@@ -1,6 +1,6 @@
 ﻿import {QuestionDto, RecruitmentDto} from "../Interfaces/IRecruitment";
 import {GetRecruitmentId} from "./IdModules";
-import {PostRequest, PostRequestWithBody, PostRequestWithBodyAndReturnBody} from "./RestApi";
+import {PostRequest, PostRequestWithBody} from "./RestApi";
 import {showQuestionGroupInfo} from "./CodesModule";
 import {deleteQuestion} from "./Questions";
 import {Modal} from "bootstrap";
@@ -12,7 +12,7 @@ export async function updateGemeenteEnGroteRecruitment(gemeente:string,grote:num
         sizeOfRecruitment: grote,
     };
 
-    await PostRequestWithBody(`/api/Organizations/UpdateGemeenteEnSizeOfRecruitment`,gemeenteEnGrote)
+    await PostRequestWithBody(`/api/Organizations/UpdateGemeenteEnSizeOfRecruitment`,gemeenteEnGrote,false)
 }
 
 export async function addQuestionGroup(name:string,percentage:number,grote:number,divElement:HTMLElement):Promise<string> {
@@ -24,7 +24,7 @@ export async function addQuestionGroup(name:string,percentage:number,grote:numbe
     }
 
     await fillDefaultQuestions(newQuestionGroup);
-    let questionGroupID = await PostRequestWithBodyAndReturnBody(`/api/Organizations/AddQuestionGroup`,newQuestionGroup)
+    let questionGroupID = await PostRequestWithBody(`/api/Organizations/AddQuestionGroup`,newQuestionGroup,true)
 
     await showNewQuestionGroup(newQuestionGroup,questionGroupID,divElement, grote);
     
@@ -214,13 +214,11 @@ export async function startRecruitment(gemeente:string,grote:number) {
     }
 
     try {
-        await PostRequestWithBody(`/api/Organizations/finishRekruitment`, recruitmentDto);
-        // Only redirect on success
+        await PostRequestWithBody(`/api/Organizations/finishRekruitment`, recruitmentDto,false);
         window.location.reload()
     } catch (error) {
         console.error("Failed to finish recruitment:", error);
-        loadingModal.hide(); // Hide modal on error
-        // Optionally: Show an error message to the user
+        loadingModal.hide();
         alert("Er is een fout opgetreden bij het starten van de rekrutering.");
     }
 }

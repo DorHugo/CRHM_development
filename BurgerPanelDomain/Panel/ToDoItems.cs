@@ -11,6 +11,7 @@ public class ToDoItems
     }
 
     [Key]public Guid ToDoItemsId { get; set; }
-    public string? TaskText { get; set; }
+    [StringLength(255)]
+    public string TaskText { get; set; }
     public bool IsAutomatic { get; set; }
 }

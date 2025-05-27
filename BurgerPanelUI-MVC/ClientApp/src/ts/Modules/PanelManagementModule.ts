@@ -2,7 +2,7 @@
 
 
 export async function createNewPanel(topic: string, organizationId: string, table: HTMLTableElement) {
-    await PostRequestWithBody(`/api/PanelManagement/AddPanel/${organizationId}`, topic)
+    await PostRequestWithBody(`/api/PanelManagement/AddPanel/${organizationId}`, topic,false)
     await addNewTableRow(topic, table)
 }
 

@@ -12,11 +12,13 @@ public class HomeController : Controller
     private readonly IOrganizationManager _organizationManager;
     private readonly IOptionManager _optionManager;
     private readonly IWebTextStorageManager _webTextStorageManager;
-    public HomeController(IOrganizationManager organizationManager, IOptionManager optionManager, IWebTextStorageManager webTextStorageManager)
+    private readonly IPanelManager _panelManager;
+    public HomeController(IOrganizationManager organizationManager, IOptionManager optionManager, IWebTextStorageManager webTextStorageManager, IPanelManager panelManager)
     {
         _organizationManager = organizationManager;
         _optionManager = optionManager;
         _webTextStorageManager = webTextStorageManager;
+        _panelManager = panelManager;
     }
 
     public IActionResult Index()
@@ -35,6 +37,12 @@ public class HomeController : Controller
     {
         var questions = _organizationManager.GetOrganizationQuestionsWithOptions().GetAwaiter().GetResult();
         return View(questions.ToList());
+    }
+
+    public ViewResult ProjectPagina()
+    {
+        var panels = _panelManager.GetFirs15PanelsWithOrganizationAndPhases();
+        return View(panels);
     }
     
     [HttpPost]

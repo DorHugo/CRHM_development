@@ -30,6 +30,8 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
     public DbSet<Question> Questions { get; set; }
     public DbSet<UsedQuestion> UsedQuestions { get; set; }
     public DbSet<QuestionGroup> QuestionGroups { get; set; }
+    public DbSet<Announcement> Announcements { get; set; }
+    
     public DbSet<Phase> Phases { get; set; }
     public DbSet<Enquete> Enquetes { get; set; }
     public DbSet<WebTextStorage> WebTextStorages { get; set; }
@@ -133,6 +135,12 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
             .HasForeignKey("FacilitationId")
             .IsRequired(false);
 
+        builder.Entity<Announcement>().HasKey(an => an.AnnouncementId);
+        builder.Entity<Announcement>().Property<Guid>("PanelId");
+
+        builder.Entity<Announcement>().HasOne(td => td.Panel)
+            .WithMany()
+            .HasForeignKey("PanelId");
         
         builder.Entity<OrganizationAnswerQuestion>(entity =>
         {

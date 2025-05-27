@@ -1,0 +1,98 @@
+﻿@using BurgerPanelDomain.Panel
+@model IEnumerable<BurgerPanelDomain.Panel.Recommendation>
+
+<div class="card-body timeline-container">
+    <h2 class="card-title"><i class="fas fa-calendar-alt"></i> Tijdlijn & Proces</h2>
+    <p class="timeline-description">
+        Het burgerpanel doorliep een zorgvuldig proces van 5 maanden, van selectie tot aanbevelingen.
+        Hieronder ziet u de verschillende fasen:
+    </p>
+
+    @if (Model.Any())
+    {
+        <div class="container py-4">
+            @foreach (var recommendation in Model)
+            {
+                var totalVotes = recommendation.Votes?.Count ?? 0;
+                var voorCount = recommendation.Votes?.Count(v => v.Voted == VoteType.Akkoord) ?? 0;
+                var tegenCount = recommendation.Votes?.Count(v => v.Voted == VoteType.NietAkkoord) ?? 0;
+                var onthoudingCount = recommendation.Votes?.Count(v => v.Voted == VoteType.Onthouden) ?? 0;
+
+                var voorPercentage = totalVotes > 0 ? Math.Round((double)voorCount / totalVotes * 100) : 0;
+                var tegenPercentage = totalVotes > 0 ? Math.Round((double)tegenCount / totalVotes * 100) : 0;
+                var onthoudingPercentage = totalVotes > 0 ? Math.Round((double)onthoudingCount / totalVotes * 100) : 0;
+
+                var statusBadgeClass = recommendation.IsFinished ? "bg-success" : "bg-warning text-dark";
+                var statusText = recommendation.IsFinished ? "Uitgevoerd" : "In behandeling";
+                var statusIcon = recommendation.IsFinished ? "bi-check-circle-fill" : "bi-clock-fill";
+                var statusMessage = recommendation.IsFinished ? "Deze aanbeveling is succesvol afgerond." : null;
+
+                <div class="recommendation-card card mb-4">
+                    <div class="card-header">
+                        <h5><i class="bi bi-speedometer2"></i> @recommendation.Title</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="recommendation-text">
+                            <i class="bi bi-info-circle-fill"></i> @recommendation.Description
+                        </p>
+
+                        @if (totalVotes > 0)
+                        {
+                            <div class="vote-results">
+                                <div class="d-flex align-items-center">
+                                    <span class="vote-label">Voor:</span>
+                                    <div class="progress flex-grow-1 mx-2">
+                                        <div class="progress-bar bg-success" style="width: @voorPercentage%;">@voorPercentage%</div>
+                                    </div>
+                                    <span class="vote-count">(@voorCount)</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="vote-label">Tegen:</span>
+                                    <div class="progress flex-grow-1 mx-2">
+                                        <div class="progress-bar bg-danger" style="width: @tegenPercentage%;">@tegenPercentage%</div>
+                                    </div>
+                                    <span class="vote-count">(@tegenCount)</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="vote-label">Onthouding:</span>
+                                    <div class="progress flex-grow-1 mx-2">
+                                        <div class="progress-bar bg-secondary" style="width: @onthoudingPercentage%;">@onthoudingPercentage%</div>
+                                    </div>
+                                    <span class="vote-count">(@onthoudingCount)</span>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-info mt-3 mb-0">
+                                <i class="bi bi-info-circle me-2"></i>Nog geen stemmen uitgebracht voor deze aanbeveling.
+                            </div>
+                        }
+                    </div>
+                    <div class="card-footer d-flex flex-column gap-2">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <strong>Status:@recommendation.Decision</strong>
+                            <span class="badge @statusBadgeClass status-badge">
+                                <i class="bi @statusIcon me-1"></i> @statusText (@recommendation.DueDate.ToString("MMMM yyyy"))
+                            </span>
+                        </div>
+                        @if (statusMessage != null)
+                        {
+                            <div class="status-detail">
+                                <i class="bi bi-clipboard2-data-fill"></i> @statusMessage
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="container py-4">
+            <div class="alert alert-warning" role="alert">
+                <i class="fas fa-exclamation-circle me-2"></i>Er zijn nog geen resultaten beschikbaar.
+            </div>
+        </div>
+    }
+</div>
