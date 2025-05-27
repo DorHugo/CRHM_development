@@ -118,6 +118,7 @@ builder.Services.AddHttpClient("Gemini", client =>
 builder.Services.AddScoped<TenantContext>();
 builder.Services.AddScoped<LoggerFactory>();
 builder.Services.AddScoped<UserManager>();
+builder.Services.AddScoped<IAiManager, AiManager>();
 builder.Services.AddScoped<IOptionRepository, OptionRepository>();
 builder.Services.AddScoped<IQuestionGroupRepository, QuestionGroupRepository>();
 builder.Services.AddScoped<IRecruitmentRepository, RecruitmentRepository>();
