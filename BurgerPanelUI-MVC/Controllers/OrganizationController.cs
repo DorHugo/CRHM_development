@@ -438,7 +438,7 @@ public class OrganizationController : Controller
                     currentPhase.UpdateRekrutingToDoItems(recruitment);
                 break;
             case PhaseType.InformatieProject:
-                var timelineCount = _panelManager.GetTimeLineFromPanelId(panelId)?.Count();
+                var timelineCount = _panelManager.GetTimeLineFromPanelId(panelId).GetAwaiter().GetResult().Count();
                 var postCount = 1;
                 var verslagCount = _organizationManager.GetDocumentsForPanel(panelId).GetAwaiter().GetResult().Count();
 

@@ -160,11 +160,12 @@ public class OrganizationManager(
     {
         await Repository.UpdateOrganizationQuestionAsync(organizationQuestion);
     }
-
+    
     public IEnumerable<Announcement> GetAnnouncementsFromPanel(Guid panelId)
     {
         return Repository.ReadAnnoucementsFromPanel(panelId);
     }
+    
 
     public Task AddNewAnnouncement(string title, string description, PanelClass panel)
     {

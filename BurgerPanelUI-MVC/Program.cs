@@ -18,7 +18,6 @@ using BurgerPanelUI_MVC.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
-using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
 
 /*Env.Load("/etc/burgerpanel/.env");*/
@@ -147,7 +146,6 @@ builder.Services.AddScoped<IWebTextStorageManager, WebTextStorageManager>();
 builder.Services.AddScoped<ITicketRepository, TicketRepository>();
 builder.Services.AddScoped<ITicketManager, TicketManager>();
 
-    
 builder.Services
     .AddTenantContext()
     .AddScoped<TenantMiddleware>();

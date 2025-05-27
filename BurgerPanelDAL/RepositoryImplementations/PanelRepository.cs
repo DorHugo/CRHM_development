@@ -192,7 +192,6 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>An IEnumerable of TimeLine</returns>
-    public async Task<IEnumerable<TimeLine>> ReadTimeLineFromPanelIdAsync(Guid panelId)
     public Task<PanelClass?> ReadPanelForProjectPagina(Guid panelId)
     {
         return Context.Panels
@@ -209,7 +208,12 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
             .IgnoreQueryFilters().ToList();
     }
 
-    public void CreatePhaseToDoItem(PhaseToDoItems phasetoDoItem)
+    public Task<Recommendation?> ReadRecommendationWithPanelById(Guid recommendationId)
+    {
+        return Context.Recommendations.Include(r => r.Panel).SingleOrDefaultAsync(r => r.RecommendationId == recommendationId);
+    }
+
+    public async Task<IEnumerable<TimeLine>> ReadTimeLineFromPanelIdAsync(Guid panelId)
     {
         return await Context.TimeLines.Where(tl => tl.Panel.PanelId == panelId).ToListAsync();
     }
