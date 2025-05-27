@@ -18,5 +18,5 @@ public interface IRecruitmentManager : IManager<Recruitment>
     Task<int> GetCurrentSizeOfRecruitmentAsync(Guid recruitmentGuid);
     Task<Recruitment?> GetRecruitmentFromPanelIdWithCodes(Guid panelId);
     Task<Recruitment?> GetRecruitmentWithPanelAndParticipants(Guid recruitmentId);
-    Task<Recruitment?> GetRecruitmentWithQuestionGroups(Guid recruitmentId);
+    Task<Recruitment?> GetRecruitmentWithQuestionGroupsFromPanelId(Guid panelId);
 }

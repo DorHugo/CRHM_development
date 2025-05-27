@@ -13,5 +13,5 @@ public interface IRecruitmentRepository : IRepository<Recruitment>
     Task<IEnumerable<QuestionGroup>> ReadQuestionGroupsByRecruitmentIdAsync(Guid recruitmentId);
     Task<Recruitment?> ReadRecruitmentFromPanelIdWithCodes(Guid panelId);
     Task<Recruitment?> ReadRecruitmentWithPanelAndParticipants(Guid recruitmentId);
-    Task<Recruitment?> ReadRecruitmentWithQuestionGroups(Guid recruitmentId);
+    Task<Recruitment?> ReadRecruitmentWithQuestionGroupsFromPanelId(Guid panelId);
 }

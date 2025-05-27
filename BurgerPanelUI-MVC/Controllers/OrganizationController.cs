@@ -328,8 +328,9 @@ public class OrganizationController : Controller
             });
             
             newRecruitment.ExtraQuestions = extraQuestionGroup;
+            recruitment = newRecruitment;
         }
-
+        
         var questionGroups = await _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);
         return View(new RecruitmentViewModel()
         {
@@ -371,14 +372,8 @@ public class OrganizationController : Controller
     [Authorize(Roles = "Organisatie")]
     public async Task<ViewResult> Loting(Guid panelId)
     {
-        var recruitmentFromPanelId = await _recruitmentManager.GetRecruitmentFromPanelIdWithCodes(panelId);
-        if (recruitmentFromPanelId == null)
-        {
-            return View(new Recruitment());
-        }
-
         var recruitment =
-            await _recruitmentManager.GetRecruitmentWithQuestionGroups(recruitmentFromPanelId.RecruitmentId);
+            await _recruitmentManager.GetRecruitmentWithQuestionGroupsFromPanelId(panelId);
         return View(recruitment);
     }
     

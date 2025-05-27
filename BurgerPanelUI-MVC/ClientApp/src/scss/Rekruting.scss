@@ -1,253 +1,45 @@
-﻿$primary-color: #007bff;
-$secondary-color: #6c757d;
-$info-color: #17a2b8;
+﻿// Theme Colors (Darkened Blues/Cyans)
+$primary-color: #0056a0; // Darker Blue
+$secondary-color: #5a6268;
+$info-color: #11788a; // Darker Cyan
 $danger-color: #dc3545;
-$light-bg: #f8f9fa;
+$success-color: #198754;
+$warning-color: #ffc107;
+$light-bg: #f4f7f9; // Slightly softer light background
 $card-bg: #ffffff;
-$question-title-color: #333;
-$hover-bg-color: #e9ecef;
-$border-color-light: #e0e0e0;
+$question-title-color: #343a40;
+$hover-bg-color: #eef2f5;
+$border-color-light: #e9ecef;
 $border-color-standard: #ced4da;
 $participants-badge-bg: #e9ecef;
 $participants-badge-text: #495057;
-$success-color: #198754;
+$summary-card-radius: 0.6rem; // Unified card radius
 
-.input-section {
-  &.card {
-    border: 1px solid $border-color-standard;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
-  }
-  .card-title {
-    color: $primary-color;
-  }
-  .form-label {
-    font-weight: 500;
-  }
+// Base page styling
+body {
+  background-color: $light-bg; // Apply a base background to the body for consistency
 }
 
-.btn-load-data {
-  background-color: $info-color;
-  border-color: $info-color;
-  color: white;
-
-  &:hover {
-    background-color: ($info-color, 10%);
-    border-color: ($info-color, 10%);
-  }
-}
-
-.questionnaire-details-section {
-  .section-subtitle {
-    color: $primary-color;
-    font-weight: 500;
-    font-size: 1.25rem;
-  }
-  .form-label {
-    font-weight: 500;
-  }
-}
-
-.question-card {
-  background-color: $card-bg;
-  border: 1px solid $border-color-light;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-  height: 100%;
-
-  .card-body {
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .question-title {
-    color: $question-title-color;
-    margin-bottom: 1rem;
-    font-size: 1.1rem;
-  }
-
-  .form-check {
-    padding: 0.4rem 0.75rem;
-    margin-bottom: 0.25rem;
-    border-radius: 0.25rem;
-    transition: background-color 0.2s ease-in-out;
-
-    &:hover {
-      background-color: $hover-bg-color;
-    }
-
-    .form-check-input {
-      margin-top: 0.35em;
-    }
-
-    .form-check-label {
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-  }
-
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-  }
-}
-
-// --- Knop "Voeg Loting Criteria Toe" ---
-.btn-make-group {
-  padding: 0.75rem 2rem;
-  font-size: 1.1rem;
-}
-
-// --- Sectie voor Toegevoegde Loting Criteria Groepen ---
-.added-criteria-groups-section {
-  margin-top: 2.5rem;
-
-  h3 {
-    color: $secondary-color;
-    font-weight: 400;
-  }
-}
-
-.criteria-group-card {
-  background-color: $card-bg;
-  border: 1px solid $border-color-light;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.07);
-  border-radius: 0.5rem;
-  transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
-
-  .card-body {
-    padding: 0.8rem 1rem;
-  }
-
-  .group-name {
-    color: $primary-color;
-    font-weight: 500;
-    font-size: 1.05rem;
-    margin-bottom: 0 !important;
-  }
-
-  .btn-delete-group {
-    font-size: 0.8rem;
-    padding: 0.2rem 0.5rem;
-
-    i {
-      // margin-right: 0.3rem; // indien tekst+icoon samen
-    }
-  }
-
-  .form-label {
-    font-size: 0.85rem;
-    font-weight: 400;
-    color: $secondary-color;
-    white-space: nowrap;
-  }
-
-  .input-group-sm {
-    .form-control-sm,
-    .input-group-text {
-      font-size: 0.8rem;
-      padding: 0.2rem 0.4rem;
-    }
-  }
-
-  .participants-badge {
-    font-size: 0.75rem;
-    font-weight: 500;
-    padding: 0.35em 0.65em;
-    background-color: $participants-badge-bg;
-    color: $participants-badge-text;
-    border: 1px solid ($participants-badge-bg, 10%);
-    border-radius: 0.3rem;
-  }
-
-  &.clickable-card {
-    cursor: pointer;
-
-    &:hover {
-      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
-      transform: translateY(-3px);
-      border-left: 3px solid $primary-color;
-    }
-  }
-}
-
-
-.extra-questions-section {
-  margin-top: 2rem;
-  border-top: 1px solid $border-color-light;
-  padding-top: 1.5rem;
-
-  h4 {
-    color: $secondary-color;
-    font-weight: 400;
-    margin-bottom: 1.5rem !important;
-  }
-}
-
-.extra-question-card {
-  background-color: $card-bg;
-  border: 1px solid $border-color-light;
-  border-left: 3px solid $info-color;
-
-  .card-body {
-    padding: 0.8rem 1.25rem;
-  }
-
-  .extra-question-text {
-    font-size: 0.95rem;
-    color: $question-title-color;
-    line-height: 1.5;
-  }
-
-  .btn-delete-extra-question {
-    font-size: 0.75rem;
-    padding: 0.15rem 0.4rem;
-
-    i.fas.fa-trash-alt {
-      font-size: 0.9em;
-    }
-  }
-}
-
-// --- Validatie feedback ---
-.invalid-feedback {
-  position: absolute;
-  width: 100%;
-  font-size: 0.875em;
-}
-
-// --- Recruitment Completed Page ---
-$completed-page-bg: #f0f4f7;
-$summary-card-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
-$summary-card-radius: 0.65rem;
-$summary-card-header-bg: rgba($primary-color, 0.58);
-$summary-card-header-text: rgba($primary-color, 0.15);
-$summary-list-item-border-color: #e9edf0;
-$accent-border-color: $primary-color;
-
-.recruitment-completed-page-container {
-  background-color: $completed-page-bg;
-  padding: 2rem 0 3rem 0;
-}
-
-.recruitment-completed-header {
-  margin-bottom: 3rem;
+// Shared Page Header Style
+.page-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
 
   .page-main-title {
     font-weight: 600;
     color: $primary-color;
-    font-size: 2.5rem;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
 
     i {
-      font-size: 2.3rem;
+      font-size: 2rem;
       margin-right: 0.75rem;
       vertical-align: -0.1em;
     }
   }
 
   .page-lead-text {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     color: $secondary-color;
     max-width: 750px;
     margin-left: auto;
@@ -255,9 +47,69 @@ $accent-border-color: $primary-color;
   }
 }
 
+// Styling for Rekrutering Completed / Loting Completed Pages
+.recruitment-completed-page-container, .loting-completed-page-container {
+  background-color: $light-bg;
+  padding: 2.5rem 0 3.5rem 0; // Increased padding
+}
+
+.recruitment-completed-header, .loting-completed-header {
+  margin-bottom: 3rem;
+
+  .page-main-title {
+    font-size: 2.5rem;
+    i { font-size: 2.3rem; }
+  }
+  .page-lead-text { font-size: 1.15rem; }
+}
+
+// Generic Theme Card (for Loting active page, Rekrutering forms)
+.theme-card {
+  background-color: $card-bg;
+  border: 1px solid $border-color-light;
+  border-radius: $summary-card-radius;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06); // Softer, more diffused shadow
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .theme-card-header {
+    padding: 1.25rem 1.5rem; // Increased padding
+    margin-bottom: 0;
+    background-color: transparent; // Cleaner look, relies on border
+    border-bottom: 1px solid $border-color-light;
+    h2, h3, h4, h5, h6 { // Target all heading levels
+      color: $primary-color;
+      margin-bottom: 0;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      i {
+        margin-right: 0.6rem;
+        font-size: 1.2em; // Slightly larger icon in header
+      }
+    }
+  }
+  .theme-card-body {
+    padding: 1.5rem;
+    flex-grow: 1;
+  }
+  .theme-card-footer {
+    padding: 1.25rem 1.5rem; // Increased padding
+    background-color: rgba(0,0,0,0.015); // Very subtle footer
+    border-top: 1px solid $border-color-light;
+    text-align: center; // Common for footers with buttons
+  }
+}
+
+// --- Summary Card Styling (Rekrutering & Loting Completed) ---
+$summary-card-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+$summary-list-item-border-color: #e9edf0;
+$accent-border-color: $primary-color;
+
 .summary-card {
   background-color: $card-bg;
-  border: none;
+  border: 1px solid $border-color-light; // Add a subtle border for definition
   border-left: 4px solid $accent-border-color;
   border-radius: $summary-card-radius;
   box-shadow: $summary-card-shadow;
@@ -266,29 +118,37 @@ $accent-border-color: $primary-color;
 
   &.info-card {
     border-left-color: $info-color;
-
     .summary-card-header {
-      background-color: rgba($info-color, 0.4);
-      color: rgba($info-color, 0.15);
+      background-color: rgba($info-color, 0.08); // Lighter tint
+      h5, i { color: $info-color; }
+    }
+  }
+  &.success-card {
+    border-left-color: $success-color;
+    .summary-card-header {
+      background-color: rgba($success-color, 0.08);
+      h5, i { color: $success-color; }
     }
   }
 
   .summary-card-header {
-    background-color: $summary-card-header-bg;
-    color: $summary-card-header-text;
-    padding: 1rem 1.5rem;
+    background-color: rgba($primary-color, 0.08);
+    padding: 1.25rem 1.5rem;
     border-bottom: 1px solid $summary-list-item-border-color;
 
     h5 {
       margin-bottom: 0;
       font-weight: 500;
       font-size: 1.2rem;
+      color: $primary-color;
+      display: flex;
+      align-items: center;
+      i { margin-right: 0.6rem; font-size: 1.1em; }
     }
   }
 
   .summary-card-body {
     padding: 1.5rem 1.75rem;
-
     .summary-details-list {
       dt {
         font-weight: 500;
@@ -296,23 +156,37 @@ $accent-border-color: $primary-color;
         font-size: 0.9rem;
         margin-bottom: 0.25rem;
       }
-
       dd {
         font-size: 1.05rem;
         color: $question-title-color;
         margin-bottom: 1rem;
-
-        &:last-of-type {
-          margin-bottom: 0;
-        }
+        strong { font-weight: 600; } // Ensure strong tags are bold
+        &:last-of-type { margin-bottom: 0; }
       }
     }
-
-    .summary-list {
+    .table.summary-table {
+      th {
+        background-color: rgba($secondary-color, 0.05);
+        color: $secondary-color;
+        font-weight: 500;
+        border-bottom-width: 1px; // Ensure bottom border is visible
+      }
+      td {
+        vertical-align: middle;
+        border-top: 1px solid $border-color-light; // Consistent row separation
+      }
+      tbody tr:last-child td {
+        border-bottom: none; // Remove border from last row for cleaner look if table is bordered itself
+      }
+      .text-success { color: $success-color !important; }
+      .text-warning { color: $warning-color !important; }
+      .text-danger { color: $danger-color !important; }
+      .text-info { color: $info-color !important; }
+    }
+    .summary-list { /* From original, ensure it fits */
       list-style: none;
       padding-left: 0;
       margin-bottom: 0;
-
       .summary-list-item {
         padding: 1rem 0.75rem;
         border-bottom: 1px solid $summary-list-item-border-color;
@@ -321,105 +195,361 @@ $accent-border-color: $primary-color;
         align-items: center;
         gap: 1rem;
         transition: background-color 0.2s ease-in-out, transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-
         &:last-child {
           border-bottom: none;
           padding-bottom: 0.5rem;
         }
-
         &.is-clickable {
           cursor: pointer;
-
           &:hover {
-            background-color: rgba($primary-color, 0.59);
-            transform: translateX(8px);
+            background-color: rgba($primary-color, 0.04); // Lighter hover for list items
+            transform: translateX(5px); // Subtle movement
           }
         }
-
         .item-content {
-          .item-label {
-            font-size: 1.05rem;
-            color: $question-title-color;
-            font-weight: 500;
-          }
+          .item-label { font-size: 1.05rem; color: $question-title-color; font-weight: 500;}
         }
-
         .item-meta {
           display: flex;
           align-items: center;
           gap: 0.75rem;
-
-          .item-percentage {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: $primary-color;
-            min-width: 60px;
-            text-align: right;
-          }
-
-          .item-participants-count {
-            font-size: 0.85rem;
-            font-weight: 500;
-            padding: 0.3em 0.7em;
-            background-color: $participants-badge-bg;
-            color: $participants-badge-text;
-            border: 1px solid ($participants-badge-bg, 10%);
-            border-radius: 0.3rem;
-            white-space: nowrap;
-          }
+          .item-percentage { font-size: 1.2rem; font-weight: 600; color: $primary-color; min-width: 60px; text-align: right; }
+          .item-participants-count { font-size: 0.85rem; font-weight: 500; padding: 0.3em 0.7em; background-color: $participants-badge-bg; color: $participants-badge-text; border: 1px solid darken($participants-badge-bg, 10%); border-radius: 0.3rem; white-space: nowrap;}
         }
       }
     }
-
-    .no-data-message {
-      color: $secondary-color;
-      font-style: italic;
-      padding: 1rem 0;
-      text-align: center;
+    .no-data-message { /* From original */
+      color: $secondary-color; font-style: italic; padding: 1rem 0; text-align: center;
     }
   }
 }
 
-.completed-page-actions {
-  border-top: 1px solid $border-color-light;
-  padding-top: 2.5rem;
-  margin-top: 1.5rem;
-
-  .btn {
-    padding: 0.85rem 2rem;
-    font-size: 1.1rem;
-    font-weight: 500;
-    border-radius: 0.4rem;
+// --- Loting Active Page: Group Status List ---
+.styled-status-list {
+  .status-list-item {
+    padding: 0.85rem 1.25rem; // Adjusted padding
+    margin-bottom: 0.65rem; // Slightly more spacing
+    border: 1px solid $border-color-standard; // Clearer border
+    border-left-width: 5px; // Thicker accent border
+    border-radius: $summary-card-radius;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: $card-bg; // Ensure items have card background
+    cursor: pointer;
     transition: all 0.2s ease-in-out;
 
-    i {
-      margin-right: 0.6rem;
+    &:hover {
+      background-color: $hover-bg-color;
+      border-color: darken($border-color-standard, 10%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
 
+    span:first-child {
+      font-weight: 500;
+      color: $question-title-color;
+    }
+
+    // Border colors based on Bootstrap *text* color classes for semantic meaning
+    &.border-success { border-left-color: $success-color; } // Use with text-success for icon/text
+    &.border-danger { border-left-color: $danger-color; }
+    &.border-warning { border-left-color: $warning-color; }
+    &.border-info { border-left-color: $info-color; }
+
+
+    .status-badge {
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.4em 0.8em; // Slightly larger badge
+      border-radius: 1rem; // Fully rounded pill
+      color: $card-bg; // White text for badges by default
+      &.bg-success { background-color: $success-color !important; }
+      &.bg-danger { background-color: $danger-color !important; }
+      &.bg-warning { background-color: $warning-color !important; color: $question-title-color !important; } // Dark text for warning
+      &.bg-info { background-color: $info-color !important; }
+    }
+  }
+}
+
+// --- Modal Styling ---
+.modal-content {
+  border-radius: $summary-card-radius;
+  border: 1px solid $border-color-standard; // Give modal a slight border
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+.modal-header {
+  background-color: $light-bg; // Consistent with overall theme
+  border-bottom: 1px solid $border-color-light;
+  padding: 1.25rem 1.5rem;
+  .modal-title {
+    color: $primary-color;
+    font-weight: 500;
+    font-size: 1.25rem; // Slightly larger modal title
+  }
+}
+.modal-body {
+  padding: 1.5rem 1.75rem; // More padding
+  .table-responsive {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+  .table {
+    th {
+      background-color: rgba($secondary-color, 0.08); // Lighter header for modal table
+      color: $secondary-color;
+      font-weight: 500; // Bolder
+    }
+    td {
+      font-size: 0.95rem; // Slightly larger font in modal tables
+    }
+    .text-success { color: $success-color !important; }
+    .text-warning { color: $warning-color !important; }
+    .text-danger { color: $danger-color !important; }
+  }
+  .alert {
+    font-size: 0.95rem; // Slightly larger alert text
+    padding: 0.9rem 1.25rem;
+  }
+}
+.modal-footer {
+  background-color: $light-bg;
+  border-top: 1px solid $border-color-light;
+  padding: 1.25rem 1.5rem;
+}
+
+// --- Buttons ---
+.btn {
+  border-radius: 0.35rem; // Slightly more rounded
+  font-weight: 500;
+  padding: 0.6rem 1.2rem;
+  transition: all 0.2s ease-in-out;
+  letter-spacing: 0.025em; // Add some letter spacing for refinement
+
+  &:hover {
+    transform: translateY(-2px); // More pronounced lift
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); // General hover shadow
+  }
+  i {
+    margin-right: 0.5rem; // Consistent icon spacing
+  }
+  &.btn-lg {
+    padding: 0.85rem 1.8rem;
+    font-size: 1.15rem;
+  }
+  &.btn-sm {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}
+
+.btn-primary {
+  background-color: $primary-color;
+  border-color: $primary-color;
+  color: white;
+  &:hover {
+    background-color: darken($primary-color, 8%);
+    border-color: darken($primary-color, 10%);
+    box-shadow: 0 4px 12px rgba($primary-color, 0.25);
+  }
+}
+.btn-secondary {
+  background-color: $secondary-color;
+  border-color: $secondary-color;
+  color: white;
+  &:hover {
+    background-color: darken($secondary-color, 8%);
+    border-color: darken($secondary-color, 10%);
+    box-shadow: 0 4px 12px rgba($secondary-color, 0.25);
+  }
+}
+.btn-danger {
+  background-color: $danger-color;
+  border-color: $danger-color;
+  color: white;
+  &:hover {
+    background-color: darken($danger-color, 8%);
+    border-color: darken($danger-color, 10%);
+    box-shadow: 0 4px 12px rgba($danger-color, 0.25);
+  }
+}
+.btn-info {
+  background-color: $info-color;
+  border-color: $info-color;
+  color: white;
+  &:hover {
+    background-color: darken($info-color, 8%);
+    border-color: darken($info-color, 10%);
+    box-shadow: 0 4px 12px rgba($info-color, 0.25);
+  }
+}
+.btn-success {
+  background-color: $success-color;
+  border-color: $success-color;
+  color: white;
+  &:hover {
+    background-color: darken($success-color, 8%);
+    border-color: darken($success-color, 10%);
+    box-shadow: 0 4px 12px rgba($success-color, 0.25);
+  }
+}
+.btn-outline-primary {
+  color: $primary-color;
+  border-color: $primary-color;
+  &:hover {
+    background-color: $primary-color;
+    color: white;
+    box-shadow: 0 4px 12px rgba($primary-color, 0.2);
+  }
+}
+.btn-outline-secondary {
+  color: $secondary-color;
+  border-color: $secondary-color;
+  &:hover {
+    background-color: $secondary-color;
+    color: white;
+    box-shadow: 0 4px 12px rgba($secondary-color, 0.2);
+  }
+}
+
+
+// --- Overlay Lock ---
+.overlay-lock {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(30, 30, 30, 0.75); // Darker, slightly transparent
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1060; // Above modals
+
+  .lock-content {
+    background-color: $card-bg;
+    border-radius: $summary-card-radius;
+    padding: 2rem 2.5rem; // More padding
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border-top: 5px solid $primary-color; // Thicker accent
+    text-align: center; // Center content
+    max-width: 450px; // Limit width
+    width: 90%;
+
+    i.fa-lock-open, i.bi-unlock-fill { // Support both icon sets
+      color: $primary-color;
+      font-size: 3.5rem; // Larger icon
+      margin-bottom: 1.5rem;
+    }
+    h3 {
+      color: $question-title-color;
+      font-weight: 600; // Bolder heading
+    }
+    p {
+      font-size: 1.05rem; // Slightly larger text
+    }
+  }
+}
+
+// --- Alert Styling ---
+.alert {
+  border-left-width: 4px;
+  border-radius: $summary-card-radius;
+  padding: 1rem 1.25rem; // Consistent padding
+  font-size: 0.95rem; // Ensure text is readable
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); // Subtle shadow for alerts
+
+  i { // Icon styling in alerts
+    margin-right: 0.6rem;
+    font-size: 1.1em; // Slightly larger icon
+  }
+
+  &.alert-warning { border-left-color: $warning-color; background-color: lighten($warning-color, 35%); color: darken($warning-color, 25%); }
+  &.alert-danger { border-left-color: $danger-color; background-color: lighten($danger-color, 38%); color: darken($danger-color, 15%); }
+  &.alert-info { border-left-color: $info-color; background-color: lighten($info-color, 40%); color: darken($info-color, 20%); }
+  &.alert-success { border-left-color: $success-color; background-color: lighten($success-color, 42%); color: darken($success-color, 20%); }
+}
+
+
+// --- Rekrutering Page Specific SCSS (Copied from original, colors will update) ---
+.input-section {
+  &.card {
+    // This structure can now use .theme-card for consistency
+    // If specific overrides are needed for .input-section on top of .theme-card, add them here.
+    // For now, assume .theme-card covers it.
+    border: 1px solid $border-color-standard; // From original
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03); // From original
+  }
+  .card-title { color: $primary-color;}
+  .form-label { font-weight: 500; }
+}
+.btn-load-data {
+  background-color: $info-color; border-color: $info-color; color: white;
+  &:hover { background-color: darken($info-color, 10%); border-color: darken($info-color, 10%);}
+}
+.questionnaire-details-section {
+  .section-subtitle { color: $primary-color; font-weight: 500; font-size: 1.25rem;}
+  .form-label { font-weight: 500;}
+}
+.question-card {
+  background-color: $card-bg; border: 1px solid $border-color-light; border-radius: 0.5rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; height: 100%;
+  .card-body { padding: 1.5rem; display: flex; flex-direction: column;}
+  .question-title { color: $question-title-color; margin-bottom: 1rem; font-size: 1.1rem;}
+  .form-check {
+    padding: 0.4rem 0.75rem; margin-bottom: 0.25rem; border-radius: 0.25rem; transition: background-color 0.2s ease-in-out;
+    &:hover { background-color: $hover-bg-color;}
+    .form-check-input { margin-top: 0.35em;}
+    .form-check-label { cursor: pointer; font-size: 0.95rem;}
+  }
+  &:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);}
+}
+.btn-make-group { padding: 0.75rem 2rem; font-size: 1.1rem;}
+.added-criteria-groups-section {
+  margin-top: 2.5rem;
+  h3 { color: $secondary-color; font-weight: 400;}
+}
+.criteria-group-card {
+  background-color: $card-bg; border: 1px solid $border-color-light;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.07); border-radius: 0.5rem;
+  transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
+  .card-body { padding: 0.8rem 1rem;}
+  .group-name { color: $primary-color; font-weight: 500; font-size: 1.05rem; margin-bottom: 0 !important;}
+  .btn-delete-group { font-size: 0.8rem; padding: 0.2rem 0.5rem; i {}}
+  .form-label { font-size: 0.85rem; font-weight: 400; color: $secondary-color; white-space: nowrap;}
+  .input-group-sm { .form-control-sm, .input-group-text { font-size: 0.8rem; padding: 0.2rem 0.4rem;}}
+  .participants-badge {
+    font-size: 0.75rem; font-weight: 500; padding: 0.35em 0.65em;
+    background-color: $participants-badge-bg; color: $participants-badge-text;
+    border: 1px solid darken($participants-badge-bg, 10%); border-radius: 0.3rem;
+  }
+  &.clickable-card {
+    cursor: pointer;
+    &:hover { box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12); transform: translateY(-3px); border-left: 3px solid $primary-color;}
+  }
+}
+.extra-questions-section { // Original name from user's SCSS
+  margin-top: 2rem; border-top: 1px solid $border-color-light; padding-top: 1.5rem;
+  h4 { color: $secondary-color; font-weight: 400; margin-bottom: 1.5rem !important;}
+}
+.extra-question-card { // Original name from user's SCSS
+  background-color: $card-bg; border: 1px solid $border-color-light; border-left: 3px solid $info-color;
+  .card-body { padding: 0.8rem 1.25rem;}
+  .extra-question-text { font-size: 0.95rem; color: $question-title-color; line-height: 1.5;}
+  .btn-delete-extra-question { font-size: 0.75rem; padding: 0.15rem 0.4rem; i.fas.fa-trash-alt { font-size: 0.9em;}}
+}
+.extra-questions-display-section { // From user's SCSS
+  .card { border-left: 3px solid $info-color; }
+}
+.invalid-feedback { position: absolute; width: 100%; font-size: 0.875em;}
+.completed-page-actions { // From original Rekrutering SCSS
+  border-top: 1px solid $border-color-light; padding-top: 2.5rem; margin-top: 1.5rem;
+  .btn {
+    padding: 0.85rem 2rem; font-size: 1.1rem; font-weight: 500; border-radius: 0.4rem;
+    i { margin-right: 0.6rem;}
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba($primary-color, 0.2);
-    }
-  }
-
-  .btn-primary {
-    background-color: $primary-color;
-    border-color: $primary-color;
-
-    &:hover {
-      background-color: ($primary-color, 7%);
-      border-color: ($primary-color, 7%);
-    }
-  }
-
-  .btn-outline-secondary {
-    color: $secondary-color;
-    border-color: $secondary-color;
-
-    &:hover {
-      background-color: $secondary-color;
-      color: white;
-      box-shadow: 0 4px 10px rgba($secondary-color, 0.2);
+      // Specific shadows are applied by .btn-primary, .btn-outline-secondary etc.
     }
   }
 }

@@ -125,6 +125,9 @@ export async function updateLotingGroup(id: string): Promise<void> {
 export async function startFinalLoting() {
     const recruitmentId = GetRecruitmentId();
     let response: string[] | null = await PostRequestIfErrorReturn(`/Default/api/Organizations/startFinalLoting/${recruitmentId}`);
+    if(response == null)
+        window.location.reload();
+
     console.log(response)
 }
 export async function startForceFinalLoting() {

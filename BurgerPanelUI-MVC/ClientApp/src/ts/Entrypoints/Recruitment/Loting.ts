@@ -24,5 +24,6 @@ const ForceFinalLotingButton = document.getElementById("ForceFinalLotingButton")
 ForceFinalLotingButton.addEventListener("click", async (e) => {
     e.preventDefault()
     await startForceFinalLoting();
+    window.location.reload();
 })
 

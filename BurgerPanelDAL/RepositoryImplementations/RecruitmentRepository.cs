@@ -129,14 +129,15 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     /// <summary>
     /// returns a recruitment with its default questionGroups
     /// </summary>
-    /// <param name="recruitmentId"></param>
+    /// <param name="panelId"></param>
     /// <returns>A single recruitment (nullable)</returns>
-    public async Task<Recruitment?> ReadRecruitmentWithQuestionGroups(Guid recruitmentId)
+    public async Task<Recruitment?> ReadRecruitmentWithQuestionGroupsFromPanelId(Guid panelId)
     {
         return await Context.Recruitments
             .Include(r => r.DefaultQuestionsGroups.Where(qg => qg.isLotingGroup))
             .ThenInclude(qg => qg.Codes)
-            .SingleOrDefaultAsync(qg => qg.RecruitmentId == recruitmentId);
+            .Include(p => p.Panel)
+            .FirstOrDefaultAsync(qg => qg.Panel.PanelId == panelId);
     }
     
     /// <summary>

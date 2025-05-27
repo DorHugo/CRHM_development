@@ -185,11 +185,11 @@ public class RecruitmentManager(
     /// <summary>
     /// Gets a recruitment with its questionGroups
     /// </summary>
-    /// <param name="recruitmentId"></param>
+    /// <param name="panelId"></param>
     /// <returns>A recruitment (nullable)</returns>
-    public Task<Recruitment?> GetRecruitmentWithQuestionGroups(Guid recruitmentId)
+    public Task<Recruitment?> GetRecruitmentWithQuestionGroupsFromPanelId(Guid panelId)
     {
-        return Repository.ReadRecruitmentWithQuestionGroups(recruitmentId);
+        return Repository.ReadRecruitmentWithQuestionGroupsFromPanelId(panelId);
     }
     
     /// <summary>
