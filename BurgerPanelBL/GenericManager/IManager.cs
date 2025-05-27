@@ -4,7 +4,7 @@ namespace BurgerPanelBL.GenericManager;
 
 public interface IManager<TEntity> where TEntity : class
 {
-    Task<TEntity> GetByIdAsync(Guid id);
+    Task<TEntity?> GetByIdAsync(Guid id);
     Task<TEntity> AddAsync(Action<TEntity> buildEntity);
     Task<bool> ChangeAsync(TEntity entity);
     Task<bool> RemoveAsync(TEntity entity);

@@ -10,7 +10,7 @@ public abstract class BaseManager<TEntity, TRepository>(TRepository repository)
 {
     protected readonly TRepository Repository = repository;
 
-    public Task<TEntity> GetByIdAsync(Guid id)
+    public Task<TEntity?> GetByIdAsync(Guid id)
     {
         return Repository.ReadByIdAsync(id);
     }

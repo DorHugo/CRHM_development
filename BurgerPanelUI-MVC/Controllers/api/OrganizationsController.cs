@@ -420,7 +420,7 @@ public class OrganizationsController : Controller
 
 
         var questiongroups = await _questionManager.GetQuestionGroupsByRecruitmentId(recruitmentGuid);
-        var currentSizeOfrecruitmentSize = await _recruitmentManager.GetCurrentSizeOfRecruitment(recruitmentGuid);
+        var currentSizeOfrecruitmentSize = await _recruitmentManager.GetCurrentSizeOfRecruitmentAsync(recruitmentGuid);
 
         foreach (var codes in questiongroups)
         {
@@ -576,7 +576,7 @@ public class OrganizationsController : Controller
     [HttpGet("GetTimeLine/{panelId}")]
     public IActionResult TimeLinePartial(Guid panelId)
     {
-        var timeLine = _panelManager.GetTimeLineFromPanelId(panelId);
+        var timeLine = _panelManager.GetTimeLineFromPanelId(panelId).GetAwaiter().GetResult();
     
         return PartialView("_TimeLinePartial", timeLine);
     }

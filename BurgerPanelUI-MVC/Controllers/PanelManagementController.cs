@@ -52,7 +52,7 @@ public class PanelManagementController(
         var voteCounts = new Dictionary<Guid, int>();
         foreach (var aanbeveling in aanbevelingen)
         {
-            var votes = panelManager.GetVotesForRecommendation(aanbeveling);
+            var votes = await panelManager.GetVotesForRecommendation(aanbeveling);
             voteCounts[aanbeveling.RecommendationId] = votes.Count();
         }
 
@@ -86,7 +86,7 @@ public class PanelManagementController(
         var voteCounts = new Dictionary<Guid, int>();
         if (voteCounts == null) throw new ArgumentNullException(nameof(voteCounts));
         var recommendation = panelManager.GetRecommendations().GetAwaiter().GetResult().FirstOrDefault(r => r.RecommendationId == recId);
-        var votes = panelManager.GetVotesForRecommendation(recommendation ?? throw new InvalidOperationException());
+        var votes = panelManager.GetVotesForRecommendation(recommendation ?? throw new InvalidOperationException()).GetAwaiter().GetResult();
         voteCounts[recommendation.RecommendationId] = votes.Count();
         return View(recommendation);
     }
@@ -107,7 +107,7 @@ public class PanelManagementController(
             .ToList();
         foreach (var finishedRec in finishedRecs)
         {
-            foreach (var vote in panelManager.GetVotesForRecommendation(finishedRec))
+            foreach (var vote in panelManager.GetVotesForRecommendation(finishedRec).GetAwaiter().GetResult())
             {
                 finishedRec.Votes.Add(vote);    
             }
@@ -125,10 +125,18 @@ public class PanelManagementController(
     }
     
     [Route("addNewPanel")]
-    public RedirectToActionResult CreatePanel()
+    public async Task<RedirectToActionResult> CreatePanel()
     {
-        var user = userManager.GetUserAsync(User).Result;
-        var organization = organizationManager.GetOrganizationFromUser(user);
+        var user = await userManager.GetUserAsync(User);
+        if (user == null)
+        {
+            return RedirectToAction("MyPanels", "Organization");
+        }
+        var organization = await organizationManager.GetOrganizationFromUser(user);
+        if (organization == null)
+        {
+            return RedirectToAction("MyPanels", "Organization");
+        }
 
         var addedPanel = panelManager.AddAsync(p =>
         {
@@ -144,14 +152,14 @@ public class PanelManagementController(
     public RedirectToActionResult EndPhase(Guid panelId)
     {
         var panel = panelManager.GetPanelWithPhasesAndTasks(panelId).GetAwaiter().GetResult();
-        var pastPhase = panel.StartNextPhase();
+        var pastPhase = panel!.StartNextPhase();
         var currentPhase = panel.GetCurrentPhase();
         panelManager.ChangePanelPhase(pastPhase);
         panelManager.ChangePanelPhase(currentPhase);
         
         foreach (var todoItem in currentPhase.Phase.PhaseTasks)
         {
-            panelManager.AddPhaseToDoItem(todoItem,currentPhase);
+            panelManager.AddPhaseToDoItemAsync(todoItem,currentPhase);
         }
 
         return RedirectToAction("Dashboard","Organization",new {panelid = panel.PanelId});
