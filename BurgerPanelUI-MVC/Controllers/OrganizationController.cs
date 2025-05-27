@@ -47,19 +47,7 @@ public class OrganizationController : Controller
     }
 
     #region Organization user management
-
-    [HttpGet("ManageOrganizationUsers")]
-    [Authorize(Roles = "Organisatie")]
-    public async Task<IActionResult> ManageOrganizationUsers()
-    {
-        var users = await _userManager.GetUsersInRoleAsync("Organisatie");
-        var viewmodel = new UserManagementViewModel
-        {
-            Users = users,
-            NewUserModel = new NewUserModel()
-        };
-        return View(viewmodel);
-    }
+    
 
     [HttpPost("CreateOrganizationUser")]
     [Authorize(Roles = "Organisatie")]
@@ -87,11 +75,11 @@ public class OrganizationController : Controller
             await _userManager.AddToRoleAsync(newUser, "Organisatie");
             await _organizationManager.ChangeAsync(organization);
             TempData["SuccessMessage"] = "User created successfully!";
-            return RedirectToAction(nameof(ManageOrganizationUsers));
+            return RedirectToAction("MyOrganization");
         }
 
         TempData["ErrorMessage"] = "Please correct the errors in the form";
-        return RedirectToAction(nameof(ManageOrganizationUsers));
+        return RedirectToAction("MyOrganization");
     }
 
     #endregion
@@ -237,7 +225,7 @@ public class OrganizationController : Controller
         return RedirectToAction(nameof(ManageAdmins));
     }
 
-    [HttpPost("Delete/{id}")]
+    [HttpPost("Delete")]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(string id)
@@ -248,7 +236,7 @@ public class OrganizationController : Controller
             if (user == null)
             {
                 TempData["ErrorMessage"] = "User not found.";
-                return RedirectToAction(nameof(ManageOrganizationUsers));
+                return RedirectToAction("MyOrganization");
             }
 
             // Get current user
@@ -256,7 +244,7 @@ public class OrganizationController : Controller
             if (currentUser == null)
             {
                 TempData["ErrorMessage"] = "Session expired. Please login again.";
-                return RedirectToAction(nameof(ManageOrganizationUsers));
+                return RedirectToAction("MyOrganization");
             }
 
 
@@ -264,7 +252,7 @@ public class OrganizationController : Controller
             if (user.Id == currentUser.Id)
             {
                 TempData["ErrorMessage"] = "You cannot delete your own account.";
-                return RedirectToAction(nameof(ManageOrganizationUsers));
+                return RedirectToAction("MyOrganization");
             }
 
             var organization = _organizationManager.GetOrganizationFromUser(currentUser);
@@ -274,7 +262,7 @@ public class OrganizationController : Controller
             if (organizationUsers.Count <= 1 && await _userManager.IsInRoleAsync(user, "Organisatie"))
             {
                 TempData["ErrorMessage"] = "Cannot delete the last organization user.";
-                return RedirectToAction(nameof(ManageOrganizationUsers));
+                return RedirectToAction("MyOrganization");
             }
 
             // Remove from organisatie role
@@ -300,7 +288,7 @@ public class OrganizationController : Controller
             TempData["ErrorMessage"] = $"Error deleting user: {ex.Message}";
         }
 
-        return RedirectToAction(nameof(ManageOrganizationUsers));
+        return RedirectToAction("MyOrganization");
     }
 
     #endregion
@@ -511,6 +499,28 @@ public class OrganizationController : Controller
         var panels = _panelManager.GetPanelsFromOrganizationWithPanelPhases(organization.OrganizationId);
 
         return View(panels);
+    }
+    
+    [Route("MyOrganization")]
+    public ViewResult MyOrganization()
+    {
+        var user = _userManager.GetUserAsync(User).GetAwaiter().GetResult();
+        if (user == null)
+        {
+            return View();
+        }
+
+        var organization = _organizationManager.GetOrganizationFromUser(user);
+
+        if (organization is null)
+            return View();
+
+        var organizationAll = _organizationManager.GetOrganizationWithEverythingFromOrganizationId(organization.OrganizationId);
+
+        return View(new UserManagementViewModel
+        {
+            Organization   = organizationAll
+        });
     }
 
     [Route("PublishEnquete/{enqueteId}")]

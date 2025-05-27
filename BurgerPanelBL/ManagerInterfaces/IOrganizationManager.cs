@@ -31,4 +31,5 @@ public interface IOrganizationManager : IManager<OrganizationClass>
     Task ChangeOrganizationQuestion(OrganizationQuestion organizationQuestion);
     IEnumerable<Announcement> GetAnnouncementsFromPanel(Guid panelId);
     Task AddNewAnnouncement(string title, string description, PanelClass panel);
+    OrganizationClass GetOrganizationWithEverythingFromOrganizationId(Guid organizationId);
 }
