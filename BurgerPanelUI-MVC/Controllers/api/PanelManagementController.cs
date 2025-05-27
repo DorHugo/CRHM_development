@@ -165,7 +165,18 @@ public class PanelManagementController : Controller
     public async Task<IActionResult> CreatePanel([FromBody] CreatePanelDto dto)
     {
         var user = await _userManager.GetUserAsync(User);
+
+        if (user == null)
+        {
+            return Unauthorized();
+        }
+        
         var organization = await _organizationManager.GetOrganizationFromUser(user);
+
+        if (organization == null)
+        {
+            return Unauthorized();
+        }
         
         var panel = await _panelManager.AddAsync(p =>
         {
@@ -174,6 +185,8 @@ public class PanelManagementController : Controller
             p.StartDate = dto.StartDate;
             p.EndDate = dto.EndDate;
             p.Organization = organization;
+            p.TenantId = user.TenantId;
+            p.Phases = new List<PanelPhase>();
         });
 
         var phases = _panelManager.GetAllPhases();

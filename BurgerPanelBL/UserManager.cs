@@ -110,4 +110,9 @@ public sealed class UserManager(
     {
         return _userRepository.ReadRoleByNameAsync();
     }
+
+    public Task<IEnumerable<UserClass>> GetAllNonAdminUsers()
+    {
+        return _userRepository.ReadAllNonAdminUsersAsync();
+    }
 }

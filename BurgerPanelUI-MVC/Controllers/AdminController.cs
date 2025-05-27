@@ -2,6 +2,8 @@
 using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelDomain.Ticket;
+using BurgerPanelDomain.User;
+using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.TicketViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -92,7 +94,7 @@ public class AdminController(
         }
         
         TempData["Success"] = "Ticket has been successfully claimed!";
-        await emailSender.SendEmailAsync(currentUser.Email, "You have succesfully claimed a ticket!", $@"
+        await emailSender.SendEmailAsync(currentUser.Email, "You have successfully claimed a ticket!", $@"
 <!DOCTYPE html>
 <html lang=""nl"">
 <head>
@@ -233,5 +235,180 @@ public class AdminController(
         
         TempData["Success"] = "Ticket has been closed successfully!";
         return RedirectToAction(nameof(Tickets));
+    }
+    
+    [HttpGet("[action]")]
+    public async Task<IActionResult> Users(string searchTerm = "", int page = 1, int pageSize = 10)
+    {
+        var currentUser = await userManager.GetUserAsync(User);
+        if (currentUser == null)
+        {
+            return Unauthorized();
+        }
+        var nonAdminUsers = await userManager.GetAllNonAdminUsers();
+        if (!string.IsNullOrEmpty(searchTerm))
+        {
+            nonAdminUsers = nonAdminUsers.Where(u => u.UserName != null && u.Email != null && (u.UserName.Trim().Contains(searchTerm.Trim()) || 
+                u.Email.Trim().Contains(searchTerm.Trim()) ||
+                (u.PhoneNumber ?? string.Empty).Contains(searchTerm)));
+        }
+
+        var userClasses = nonAdminUsers as UserClass[] ?? nonAdminUsers.ToArray();
+        var users = userClasses
+            .OrderBy(u => u.UserName)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(u => new UserViewModel
+            {
+                Id = u.Id,
+                UserName = u.UserName ?? "Username not found",
+                Email = u.Email ?? "Email not found",
+                PhoneNumber = u.PhoneNumber ?? "Phone number not found",
+                EmailConfirmed = u.EmailConfirmed,
+                PhoneNumberConfirmed = u.PhoneNumberConfirmed,
+                LockoutEnd = u.LockoutEnd,
+                AccessFailedCount = u.AccessFailedCount,
+                TwoFactorEnabled = u.TwoFactorEnabled
+            });
+
+        int numberOfUsers = userClasses.Length;
+        
+        var model = new AdminUsersViewModel
+        {
+            Users = users.ToList(),
+            SearchTerm = searchTerm,
+            CurrentPage = page,
+            PageSize = pageSize,
+            TotalUsers = numberOfUsers,
+            TotalPages = (int)Math.Ceiling((double)numberOfUsers / pageSize)
+        };
+        
+        return View(model);
+    }
+    
+    [HttpPost("[action]")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SuspendUser(string userId, int days = 30)
+    {
+        var user = await userManager.FindByIdAsync(userId);
+        if (user == null)
+        {
+            TempData["Error"] = "User not found.";
+            return RedirectToAction(nameof(Users));
+        }
+
+        // Check if user is admin
+        if (await userManager.IsInRoleAsync(user, "Admin"))
+        {
+            TempData["Error"] = "Cannot suspend an admin user.";
+            return RedirectToAction(nameof(Users));
+        }
+
+        var lockoutEnd = DateTimeOffset.UtcNow.AddDays(days);
+        var result = await userManager.SetLockoutEndDateAsync(user, lockoutEnd);
+
+        if (result.Succeeded)
+        {
+            TempData["Success"] = $"User {user.UserName} has been suspended for {days} days.";
+        }
+        else
+        {
+            TempData["Error"] = "Failed to suspend user.";
+        }
+
+        return RedirectToAction(nameof(Users));
+    }
+    
+    [HttpPost("[action]")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UnsuspendUser(string userId)
+    {
+        var user = await userManager.FindByIdAsync(userId);
+        if (user == null)
+        {
+            TempData["Error"] = "User not found.";
+            return RedirectToAction(nameof(Users));
+        }
+
+        var result = await userManager.SetLockoutEndDateAsync(user, null);
+
+        if (result.Succeeded)
+        {
+            TempData["Success"] = $"User {user.UserName} has been unsuspended.";
+        }
+        else
+        {
+            TempData["Error"] = "Failed to unsuspend user.";
+        }
+
+        return RedirectToAction(nameof(Users));
+    }
+    
+    [HttpPost("[action]")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteUser(string userId)
+    {
+        var user = await userManager.FindByIdAsync(userId);
+        if (user == null)
+        {
+            TempData["Error"] = "User not found.";
+            return RedirectToAction(nameof(Users));
+        }
+
+        // Check if user is admin
+        if (await userManager.IsInRoleAsync(user, "Admin"))
+        {
+            TempData["Error"] = "Cannot delete an admin user.";
+            return RedirectToAction(nameof(Users));
+        }
+
+        var result = await userManager.DeleteAsync(user);
+
+        if (result.Succeeded)
+        {
+            TempData["Success"] = $"User {user.UserName} has been deleted successfully.";
+        }
+        else
+        {
+            TempData["Error"] = "Failed to delete user.";
+        }
+
+        return RedirectToAction(nameof(Users));
+    }
+    
+    [HttpPost("[action]")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ResetUserPassword(string userId)
+    {
+        var user = await userManager.FindByIdAsync(userId);
+        if (user == null)
+        {
+            TempData["Error"] = "User not found.";
+            return RedirectToAction(nameof(Users));
+        }
+
+        // Generate a random password
+        var newPassword = GenerateRandomPassword();
+        var token = await userManager.GeneratePasswordResetTokenAsync(user);
+        var result = await userManager.ResetPasswordAsync(user, token, newPassword);
+
+        if (result.Succeeded)
+        {
+            TempData["Success"] = $"Password reset successful. New password: {newPassword}";
+        }
+        else
+        {
+            TempData["Error"] = "Failed to reset password.";
+        }
+
+        return RedirectToAction(nameof(Users));
+    }
+
+    private string GenerateRandomPassword(int length = 12)
+    {
+        const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+        var random = new Random();
+        return new string(Enumerable.Repeat(chars, length)
+            .Select(s => s[random.Next(s.Length)]).ToArray());
     }
 }

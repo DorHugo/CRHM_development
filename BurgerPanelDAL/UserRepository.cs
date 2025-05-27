@@ -36,4 +36,13 @@ public class UserRepository(BurgerPanelDbContext context)
     {
         return await context.Roles.Where(r => r.Name == "PanelLid").SingleAsync();
     }
+    
+    /// <summary>
+    /// Reads all users, from every tenant
+    /// </summary>
+    /// <returns>An IEnumerable of user</returns>
+    public async Task<IEnumerable<UserClass>> ReadAllNonAdminUsersAsync()
+    {
+        return await context.Users.IgnoreQueryFilters().Include(u => u.Roles).Where(u => u.Roles.Name != "Admin").ToListAsync();
+    }
 }
