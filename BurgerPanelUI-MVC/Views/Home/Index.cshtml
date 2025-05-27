@@ -69,9 +69,6 @@
                         @(Model.SingleOrDefault(wts => wts.NameId == "moreInfo.Body")?.Tekst ?? "Text Not Found")
                     </p>
                 }
-                <a href="@Url.Action("AlgemeneInfo", "Info")" class="btn btn-primary btn-lg">
-                    <i class="bi bi-info-circle-fill me-2"></i>@(Model.SingleOrDefault(wts => wts.NameId == "moreInfo.Footer")?.Tekst ?? "Text Not Found")
-                </a>
             </div>
         </div>
     </div>

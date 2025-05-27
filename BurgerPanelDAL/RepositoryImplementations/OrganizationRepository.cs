@@ -216,7 +216,7 @@ public class OrganizationRepository(BurgerPanelDbContext context) : BaseReposito
 
     public IEnumerable<Announcement> ReadAnnoucementsFromPanel(Guid panelId)
     {
-        return Context.Announcements.Where(a => a.Panel.PanelId == panelId);
+        return Context.Announcements.Include(p => p.Panel).Where(a => a.Panel.PanelId == panelId);
     }
 
     public Task CreateNewAnnouncement(Announcement newAnnouncement)

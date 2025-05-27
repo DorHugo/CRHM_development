@@ -39,10 +39,22 @@ public class HomeController : Controller
         return View(questions.ToList());
     }
 
-    public ViewResult ProjectPagina()
+    public ViewResult ProjectPaginas()
     {
         var panels = _panelManager.GetFirs15PanelsWithOrganizationAndPhases();
         return View(panels);
+    }
+    
+    public ActionResult ProjectPagina(Guid panelId)
+    {
+        var panel =   _panelManager.GetPanelForProjectPagina(panelId).GetAwaiter().GetResult();
+
+        return View( panel);
+    }
+    
+    public ViewResult Budget()
+    {
+        return View();
     }
     
     [HttpPost]
