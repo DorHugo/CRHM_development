@@ -224,14 +224,14 @@ public class OrganizationController : Controller
         return RedirectToAction(nameof(ManageAdmins));
     }
 
-    [HttpPost("Delete")]
+    [HttpPost("Delete/{id}")]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(string id)
     {
         try
         {
-            var user = await _userManager.FindByIdAsync(id);
+                var user = await _userManager.FindByIdAsync(id);
             if (user == null)
             {
                 TempData["ErrorMessage"] = "User not found.";

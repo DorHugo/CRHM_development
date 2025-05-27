@@ -97,7 +97,7 @@
                                             <td>
                                                 @if (user.User.Id != Model.Organization.ContactPersoonId)
                                                 {
-                                                    <form asp-action="Delete" asp-route-userId="@user.User.Id" method="post"
+                                                    <form asp-action="Delete" asp-route-id="@user.User.Id" method="post"
                                                           onsubmit="return confirm('Weet u zeker dat u deze gebruiker uit de organisatie wilt verwijderen?');">
                                                         @Html.AntiForgeryToken()
                                                         <button type="submit" class="btn btn-sm btn-danger">

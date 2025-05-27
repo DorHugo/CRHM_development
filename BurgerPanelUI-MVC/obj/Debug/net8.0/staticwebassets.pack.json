@@ -145,6 +145,14 @@
       "PackagePath": "staticwebassets\\dist\\Recommendation.entry.js.map"
     },
     {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Register.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Register.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Register.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Register.entry.js.map"
+    },
+    {
       "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
       "PackagePath": "staticwebassets\\dist\\RekruteringQuestionGroup.entry.js"
     },
