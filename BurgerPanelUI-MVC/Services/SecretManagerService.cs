@@ -1,6 +1,3 @@
-                                                                                                                                             
-/*namespace BurgerPanelUI_MVC.Services;
-
 using Google.Cloud.SecretManager.V1;
 
 namespace BurgerPanelUI_MVC.Services;
@@ -16,4 +13,4 @@ public static class SecretManagerService
         var result = await client.AccessSecretVersionAsync(secretVersionName);
         return result.Payload.Data.ToStringUtf8();
     }
-}*/
+}
