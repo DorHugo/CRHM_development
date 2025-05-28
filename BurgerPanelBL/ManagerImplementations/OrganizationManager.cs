@@ -123,7 +123,7 @@ public class OrganizationManager(
     /// <param name="documentId"></param>
     public void DeleteDocumentById(Guid documentId)
     {
-        Repository.RemoveDocumentById(documentId);
+        Repository.RemoveDocumentById(documentId).GetAwaiter().GetResult();
     }
 
     /// <summary>

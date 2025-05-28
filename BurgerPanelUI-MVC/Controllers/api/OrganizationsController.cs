@@ -87,10 +87,10 @@ public class OrganizationsController(
     }
 
     [HttpDelete("DeleteDocument/{id}")]
-    public Task<IActionResult> DeleteDocument(Guid id)
+    public IActionResult DeleteDocument(Guid id)
     {
         organizationManager.DeleteDocumentById(id);
-        return Task.FromResult<IActionResult>(NoContent());
+        return NoContent();
     }
 
     [HttpPost("AddQuestion/{questionGroupId}")]

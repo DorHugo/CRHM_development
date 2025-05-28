@@ -512,7 +512,7 @@ public class OrganizationController : Controller
         { 
             questionStats = new List<QuestionStatsDto>();
 
-            enquete?.Questions.ForEach(async void (q) =>
+            enquete.Questions.ForEach(async void (q) =>
             {
                 totaalIngevuld = 0;
                 var questionStat = new QuestionStatsDto
