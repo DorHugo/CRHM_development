@@ -33,8 +33,16 @@ public class PanelManagementController(
     [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> AddFacilitation(string organizationId, FacilitationDto dto)
     {
+        if(!ModelState.IsValid)
+            return BadRequest("Model is not valid");
+        
+        if (dto.Date.Kind != DateTimeKind.Utc)
+        {
+            dto.Date = dto.Date.ToUniversalTime();
+        }       
+        
         var panel = await panelManager.GetPanelWithParticipantsByTopic(dto.PanelName);
-
+            
         if (!Guid.TryParse(organizationId, out var organizationGuid)) return BadRequest("Ongeldige OrganizationId.");
 
         var resultValidation = await ValidateTenant(organizationGuid);

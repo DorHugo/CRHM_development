@@ -16573,19 +16573,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Chris\\.nuget\\packages\\": {}
+    "C:\\Users\\dorhu\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
+      "projectUniqueName": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
       "projectName": "BurgerPanelUI-MVC",
-      "projectPath": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
-      "packagesPath": "C:\\Users\\Chris\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\obj\\",
+      "projectPath": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\BurgerPanelUI-MVC.csproj",
+      "packagesPath": "C:\\Users\\dorhu\\.nuget\\packages\\",
+      "outputPath": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Chris\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\dorhu\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -16597,14 +16597,14 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelBL\\BurgerPanelBL.csproj": {
-              "projectPath": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelBL\\BurgerPanelBL.csproj"
+            "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelBL\\BurgerPanelBL.csproj": {
+              "projectPath": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelBL\\BurgerPanelBL.csproj"
             },
-            "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
-              "projectPath": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
+            "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelDAL\\BurgerPanelDAL.csproj": {
+              "projectPath": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelDAL\\BurgerPanelDAL.csproj"
             },
-            "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
-              "projectPath": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
+            "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelDomain\\BurgerPanelDomain.csproj": {
+              "projectPath": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelDomain\\BurgerPanelDomain.csproj"
             }
           }
         }

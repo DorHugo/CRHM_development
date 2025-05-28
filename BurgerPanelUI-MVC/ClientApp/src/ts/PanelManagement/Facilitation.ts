@@ -15,12 +15,12 @@ document.addEventListener("DOMContentLoaded", () => {
             alert("OrganizationId ontbreekt!");
             return;
         }
-
+        const duration = formData.get("Duration")!
         const dto: any = {
             OrganizationId: organizationId,
             PanelName: formData.get("Panel"),
             Date: formData.get("Date"),
-            Duration: formData.get("Duration"),
+            Duration: Number(duration),
             MeetingType: formData.get("MeetingType")
         };
 
