@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function loadTimelinePartial() {
         const panelId = document.getElementById('PanelId') as HTMLInputElement;
 
-        fetch(`/api/Organizations/GetTimeLine/${panelId.value}`)
+        fetch(`/api/Homes/GetTimeLine/${panelId.value}`)
             .then(response => response.text())
             .then(html => {
                 const tijdlijnSection = document.querySelector('#tijdlijn') as HTMLElement;
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function loadDocumentsPartial() {
         const panelId = document.getElementById('PanelId') as HTMLInputElement;
 
-        fetch(`/api/Organizations/GetDocuments/${panelId.value}`)
+        fetch(`/api/Homes/GetDocuments/${panelId.value}`)
             .then(response => response.text())
             .then(html => {
                 const DocumentsSection = document.querySelector('#documenten') as HTMLElement;
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function loadResultsPartial() {
         const panelId = document.getElementById('PanelId') as HTMLInputElement;
 
-        fetch(`/api/Organizations/GetResults/${panelId.value}`)
+        fetch(`/api/Homes/GetResults/${panelId.value}`)
             .then(response => response.text())
             .then(html => {
                 const ResultsSection = document.querySelector('#resultaten') as HTMLElement;
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function loadAankondigenPartial() {
         const panelId = document.getElementById('PanelId') as HTMLInputElement;
 
-        fetch(`/api/Organizations/GetAnnouncements/${panelId.value}`)
+        fetch(`/api/Homes/GetAnnouncements/${panelId.value}`)
             .then(response => response.text())
             .then(html => {
                 const tijdlijnSection = document.querySelector('#nieuws') as HTMLElement;

@@ -109,6 +109,10 @@
       "PackagePath": "staticwebassets\\dist\\PanelDashboard.css"
     },
     {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\PanelLidScss.css",
+      "PackagePath": "staticwebassets\\dist\\PanelLidScss.css"
+    },
+    {
       "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\PhaseScss.css",
       "PackagePath": "staticwebassets\\dist\\PhaseScss.css"
     },

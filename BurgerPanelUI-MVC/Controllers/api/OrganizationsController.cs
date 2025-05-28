@@ -3,6 +3,7 @@ using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using BurgerPanelBL.ProvinciesInCijfersApi;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
 using BurgerPanelUI_MVC.Models;
 using BurgerPanelUI_MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
@@ -146,38 +147,6 @@ public class OrganizationsController(
         }
         panelManager.AddTimeLine(panelId, dto.Title, dto.Context, dto.PostTime, dto.BidningId, dto.BindingName);
         return Created();
-    }
-
-    [HttpGet("GetTimeLine/{panelId}")]
-    public IActionResult TimeLinePartial(Guid panelId)
-    {
-        var timeLine = panelManager.GetTimeLineFromPanelId(panelId).GetAwaiter().GetResult();
-
-        return PartialView("_TimeLinePartial", timeLine);
-    }
-
-    [HttpGet("GetDocuments/{panelId}")]
-    public async Task<IActionResult> DocumentsPartial(Guid panelId)
-    {
-        var documents = await panelManager.GetDocumentsFromPanel(panelId);
-
-        return PartialView("_DocumentsPartials", documents);
-    }
-
-    [HttpGet("GetResults/{panelId}")]
-    public async Task<IActionResult> ResultsPartial(Guid panelId)
-    {
-        var recommendations = await panelManager.GetRecommendationsForPanel(panelId);
-
-        return PartialView("_ResultsPartial", recommendations);
-    }
-
-    [HttpGet("GetAnnouncements/{panelId}")]
-    public IActionResult AnnouncementsPartial(Guid panelId)
-    {
-        var announcements = organizationManager.GetAnnouncementsFromPanel(panelId).GetAwaiter().GetResult();
-
-        return PartialView("_AnnouncementsPartial", announcements);
     }
 
     [HttpPost("CreateAnnouncement")]
@@ -458,6 +427,7 @@ public class OrganizationsController(
                 if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
                 var panelLidRole = await userManager.GetPanelLidRoleAsync();
                 user.Roles = panelLidRole;
+                user.Role = Role.PanelLid;
                 await userManager.UpdateAsync(user);
                 await panelManager.AddUserToPanelAsync(false, user, recruitment.Panel);
             }
@@ -465,6 +435,7 @@ public class OrganizationsController(
 
         recruitment.IsFinished = true;
         await recruitmentManager.ChangeAsync(recruitment);
+        
         panelManager.SendMailsTooPanelParticipantsAsync(recruitment.Panel,
             "Bevestiging deelname aan het burgerpanel",
             "Geachte [Naam],\n\nMet plezier informeren wij u dat u bent geselecteerd om deel te nemen aan ons burgerpanel. Wij heten u van harte welkom en danken u voor uw bereidheid om bij te dragen aan een representatieve en betrokken samenleving.\n\nAls panellid krijgt u de kans om uw mening te geven over uiteenlopende maatschappelijke thema’s. Uw deelname helpt ons beleid en besluitvorming beter af te stemmen op de wensen en behoeften van inwoners zoals uzelf.\n\nOp uw persoonlijke dashboard vindt u meer informatie over het burgerpanel en de eerstvolgende stappen:\n[userManager.GetUrlForView(\"PanelLid/Dashboard\")]\n\nWij kijken uit naar uw betrokken inbreng en danken u nogmaals voor uw deelname.\n\nMet vriendelijke groet,\nHet Burgerpanelteam\n[Naam organisatie]");
@@ -477,6 +448,10 @@ public class OrganizationsController(
         var questiongroups = await questionManager.GetQuestionGroupsByRecruitmentId(recruitmentId);
         var currentSizeOfrecruitmentSize = await recruitmentManager.GetCurrentSizeOfRecruitmentAsync(recruitmentId);
 
+        var recruitment = await recruitmentManager.GetPanelFromRecruitmentId(recruitmentId);
+        if (recruitment == null || recruitment.Panel == null)
+            return BadRequest();
+        
         foreach (var codes in questiongroups)
         {
             var amountForThatgroup = currentSizeOfrecruitmentSize * (codes.Percentage / 100.0);
@@ -491,22 +466,15 @@ public class OrganizationsController(
                 var result = await userManager.AddToRoleAsync(user,
                     "PanelLid");
                 if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
-                var recruitments = await recruitmentManager.GetPanelFromRecruitmentId(recruitmentId);
-                if (recruitments == null || recruitments.Panel == null)
-                    return BadRequest();
-
-                await panelManager.AddUserToPanelAsync(false, user, recruitments.Panel);
+                var panelLidRole = await userManager.GetPanelLidRoleAsync();
+                user.Roles = panelLidRole;
+                await userManager.UpdateAsync(user);
+                await panelManager.AddUserToPanelAsync(false, user, recruitment.Panel);
             }
         }
 
-        var recruitment = await recruitmentManager.GetByIdAsync(recruitmentId);
-        if (recruitment == null)
-            return BadRequest();
-
         recruitment.IsFinished = true;
         await recruitmentManager.ChangeAsync(recruitment);
-
-
         return Ok();
     }
 

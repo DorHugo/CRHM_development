@@ -41,7 +41,6 @@ public class HomeController(
     public ActionResult ProjectPagina(Guid panelId)
     {
         var panel = panelManager.GetPanelForProjectPagina(panelId).GetAwaiter().GetResult();
-
         return View(panel);
     }
 

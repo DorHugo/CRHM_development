@@ -2,23 +2,26 @@
 @inject MultiTenantSigninManager SignInManager
 @inject UserManager UserManager
 
-<ul class="navbar-nav flex-row align-items-center ms-lg-auto"> @* align-items-center TOEVOEGEN, ms-lg-auto duwt naar rechts op lg schermen en groter *@
+<ul class="navbar-nav flex-row align-items-center ms-lg-auto"> 
     @if (SignInManager.IsSignedIn(User))
     {
         <li class="nav-item">
             <span
-                class="nav-link disabled me-2">Welkom, @UserManager.GetUserName(User)!</span> @* nav-link class voor styling, disabled om het niet klikbaar te maken, me-2 voor marge *@
+                class="nav-link disabled me-2">Welkom, @UserManager.GetUserName(User)!</span> 
         </li>
 
         if (User.IsInRole("Organisatie"))
         {
             <li class="nav-item">
-                <a id="manage" class="nav-link me-2" asp-controller="Organization" asp-action="MyOrganization"
-                   title="Manage">Mijn Organisatie</a> @* me-2 voor marge *@
+                <a id="manage" class="nav-link me-2" asp-controller="Organization" asp-action="MyOrganization" title="Manage">Mijn Organisatie</a>
             </li>
             <li class="nav-item">
-                <a id="manage" class="nav-link me-2" asp-controller="Organization" asp-action="MyPanels" title="Manage">Mijn
-                    Panels</a> @* me-2 voor marge *@
+                <a id="manage" class="nav-link me-2" asp-controller="Organization" asp-action="MyPanels" title="Manage">Mijn        Panels</a>
+            </li>
+        }else if (User.IsInRole("PanelLid"))
+        {
+            <li class="nav-item">
+                <a id="manage" class="nav-link me-2" asp-controller="PanelLid" asp-action="Dashboard" title="Manage">Mijn Panel</a>
             </li>
         }
 
@@ -26,8 +29,7 @@
             <form id="logoutForm" class="form-inline d-inline" asp-area="Identity" asp-page="/Account/Logout"
                   asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
                 @Html.AntiForgeryToken()
-                <button id="logout" type="submit" class="btn btn-outline-danger btn-sm">Logout
-                </button> @* btn-outline-danger voor duidelijker actie, of houd btn-outline-secondary *@
+                <button id="logout" type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
             </form>
         </li>
     }
@@ -35,7 +37,7 @@
     {
         <li class="nav-item">
             <a class="btn btn-outline-primary btn-sm me-2" id="register" asp-area="Identity"
-               asp-page="/Account/Register">Register</a> @* me-2 voor marge *@
+               asp-page="/Account/Register">Register</a>
         </li>
         <li class="nav-item">
             <a class="btn btn-primary btn-sm" id="login" asp-area="Identity" asp-page="/Account/Login">Login</a>

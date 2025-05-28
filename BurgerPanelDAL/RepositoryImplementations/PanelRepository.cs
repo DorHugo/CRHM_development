@@ -307,9 +307,6 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     public async Task<PanelClass?> ReadPanelFromPanelLidByUserAsync(UserClass? user)
     {
         return await Context.Panels
-            .Include(e => e.Enquete)
-            .ThenInclude(q => q!.Questions)
-            .ThenInclude(o => o.Options)
             .SingleOrDefaultAsync(p => p.Participants.Any(participant => participant.User == user));
     }
 

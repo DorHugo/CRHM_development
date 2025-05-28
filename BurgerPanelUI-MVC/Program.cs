@@ -144,6 +144,8 @@ builder.Services.AddScoped<IWebTextStorageRepository, WebTextStorageRepository>(
 builder.Services.AddScoped<IWebTextStorageManager, WebTextStorageManager>();
 builder.Services.AddScoped<ITicketRepository, TicketRepository>();
 builder.Services.AddScoped<ITicketManager, TicketManager>();
+builder.Services.AddScoped<IPanelLidRepository, PanelLidRepository>();
+builder.Services.AddScoped<IPanelLidManager, PanelLidManager>();
 
 builder.Services
     .AddTenantContext()
