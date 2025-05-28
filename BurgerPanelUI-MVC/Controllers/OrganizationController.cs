@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
@@ -453,15 +454,14 @@ public class OrganizationController : Controller
             case PhaseType.InformatieProject:
                 var timelineCount = _panelManager.GetTimeLineFromPanelId(panelId).GetAwaiter().GetResult().Count();
                 var verslagCount = _organizationManager.GetDocumentsForPanel(panelId).GetAwaiter().GetResult().Count();
-
-                currentPhase.UpdateInforamtionProjectToDoItems(true, verslagCount > 0, timelineCount > 0);
+                var announcementsCount = _organizationManager.GetAnnouncementsFromPanel(panelId).GetAwaiter().GetResult().Count();
+                currentPhase.UpdateInforamtionProjectToDoItems(announcementsCount > 0, verslagCount > 0, timelineCount > 0);
                 break;
             case PhaseType.Faciliteren:
                 var facilitations = _facilitationManager.GetFacilitationsFromPanelId(panelId).GetAwaiter().GetResult().Count();
                 var votes = _panelManager.GetRecommendationsForPanel(panelId).GetAwaiter().GetResult();
-                var result = true;
 
-                currentPhase.UpdateFaciliterenToDoItems(facilitations > 0, votes.Count(v => v.IsFinished) > 0, result);
+                currentPhase.UpdateFaciliterenToDoItems(facilitations > 0, votes.Count(v => v.IsFinished) > 0, votes.Count(v => v.IsFinished && !v.Decision.IsNullOrEmpty()) > 0);
                 break;
             case PhaseType.Reflecteren:
                 var enquete = _panelManager.GetEnqueteFromPanelId(panelId);

@@ -19,6 +19,7 @@
     <form id="settingsForm" asp-action="Settings" asp-route-recId="@Model.RecommendationId" asp-route-tenant="Default"
           method="post">
         <input type="hidden" name="RecommendationId" value="@Model.RecommendationId"/>
+        <input type="hidden" name="RecommendationId" value="@Model.PanelId"/>
 
         <div class="mb-3">
             <label for="Visibility" class="form-label">Zichtbaarheid</label>
