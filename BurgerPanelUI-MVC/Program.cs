@@ -18,6 +18,8 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
+using StackExchange.Redis;
+using Microsoft.AspNetCore.DataProtection;
 
 Env.Load("/etc/burgerpanel/.env");
 
@@ -52,12 +54,12 @@ var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING"
 
 builder.Services.AddDbContext<BurgerPanelDbContext>(options =>
     options.UseNpgsql(connectionString));
-
-/*var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
+/*
+var connectionString = builder.Configuration.GetConnectionString("BurgerPanelDbContextConnection") ??
                        throw new InvalidOperationException(
                            "Connection string 'BurgerPanelDbContextConnection' not found.");
 builder.Services.AddDbContext<BurgerPanelDbContext>(optionsbuilder =>
-    optionsbuilder.UseSqlite(connectionString));*/
+    optionsbuilder.UseSqlite(connectionString)); */
 
 
 // === Services en dependencies ===
@@ -77,17 +79,28 @@ builder.Services.AddIdentity<UserClass, Roles>(options =>
     .AddSignInManager<MultiTenantSigninManager>();
 
 
+var redisConn = Environment.GetEnvironmentVariable("ConnectionStrings__Redis")
+                ?? throw new InvalidOperationException("Redis connection string not found.");
+var redis = ConnectionMultiplexer.Connect(redisConn);
+
+
+builder.Services.AddDataProtection()
+    .PersistKeysToStackExchangeRedis(redis, "BurgerPanel-DataProtection-Keys")
+    .SetApplicationName("BurgerPanel");
+
+
 builder.Services.AddStackExchangeRedisCache(options =>
 {
-    options.Configuration = builder.Configuration.GetConnectionString("Redis");
+    options.Configuration = redisConn;
     options.InstanceName = "BurgerPanel:";
 });
-
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(30);
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 });
 
 builder.Services.AddHttpClient<IProvincieInCijfersApiClient, ProvincieInCijfersApiClient>((provider, client) =>

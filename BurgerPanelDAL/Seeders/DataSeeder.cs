@@ -226,7 +226,7 @@ public class DataSeeder(BurgerPanelDbContext context)
         var panel = new PanelClass("Mobiliteit", organization)
         {
             TenantId = tenantId,
-            StartDate = DateOnly.FromDateTime(DateTime.Now),
+            StartDate = DateOnly.FromDateTime(DateTime.UtcNow),
             EndDate = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(7)),
             Objective = "Heel feel Geld maken door mijn eigen paneleden in een crypto scam te brengen"
         };
@@ -446,7 +446,7 @@ public class DataSeeder(BurgerPanelDbContext context)
         #region Aanbevelingen
 
         var recommendation = new Recommendation("Nieuw Jeugdbeleid",
-            "Dit gaat over een aanpassing van het beleid binnen de organisatie", DateTime.Now.AddDays(5),
+            "Dit gaat over een aanpassing van het beleid binnen de organisatie", DateTime.UtcNow.AddDays(5),
             new List<Vote>(), panel, panel.PanelId, "Publiek", false);
         context.Recommendations.Add(recommendation);
         context.SaveChanges();
