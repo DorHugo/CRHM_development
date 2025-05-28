@@ -12,7 +12,7 @@
 import {addOptionToList, submitQuestion} from "../../Modules/Questions";
 import {GetRecruitmentId} from "../../Modules/IdModules";
 import {CheckIfGemeenteExist, GetGroteGemeente} from "../../Modules/ProvincieInvoiceStadAntwerpen";
-
+import "../../../scss/Rekruting.scss";
 const TenantId = document.getElementById("TenantId") as HTMLInputElement;
 
 

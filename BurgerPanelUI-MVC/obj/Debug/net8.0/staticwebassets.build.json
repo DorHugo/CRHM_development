@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "Bb6jB2Hhbt6g2wAxlgpM+DAEewUQNofWJzrcaIZtthA=",
+  "Hash": "pC9QxHnL/Oh1nMss/fMIbavmvTWAbANs+4nyse2bFMQ=",
   "Source": "BurgerPanelUI-MVC",
   "BasePath": "_content/BurgerPanelUI-MVC",
   "Mode": "Default",
@@ -16,6 +16,25 @@
     }
   ],
   "Assets": [
+    {
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Announcements.css",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/Announcements.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\Announcements.css"
+    },
     {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Announcements.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
@@ -53,25 +72,6 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\Announcements.entry.js.map"
-    },
-    {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\AnnouncementsScss.css",
-      "SourceId": "BurgerPanelUI-MVC",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
-      "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/AnnouncementsScss.css",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "AssetMergeBehavior": "PreferTarget",
-      "AssetMergeSource": "",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\AnnouncementsScss.css"
     },
     {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-CmWzEXU6.js",
@@ -112,12 +112,12 @@
       "OriginalItemSpec": "wwwroot\\dist\\assets\\bootstrap.esm-CmWzEXU6.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-BaWlXjIg.js",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-D4nujBZ0.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/assets/CodesModule-BaWlXjIg.js",
+      "RelativePath": "dist/assets/CodesModule-D4nujBZ0.js",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -128,15 +128,15 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\assets\\CodesModule-BaWlXjIg.js"
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\CodesModule-D4nujBZ0.js"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-BaWlXjIg.js.map",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-D4nujBZ0.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/assets/CodesModule-BaWlXjIg.js.map",
+      "RelativePath": "dist/assets/CodesModule-D4nujBZ0.js.map",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -147,15 +147,15 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\assets\\CodesModule-BaWlXjIg.js.map"
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\CodesModule-D4nujBZ0.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\LotingModule-snKTs98J.js",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\LotingModule-DivOjc5G.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/assets/LotingModule-snKTs98J.js",
+      "RelativePath": "dist/assets/LotingModule-DivOjc5G.js",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -166,15 +166,15 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\assets\\LotingModule-snKTs98J.js"
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\LotingModule-DivOjc5G.js"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\LotingModule-snKTs98J.js.map",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\LotingModule-DivOjc5G.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/assets/LotingModule-snKTs98J.js.map",
+      "RelativePath": "dist/assets/LotingModule-DivOjc5G.js.map",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -185,15 +185,15 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\assets\\LotingModule-snKTs98J.js.map"
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\LotingModule-DivOjc5G.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\Questions-DpoOt3xt.js",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\Questions-BTbnnW5y.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/assets/Questions-DpoOt3xt.js",
+      "RelativePath": "dist/assets/Questions-BTbnnW5y.js",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -204,15 +204,15 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\assets\\Questions-DpoOt3xt.js"
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\Questions-BTbnnW5y.js"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\Questions-DpoOt3xt.js.map",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\Questions-BTbnnW5y.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/assets/Questions-DpoOt3xt.js.map",
+      "RelativePath": "dist/assets/Questions-BTbnnW5y.js.map",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -223,15 +223,15 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\assets\\Questions-DpoOt3xt.js.map"
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\Questions-BTbnnW5y.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\RestApi-BSw-jJCV.js",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\RestApi-BKSY9gFm.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/assets/RestApi-BSw-jJCV.js",
+      "RelativePath": "dist/assets/RestApi-BKSY9gFm.js",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -242,15 +242,15 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\assets\\RestApi-BSw-jJCV.js"
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\RestApi-BKSY9gFm.js"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\RestApi-BSw-jJCV.js.map",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\RestApi-BKSY9gFm.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/assets/RestApi-BSw-jJCV.js.map",
+      "RelativePath": "dist/assets/RestApi-BKSY9gFm.js.map",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -261,7 +261,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\assets\\RestApi-BSw-jJCV.js.map"
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\RestApi-BKSY9gFm.js.map"
     },
     {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",
@@ -302,6 +302,25 @@
       "OriginalItemSpec": "wwwroot\\dist\\bootstrap-icons.woff2"
     },
     {
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.css",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/Codes.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\Codes.css"
+    },
+    {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
@@ -340,25 +359,6 @@
       "OriginalItemSpec": "wwwroot\\dist\\Codes.entry.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\CodesScss.css",
-      "SourceId": "BurgerPanelUI-MVC",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
-      "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/CodesScss.css",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "AssetMergeBehavior": "PreferTarget",
-      "AssetMergeSource": "",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\CodesScss.css"
-    },
-    {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
@@ -395,6 +395,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\Dashboard.entry.js.map"
+    },
+    {
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\DashboardPanels.css",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/DashboardPanels.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\DashboardPanels.css"
     },
     {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\DashboardPanels.entry.js",
@@ -511,25 +530,6 @@
       "OriginalItemSpec": "wwwroot\\dist\\Facilitation.entry.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\HomePaginaScss.css",
-      "SourceId": "BurgerPanelUI-MVC",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
-      "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/HomePaginaScss.css",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "AssetMergeBehavior": "PreferTarget",
-      "AssetMergeSource": "",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\HomePaginaScss.css"
-    },
-    {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
@@ -606,6 +606,25 @@
       "OriginalItemSpec": "wwwroot\\dist\\Loting.entry.js.map"
     },
     {
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\MyPanel.css",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/MyPanel.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\MyPanel.css"
+    },
+    {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\MyPanel.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
@@ -644,12 +663,12 @@
       "OriginalItemSpec": "wwwroot\\dist\\MyPanel.entry.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\MyPanels.css",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.css",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/MyPanels.css",
+      "RelativePath": "dist/Navbar.css",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -660,7 +679,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\MyPanels.css"
+      "OriginalItemSpec": "wwwroot\\dist\\Navbar.css"
     },
     {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js",
@@ -701,12 +720,12 @@
       "OriginalItemSpec": "wwwroot\\dist\\Navbar.entry.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\PanelDashboard.css",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\PanelLid.css",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/PanelDashboard.css",
+      "RelativePath": "dist/PanelLid.css",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -717,7 +736,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\PanelDashboard.css"
+      "OriginalItemSpec": "wwwroot\\dist\\PanelLid.css"
     },
     {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\PanelLid.entry.js",
@@ -758,12 +777,12 @@
       "OriginalItemSpec": "wwwroot\\dist\\PanelLid.entry.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\PanelLidScss.css",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.css",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/PanelLidScss.css",
+      "RelativePath": "dist/ProjectPagina.css",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -774,26 +793,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\PanelLidScss.css"
-    },
-    {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\PhaseScss.css",
-      "SourceId": "BurgerPanelUI-MVC",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
-      "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/PhaseScss.css",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "AssetMergeBehavior": "PreferTarget",
-      "AssetMergeSource": "",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\PhaseScss.css"
+      "OriginalItemSpec": "wwwroot\\dist\\ProjectPagina.css"
     },
     {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js",
@@ -834,25 +834,6 @@
       "OriginalItemSpec": "wwwroot\\dist\\ProjectPagina.entry.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPaginaScss.css",
-      "SourceId": "BurgerPanelUI-MVC",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
-      "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/ProjectPaginaScss.css",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "AssetMergeBehavior": "PreferTarget",
-      "AssetMergeSource": "",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\ProjectPaginaScss.css"
-    },
-    {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Questionaire.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
@@ -889,25 +870,6 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\Questionaire.entry.js.map"
-    },
-    {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\QuestionnaireScss.css",
-      "SourceId": "BurgerPanelUI-MVC",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
-      "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/QuestionnaireScss.css",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "AssetMergeBehavior": "PreferTarget",
-      "AssetMergeSource": "",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\QuestionnaireScss.css"
     },
     {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js",
@@ -986,6 +948,25 @@
       "OriginalItemSpec": "wwwroot\\dist\\Register.entry.js.map"
     },
     {
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.css",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/RekruteringQuestionGroup.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\RekruteringQuestionGroup.css"
+    },
+    {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
@@ -1024,12 +1005,12 @@
       "OriginalItemSpec": "wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Rekrutingscss.css",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Results.css",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/Rekrutingscss.css",
+      "RelativePath": "dist/Results.css",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -1040,26 +1021,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\Rekrutingscss.css"
-    },
-    {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ResultPage.css",
-      "SourceId": "BurgerPanelUI-MVC",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
-      "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/ResultPage.css",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "AssetMergeBehavior": "PreferTarget",
-      "AssetMergeSource": "",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\ResultPage.css"
+      "OriginalItemSpec": "wwwroot\\dist\\Results.css"
     },
     {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Results.entry.js",
@@ -1233,6 +1195,25 @@
       "OriginalItemSpec": "wwwroot\\dist\\site.entry.js.map"
     },
     {
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\TimeLine.css",
+      "SourceId": "BurgerPanelUI-MVC",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
+      "BasePath": "_content/BurgerPanelUI-MVC",
+      "RelativePath": "dist/TimeLine.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dist\\TimeLine.css"
+    },
+    {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\TimeLine.entry.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
@@ -1269,25 +1250,6 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\dist\\TimeLine.entry.js.map"
-    },
-    {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\TimeLineScss.css",
-      "SourceId": "BurgerPanelUI-MVC",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
-      "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/TimeLineScss.css",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "AssetMergeBehavior": "PreferTarget",
-      "AssetMergeSource": "",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\TimeLineScss.css"
     },
     {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js",

@@ -17,48 +17,34 @@ public class PanelManagementController(
     : Controller
 {
     [Route("Facilitations")]
-    public async Task<ViewResult> Facilitations()
+    public async Task<ViewResult> Facilitations(Guid panelId)
     {
-        var user = await userManager.GetUserAsync(User);
-        if (user == null) return View(new List<Facilitation>());
-
-        var organization = await organizationManager.GetOrganizationFromTenant(user.TenantId, Guid.Parse(user.Id));
-        var organizationClasses = organization.ToList();
-        if (organizationClasses.FirstOrDefault() == null) return View(new List<Facilitation>());
-
-        ViewBag.OrganizationId = organizationClasses.First().OrganizationId;
-        var panels =
-            await panelManager.GetPanelsFromOrganizationIdWithCodes(organizationClasses.First().OrganizationId);
-        ViewBag.Panels = panels.ToList();
-        var facilitations = new List<Facilitation>();
-
-        await foreach (var facilitation in facilitationManager.GetAllAsync())
-        {
-            facilitation.Organization = await organizationManager.GetByIdAsync(facilitation.OrganizationId);
-            facilitation.Panel = await panelManager.GetByIdAsync(facilitation.PanelId);
-            facilitations.Add(facilitation);
-        }
-
-        return View(facilitations);
+        var panel = await panelManager.GetByIdAsync(panelId);
+        if (panel == null)
+            return View();
+        ViewBag.panel = panel;
+        
+        var facilitations = await facilitationManager.GetFacilitationsFromPanelId(panelId);
+        return View(facilitations.ToList());
     }
 
-    [Route("RecommendationPage/{recId?}")]
-    public async Task<ViewResult> RecommendationPage(Guid? recId)
+    [Route("RecommendationPage")]
+    public async Task<ViewResult> RecommendationPage(Guid panelId)
     {
-        ViewBag.HighlightedRecommendationId = recId;
-
-        ViewBag.Panels = await panelManager.GetAllAsync().ToListAsync();
-        var aanbevelingen = (await panelManager.GetRecommendations()).Where(r => r.IsFinished == false).ToList();
-
+        ViewBag.panel = await panelManager.GetByIdAsync(panelId);
+        
+        var aanbevelingen = await panelManager.GetRecommendationsForPanel(panelId);
+        var aanbeviningenIsNotFinished = aanbevelingen.Where(r => r.IsFinished == false);
+        
         var voteCounts = new Dictionary<Guid, int>();
-        foreach (var aanbeveling in aanbevelingen)
+        foreach (var aanbeveling in aanbeviningenIsNotFinished)
         {
             var votes = await panelManager.GetVotesForRecommendation(aanbeveling);
             voteCounts[aanbeveling.RecommendationId] = votes.Count();
-        }
+        }   
 
         ViewBag.VoteCounts = voteCounts;
-        return View(aanbevelingen);
+        return View(aanbeviningenIsNotFinished);
     }
 
 
@@ -106,9 +92,9 @@ public class PanelManagementController(
     }
 
     [HttpGet("GetAllResults")]
-    public IActionResult GetAllResults()
+    public IActionResult GetAllResults(Guid panelId)
     {
-        var finishedRecs = panelManager.GetRecommendations().GetAwaiter().GetResult()
+        var finishedRecs = panelManager.GetRecommendationsForPanel(panelId).GetAwaiter().GetResult()
             .Where(r => r.IsFinished)
             .ToList();
         foreach (var finishedRec in finishedRecs)

@@ -5,6 +5,7 @@ import {
     loadTimelinePartial
 } from "../../Modules/ProjectPaginaModule";
 
+import '../../../scss/ProjectPagina.scss'
 document.querySelectorAll('.panel-nav .nav-link').forEach(async function (link) {
         link.addEventListener('click',async function (e) {
             e.preventDefault();

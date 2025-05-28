@@ -1,4 +1,5 @@
 ﻿// Document Modal
+import "../scss/PanelLidDashboard.scss"
 const documentModal = document.getElementById('documentModal');
 if (documentModal) {
     documentModal.addEventListener('show.bs.modal', function(event) {

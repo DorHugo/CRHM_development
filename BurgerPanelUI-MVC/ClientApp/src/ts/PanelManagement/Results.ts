@@ -1,3 +1,4 @@
+import '../../scss/ResultPage.scss'
 document.getElementById('btnFinishRec')?.addEventListener('click', async function () {
     const button = this as HTMLButtonElement;
     const recId = button.dataset.recId;

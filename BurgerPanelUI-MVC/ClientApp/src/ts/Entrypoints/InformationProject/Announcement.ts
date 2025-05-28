@@ -1,4 +1,5 @@
 ﻿import {addNewAnnouncement} from "../../Modules/AnnouncementModule";
+import "../../../scss/Announcements.scss"
 
 const newAnnoucementButton = document.getElementById("newAnnoucementButton");
 

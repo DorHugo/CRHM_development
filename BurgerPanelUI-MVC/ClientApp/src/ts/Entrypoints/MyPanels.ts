@@ -1,4 +1,5 @@
 ﻿import {PostRequestWithBody} from "../Modules/RestApi";
+import '../../scss/MyPanels.scss'
 
 const panelTopic = document.getElementById("panelTopic") as HTMLInputElement;
 const panelObjective = document.getElementById("panelObjective") as HTMLInputElement;

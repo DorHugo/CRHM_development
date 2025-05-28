@@ -1,7 +1,4 @@
-﻿// sidebar.ts
-// Blijft hetzelfde - geen wijzigingen nodig voor deze aanpassingen.
-// Dit is alleen nodig voor geavanceerdere interacties.
-
+﻿
 document.addEventListener('DOMContentLoaded', () => {
     const sidebarElement = document.getElementById('appSidebar');
 

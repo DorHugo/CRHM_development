@@ -50,14 +50,14 @@
         <ul class="nav nav-pills flex-column mb-auto py-3 px-2"> @* Horizontale padding van ul verkleind *@
             <li class="nav-item-header">Fase 3 - Faciliteren</li>
             <li class="nav-item">
-                <a class="nav-link link-dark" asp-area="" asp-controller="PanelManagement" asp-action="Facilitations">Bijeenkomsten</a>
+                <a class="nav-link link-dark" asp-area="" asp-controller="PanelManagement" asp-action="Facilitations" asp-route-panelId="@Model.PanelId">Bijeenkomsten</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link link-dark" asp-area="" asp-controller="PanelManagement"
                    asp-action="RecommendationPage">Voting</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link link-dark" asp-area="" asp-controller="PanelManagement" asp-action="GetAllResults">Resultaten</a>
+                <a class="nav-link link-dark" asp-area="" asp-controller="PanelManagement" asp-action="GetAllResults" asp-route-panelId="@Model.PanelId">Resultaten</a>
             </li>
         </ul>
         <ul class="nav nav-pills flex-column py-3 px-2"> @* Horizontale padding van ul verkleind *@
@@ -76,4 +76,8 @@
     Menu
 </button>
 <script src="~/dist/Navbar.entry.js" type="module"></script>
+@section Styles
+{ 
+    <link rel="stylesheet" href="~/dist/site.css"/>
 
+}

@@ -1,6 +1,6 @@
 ﻿import {CreatePanelDto} from "./MyPanels"
 import {GetRequest, PostRequestWithBody} from "../Modules/RestApi";
-
+import '../../scss/PanelDashboard.scss'
 const panelTopic = document.getElementById("panelTopic") as HTMLInputElement;
 const panelObjective = document.getElementById("panelObjective") as HTMLInputElement;
 const startDate = document.getElementById("startDate") as HTMLInputElement;

@@ -1,6 +1,9 @@
 @{
     ViewData["Title"] = "Aanbevelingenbeheer";
+    PanelClass panel = ViewBag.panel;
 }
+@using BurgerPanelDomain.Panel
+@using Microsoft.AspNetCore.Mvc.TagHelpers
 @model IEnumerable<BurgerPanelDomain.Panel.Recommendation>
 <div id="navbar-placeholder"></div>
 <div class="container py-5">
@@ -111,12 +114,8 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Kies Panel</label>
-                        <select class="form-select" name="PanelId" required>
-                            <option value="">-- Selecteer een panel --</option>
-                            @foreach (var panel in ViewBag.Panels)
-                            {
-                                <option value="@panel.PanelId">@panel.Topic</option>
-                            }
+                        <select class="form-select" name="PanelId" readonly>
+                            <option value="@panel.PanelId">@panel.Topic</option>
                         </select>
                     </div>
                 </div>

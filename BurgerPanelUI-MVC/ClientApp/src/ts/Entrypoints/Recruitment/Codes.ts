@@ -4,7 +4,7 @@ import {
     showNextOrPreviousTenCode,
     showQuestionGroupInfo
 } from "../../Modules/CodesModule";
-
+import "../../../scss/Codes.scss"
 let InfoButton = document.getElementById("InfoButton") as HTMLButtonElement;
 let questionGroupSelect = document.getElementById("ChosenQuestionGroup") as HTMLSelectElement;
 

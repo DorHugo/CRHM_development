@@ -1,5 +1,5 @@
 ﻿import {addNewTimeLine, laadInFaciliteiten, laadInFasen, laadInVerslag} from "../../Modules/TimeLineModule";
-
+import "../../../scss/TimeLine.scss"
 const makeNewTimeLine = document.getElementById("createPost") as HTMLButtonElement;
 
 const title = document.getElementById("newItemTitle") as HTMLInputElement;
