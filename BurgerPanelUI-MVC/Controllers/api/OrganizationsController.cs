@@ -106,7 +106,7 @@ public class OrganizationsController(
         return Ok(newQuestion.QuestionId);
     }
 
-    [HttpPost("changePercentageQuestionGroup/{questionGroupId}/{Percentage}")]
+    [HttpPut("changePercentageQuestionGroup/{questionGroupId}/{Percentage}")]
     public async Task<IActionResult> ChangePercentageQuestionGroup(Guid questionGroupId, int percentage)
     {
         var questionGroup = await questionGroupManager.GetByIdAsync(questionGroupId);
@@ -118,7 +118,7 @@ public class OrganizationsController(
         return Ok();
     }
 
-    [HttpPost("deleteQuestionGroup/{questionGroupId}")]
+    [HttpDelete("deleteQuestionGroup/{questionGroupId}")]
     public async Task<IActionResult> DeleteQuestionGroup(Guid questionGroupId)
     {
         var questionGroup = await questionGroupManager.GetByIdAsync(questionGroupId);
@@ -258,7 +258,7 @@ public class OrganizationsController(
         return Ok();
     }
 
-    [HttpPost("UpdateGemeenteEnSizeOfRecruitment")]
+    [HttpPut("UpdateGemeenteEnSizeOfRecruitment")]
     public async Task<ActionResult> UpdateGemeenteEnSizeOfRecruitment([FromBody] RecruitmentViewModel dto)
     {
         var recruitment = await recruitmentManager.GetByIdAsync(dto.RecruitmentId);
@@ -303,9 +303,21 @@ public class OrganizationsController(
         if (!ModelState.IsValid)
             return BadRequest();
 
+        if(dto.SizeOfRecruitment == null || dto.SizeOfRecruitment == 0)
+            return BadRequest("Invalid Size Of Recruitment");
+
+        var gemeentes = await apiClient.GetGemeentes();  
+
+        if(string.IsNullOrEmpty(dto.Gemeente) || gemeentes.All(g => g.Name != dto.Gemeente))
+            return BadRequest("Invalid Gemeente");
+        
         var recruitment = recruitmentManager.GetRecruitmentWithPanel(dto.RecruitmentId);
         recruitment.SizeOfRecruitment = dto.SizeOfRecruitment * 10;
         recruitment.Gemeente = dto.Gemeente;
+        
+        if(!recruitment.DefaultQuestionsGroups.Any())
+            return BadRequest("Invalid GeenQuestionGroups");
+            
 
         foreach (var defaultQuestion in recruitment.DefaultQuestionsGroups)
             if (defaultQuestion.isLotingGroup)

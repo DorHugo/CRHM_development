@@ -1,5 +1,5 @@
 ﻿import {
-    addDeleteButtonToExisting,
+    addDeleteButtonToExisting, addDeleteExtraQuestion,
     addDeleteQuestionGroup,
     addPercentageChangeTOexisting,
     addQuestionGroup,
@@ -67,7 +67,6 @@ const NaamQuestionGroupError = document.getElementById("NaamQuestionGroupError")
 
 addQuestionGroupButton.addEventListener("click", async (e) => {
     e.preventDefault();
-    console.log((NaamQuestionGroup.value.length));
     if (NaamQuestionGroup.value.length > 0) {
         NaamQuestionGroup.classList.remove('is-invalid');
         NaamQuestionGroup.classList.add('is-valid');
@@ -82,7 +81,7 @@ addQuestionGroupButton.addEventListener("click", async (e) => {
             PercentageQuestionGroup.classList.remove('is-invalid');
             PercentageQuestionGroup.classList.add('is-valid');
             PercentageQuestionGroupError.textContent = '';
-            let id: string = await addQuestionGroup(NaamQuestionGroup.value, Number(PercentageQuestionGroup.value), Number(AantalDeelnemers.value), QuestionGroups)
+            await addQuestionGroup(NaamQuestionGroup.value, Number(PercentageQuestionGroup.value), Number(AantalDeelnemers.value), QuestionGroups)
             await resetQuestionGroup(NaamQuestionGroup, PercentageQuestionGroup)
         }
     } else {
@@ -100,12 +99,13 @@ addQuestionGroupButton.addEventListener("click", async (e) => {
 const addOptionBtn = document.getElementById("addOptionBtn") as HTMLButtonElement;
 const optionInput = document.getElementById("optionInput") as HTMLInputElement;
 const optionsContainer = document.getElementById('optionsContainer') as HTMLDivElement;
+    const questionInputErrorDiv = document.getElementById("questionInputErrorDiv") as HTMLDivElement;
 
 //questions 
 const addQuestion = document.getElementById("addQuestion") as HTMLButtonElement;
 const questionInput = document.getElementById("questionInput") as HTMLInputElement;
-const questionList = document.getElementById("questionList") as HTMLInputElement;
-
+const questionList = document.getElementById("extra-questions-container") as HTMLElement;
+const OptionInputErrorDiv = document.getElementById("OptionInputErrorDiv") as HTMLDivElement;
 addOptionBtn.addEventListener("click", async (e) => {
     e.preventDefault();
 
@@ -115,12 +115,27 @@ addOptionBtn.addEventListener("click", async (e) => {
 
 addQuestion.addEventListener("click", async (e) => {
     e.preventDefault();
+    if (questionInput.value != "") {
+        questionInput.classList.remove('is-invalid');
+        questionInput.classList.add('is-valid');
+        questionInputErrorDiv.textContent = '';
+        if(await submitQuestion(questionInput.value, `/${TenantId.value}/api/Organizations/AddExtraQuestion/${GetRecruitmentId()}`,
+            questionList, optionsContainer, `/${TenantId.value}/api/Organizations/DeleteExtraQuestion`)){
+            optionInput.value = "";
+            questionInput.value = "";
+        }else{
+            optionInput.classList.remove('is-valid');
+            optionInput.classList.add('is-invalid');
+            OptionInputErrorDiv.textContent = 'Je hebt niet genoeg opties!(Minstens 2!)';}
+    } else {
+        questionInput.classList.remove('is-valid');
+        questionInput.classList.add('is-invalid');
+        questionInputErrorDiv.textContent = 'Vul een vraag in!';
 
-    await submitQuestion(questionInput.value, `/${TenantId.value}/api/Organizations/AddExtraQuestion/${GetRecruitmentId()}`,
-        questionList, optionsContainer, `/${TenantId.value}/api/Organizations/DeleteExtraQuestion`)
+        questionInput.scrollIntoView({behavior: 'smooth', block: 'center'});
 
-    optionInput.value = "";
-    questionInput.value = "";
+        questionInput.focus()
+    }
 })
 //#endregion
 
@@ -129,31 +144,21 @@ const SubmitRecruitment = document.getElementById("SubmitRecruitment") as HTMLBu
 
 SubmitRecruitment.addEventListener("click", async (e) => {
     e.preventDefault()
+    
     await startRecruitment(Gemeente.value, Number(AantalDeelnemers.value));
 })
 
 const listForPercentage = document.querySelectorAll(".percentageGroups") as NodeListOf<HTMLInputElement>;
 addPercentageChangeTOexisting(listForPercentage, Number(AantalDeelnemers.value))
 
-const listOfDelete = document.querySelectorAll(".deleteQuestionGroup") as NodeListOf<HTMLButtonElement>;
+const listOfDeleteQuestionGroups = document.querySelectorAll(".deleteQuestionGroup") as NodeListOf<HTMLButtonElement>;
+addDeleteQuestionGroup(listOfDeleteQuestionGroups)
 
-addDeleteQuestionGroup(listOfDelete)
+const listOfDeleteQuestions= document.querySelectorAll(".delete-question") as NodeListOf<HTMLButtonElement>;
+addDeleteExtraQuestion(listOfDeleteQuestions)
 
 addDeleteButtonToExisting(`/api/Organizations/DeleteExtraQuestion`)
 addQuestionGroupInfoToExisting()
-
-const optionsPlaceholder = optionsContainer.querySelector('.options-placeholder') as HTMLElement;
-
-if (addOptionBtn && optionInput && optionsContainer && optionsPlaceholder) {
-    const observer = new MutationObserver(function (mutations) {
-        if (Array.from(optionsContainer.children).some(child => child !== optionsPlaceholder)) {
-            optionsPlaceholder.style.display = 'none';
-        } else {
-            optionsPlaceholder.style.display = 'block';
-        }
-    });
-    observer.observe(optionsContainer, {childList: true});
-}
 
 
 

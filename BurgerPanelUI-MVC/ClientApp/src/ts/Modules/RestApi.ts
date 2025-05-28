@@ -65,13 +65,39 @@ export async function DeleteRequest(url: string) {
     }
 }
 
+export async function UpdateRequest(url: string,body:any,response: boolean) {
+    let Update
+    if(body) {
+        Update = await fetch(`${url}  `, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(body)
+        });
+    }else {
+        Update = await fetch(`${url}  `, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+            },
+        }); 
+    }
+    if (!Update.ok) {
+        await showError("Oei er is een foutje verlopen bij het updaten van deze gegevens, als dit nog gebeurt kan je via hier [LINK] een admin contacteren")
+    }
+    if (response) {
+        return await Update.json();
+    }
+}
+
 export async function showError(message: string): Promise<any> {
     const errordiv = document.getElementById("alert") as HTMLDivElement;
 
     errordiv.innerHTML += `<div class="alert alert-warning alert-dismissible fade show" role="alert">
-  <strong>Probleem!</strong> ${message}
-  <button type="button" class="btn-close" id="closeAlertBtn"></button>
-</div>`
+             <strong>Probleem!</strong> ${message}
+                 <button type="button" class="btn-close" id="closeAlertBtn"></button>
+              </div>`
     document.getElementById('closeAlertBtn')?.addEventListener('click', () => {
         const alertNode = document.querySelector('.alert');
         if (alertNode) {

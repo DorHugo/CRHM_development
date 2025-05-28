@@ -1,9 +1,10 @@
 ﻿import {QuestionDto, RecruitmentDto} from "../Interfaces/IRecruitment";
 import {GetRecruitmentId} from "./IdModules";
-import {PostRequest, PostRequestWithBody} from "./RestApi";
+import {DeleteRequest, PostRequest, PostRequestWithBody, UpdateRequest} from "./RestApi";
 import {showQuestionGroupInfo} from "./CodesModule";
 import {deleteQuestion} from "./Questions";
 import {Modal} from "bootstrap";
+import {CheckIfGemeenteExist, GetGroteGemeente} from "./ProvincieInvoiceStadAntwerpen";
 
 export async function updateGemeenteEnGroteRecruitment(gemeente: string, grote: number) {
     let gemeenteEnGrote: RecruitmentDto = {
@@ -12,7 +13,7 @@ export async function updateGemeenteEnGroteRecruitment(gemeente: string, grote: 
         sizeOfRecruitment: grote,
     };
 
-    await PostRequestWithBody(`/api/Organizations/UpdateGemeenteEnSizeOfRecruitment`, gemeenteEnGrote, false)
+    await UpdateRequest(`/api/Organizations/UpdateGemeenteEnSizeOfRecruitment`, gemeenteEnGrote, false)
 }
 
 export async function addQuestionGroup(name: string, percentage: number, grote: number, divElement: HTMLElement): Promise<string> {
@@ -30,18 +31,21 @@ export async function addQuestionGroup(name: string, percentage: number, grote: 
 
     // Link to show info modal
     let element = document.getElementById(`${questionGroupID}`) as HTMLElement;
-    element.addEventListener('click', async (e) => {
-        e.preventDefault();
-        await showQuestionGroupInfo(questionGroupID);
-    });
+    if(element) {
+        element.addEventListener('click', async (e) => {
+            e.preventDefault();
+            await showQuestionGroupInfo(questionGroupID);
+        });
+    }
 
     let percentageInput = document.getElementById(`perc-${questionGroupID}`) as HTMLInputElement;
     const PercentageFromTotal = document.getElementById(`totalPercentage-${questionGroupID}`) as HTMLLabelElement;
-    percentageInput.addEventListener('change', async (e) => {
-        await changePercentageQuestionGroup(questionGroupID, percentageInput.value);
-        PercentageFromTotal.textContent = `(${berekenPercentageWaarde(grote, Number(percentageInput.value))} Deelnemers)`;
-    });
-
+    if(percentageInput) {
+        percentageInput.addEventListener('change', async (e) => {
+            await changePercentageQuestionGroup(questionGroupID, percentageInput.value);
+            PercentageFromTotal.textContent = `(${berekenPercentageWaarde(grote, Number(percentageInput.value))} Deelnemers)`;
+        });
+    }
     const groupDiv = document.getElementById(questionGroupID)?.closest('.d-flex');
     const deleteButton = groupDiv?.querySelector('.deleteQuestionGroup') as HTMLButtonElement | null;
 
@@ -52,8 +56,6 @@ export async function addQuestionGroup(name: string, percentage: number, grote: 
             await deleteQuestionGroup(questionGroupID);
             deleteButton.closest(".d-flex")?.remove();
         });
-    } else {
-        console.error("Could not find delete button for new group:", questionGroupID);
     }
 
     return questionGroupID;
@@ -68,37 +70,31 @@ export function berekenPercentageWaarde(cijfer: number, percentage: number): num
 
 
 export async function fillDefaultQuestions(newQuestionGroup: RecruitmentDto) {
-    // --- Corrected Logic: Find checked radio for EACH question group ---
-    newQuestionGroup.defaultQuestions = []; // Initialize/clear the array
-    const questionCards = document.querySelectorAll<HTMLElement>('.question-card'); // Get all question containers
+    const questionCards = document.querySelectorAll<HTMLElement>('.question-card'); 
 
     questionCards.forEach(card => {
-        const questionIdLabel = card.querySelector<HTMLLabelElement>('label[id]'); // Find the label with an ID (which is the QuestionId)
-        if (!questionIdLabel) return; // Skip if no ID found
+        const questionIdLabel = card.querySelector<HTMLLabelElement>('label[id]');
+        if (!questionIdLabel) return;
 
         const questionId = questionIdLabel.id;
-        const checkedRadio = card.querySelector<HTMLInputElement>(`input[name="${questionId}"]:checked`); // Find the checked radio within this card
+        const checkedRadio = card.querySelector<HTMLInputElement>(`input[name="${questionId}"]:checked`); 
 
-        if (checkedRadio && checkedRadio.value) { // Check if a radio is checked AND has a value (ignore 'no selection')
+        if (checkedRadio && checkedRadio.value) { 
             let newQuestion: QuestionDto = {
                 questionId: questionId,
                 optionIds: [{
-                    optionIds: checkedRadio.value // This is the OptionId
+                    optionIds: checkedRadio.value 
                 }]
             };
             newQuestionGroup.defaultQuestions?.push(newQuestion);
         }
-        // If no radio (or the 'no selection' radio) is checked for this question, it's simply not added to the criteria for this group.
     });
 }
 
 
-// Updated HTML Generation function
 export async function showNewQuestionGroup(newQuestionGroup: RecruitmentDto, questionGroupId: string, divElement: HTMLElement, totalSize: number) {
     const calculatedParticipants = berekenPercentageWaarde(totalSize, newQuestionGroup.questionGroupPercentage ?? 0);
-
-    // Use insertAdjacentHTML on the intended container (e.g., the <section id="QuestionGroups">)
-    // Assuming divElement is the section where groups should be added.
+    
     divElement.insertAdjacentHTML("beforeend", `
     <div class="card criteria-group-card mb-3 clickable-card" id="group-${questionGroupId}">
         <div class="card-body">
@@ -147,7 +143,7 @@ export async function showNewQuestionGroup(newQuestionGroup: RecruitmentDto, que
             </div>
         </div>
     </div>
-`); // Changed insert position to 'beforeend' if divElement is the container
+`); 
 }
 
 
@@ -155,16 +151,14 @@ export function addQuestionGroupInfoToExisting() {
     let questionGroups = document.querySelectorAll('.question-group-link');
 
     questionGroups.forEach(element => {
-        // Prevent adding multiple listeners if this runs more than once
-        element.removeEventListener('click', handleQuestionGroupInfoClick); // Remove previous listener if any
-        element.addEventListener('click', handleQuestionGroupInfoClick); // Add the new listener
+        element.removeEventListener('click', handleQuestionGroupInfoClick); 
+        element.addEventListener('click', handleQuestionGroupInfoClick);
     });
 }
 
-// Define the handler function separately to allow removal
 async function handleQuestionGroupInfoClick(e: Event) {
-    e.preventDefault(); // Prevent default link behavior
-    const element = e.currentTarget as HTMLElement; // Get the element the listener is attached to
+    e.preventDefault(); 
+    const element = e.currentTarget as HTMLElement;
     await showQuestionGroupInfo(element.id);
 }
 
@@ -182,14 +176,12 @@ export function addDeleteButtonToExisting(url: string) {
 
 
 export async function resetQuestionGroup(NaamQuestionGroup: HTMLInputElement, PercentageQuestionGroup: HTMLInputElement) {
-    // Find the 'no selection' radios and check them, uncheck others
     const questionCards = document.querySelectorAll<HTMLElement>('.question-card');
     questionCards.forEach(card => {
         const noSelectionRadio = card.querySelector<HTMLInputElement>('input[type="radio"][value=""]');
         if (noSelectionRadio) {
             noSelectionRadio.checked = true;
         } else {
-            // Fallback: just uncheck all if 'no selection' doesn't exist
             const radios = card.querySelectorAll<HTMLInputElement>('input[type="radio"]');
             radios.forEach(radio => radio.checked = false);
         }
@@ -201,42 +193,94 @@ export async function resetQuestionGroup(NaamQuestionGroup: HTMLInputElement, Pe
 
 
 export async function startRecruitment(gemeente: string, grote: number) {
-    const loadingScreen = document.getElementById("loadingModal") as HTMLElement;
-    if (!loadingScreen) {
-        console.error("Loading modal not found!");
-        return; // Prevent errors if modal doesn't exist
-    }
-    const loadingModal = new Modal(loadingScreen);
-    loadingModal.show();
+    const validateList = await validateRecruitmentForm();
+    if(validateList.length == 0) {
+        const loadingScreen = document.getElementById("loadingModal") as HTMLElement;
+        const loadingModal = new Modal(loadingScreen);
+        loadingModal.show();
 
-    let recruitmentDto: RecruitmentDto = {
-        gemeente: gemeente,
-        sizeOfRecruitment: grote,
-        recruitmentId: GetRecruitmentId()
-    }
-
-    try {
+        let recruitmentDto: RecruitmentDto = {
+            gemeente: gemeente,
+            sizeOfRecruitment: grote,
+            recruitmentId: GetRecruitmentId()
+        }
         await PostRequestWithBody(`/api/Organizations/finishRekruitment`, recruitmentDto, false);
+        loadingModal.hide()
         window.location.reload()
-    } catch (error) {
-        console.error("Failed to finish recruitment:", error);
-        loadingModal.hide();
-        alert("Er is een fout opgetreden bij het starten van de rekrutering.");
-    }
-}
+    }else{
+        const errorContainer = document.getElementById('recruitmentErrors');
+        if (!errorContainer) {
+            const newErrorContainer = document.createElement('div');
+            newErrorContainer.id = 'recruitmentErrors';
+            newErrorContainer.className = 'alert alert-danger mt-3';
+            document.querySelector('.text-end.mt-4.pt-3')?.insertAdjacentElement('beforebegin', newErrorContainer);
+        }
 
+        const visibleContainer = errorContainer || document.getElementById('recruitmentErrors');
+        if (visibleContainer) {
+            visibleContainer.classList.remove('d-none');
+            visibleContainer.innerHTML = `
+                <h5 class="alert-heading">Oeps! Er zijn problemen gevonden:</h5>
+                <ul class="mb-0">
+                    ${validateList.map(error => `<li>${error}</li>`).join('')}
+                </ul>
+            `;
+        }
 
-export async function changePercentageQuestionGroup(questionGroupId: string, percentage: string) {
-    // Basic validation
-    const percValue = parseFloat(percentage);
-    if (isNaN(percValue) || percValue < 0 || percValue > 100) {
-        console.error("Invalid percentage value:", percentage);
-        // Optionally: provide user feedback, maybe reset input?
+        visibleContainer?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         return;
     }
-    await PostRequest(`/api/Organizations/changePercentageQuestionGroup/${questionGroupId}/${percValue}`);
-
+  
 }
+export async function validateRecruitmentForm(): Promise<string[]> {
+    const errorList = []
+    const hasQuestionGroups = document.querySelectorAll('.criteria-group-card').length > 0;
+
+    const gemeenteInput = document.getElementById('Gemeente') as HTMLInputElement;
+    const hasGemeente = gemeenteInput.value.trim();
+    let gemeenteCode: string = await CheckIfGemeenteExist(hasGemeente)
+    
+    const sizeInput = document.getElementById('AantalDeelnemers') as HTMLInputElement;
+    const hasValidSize = sizeInput.value.trim() !== '' && parseInt(sizeInput.value) > 0;
+
+    if (!hasQuestionGroups)
+        errorList.push("Voeg minstens 1 loting groep toe!")
+    
+
+    if (gemeenteCode == null && gemeenteCode == "") 
+        errorList.push( "Vul een valide gemeente in!")
+    
+
+    if (!hasValidSize)
+        errorList.push( "vul een grote van recruitment in!")
+    
+    if(gemeenteCode != null && gemeenteCode != "") {
+        const sizeGemeente = await GetGroteGemeente(gemeenteCode);
+        if (sizeGemeente < sizeInput.valueAsNumber)
+            errorList.push("Je grote van panel mag niet groter zijn dan je gemeente")
+    }
+    
+    let totalPercentage = 0;
+    const percentageInputs = document.querySelectorAll('.percentageGroups') as NodeListOf<HTMLInputElement>;
+
+    percentageInputs.forEach(input => {
+        totalPercentage += input.valueAsNumber;
+    });
+
+    if (totalPercentage !== 100) 
+         errorList.push(`De som van alle percentages moet exact 100% zijn (huidig totaal: ${totalPercentage}%)!`);
+    
+    return errorList;
+}
+
+export async function changePercentageQuestionGroup(questionGroupId: string, percentage: string) {
+    const percValue = parseFloat(percentage);
+    if (isNaN(percValue) || percValue < 0 || percValue > 100) {
+        return;
+    }
+    await UpdateRequest(`/api/Organizations/changePercentageQuestionGroup/${questionGroupId}/${percValue}`,null,false);
+
+}   
 
 export function addPercentageChangeTOexisting(listForPercentage: NodeListOf<HTMLInputElement>, grote: number) {
 
@@ -264,19 +308,11 @@ export function addPercentageChangeTOexisting(listForPercentage: NodeListOf<HTML
 
 
 export async function deleteQuestionGroup(questionGroupId: string) {
-    try {
-        await PostRequest(`/api/Organizations/deleteQuestionGroup/${questionGroupId}`);
+        await DeleteRequest (`/api/Organizations/deleteQuestionGroup/${questionGroupId}`);
         const questionGroupCard = document.getElementById(`group-${questionGroupId}`);
         if (questionGroupCard) {
             questionGroupCard.remove();
-        } else {
-            console.warn("Could not find the group div to remove for:", questionGroupId);
         }
-    } catch (error) {
-        console.error("Failed to delete question group:", error);
-        alert("Verwijderen van de groep is mislukt."); // User feedback
-    }
-
 }
 
 
@@ -289,6 +325,23 @@ export function addDeleteQuestionGroup(listForDelete: NodeListOf<HTMLButtonEleme
             const questionGroupId = element.id.startsWith('delete-') ? element.id.replace('delete-', '') : element.id;
 
             await deleteQuestionGroup(questionGroupId);
+        });
+    });
+}
+export function addDeleteExtraQuestion(listForDelete: NodeListOf<HTMLButtonElement>) {
+    listForDelete.forEach((element: HTMLButtonElement) => {
+        element.addEventListener('click', async (e) => {
+            e.preventDefault();
+
+            const element = e.currentTarget as HTMLButtonElement;
+            const questionGroupId = element.id.startsWith('delete-Question-') ? element.id.replace('delete-Question-', '') : element.id;
+
+            await DeleteRequest(`/api/Organizations/DeleteExtraQuestion/${questionGroupId}`);
+
+            const questionGroupCard = document.getElementById(`extraQuestion-${questionGroupId}`);
+            if (questionGroupCard) {
+                questionGroupCard.remove();
+            }
         });
     });
 }

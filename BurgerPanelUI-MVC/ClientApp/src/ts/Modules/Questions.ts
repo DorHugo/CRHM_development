@@ -57,7 +57,7 @@ export async function submitQuestion(questionText: string, url: string, element:
     questionElement.className = 'mb-3';
 
     await showQuestion(questionText, questionId, questionElement);
-    element.appendChild(questionElement);
+    element.insertBefore(questionElement,element.lastElementChild);
     await showOptions(questionId);
     await deleteQuestion(questionElement, deleteUrl);
 
@@ -72,14 +72,14 @@ export async function showQuestion(questionText: string, questionId: string, que
     cardDiv.className = 'card shadow-sm'; // mb-3 is nu op de outer div
     cardDiv.id = `${questionId}`;
     cardDiv.innerHTML = `
-    <div class="card-body p-3">
+    <div class="card-body p-3 question-card">
         <div class="d-flex justify-content-between align-items-start mb-2">
             <h5 class="card-title mb-0 me-3 text-break">${questionText}</h5>
             <button class="btn btn-sm btn-outline-danger delete-question flex-shrink-0" id="${questionId}" type="button" title="Verwijder Vraag">
                 <i class="bi bi-trash me-sm-1"></i> <span class="d-none d-sm-inline">Verwijder</span>
             </button>
         </div>
-        <div class="options-container mt-2" id="options-${questionId}">
+        <div class="options-list" id="options-${questionId}">
             
         </div>
     </div>`;
@@ -91,11 +91,10 @@ export async function showOptions(questionId: string): Promise<void> {
 
     optionsList.forEach((option) => {
         const optionElement = document.createElement('div');
-        optionElement.className = 'form-check mb-2';
         optionElement.innerHTML = `
-        <input class="form-check-input" type="radio" name="extra_q_${questionId}" id="${option.text}" value="${option.optionIds}" disabled>
-        <label class="form-check-label" for="${option.optionIds}">${option.text}</label> 
-    `;
+ <div class="option-item">
+                                                            <span class="option-text">${option.text}</span>
+                                                        </div>    `;
         optionsContainer.appendChild(optionElement);
     });
 }
