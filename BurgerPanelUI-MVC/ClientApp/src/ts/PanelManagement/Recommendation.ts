@@ -1,4 +1,5 @@
 import * as bootstrap from "bootstrap";
+import {GetPanelId} from "../Modules/IdModules";
 
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -162,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (response.ok) {
                 alert("Je stem is succesvol geregistreerd.");
-                window.location.href = "/PanelManagement/RecommendationPage";
+                window.location.href = `/PanelManagement/RecommendationPage?panelId=${GetPanelId()}`;
             } else {
                 const errorText = await response.text();
                 alert("Stemmen mislukt: " + errorText);
@@ -214,7 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (response.ok) {
                 alert("Instellingen succesvol opgeslagen.");
                 const tenant = window.location.pathname.split('/')[1];
-                window.location.href = `/${tenant}/PanelManagement/RecommendationPage`;
+                window.location.href = `/${tenant}/PanelManagement/RecommendationPage?panelId=${GetPanelId()}`;
             } else {
                 const errorText = await response.text();
                 alert("Opslaan mislukt: " + errorText);

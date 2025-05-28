@@ -1,4 +1,5 @@
 @model BurgerPanelDomain.Panel.Recommendation
+<div id="navbar-placeholder"></div>
 
 <div class="container mt-5">
     <div class="card shadow-sm">
@@ -6,7 +7,7 @@
             <h2 class="card-title mb-3 text-success">Stem op: @Model.Title</h2>
             <p class="card-text">@Model.Description</p>
             <form id="voteForm">
-                <input type="hidden" name="RecommendationId" value="@Model.PanelId"/>
+                <input type="hidden" name="RecommendationId" value="@Model.RecommendationId"/>
 
                 <div class="mb-3">
                     <label class="form-label fw-bold">Uw keuze:</label>
