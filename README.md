@@ -1,4 +1,6 @@
 # Samen beslissen
+# Integratieproject 1 2024 - 2025
+## CRMH solutions
 
 Dit is het eindproject van 2024 - 2025. Hierbij is de opdracht om een platform te maken waarop organisaties burgerpanels kunnen aanmaken
 en beheren. Dit project wordt gemaakt door de groep CRMH solutions.
@@ -73,6 +75,7 @@ Volg deze stappen om het project lokaal op te zetten.
 - Voeg API-keys of andere gevoelige data toe via User Secrets of environment variables.
 - Pas `appsettings.json` aan voor niet-gevoelige configuratie.
 - Voor de api keys zelf moet je bij Robbe Van Mele zijn
+- Redis server installeren kan je doen via deze link: https://redis.io/blog/install-redis-windows-11/
 ---
 
 ## Gebruik
