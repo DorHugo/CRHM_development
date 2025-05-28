@@ -87,10 +87,10 @@ public class OrganizationsController(
     }
 
     [HttpDelete("DeleteDocument/{id}")]
-    public IActionResult DeleteDocument(Guid id)
+    public Task<IActionResult> DeleteDocument(Guid id)
     {
         organizationManager.DeleteDocumentById(id);
-        return NoContent();
+        return Task.FromResult<IActionResult>(NoContent());
     }
 
     [HttpPost("AddQuestion/{questionGroupId}")]
@@ -464,15 +464,11 @@ public class OrganizationsController(
         if (recruitment == null || recruitment.Panel == null)
             return BadRequest();
         
-        foreach (var questionGroup in questiongroups)
+        foreach (var codes in questiongroups)
         {
-            if(questionGroup.Percentage == null)
-                return BadRequest();
-                
-            var amountForThatgroup = currentSizeOfrecruitmentSize * ((int)questionGroup.Percentage / 100.0);
-            var roundedAmount = (int)Math.Ceiling(amountForThatgroup);  // This rounds up to the nearest integer
-            var randomItems = questionGroup.Codes.Where(c => c.Participating).OrderBy(x => x.Value)
-                .Take(roundedAmount).ToList();
+            var amountForThatgroup = currentSizeOfrecruitmentSize * (codes.Percentage / 100.0);
+            var randomItems = codes.Codes.Where(c => c.Participating).OrderBy(x => x.Value)
+                .Take((int)amountForThatgroup!).ToList();
 
             foreach (var code in randomItems)
             {
