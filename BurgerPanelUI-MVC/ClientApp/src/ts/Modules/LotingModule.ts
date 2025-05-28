@@ -125,7 +125,7 @@ export async function updateLotingGroup(id: string): Promise<void> {
 export async function startFinalLoting() {
     const recruitmentId = GetRecruitmentId();
     let response: string[] | null = await PostRequestIfErrorReturn(`/api/Organizations/startFinalLoting/${recruitmentId}`);
-    if(response == null){
+    if (response == null) {
         window.location.reload();
     }
     const errorContainer = document.getElementById('recruitmentErrors');
@@ -135,7 +135,7 @@ export async function startFinalLoting() {
     }
 
     // Valideer het formulier
-    const errors :string[] =  response!
+    const errors: string[] = response!
 
     // Als er errors zijn, toon ze
     if (errors.length > 0) {

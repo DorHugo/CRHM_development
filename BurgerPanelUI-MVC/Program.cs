@@ -176,6 +176,9 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 var app = builder.Build();
 
+//TODO remove this when final deployment
+app.UseDeveloperExceptionPage();
+
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetService<BurgerPanelDbContext>();

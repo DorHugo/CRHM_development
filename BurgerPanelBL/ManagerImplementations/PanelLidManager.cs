@@ -6,8 +6,9 @@ using BurgerPanelDomain.Panel;
 
 namespace BurgerPanelBL.ManagerImplementations;
 
-public class PanelLidManager(IPanelLidRepository repository
-) :BaseManager<PanelClass, IPanelLidRepository>(repository), IPanelLidManager
+public class PanelLidManager(
+    IPanelLidRepository repository
+) : BaseManager<PanelClass, IPanelLidRepository>(repository), IPanelLidManager
 {
     public IEnumerable<Facilitation> GetAllFacilitationsForPanelLid(Guid panelId)
     {

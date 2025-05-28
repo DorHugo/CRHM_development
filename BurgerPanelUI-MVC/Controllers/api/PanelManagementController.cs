@@ -31,10 +31,10 @@ public class PanelManagementController(
 
     [HttpPost("AddFacilitation/{panelId}")]
     [Authorize(Roles = "Organisatie")]
-    public async Task<IActionResult> AddFacilitation(Guid panelId,FacilitationDto dto)
+    public async Task<IActionResult> AddFacilitation(Guid panelId, FacilitationDto dto)
     {
         var panel = await panelManager.GetByIdAsync(panelId);
-        
+
         if (panel == null) return BadRequest();
         var organization = organizationManager.GetOrganizationFromPanel(panelId);
 
@@ -207,7 +207,7 @@ public class PanelManagementController(
         var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (userIdClaim == null) return Unauthorized();
         var recommendation = (await panelManager.GetRecommendations())
-            .FirstOrDefault(r => r.RecommendationId == recGuid);    
+            .FirstOrDefault(r => r.RecommendationId == recGuid);
 
         if (recommendation == null) return NotFound("Recommendation niet gevonden.");
 

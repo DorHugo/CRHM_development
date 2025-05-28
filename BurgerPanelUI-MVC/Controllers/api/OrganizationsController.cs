@@ -141,10 +141,7 @@ public class OrganizationsController(
     [HttpPost("AddTimeLine/{panelId}")]
     public IActionResult AddTimeLine(Guid panelId, [FromBody] TimeLineDto dto)
     {
-        if (!TryValidateModel(dto) || dto.Title == null || dto.Context == null)
-        {
-            return BadRequest();
-        }
+        if (!TryValidateModel(dto) || dto.Title == null || dto.Context == null) return BadRequest();
         panelManager.AddTimeLine(panelId, dto.Title, dto.Context, dto.PostTime, dto.BidningId, dto.BindingName);
         return Created();
     }
@@ -192,7 +189,7 @@ public class OrganizationsController(
             return BadRequest("No default questions provided.");
         foreach (var questionOption in dto.DefaultQuestions)
         {
-            if (questionOption.OptionIds == null || !questionOption.OptionIds.Any()) 
+            if (questionOption.OptionIds == null || !questionOption.OptionIds.Any())
                 return BadRequest("Invalid question or options provided.");
             var option = await optionManager.GetByIdAsync((Guid)questionOption.OptionIds.First().OptionIds!);
             var question = await questionManager.GetByIdAsync((Guid)questionOption.QuestionId!);
@@ -207,7 +204,7 @@ public class OrganizationsController(
 
 
     [HttpPost("AddExtraQuestion/{recruitmentId}")]
-    public async Task<ActionResult<Guid>> AddExtraQuestions(Guid recruitmentId,[FromBody] QuestionDto dto)
+    public async Task<ActionResult<Guid>> AddExtraQuestions(Guid recruitmentId, [FromBody] QuestionDto dto)
     {
         if (!ModelState.IsValid)
             return BadRequest();
@@ -303,21 +300,21 @@ public class OrganizationsController(
         if (!ModelState.IsValid)
             return BadRequest();
 
-        if(dto.SizeOfRecruitment == null || dto.SizeOfRecruitment == 0)
+        if (dto.SizeOfRecruitment == null || dto.SizeOfRecruitment == 0)
             return BadRequest("Invalid Size Of Recruitment");
 
-        var gemeentes = await apiClient.GetGemeentes();  
+        var gemeentes = await apiClient.GetGemeentes();
 
-        if(string.IsNullOrEmpty(dto.Gemeente) || gemeentes.All(g => g.Name != dto.Gemeente))
+        if (string.IsNullOrEmpty(dto.Gemeente) || gemeentes.All(g => g.Name != dto.Gemeente))
             return BadRequest("Invalid Gemeente");
-        
+
         var recruitment = recruitmentManager.GetRecruitmentWithPanel(dto.RecruitmentId);
         recruitment.SizeOfRecruitment = dto.SizeOfRecruitment * 10;
         recruitment.Gemeente = dto.Gemeente;
-        
-        if(!recruitment.DefaultQuestionsGroups.Any())
+
+        if (!recruitment.DefaultQuestionsGroups.Any())
             return BadRequest("Invalid GeenQuestionGroups");
-            
+
 
         foreach (var defaultQuestion in recruitment.DefaultQuestionsGroups)
             if (defaultQuestion.isLotingGroup)
@@ -447,7 +444,7 @@ public class OrganizationsController(
 
         recruitment.IsFinished = true;
         await recruitmentManager.ChangeAsync(recruitment);
-        
+
         panelManager.SendMailsTooPanelParticipantsAsync(recruitment.Panel,
             "Bevestiging deelname aan het burgerpanel",
             "Geachte [Naam],\n\nMet plezier informeren wij u dat u bent geselecteerd om deel te nemen aan ons burgerpanel. Wij heten u van harte welkom en danken u voor uw bereidheid om bij te dragen aan een representatieve en betrokken samenleving.\n\nAls panellid krijgt u de kans om uw mening te geven over uiteenlopende maatschappelijke thema’s. Uw deelname helpt ons beleid en besluitvorming beter af te stemmen op de wensen en behoeften van inwoners zoals uzelf.\n\nOp uw persoonlijke dashboard vindt u meer informatie over het burgerpanel en de eerstvolgende stappen:\n[userManager.GetUrlForView(\"PanelLid/Dashboard\")]\n\nWij kijken uit naar uw betrokken inbreng en danken u nogmaals voor uw deelname.\n\nMet vriendelijke groet,\nHet Burgerpanelteam\n[Naam organisatie]");
@@ -463,14 +460,14 @@ public class OrganizationsController(
         var recruitment = await recruitmentManager.GetPanelFromRecruitmentId(recruitmentId);
         if (recruitment == null || recruitment.Panel == null)
             return BadRequest();
-        
+
         foreach (var questionGroup in questiongroups)
         {
-            if(questionGroup.Percentage == null)
+            if (questionGroup.Percentage == null)
                 return BadRequest();
-                
+
             var amountForThatgroup = currentSizeOfrecruitmentSize * ((int)questionGroup.Percentage / 100.0);
-            var roundedAmount = (int)Math.Ceiling(amountForThatgroup);  // This rounds up to the nearest integer
+            var roundedAmount = (int)Math.Ceiling(amountForThatgroup); // This rounds up to the nearest integer
             var randomItems = questionGroup.Codes.Where(c => c.Participating).OrderBy(x => x.Value)
                 .Take(roundedAmount).ToList();
 
@@ -496,7 +493,7 @@ public class OrganizationsController(
     }
 
     #endregion
-    
+
 
     #region Enquete
 
@@ -539,8 +536,6 @@ public class OrganizationsController(
         await questionManager.RemoveAsync(question);
         return Ok();
     }
-    
 
     #endregion
-
 }

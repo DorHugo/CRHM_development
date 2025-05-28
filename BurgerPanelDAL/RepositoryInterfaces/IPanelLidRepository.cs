@@ -1,6 +1,5 @@
 ﻿using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDomain.ContentManagement;
-using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 
 namespace BurgerPanelDAL.RepositoryInterfaces;

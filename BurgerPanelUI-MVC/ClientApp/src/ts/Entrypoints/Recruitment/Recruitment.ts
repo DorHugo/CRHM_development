@@ -1,5 +1,6 @@
 ﻿import {
-    addDeleteButtonToExisting, addDeleteExtraQuestion,
+    addDeleteButtonToExisting,
+    addDeleteExtraQuestion,
     addDeleteQuestionGroup,
     addPercentageChangeTOexisting,
     addQuestionGroup,
@@ -13,6 +14,7 @@ import {addOptionToList, submitQuestion} from "../../Modules/Questions";
 import {GetRecruitmentId} from "../../Modules/IdModules";
 import {CheckIfGemeenteExist, GetGroteGemeente} from "../../Modules/ProvincieInvoiceStadAntwerpen";
 import "../../../scss/Rekruting.scss";
+
 const TenantId = document.getElementById("TenantId") as HTMLInputElement;
 
 
@@ -99,7 +101,7 @@ addQuestionGroupButton.addEventListener("click", async (e) => {
 const addOptionBtn = document.getElementById("addOptionBtn") as HTMLButtonElement;
 const optionInput = document.getElementById("optionInput") as HTMLInputElement;
 const optionsContainer = document.getElementById('optionsContainer') as HTMLDivElement;
-    const questionInputErrorDiv = document.getElementById("questionInputErrorDiv") as HTMLDivElement;
+const questionInputErrorDiv = document.getElementById("questionInputErrorDiv") as HTMLDivElement;
 
 //questions 
 const addQuestion = document.getElementById("addQuestion") as HTMLButtonElement;
@@ -119,14 +121,15 @@ addQuestion.addEventListener("click", async (e) => {
         questionInput.classList.remove('is-invalid');
         questionInput.classList.add('is-valid');
         questionInputErrorDiv.textContent = '';
-        if(await submitQuestion(questionInput.value, `/${TenantId.value}/api/Organizations/AddExtraQuestion/${GetRecruitmentId()}`,
-            questionList, optionsContainer, `/${TenantId.value}/api/Organizations/DeleteExtraQuestion`)){
+        if (await submitQuestion(questionInput.value, `/${TenantId.value}/api/Organizations/AddExtraQuestion/${GetRecruitmentId()}`,
+            questionList, optionsContainer, `/${TenantId.value}/api/Organizations/DeleteExtraQuestion`)) {
             optionInput.value = "";
             questionInput.value = "";
-        }else{
+        } else {
             optionInput.classList.remove('is-valid');
             optionInput.classList.add('is-invalid');
-            OptionInputErrorDiv.textContent = 'Je hebt niet genoeg opties!(Minstens 2!)';}
+            OptionInputErrorDiv.textContent = 'Je hebt niet genoeg opties!(Minstens 2!)';
+        }
     } else {
         questionInput.classList.remove('is-valid');
         questionInput.classList.add('is-invalid');
@@ -144,7 +147,7 @@ const SubmitRecruitment = document.getElementById("SubmitRecruitment") as HTMLBu
 
 SubmitRecruitment.addEventListener("click", async (e) => {
     e.preventDefault()
-    
+
     await startRecruitment(Gemeente.value, Number(AantalDeelnemers.value));
 })
 
@@ -154,7 +157,7 @@ addPercentageChangeTOexisting(listForPercentage, Number(AantalDeelnemers.value))
 const listOfDeleteQuestionGroups = document.querySelectorAll(".deleteQuestionGroup") as NodeListOf<HTMLButtonElement>;
 addDeleteQuestionGroup(listOfDeleteQuestionGroups)
 
-const listOfDeleteQuestions= document.querySelectorAll(".delete-question") as NodeListOf<HTMLButtonElement>;
+const listOfDeleteQuestions = document.querySelectorAll(".delete-question") as NodeListOf<HTMLButtonElement>;
 addDeleteExtraQuestion(listOfDeleteQuestions)
 
 addDeleteButtonToExisting(`/api/Organizations/DeleteExtraQuestion`)

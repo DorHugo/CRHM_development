@@ -113,6 +113,4 @@ public class QuestionRepository(BurgerPanelDbContext context) : BaseRepository<Q
                 q.QuestionGroup == questionGroup && q.Question.QuestionText.ToLower().Equals("geslacht"))
             ?.Option.OptionText;
     }
-
-   
 }

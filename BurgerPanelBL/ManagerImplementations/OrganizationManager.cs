@@ -104,8 +104,7 @@ public class OrganizationManager(
     public Document AddDocumentToPanel(string title, byte[] data, string? fileType, Guid panelId, DateTime createdAt,
         Visibility visibility)
     {
-        
-        if (createdAt == default(DateTime) || createdAt.Kind != DateTimeKind.Utc)
+        if (createdAt == default || createdAt.Kind != DateTimeKind.Utc)
             createdAt = DateTime.UtcNow;
 
         var document = new Document
@@ -161,7 +160,7 @@ public class OrganizationManager(
     }
 
     /// <summary>
-    /// Gets the announcements from a panel
+    ///     Gets the announcements from a panel
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>An IEnumerable of Announcement</returns>
@@ -171,7 +170,7 @@ public class OrganizationManager(
     }
 
     /// <summary>
-    /// Adds a new Announcement in the database
+    ///     Adds a new Announcement in the database
     /// </summary>
     /// <param name="title"></param>
     /// <param name="description"></param>
@@ -183,9 +182,9 @@ public class OrganizationManager(
 
         return Repository.CreateNewAnnouncementAsync(newAnnouncement);
     }
-    
+
     /// <summary>
-    /// Gets the organization with all navigation properties
+    ///     Gets the organization with all navigation properties
     /// </summary>
     /// <param name="organizationId"></param>
     /// <returns>An Organization (nullable)</returns>

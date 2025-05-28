@@ -2,13 +2,12 @@
 using BurgerPanelDAL.GenericRepository;
 using BurgerPanelDAL.RepositoryInterfaces;
 using BurgerPanelDomain.ContentManagement;
-using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using Microsoft.EntityFrameworkCore;
 
 namespace BurgerPanelDAL.RepositoryImplementations;
 
-public class PanelLidRepository (BurgerPanelDbContext context)  : BaseRepository<PanelClass>(context), IPanelLidRepository
+public class PanelLidRepository(BurgerPanelDbContext context) : BaseRepository<PanelClass>(context), IPanelLidRepository
 {
     public IEnumerable<Facilitation> ReadAllFacilitationsForPanelLid(Guid panelId)
     {

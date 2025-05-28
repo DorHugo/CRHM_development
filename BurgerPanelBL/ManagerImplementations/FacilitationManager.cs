@@ -25,9 +25,9 @@ public class FacilitationManager(IFaciliationRepository repository, IFaciliation
     {
         return Repository.ReadAllFacilitationsWithPanels();
     }
-    
+
     /// <summary>
-    /// Gets all facilitation's from a panel
+    ///     Gets all facilitation's from a panel
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns></returns>

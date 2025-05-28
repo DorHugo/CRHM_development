@@ -1,4 +1,4 @@
-# Projectnaam
+# Samen beslissen
 
 Dit is het eindproject van 2024 - 2025. Hierbij is de opdracht om een platform te maken waarop organisaties burgerpanels kunnen aanmaken
 en beheren. Dit project wordt gemaakt door de groep CRMH solutions.
@@ -23,6 +23,8 @@ Volg deze stappen om het project lokaal op te zetten.
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 - [Node.js](https://nodejs.org/)
 - Een postgres database
+- redis server
+- API keys
 
 ### Stappen
 
@@ -36,11 +38,12 @@ Volg deze stappen om het project lokaal op te zetten.
    dotnet restore
    ```
 
-3. Installeer frontend dependencies (als van toepassing):
+3. Installeer frontend dependencies:
    ```bash
-   cd BurgerPanelUI-MVC
-   npm install
+   cd BurgerPanelUI-MVC/ClientApp
+   npm i
    ```
+   3.1 In uitzonderlijke gevallen moet npm ci gedaan worden om het werkende te laten krijgen.
 4. Zorg dat de database draait en configureer de connectiestring (zie [Configuratie](#configuratie)).
 
 
@@ -82,7 +85,7 @@ Volg deze stappen om het project lokaal op te zetten.
 
 Als jullie een frontend hebben, beschrijf hier hoe je deze kunt gebruiken. Bijvoorbeeld:
 - Open `http://localhost:5000` in je browser.
-- Log in met de demo-account: `jefTestMail123@gmail.com` / `Test_123`.
+- Log in met de demo-account: `Test@gmail.com` / `Test_123!`.
 
 ---
 

@@ -11,7 +11,7 @@ public abstract class BaseManager<TEntity, TRepository>(TRepository repository)
     protected readonly TRepository Repository = repository;
 
     /// <summary>
-    /// Gets an entity by its id (type of guid)
+    ///     Gets an entity by its id (type of guid)
     /// </summary>
     /// <param name="id"></param>
     /// <returns>The entity (nullable)</returns>
@@ -19,9 +19,9 @@ public abstract class BaseManager<TEntity, TRepository>(TRepository repository)
     {
         return Repository.ReadByIdAsync(id);
     }
-    
+
     /// <summary>
-    /// Adds a new entity to the database
+    ///     Adds a new entity to the database
     /// </summary>
     /// <param name="buildEntity"></param>
     /// <returns>The newly added entity</returns>
@@ -32,9 +32,9 @@ public abstract class BaseManager<TEntity, TRepository>(TRepository repository)
         ValidateModel(entity);
         return await Repository.CreateAsync(entity);
     }
-    
+
     /// <summary>
-    /// Updates an existing entity
+    ///     Updates an existing entity
     /// </summary>
     /// <param name="entity"></param>
     /// <returns>Whether the update succeeded or not</returns>
@@ -43,9 +43,9 @@ public abstract class BaseManager<TEntity, TRepository>(TRepository repository)
         ValidateModel(entity);
         return await Repository.UpdateAsync(entity);
     }
-    
+
     /// <summary>
-    /// Removes an entity from the database
+    ///     Removes an entity from the database
     /// </summary>
     /// <param name="entity"></param>
     /// <returns></returns>
@@ -53,18 +53,18 @@ public abstract class BaseManager<TEntity, TRepository>(TRepository repository)
     {
         return await Repository.DeleteAsync(entity);
     }
-    
+
     /// <summary>
-    /// Returns all entities in an IAsyncEnumerable
+    ///     Returns all entities in an IAsyncEnumerable
     /// </summary>
     /// <returns>All TEntities in an IAsyncEnumerable</returns>
     public async IAsyncEnumerable<TEntity> GetAllAsync()
     {
         await foreach (var tEntity in Repository.ReadAllAsync()) yield return tEntity;
     }
-    
+
     /// <summary>
-    /// Gets all entities that meet a certain predicate
+    ///     Gets all entities that meet a certain predicate
     /// </summary>
     /// <param name="predicate"></param>
     /// <returns>An IEnumerable of TEntity</returns>
@@ -72,9 +72,9 @@ public abstract class BaseManager<TEntity, TRepository>(TRepository repository)
     {
         return await Repository.ReadAsync(predicate);
     }
-    
+
     /// <summary>
-    /// Adds a batch of entities in the database
+    ///     Adds a batch of entities in the database
     /// </summary>
     /// <param name="entities"></param>
     public async Task AddBatchAsync(IEnumerable<TEntity> entities)

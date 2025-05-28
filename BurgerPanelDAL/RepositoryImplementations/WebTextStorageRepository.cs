@@ -10,7 +10,7 @@ public class WebTextStorageRepository(BurgerPanelDbContext context)
     : BaseRepository<WebTextStorage>(context), IWebTextStorageRepository
 {
     /// <summary>
-    /// Reads the text for the homepage
+    ///     Reads the text for the homepage
     /// </summary>
     /// <returns></returns>
     public async Task<IEnumerable<WebTextStorage>> ReadHomePageTextAsync()
@@ -19,7 +19,7 @@ public class WebTextStorageRepository(BurgerPanelDbContext context)
     }
 
     /// <summary>
-    /// Reads the text for the page of all the phases
+    ///     Reads the text for the page of all the phases
     /// </summary>
     /// <returns></returns>
     public async Task<IEnumerable<WebTextStorage>> ReadPhasePageTextAsync()

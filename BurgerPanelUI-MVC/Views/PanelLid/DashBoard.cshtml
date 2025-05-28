@@ -9,8 +9,10 @@
     <section class="top-actions-section text-center mb-5">
         <h2 class="visually-hidden">Snelle Acties</h2>
         <div class="d-inline-flex flex-wrap gap-3">
-            <a class="btn btn-primary btn-lg px-4" asp-action="ProjectPagina" asp-route-panelId="@Model.PanelId">Naar Projectpagina</a>
-            <a class="btn btn-success btn-lg px-4" asp-action="Enquete" asp-route-panelId="@Model.PanelId">Naar Enquête</a>
+            <a class="btn btn-primary btn-lg px-4" asp-action="ProjectPagina" asp-route-panelId="@Model.PanelId">Naar
+                Projectpagina</a>
+            <a class="btn btn-success btn-lg px-4" asp-action="Enquete" asp-route-panelId="@Model.PanelId">Naar
+                Enquête</a>
         </div>
     </section>
 
@@ -38,7 +40,7 @@
                     {
                         <li class="list-group-item">
                             <span class="item-title">Geen documenten gevonden</span>
-                        </li> 
+                        </li>
                     }
                 </ul>
                 <div class="mt-auto pt-3 text-center">
@@ -70,7 +72,7 @@
                     {
                         <li class="list-group-item">
                             <span class="item-title">Geen aankondigingen gevonden</span>
-                        </li> 
+                        </li>
                     }
                 </ul>
                 <div class="mt-auto pt-3 text-center">
@@ -106,7 +108,7 @@
                     {
                         <li class="list-group-item">
                             <span class="item-title">Geen gebeurtenissen gevonden</span>
-                        </li> 
+                        </li>
                     }
                 </ul>
                 <div class="mt-auto pt-3 text-center">
@@ -123,7 +125,8 @@
             {
                 @foreach (var recommendation in Model.Recommendations)
                 {
-                    <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 px-md-4">
+                    <div
+                        class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 px-md-4">
                         <div class="flex-grow-1 me-3">
                             <h5 class="mb-1">@recommendation.Title</h5>
                             <small class="text-muted">@recommendation.DueDate</small>
@@ -135,7 +138,6 @@
                        asp-route-recId="@recommendation.RecommendationId">
                         Stemmen
                     </a>
-
                 }
             }
             else
@@ -219,12 +221,12 @@
                         <span id="facilitationModalDuration"></span> minuten
                     </span>
                 </div>
-                
+
                 <div class="mb-3">
                     <h6>Type bijeenkomst:</h6>
                     <span class="badge bg-info" id="facilitationModalType"></span>
                 </div>
-                
+
                 <div id="facilitationLocationInfo">
                     <h6>Locatie details:</h6>
                     <ul class="list-unstyled">
@@ -244,6 +246,7 @@
 @section Scripts {
     <script src="~/dist/PanelLid.entry.js"></script>
 }
+
 @section Styles
 {
     <link rel="stylesheet" href="~/dist/PanelLid.css"/>

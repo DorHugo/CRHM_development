@@ -13,7 +13,6 @@ let questionInput = document.getElementById("questionInput") as HTMLInputElement
 let questionList = document.getElementById("questionList") as HTMLInputElement;
 
 
-
 addOptionBtn.addEventListener("click", async (e) => {
     e.preventDefault();
 

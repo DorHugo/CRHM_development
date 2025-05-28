@@ -57,7 +57,7 @@ export async function submitQuestion(questionText: string, url: string, element:
     questionElement.className = 'mb-3';
 
     await showQuestion(questionText, questionId, questionElement);
-    element.insertBefore(questionElement,element.lastElementChild);
+    element.insertBefore(questionElement, element.lastElementChild);
     await showOptions(questionId);
     await deleteQuestion(questionElement, deleteUrl);
 

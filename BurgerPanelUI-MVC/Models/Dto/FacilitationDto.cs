@@ -5,7 +5,6 @@ namespace BurgerPanelUI_MVC.Models.Dto;
 
 public class FacilitationDto
 {
-
     public DateTime Date { get; set; }
 
     public int Duration { get; set; }

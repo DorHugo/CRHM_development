@@ -10,6 +10,6 @@ public class PanelLidDashboardViewModel
     public required string Objective { get; set; }
     public List<Announcement>? Announcements { get; set; }
     public List<Recommendation>? Recommendations { get; set; }
-    public List<Facilitation>? Facilitations { get; set; } 
+    public List<Facilitation>? Facilitations { get; set; }
     public List<Document>? Documents { get; set; }
 }

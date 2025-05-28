@@ -1,13 +1,12 @@
 ﻿import {GetRequest, PostRequestWithBody} from "./RestApi";
 import {fillSelectWithOptions} from "./LotingModule";
 import {BindingTimeLineDto, ITimeLineDto} from "../Interfaces/IInformationProject"
-import {Modal} from "bootstrap";
 
-export async function addNewTimeLine(title:HTMLInputElement,datum:HTMLInputElement,context:HTMLInputElement,teVerbindenId:HTMLSelectElement,gekozenVerbinding:HTMLSelectElement) {
-    const timeLineErrors = await validateTimeLine(title,datum,context,teVerbindenId,gekozenVerbinding);
+export async function addNewTimeLine(title: HTMLInputElement, datum: HTMLInputElement, context: HTMLInputElement, teVerbindenId: HTMLSelectElement, gekozenVerbinding: HTMLSelectElement) {
+    const timeLineErrors = await validateTimeLine(title, datum, context, teVerbindenId, gekozenVerbinding);
     const PanelId = document.getElementById("PanelId") as HTMLInputElement;
 
-    if(timeLineErrors.length == 0) {
+    if (timeLineErrors.length == 0) {
         const newTimeLine: ITimeLineDto = {
             title: title.value,
             context: context.value,
@@ -16,10 +15,10 @@ export async function addNewTimeLine(title:HTMLInputElement,datum:HTMLInputEleme
             bindingName: gekozenVerbinding.value,
         }
         await PostRequestWithBody(`/api/Organizations/AddTimeLine/${PanelId.value}`, newTimeLine, false);
-        
+
         //ik reload omdat het zelf toevoegen heel ingewikkeld zou worden met document name ophalen en veel meer
         window.location.reload();
-    }else {
+    } else {
         const errorContainer = document.getElementById('recruitmentErrors');
         if (!errorContainer) {
             const newErrorContainer = document.createElement('div');
@@ -34,33 +33,34 @@ export async function addNewTimeLine(title:HTMLInputElement,datum:HTMLInputEleme
             visibleContainer.innerHTML = `
                 <h5 class="alert-heading">Oeps! Er zijn problemen gevonden:</h5>
                 <ul class="mb-0">
-                    ${timeLineErrors    .map(error => `<li>${error}</li>`).join('')}
+                    ${timeLineErrors.map(error => `<li>${error}</li>`).join('')}
                 </ul>
             `;
         }
 
-        visibleContainer?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        visibleContainer?.scrollIntoView({behavior: 'smooth', block: 'nearest'});
         return;
     }
 }
-export async function validateTimeLine(title:HTMLInputElement,datum:HTMLInputElement,context:HTMLInputElement,teVerbindenId:HTMLSelectElement,gekozenVerbinding:HTMLSelectElement) :Promise<string[]> {
+
+export async function validateTimeLine(title: HTMLInputElement, datum: HTMLInputElement, context: HTMLInputElement, teVerbindenId: HTMLSelectElement, gekozenVerbinding: HTMLSelectElement): Promise<string[]> {
     const timeLineErrors: string[] = []
 
-    if(title == null || title.value == "")
+    if (title == null || title.value == "")
         timeLineErrors.push("Title is required");
 
-    if(datum == null || datum.valueAsDate == null)
+    if (datum == null || datum.valueAsDate == null)
         timeLineErrors.push("Datum is required");
-    
-    if(context == null || context.value == "")
+
+    if (context == null || context.value == "")
         timeLineErrors.push("Inhoud is required");
 
-    if(teVerbindenId == null || teVerbindenId.value == null || teVerbindenId.value == "")
+    if (teVerbindenId == null || teVerbindenId.value == null || teVerbindenId.value == "")
         timeLineErrors.push("Koppeling is required");
 
-    if(gekozenVerbinding == null || gekozenVerbinding.value == null || gekozenVerbinding.value == "")
+    if (gekozenVerbinding == null || gekozenVerbinding.value == null || gekozenVerbinding.value == "")
         timeLineErrors.push("Selectie is required");
-    
+
     return timeLineErrors
 }
 

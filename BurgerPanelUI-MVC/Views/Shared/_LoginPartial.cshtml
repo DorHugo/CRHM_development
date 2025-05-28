@@ -2,26 +2,30 @@
 @inject MultiTenantSigninManager SignInManager
 @inject UserManager UserManager
 
-<ul class="navbar-nav flex-row align-items-center ms-lg-auto"> 
+<ul class="navbar-nav flex-row align-items-center ms-lg-auto">
     @if (SignInManager.IsSignedIn(User))
     {
         <li class="nav-item">
             <span
-                class="nav-link disabled me-2">Welkom, @UserManager.GetUserName(User)!</span> 
+                class="nav-link disabled me-2">Welkom, @UserManager.GetUserName(User)!</span>
         </li>
 
         if (User.IsInRole("Organisatie"))
         {
             <li class="nav-item">
-                <a id="manage" class="nav-link me-2" asp-controller="Organization" asp-action="MyOrganization" title="Manage">Mijn Organisatie</a>
+                <a id="manage" class="nav-link me-2" asp-controller="Organization" asp-action="MyOrganization"
+                   title="Manage">Mijn Organisatie</a>
             </li>
             <li class="nav-item">
-                <a id="manage" class="nav-link me-2" asp-controller="Organization" asp-action="MyPanels" title="Manage">Mijn        Panels</a>
+                <a id="manage" class="nav-link me-2" asp-controller="Organization" asp-action="MyPanels" title="Manage">Mijn
+                    Panels</a>
             </li>
-        }else if (User.IsInRole("PanelLid"))
+        }
+        else if (User.IsInRole("PanelLid"))
         {
             <li class="nav-item">
-                <a id="manage" class="nav-link me-2" asp-controller="PanelLid" asp-action="Dashboard" title="Manage">Mijn Panel</a>
+                <a id="manage" class="nav-link me-2" asp-controller="PanelLid" asp-action="Dashboard" title="Manage">Mijn
+                    Panel</a>
             </li>
         }
 

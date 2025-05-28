@@ -6,7 +6,6 @@
 @{
     ViewData["Title"] = "Bijeenkomsten Beheer";
     PanelClass panel = ViewBag.panel;
-
 }
 <div id="navbar-placeholder"></div>
 
@@ -55,7 +54,7 @@
                 @foreach (var item in Model)
                 {
                     <tr>
-                            <td>@item.Panel?.Topic</td>
+                        <td>@item.Panel?.Topic</td>
                         <td>@item.Date.ToShortDateString()</td>
                         <td>@item.Duration</td>
                         <td>

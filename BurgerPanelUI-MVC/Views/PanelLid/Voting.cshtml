@@ -1,4 +1,3 @@
-@using Microsoft.AspNetCore.Mvc.TagHelpers
 @model BurgerPanelUI_MVC.Models.VoteViewModel
 
 <div class="container mt-5">
@@ -10,17 +9,20 @@
                   asp-controller="PanelLid"
                   asp-route-recId="@Model.Recommendation.RecommendationId"
                   method="post">
-    
+
                 <div class="mb-3">
                     <label class="form-label fw-bold">Uw keuze:</label>
                     <div class="btn-group d-flex" role="group">
-                        <input type="radio" class="btn-check" name="Voted" id="Akkoord" value="Akkoord" autocomplete="off" required>
+                        <input type="radio" class="btn-check" name="Voted" id="Akkoord" value="Akkoord"
+                               autocomplete="off" required>
                         <label class="btn btn-outline-success" for="Akkoord">Akkoord</label>
 
-                        <input type="radio" class="btn-check" name="Voted" id="Onthouden" value="Onthouden" autocomplete="off">
+                        <input type="radio" class="btn-check" name="Voted" id="Onthouden" value="Onthouden"
+                               autocomplete="off">
                         <label class="btn btn-outline-secondary" for="Onthouden">Onthouden</label>
 
-                        <input type="radio" class="btn-check" name="Voted" id="NietAkkoord" value="NietAkkoord" autocomplete="off">
+                        <input type="radio" class="btn-check" name="Voted" id="NietAkkoord" value="NietAkkoord"
+                               autocomplete="off">
                         <label class="btn btn-outline-danger" for="NietAkkoord">Niet Akkoord</label>
                     </div>
                 </div>
