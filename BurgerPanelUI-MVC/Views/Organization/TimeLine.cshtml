@@ -7,16 +7,15 @@
 <div id="navbar-placeholder"></div>
 <link rel="stylesheet" href="~/dist/TimeLineScss.css">
 
-<section class="timeline-section">
+<section class="timeline-section text-center">
   <div class="container py-5">
     <div class="timeline-header">
       <h1 class="timeline-main-title"><i class="fas fa-calendar-alt me-3"></i>Tijdlijn</h1>
-      <p class="timeline-description">Het burgerpanel doorliep een zorgvuldig proces van 5 maanden, van selectie tot
-        aanbevelingen.</p>
+      <p class="timeline-description">Het burgerpanel doorliep een zorgvuldig proces van 5 maanden, van selectie tot aanbevelingen.</p>
     </div>
 
     <div class="main-timeline-5" id="timeline">
-      @if (Model != null && Model.Any())
+      @if (Model.Any())
       {
         foreach (var item in Model.OrderBy(d => d.PosTime))
         {
@@ -43,7 +42,7 @@
 
           <div class="timeline-5 @sideClass">
             <div class="timeline-card">
-              <div class="card-body p-4">
+              <div class="card-body p-4 text-start">
                 <div class="timeline-item-header">
                   <h5 class="timeline-title">@item.Title</h5>
                   <span class="timeline-date">
@@ -56,13 +55,13 @@
                   @if (item.PanelPhase != null)
                   {
                     <span class="badge phase-badge">
-                      <i class="@iconClass me-2"></i>Fase: @(item.PanelPhase.Phase.PhaseType.ToString() ?? "Onbekend")
+                      <i class="@iconClass me-2"></i>Fase: @(item.PanelPhase.Phase.PhaseType.ToString())
                     </span>
                   }
                   else if (item.Document != null)
                   {
                     <span class="badge document-badge">
-                      <i class="@iconClass me-2"></i>Verslag: @(item.Document.Title ?? "Onbekend")
+                      <i class="@iconClass me-2"></i>Verslag: @(item.Document.Title)
                     </span>
                   }
                   else if (item.Facilitation != null)
@@ -73,7 +72,7 @@
                   }
                 </div>
 
-                <div class="timeline-content">
+                <div class="timeline-content text-start">
                   @Html.Raw(item.Contect)
                 </div>
               </div>
@@ -84,7 +83,7 @@
       }
     </div>
 
-    <div class="timeline-add-item">
+    <div class="timeline-add-item mt-5">
       <div class="add-item-card">
         <div class="card-body">
           <button type="button" class="btn btn-primary add-item-btn" data-bs-toggle="modal"
@@ -97,53 +96,53 @@
   </div>
 </section>
 
-<div class="modal fade" id="addTimeLineItemModal" tabindex="-1" aria-labelledby="addTimeLineItemModalLabel"
-     aria-hidden="true">
+<!-- Modal -->
+<div class="modal fade" id="addTimeLineItemModal" tabindex="-1" aria-labelledby="addTimeLineItemModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="addTimeLineItemModalLabel"><i class="fas fa-plus-circle me-2"></i>Nieuw Tijdlijn
-          Item</h5>
+      <div class="modal-header text-center">
+        <h5 class="modal-title w-100" id="addTimeLineItemModalLabel">
+          <i class="fas fa-plus-circle me-2"></i>Nieuw Tijdlijn Item
+        </h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body">
-        <form class="timeline-form">
-          <div class="row">
-            <div class="col-md-6">
-              <div class="mb-3">
-                <label for="newItemTitle" class="form-label">Titel *</label>
-                <input type="text" class="form-control" id="newItemTitle" required>
-              </div>
-              <div class="mb-3">
-                <label for="newItemDate" class="form-label">Datum *</label>
-                <input type="date" class="form-control" id="newItemDate" required>
-              </div>
+      <div class="modal-body text-start">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="newItemTitle" class="form-label">Titel *</label>
+              <input type="text" class="form-control" id="newItemTitle" required>
             </div>
-            <div class="col-md-6">
-              <div class="mb-3">
-                <label for="gekozenVerbinding" class="form-label">Koppeling</label>
-                <select class="form-select" name="verbinding" id="gekozenVerbinding">
-                  <option value="">Geen koppeling</option>
-                  <option value="Faciliteiten">Faciliteit</option>
-                  <option value="Verslag">Verslag</option>
-                  <option value="fasen">Fase</option>
-                </select>
-              </div>
-              <div class="mb-3">
-                <label for="teVerbindenId" class="form-label">Selectie</label>
-                <select class="form-select" name="teVerbindenId" id="teVerbindenId" disabled>
-                  <option value="">Selecteer eerst een type</option>
-                </select>
-              </div>
+            <div class="mb-3">
+              <label for="newItemDate" class="form-label">Datum *</label>
+              <input type="date" class="form-control" id="newItemDate" required>
             </div>
           </div>
-          <div class="mb-3">
-            <label for="newItemContent" class="form-label">Inhoud *</label>
-            <textarea class="form-control" id="newItemContent" rows="5" required></textarea>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="gekozenVerbinding" class="form-label">Koppeling</label>
+              <select class="form-select" name="verbinding" id="gekozenVerbinding">
+                <option value="">Geen koppeling</option>
+                <option value="Faciliteiten">Faciliteit</option>
+                <option value="Verslag">Verslag</option>
+                <option value="fasen">Fase</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="teVerbindenId" class="form-label">Selectie</label>
+              <select class="form-select" name="teVerbindenId" id="teVerbindenId" disabled>
+                <option value="">Selecteer eerst een type</option>
+              </select>
+            </div>
           </div>
-        </form>
+        </div>
+        <div class="mb-3">
+          <label for="newItemContent" class="form-label">Inhoud *</label>
+          <textarea class="form-control" id="newItemContent" rows="5" required></textarea>
+        </div>
+        <div id="recruitmentErrors" class="alert alert-danger d-none mt-3"></div>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer justify-content-between">
         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
           <i class="fas fa-times me-2"></i>Annuleren
         </button>
@@ -158,3 +157,4 @@
 @section Scripts {
   <script src="~/dist/TimeLine.entry.js" type="module"></script>
 }
+  

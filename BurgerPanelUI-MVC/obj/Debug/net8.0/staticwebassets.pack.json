@@ -1,135 +1,319 @@
 {
   "Files": [
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\HomePagina.png",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\HomePagina.png",
       "PackagePath": "staticwebassets\\HomePagina.png"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\Logosamenbeslissen_AlleenLogo.png",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\Logosamenbeslissen_AlleenLogo.png",
       "PackagePath": "staticwebassets\\Logosamenbeslissen_AlleenLogo.png"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Announcements.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Announcements.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Announcements.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Announcements.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\AnnouncementsScss.css",
+      "PackagePath": "staticwebassets\\dist\\AnnouncementsScss.css"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js",
       "PackagePath": "staticwebassets\\dist\\Codes.entry.js"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js.map",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Codes.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\Codes.entry.js.map"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\CodesScss.css",
+      "PackagePath": "staticwebassets\\dist\\CodesScss.css"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js",
       "PackagePath": "staticwebassets\\dist\\Dashboard.entry.js"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js.map",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Dashboard.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\Dashboard.entry.js.map"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\DashboardPanels.entry.js",
+      "PackagePath": "staticwebassets\\dist\\DashboardPanels.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\DashboardPanels.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\DashboardPanels.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Enquete.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Enquete.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Enquete.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Enquete.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js",
       "PackagePath": "staticwebassets\\dist\\Facilitation.entry.js"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js.map",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Facilitation.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\Facilitation.entry.js.map"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\HomePaginaScss.css",
+      "PackagePath": "staticwebassets\\dist\\HomePaginaScss.css"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js",
       "PackagePath": "staticwebassets\\dist\\Loting.entry.js"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js.map",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Loting.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\Loting.entry.js.map"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\MyPanel.entry.js",
+      "PackagePath": "staticwebassets\\dist\\MyPanel.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\MyPanel.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\MyPanel.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\MyPanels.css",
+      "PackagePath": "staticwebassets\\dist\\MyPanels.css"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Navbar.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Navbar.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\PanelDashboard.css",
+      "PackagePath": "staticwebassets\\dist\\PanelDashboard.css"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\PanelLid.entry.js",
+      "PackagePath": "staticwebassets\\dist\\PanelLid.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\PanelLid.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\PanelLid.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\PanelLidScss.css",
+      "PackagePath": "staticwebassets\\dist\\PanelLidScss.css"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\PhaseScss.css",
+      "PackagePath": "staticwebassets\\dist\\PhaseScss.css"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js",
       "PackagePath": "staticwebassets\\dist\\ProjectPagina.entry.js"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js.map",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPagina.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\ProjectPagina.entry.js.map"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ProjectPaginaScss.css",
+      "PackagePath": "staticwebassets\\dist\\ProjectPaginaScss.css"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Questionaire.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Questionaire.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Questionaire.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Questionaire.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\QuestionnaireScss.css",
+      "PackagePath": "staticwebassets\\dist\\QuestionnaireScss.css"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js",
       "PackagePath": "staticwebassets\\dist\\Recommendation.entry.js"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js.map",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Recommendation.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\Recommendation.entry.js.map"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Register.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Register.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Register.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Register.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js",
       "PackagePath": "staticwebassets\\dist\\RekruteringQuestionGroup.entry.js"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\RekruteringQuestionGroup.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\RekruteringQuestionGroup.entry.js.map"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Rekrutingscss.css",
+      "PackagePath": "staticwebassets\\dist\\Rekrutingscss.css"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ResultPage.css",
+      "PackagePath": "staticwebassets\\dist\\ResultPage.css"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ResultTs.entry.js",
+      "PackagePath": "staticwebassets\\dist\\ResultTs.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\ResultTs.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\ResultTs.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Results.entry.js",
+      "PackagePath": "staticwebassets\\dist\\Results.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Results.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\Results.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\SaveTekst.entry.js",
+      "PackagePath": "staticwebassets\\dist\\SaveTekst.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\SaveTekst.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\SaveTekst.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\TimeLine.entry.js",
+      "PackagePath": "staticwebassets\\dist\\TimeLine.entry.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\TimeLine.entry.js.map",
+      "PackagePath": "staticwebassets\\dist\\TimeLine.entry.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\TimeLineScss.css",
+      "PackagePath": "staticwebassets\\dist\\TimeLineScss.css"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js",
       "PackagePath": "staticwebassets\\dist\\Verslag.entry.js"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js.map",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Verslag.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\Verslag.entry.js.map"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-BaWlXjIg.js",
+      "PackagePath": "staticwebassets\\dist\\assets\\CodesModule-BaWlXjIg.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-BaWlXjIg.js.map",
+      "PackagePath": "staticwebassets\\dist\\assets\\CodesModule-BaWlXjIg.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\LotingModule-snKTs98J.js",
+      "PackagePath": "staticwebassets\\dist\\assets\\LotingModule-snKTs98J.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\LotingModule-snKTs98J.js.map",
+      "PackagePath": "staticwebassets\\dist\\assets\\LotingModule-snKTs98J.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\Questions-DpoOt3xt.js",
+      "PackagePath": "staticwebassets\\dist\\assets\\Questions-DpoOt3xt.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\Questions-DpoOt3xt.js.map",
+      "PackagePath": "staticwebassets\\dist\\assets\\Questions-DpoOt3xt.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\RestApi-BSw-jJCV.js",
+      "PackagePath": "staticwebassets\\dist\\assets\\RestApi-BSw-jJCV.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\RestApi-BSw-jJCV.js.map",
+      "PackagePath": "staticwebassets\\dist\\assets\\RestApi-BSw-jJCV.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-CmWzEXU6.js",
+      "PackagePath": "staticwebassets\\dist\\assets\\bootstrap.esm-CmWzEXU6.js"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\bootstrap.esm-CmWzEXU6.js.map",
+      "PackagePath": "staticwebassets\\dist\\assets\\bootstrap.esm-CmWzEXU6.js.map"
+    },
+    {
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff",
       "PackagePath": "staticwebassets\\dist\\bootstrap-icons.woff"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff2",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\bootstrap-icons.woff2",
       "PackagePath": "staticwebassets\\dist\\bootstrap-icons.woff2"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js",
       "PackagePath": "staticwebassets\\dist\\index.entry.js"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js.map",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\index.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\index.entry.js.map"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.css",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.css",
       "PackagePath": "staticwebassets\\dist\\site.css"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js",
       "PackagePath": "staticwebassets\\dist\\site.entry.js"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js.map",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\site.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\site.entry.js.map"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js",
       "PackagePath": "staticwebassets\\dist\\validation.entry.js"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js.map",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\validation.entry.js.map",
       "PackagePath": "staticwebassets\\dist\\validation.entry.js.map"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dummy1.pdf",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dummy1.pdf",
       "PackagePath": "staticwebassets\\dummy1.pdf"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dummy2.pdf",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dummy2.pdf",
       "PackagePath": "staticwebassets\\dummy2.pdf"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dummy3.pdf",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dummy3.pdf",
       "PackagePath": "staticwebassets\\dummy3.pdf"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dummy4.pdf",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dummy4.pdf",
       "PackagePath": "staticwebassets\\dummy4.pdf"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\dummy5.pdf",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dummy5.pdf",
       "PackagePath": "staticwebassets\\dummy5.pdf"
     },
     {
-      "Id": "C:\\Users\\Chris\\RiderProjects\\developmentdeployment\\BurgerPanelUI-MVC\\wwwroot\\favicon.ico",
+      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\favicon.ico",
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {

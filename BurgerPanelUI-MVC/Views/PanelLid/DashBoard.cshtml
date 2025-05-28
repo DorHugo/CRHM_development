@@ -20,14 +20,17 @@
             <section class="content-block h-100">
                 <h3 class="block-title">Recente Verslagen</h3>
                 <ul class="list-group list-group-flush">
-                    @if (Model.Documents != null)
+                    @if (Model.Documents != null && Model.Documents.Any())
                     {
                         @foreach (var document in Model.Documents)
                         {
                             <li class="list-group-item">
-                                <a class="item-link" >
+                                <a class="item-link" data-bs-toggle="modal" data-bs-target="#documentModal"
+                                   data-title="@document.Title"
+                                   data-date="@document.CreatedAt.ToShortDateString()"
+                                   data-content="@document.Data">
                                     <span class="item-title">@document.Title</span>
-                                    <small class="item-date">@document.CreatedAt.ToShortDateString())</small>
+                                    <small class="item-date">@document.CreatedAt.ToShortDateString()</small>
                                 </a>
                             </li>
                         }
@@ -35,10 +38,7 @@
                     else
                     {
                         <li class="list-group-item">
-                            <a href="#" class="item-link">
-                                <span class="item-title">niks gevoden</span>
-                                <small class="item-date">nis gevonde</small>
-                            </a>
+                            <span class="item-title">Geen documenten gevonden</span>
                         </li> 
                     }
                 </ul>
@@ -52,14 +52,17 @@
             <section class="content-block h-100">
                 <h3 class="block-title">Nieuwste Aankondigen</h3>
                 <ul class="list-group list-group-flush">
-                    @if (Model.Announcements != null)
+                    @if (Model.Announcements != null && Model.Announcements.Any())
                     {
                         @foreach (var announcement in Model.Announcements)
                         {
                             <li class="list-group-item">
-                                <a class="item-link" >
+                                <a class="item-link" data-bs-toggle="modal" data-bs-target="#announcementModal"
+                                   data-title="@announcement.Title"
+                                   data-date="@announcement.CreatedAt.ToString("d")"
+                                   data-message="@announcement.Message">
                                     <span class="item-title">@announcement.Title</span>
-                                    <small class="item-date">@announcement.CreatedAt.ToShortDateString())</small>
+                                    <small class="item-date">@announcement.CreatedAt.ToString("d")</small>
                                 </a>
                             </li>
                         }
@@ -67,10 +70,7 @@
                     else
                     {
                         <li class="list-group-item">
-                            <a class="item-link">
-                                <span class="item-title">niks gevoden</span>
-                                <small class="item-date">nis gevonde</small>
-                            </a>
+                            <span class="item-title">Geen aankondigingen gevonden</span>
                         </li> 
                     }
                 </ul>
@@ -84,14 +84,21 @@
             <section class="content-block h-100">
                 <h3 class="block-title">Aankomende Gebeurtenissen</h3>
                 <ul class="list-group list-group-flush">
-                    @if (Model.Facilitations != null)
+                    @if (Model.Facilitations != null && Model.Facilitations.Any())
                     {
                         @foreach (var facilitation in Model.Facilitations)
                         {
                             <li class="list-group-item">
-                                <a class="item-link" >
+                                <a class="item-link" data-bs-toggle="modal" data-bs-target="#facilitationModal"
+                                   data-title="@Model.Topic"
+                                   data-date="@facilitation.Date.ToString("f")"
+                                   data-duration="@facilitation.Duration"
+                                   data-type="@facilitation.Meeting"
+                                   data-room="@facilitation.NameMeetingRoom"
+                                   data-capacity="@facilitation.MeetingRoomCapacity"
+                                   data-building="@facilitation.NameBuildingComplex">
                                     <span class="item-title">@Model.Topic</span>
-                                    <small class="item-date">@facilitation.Date)</small>
+                                    <small class="item-date">@facilitation.Date.ToString("d")</small>
                                 </a>
                             </li>
                         }
@@ -99,10 +106,7 @@
                     else
                     {
                         <li class="list-group-item">
-                            <a href="#" class="item-link">
-                                <span class="item-title">niks gevoden</span>
-                                <small class="item-date">nis gevonde</small>
-                            </a>
+                            <span class="item-title">Geen gebeurtenissen gevonden</span>
                         </li> 
                     }
                 </ul>
@@ -116,7 +120,7 @@
     <section class="content-block recommendations">
         <h2 class="block-title text-center mb-4">Lopende Aanbevelingen</h2>
         <div class="list-group">
-            @if (Model.Recommendations != null)
+            @if (Model.Recommendations != null && Model.Recommendations.Any())
             {
                 @foreach (var recommendation in Model.Recommendations)
                 {
@@ -130,13 +134,107 @@
             }
             else
             {
-                <li class="list-group-item">
-                    <a href="#" class="item-link">
-                        <span class="item-title">niks gevoden</span>
-                        <small class="item-date">nis gevonde</small>
-                    </a>
-                </li> 
+                <div class="list-group-item">
+                    <span class="item-title">Geen aanbevelingen gevonden</span>
+                </div>
             }
         </div>
     </section>
 </div>
+
+<!-- Document Modal -->
+<div class="modal fade" id="documentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="documentModalTitle"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <span class="badge bg-secondary">
+                        <i class="far fa-calendar-alt me-1"></i>
+                        <span id="documentModalDate"></span>
+                    </span>
+                </div>
+                <div class="border rounded p-3 bg-light">
+                    <pre id="documentModalContent" class="mb-0"></pre>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Announcement Modal -->
+<div class="modal fade" id="announcementModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="announcementModalTitle"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <span class="badge bg-secondary">
+                        <i class="far fa-calendar-alt me-1"></i>
+                        <span id="announcementModalDate"></span>
+                    </span>
+                </div>
+                <div class="border rounded p-3 bg-light">
+                    <p id="announcementModalMessage" class="mb-0"></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Facilitation Modal -->
+<div class="modal fade" id="facilitationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="facilitationModalTitle"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <span class="badge bg-secondary me-2">
+                        <i class="far fa-calendar-alt me-1"></i>
+                        <span id="facilitationModalDate"></span>
+                    </span>
+                    <span class="badge bg-secondary">
+                        <i class="far fa-clock me-1"></i>
+                        <span id="facilitationModalDuration"></span> minuten
+                    </span>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>Type bijeenkomst:</h6>
+                    <span class="badge bg-info" id="facilitationModalType"></span>
+                </div>
+                
+                <div id="facilitationLocationInfo">
+                    <h6>Locatie details:</h6>
+                    <ul class="list-unstyled">
+                        <li id="facilitationModalRoom"></li>
+                        <li id="facilitationModalCapacity"></li>
+                        <li id="facilitationModalBuilding"></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/dist/PanelLid.entry.js"></script>
+}

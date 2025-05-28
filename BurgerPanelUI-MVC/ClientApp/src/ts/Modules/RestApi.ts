@@ -47,8 +47,22 @@ export async function GetRequest(url: string) {
         console.log("Check if url wrong" + response.url);
         await showError("Het ziet er naar uit dat het inladen van sommige items niet is gelukt, als dit nog gebeurt kan je via hier [LINK] een admin contacteren")
     }
-
-    return await response.json();
+    
+    const contentType = response.headers.get("content-type");
+    if (contentType && contentType.includes("application/json")) {
+        return await response.json();
+    } else {
+        return await response.text();
+    }}
+export async function RawGetRequest(url: string): Promise<Response> {
+    const response = await fetch(url);
+    if (!response.ok) {
+        console.error("error status:", response.status);
+        console.error("Check if URL is wrong:", response.url);
+        await showError("Het inladen van sommige items is mislukt. Contacteer een admin via [LINK] als dit aanhoudt.");
+        throw new Error("Fetch failed");
+    }
+    return response; // <-- geeft Response object terug
 }
 
 export async function DeleteRequest(url: string) {

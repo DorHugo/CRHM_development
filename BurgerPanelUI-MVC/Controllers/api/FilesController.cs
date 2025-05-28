@@ -5,18 +5,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers.api;
 
-[Route("{tenant}/[controller]")]
+[Route("{tenant}/api/[controller]")]
 public class FilesController( /*CloudStorageService cloudStorageService,*/DocumentProcessor documentProcessor,
     IOrganizationManager organizationManager)
     : Controller
 {
-    //private readonly CloudStorageService _cloudStorageService;
-
-    //_cloudStorageService = cloudStorageService;
-
-    [HttpPost("UploadFile")]
+    [HttpPost("DownloadSummarizedFile")]
     [Authorize(Roles = "Organisatie")]
-    public async Task<ActionResult> UploadFile(IFormFile file)
+    public async Task<ActionResult> DownloadSummarizedFile(IFormFile file)
     {
         var fileType = string.Empty;
 
@@ -24,9 +20,6 @@ public class FilesController( /*CloudStorageService cloudStorageService,*/Docume
         {
             case "application/pdf":
                 fileType = ".pdf";
-                break;
-            case "application/.docx":
-                fileType = ".docx";
                 break;
             case "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
                 fileType = ".docx";
@@ -36,12 +29,12 @@ public class FilesController( /*CloudStorageService cloudStorageService,*/Docume
                 break;
         }
 
-        //TODO implement method too handle large files
         using var memoryStream = new MemoryStream();
         await file.CopyToAsync(memoryStream);
-        var response = await documentProcessor.ProcessDocument(memoryStream.ToArray(), fileType, true);
-        //var url = _cloudStorageService.UploadFileToBucket(memoryStream);
-        return Ok(new { response });
+
+        var summary = await documentProcessor.ProcessDocument(memoryStream.ToArray(), fileType, true);
+        var summaryBytes = System.Text.Encoding.UTF8.GetBytes(summary);
+        return File(summaryBytes, "text/plain", "samenvatting.txt");
     }
 
     [HttpGet("GetFile")]

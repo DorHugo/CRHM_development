@@ -5198,12 +5198,6 @@ C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
 C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
-C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.DataProtection.Abstractions.dll
-C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.DataProtection.dll
-C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.FileProviders.Abstractions.dll
-C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.Options.dll
-C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Diagnostics.DiagnosticSource.dll
-C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\System.Security.Cryptography.Xml.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.Internal.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
 C:\Users\ftlbv\RiderProjects\development\BurgerPanelUI-MVC\bin\Debug\net8.0\refs\Microsoft.Extensions.FileProviders.Embedded.dll
@@ -5966,3 +5960,9 @@ C:\Users\Chris\RiderProjects\developmentdeployment\BurgerPanelUI-MVC\obj\Debug\n
 C:\Users\Chris\RiderProjects\developmentdeployment\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPa.406BD5CF.Up2Date
 C:\Users\Chris\RiderProjects\developmentdeployment\BurgerPanelUI-MVC\obj\Debug\net8.0\BurgerPanelUI-MVC.genruntimeconfig.cache
 C:\Users\Chris\RiderProjects\developmentdeployment\BurgerPanelUI-MVC\obj\Debug\net8.0\ref\BurgerPanelUI-MVC.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.DataProtection.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.DataProtection.Abstractions.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.AspNetCore.DataProtection.StackExchangeRedis.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Diagnostics.DiagnosticSource.dll
+C:\SEMESTER 2 JAAR 2 KDG\INTERGRATIE PROJECT\IP1\BurgerPanelUI-MVC\bin\Debug\net8.0\System.Security.Cryptography.Xml.dll

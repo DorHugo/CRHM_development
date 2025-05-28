@@ -271,7 +271,7 @@ public class DataSeeder(BurgerPanelDbContext context)
         {
             Panel = panel,
             Gemeente = "Antwerpen",
-            SizeOfRecruitment = 10
+            SizeOfRecruitment = 1
         };
 
         #region QuestionGroup+usedQuestions
@@ -282,18 +282,9 @@ public class DataSeeder(BurgerPanelDbContext context)
             Name = "Test Groep 1",
             isLotingGroup = true,
             isExtraQuestions = false,
-            Percentage = 50
+            Percentage = 100
         };
-
-        var questionGroup2 = new QuestionGroup
-        {
-            Recruitment = recruitment1,
-            Name = "Test Groep 2",
-            isLotingGroup = true,
-            isExtraQuestions = false,
-            Percentage = 50
-        };
-
+        
         var extraQuestions = new QuestionGroup
         {
             Recruitment = recruitment1,
@@ -305,7 +296,6 @@ public class DataSeeder(BurgerPanelDbContext context)
 
 // 4. Add QuestionGroups to context and save
         context.QuestionGroups.Add(questionGroup);
-        context.QuestionGroups.Add(questionGroup2);
         context.QuestionGroups.Add(extraQuestions);
         context.SaveChanges(); // Now all QuestionGroups have valid IDs
 
@@ -324,30 +314,14 @@ public class DataSeeder(BurgerPanelDbContext context)
             QuestionGroup = questionGroup
         };
 
-        var used3 = new UsedQuestion
-        {
-            Option = defaultQuestion1.Options.First(),
-            Question = defaultQuestion1,
-            QuestionGroup = questionGroup2
-        };
-
-        var used4 = new UsedQuestion
-        {
-            Option = defaultQuestion4.Options.First(),
-            Question = defaultQuestion4,
-            QuestionGroup = questionGroup2
-        };
 
 // 6. Link entities to recruitment1 AFTER ALL are saved
         recruitment1.ExtraQuestions = extraQuestions;
         recruitment1.DefaultQuestionsGroups.Add(questionGroup);
-        recruitment1.DefaultQuestionsGroups.Add(questionGroup2);
 
 // 7. Add UsedQuestions and final save
         context.UsedQuestions.Add(used1);
         context.UsedQuestions.Add(used2);
-        context.UsedQuestions.Add(used3);
-        context.UsedQuestions.Add(used4);
         context.SaveChanges();
 
         #endregion

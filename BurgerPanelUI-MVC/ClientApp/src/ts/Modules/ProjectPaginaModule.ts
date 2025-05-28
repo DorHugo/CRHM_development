@@ -1,64 +1,33 @@
-﻿import {ProjectDto} from "../Interfaces/IInformationProject";
-import {GetPanelId} from "./IdModules";
-import {PostRequestWithBody} from "./RestApi";
+﻿import {GetRequest} from "./RestApi";
 
-export async function changeText(text: string | null, elementText: HTMLElement) {
-    if (text == null)
-        return;
+export async function loadTimelinePartial(panelId:string) {
+    const html = await GetRequest(`/api/Homes/GetTimeLine/${panelId}`)
 
-    elementText.innerHTML = text;
+    const tijdlijnSection = document.querySelector('#tijdlijn') as HTMLElement;
+    tijdlijnSection.innerHTML = html;
+    tijdlijnSection.classList.add('show', 'active');
 }
 
-export async function saveText(title: string | null, description: string) {
-    if (title == null)
-        return;
+export async function loadDocumentsPartial(panelId:string) {
+    const html :string = await GetRequest(`/api/Homes/GetDocuments/${panelId}`)
 
-    let projectDto: ProjectDto = {
-        panelId: GetPanelId(),
-        title: title,
-        description: description,
-    }
-
-    await PostRequestWithBody(`/api/Organizations/UpdateProjectPagine`, projectDto, false)
+    const DocumentsSection = document.querySelector('#documenten') as HTMLElement;
+    DocumentsSection.innerHTML = html;
+    DocumentsSection.classList.add('show', 'active');
 }
 
-
-export async function changeButtonsVisibility(buttons: HTMLElement[]) {
-    buttons.forEach(button => {
-        button.hidden = !button.hidden;
-    })
+export async function loadResultsPartial(panelId:string) {
+    const html = await GetRequest(`/api/Homes/GetResults/${panelId}`)
+    
+    const ResultsSection = document.querySelector('#resultaten') as HTMLElement;
+    ResultsSection.innerHTML = html;
+    ResultsSection.classList.add('show', 'active');
 }
 
-export async function getSelectedText(element: HTMLTextAreaElement) {
-    let begingSelect = element.selectionStart
-    let eindSelect = element.selectionEnd
+export async function loadAankondigenPartial(panelId:string) {
+    const html = await GetRequest(`/api/Homes/GetAnnouncements/${panelId}`)
 
-    return element.value.substring(begingSelect, eindSelect);
-}
-
-export async function setTextSlant(element: HTMLTextAreaElement) {
-    let selectedText = await getSelectedText(element)
-    if (selectedText) {
-        element.value = element.value.substring(0, element.selectionStart) +
-            '<em>' + selectedText + '</em>' +
-            element.value.substring(element.selectionEnd);
-    }
-}
-
-export async function setTextBold(element: HTMLTextAreaElement) {
-    let selectedText = await getSelectedText(element)
-    if (selectedText) {
-        element.value = element.value.substring(0, element.selectionStart) +
-            '<strong>' + selectedText + '</strong>' +
-            element.value.substring(element.selectionEnd);
-    }
-}
-
-export async function setTextUnderLined(element: HTMLTextAreaElement) {
-    let selectedText = await getSelectedText(element)
-    if (selectedText) {
-        element.value = element.value.substring(0, element.selectionStart) +
-            '<u>' + selectedText + '</u>' +
-            element.value.substring(element.selectionEnd);
-    }
+    const tijdlijnSection = document.querySelector('#nieuws') as HTMLElement;
+    tijdlijnSection.innerHTML = html;
+    tijdlijnSection.classList.add('show', 'active');
 }
