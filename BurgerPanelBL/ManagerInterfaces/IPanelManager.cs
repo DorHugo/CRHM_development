@@ -56,11 +56,12 @@ public interface IPanelManager : IManager<PanelClass>
 
     Task<PanelClass> AddPanelAsync(string topic, string objective, DateOnly startDate, DateOnly endDate,
         OrganizationClass org);
+
     Task<IEnumerable<Phase>> GetAllPhases();
     void AddPanelPhase(Phase phase, PanelClass panel);
     Task<IEnumerable<PanelClass>> GetPanelsFromOrganizationWithPanelPhases(Guid organizationId);
     Task<PanelClass?> GetPanelWithAllByIdAsync(Guid panelId);
     Task<PanelClass?> GetPanelForProjectPagina(Guid panelId);
     Task<IEnumerable<PanelClass>> GetFirs15PanelsWithOrganizationAndPhases();
-    IEnumerable<PanelParticipant>  GetPanelParticipantsFromPanelId(Guid panelId);
+    IEnumerable<PanelParticipant> GetPanelParticipantsFromPanelId(Guid panelId);
 }

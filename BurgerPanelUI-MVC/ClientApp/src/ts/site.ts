@@ -5,10 +5,11 @@ import 'bootstrap/dist/css/bootstrap.css';
 
 // Custom CSS imports
 import '../scss/site.scss';
-import  '../scss/Homepagina.scss';
+import '../scss/Homepagina.scss';
 import '../scss/Phase.scss';
 import '../scss/Questionnaire.scss';
 import '../scss/NavBar.scss';
+
 console.log('The \'site\' bundle has been loaded!');
 
 loadNavbar()

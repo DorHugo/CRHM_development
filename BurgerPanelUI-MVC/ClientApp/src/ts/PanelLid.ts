@@ -1,8 +1,9 @@
 ﻿// Document Modal
 import "../scss/PanelLidDashboard.scss"
+
 const documentModal = document.getElementById('documentModal');
 if (documentModal) {
-    documentModal.addEventListener('show.bs.modal', function(event) {
+    documentModal.addEventListener('show.bs.modal', function (event) {
         const button = (event as any).relatedTarget as HTMLElement;
         document.getElementById('documentModalTitle')!.textContent = button.getAttribute('data-title');
         document.getElementById('documentModalDate')!.textContent = button.getAttribute('data-date');
@@ -13,7 +14,7 @@ if (documentModal) {
 // Announcement Modal
 const announcementModal = document.getElementById('announcementModal');
 if (announcementModal) {
-    announcementModal.addEventListener('show.bs.modal', function(event) {
+    announcementModal.addEventListener('show.bs.modal', function (event) {
         const button = (event as any).relatedTarget as HTMLElement;
         document.getElementById('announcementModalTitle')!.textContent = button.getAttribute('data-title');
         document.getElementById('announcementModalDate')!.textContent = button.getAttribute('data-date');
@@ -24,7 +25,7 @@ if (announcementModal) {
 // Facilitation Modal
 const facilitationModal = document.getElementById('facilitationModal');
 if (facilitationModal) {
-    facilitationModal.addEventListener('show.bs.modal', function(event) {
+    facilitationModal.addEventListener('show.bs.modal', function (event) {
         const button = (event as any).relatedTarget as HTMLElement;
 
         document.getElementById('facilitationModalTitle')!.textContent = button.getAttribute('data-title');

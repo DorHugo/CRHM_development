@@ -23,7 +23,7 @@ public class PanelManagementController(
         if (panel == null)
             return View();
         ViewBag.panel = panel;
-        
+
         var facilitations = await facilitationManager.GetFacilitationsFromPanelId(panelId);
         return View(facilitations.ToList());
     }
@@ -32,16 +32,16 @@ public class PanelManagementController(
     public async Task<ViewResult> RecommendationPage(Guid panelId)
     {
         ViewBag.panel = await panelManager.GetByIdAsync(panelId);
-        
+
         var aanbevelingen = await panelManager.GetRecommendationsForPanel(panelId);
         var aanbeviningenIsNotFinished = aanbevelingen.Where(r => r.IsFinished == false);
-        
+
         var voteCounts = new Dictionary<Guid, int>();
         foreach (var aanbeveling in aanbeviningenIsNotFinished)
         {
             var votes = await panelManager.GetVotesForRecommendation(aanbeveling);
             voteCounts[aanbeveling.RecommendationId] = votes.Count();
-        }   
+        }
 
         ViewBag.VoteCounts = voteCounts;
         return View(aanbeviningenIsNotFinished);

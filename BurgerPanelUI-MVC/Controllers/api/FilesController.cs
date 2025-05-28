@@ -1,4 +1,5 @@
-﻿using BurgerPanelBL;
+﻿using System.Text;
+using BurgerPanelBL;
 using BurgerPanelBL.ManagerInterfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -33,7 +34,7 @@ public class FilesController( /*CloudStorageService cloudStorageService,*/Docume
         await file.CopyToAsync(memoryStream);
 
         var summary = await documentProcessor.ProcessDocument(memoryStream.ToArray(), fileType, true);
-        var summaryBytes = System.Text.Encoding.UTF8.GetBytes(summary);
+        var summaryBytes = Encoding.UTF8.GetBytes(summary);
         return File(summaryBytes, "text/plain", "samenvatting.txt");
     }
 

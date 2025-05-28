@@ -78,7 +78,7 @@ public class AccountController(
             new UserClass
             {
                 Email = viewModel.Email, EmailConfirmed = true, UserName = viewModel.Email, BirthDate = date,
-                PersonalCode = viewModel.Code,Role = Role.Burger
+                PersonalCode = viewModel.Code, Role = Role.Burger
             },
             $"{viewModel.Code}At&");
         if (!result.Succeeded) return BadRequest(result.Errors);

@@ -1,10 +1,10 @@
-﻿    <!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"] - BurgerPanelUI_MVC</title>
-    @await RenderSectionAsync("Styles", required: false)
+    @await RenderSectionAsync("Styles", false)
     <script type="module" src="~/dist/site.entry.js" defer></script>
     <link rel="stylesheet" href="~/dist/site.css">
 </head>
@@ -39,10 +39,12 @@
                             Pagina's</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Questionnaire">Questionnaire</a>
+                        <a class="nav-link" asp-area="" asp-controller="Home"
+                           asp-action="Questionnaire">Questionnaire</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Phase">Leer meer over fasen</a>
+                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Phase">Leer meer over
+                            fasen</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Budget">Budget</a>

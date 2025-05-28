@@ -1,4 +1,4 @@
-﻿import {DeleteRequest, GetRequest, PostRequestWithBody, RawGetRequest} from "./RestApi";
+﻿import {DeleteRequest, RawGetRequest} from "./RestApi";
 
 export async function summarizeDocument(button: HTMLButtonElement) {
     const documentId = button.dataset.id;
@@ -50,7 +50,7 @@ export async function deleteDocument(button: Element) {
 
     const confirmDelete = confirm("Weet je zeker dat je dit verslag wil verwijderen?");
     if (!confirmDelete) return;
-     const response = await DeleteRequest(`/api/Organizations/DeleteDocument/${documentId}`)
+    const response = await DeleteRequest(`/api/Organizations/DeleteDocument/${documentId}`)
 
     const row = button.closest("tr");
     if (!row) return;
@@ -75,7 +75,7 @@ export async function deleteDocument(button: Element) {
 
 export async function addNewDocument(verslagForm: HTMLFormElement) {
     const formData = new FormData(verslagForm);
-   
+
     const panelId = formData.get("PanelId") as string;
     const tenantId = formData.get("TenantId") as string;
 

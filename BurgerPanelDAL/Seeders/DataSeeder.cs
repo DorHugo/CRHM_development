@@ -284,7 +284,7 @@ public class DataSeeder(BurgerPanelDbContext context)
             isExtraQuestions = false,
             Percentage = 100
         };
-        
+
         var extraQuestions = new QuestionGroup
         {
             Recruitment = recruitment1,

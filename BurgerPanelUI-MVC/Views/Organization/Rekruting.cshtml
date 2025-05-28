@@ -283,8 +283,8 @@ else
                 <h3 class="text-center mb-4">Extra Informatieve Vragen</h3>
                 <div class="extra-questions-container" id="extra-questions-container">
 
-                @if (Model.ExtraQuestions != null && Model.ExtraQuestions.Any())
-                {
+                    @if (Model.ExtraQuestions != null && Model.ExtraQuestions.Any())
+                    {
                         @foreach (var question in Model.ExtraQuestions)
                         {
                             <div class="card mb-3 question-card" id="extraQuestion-@question.QuestionId">
@@ -308,7 +308,7 @@ else
                                                 <p class="text-muted mb-0">Open vraag (geen vaste antwoordopties)</p>
                                             }
                                         </div>
-                                        <button class="btn btn-sm btn-outline-danger delete-question" 
+                                        <button class="btn btn-sm btn-outline-danger delete-question"
                                                 id="delete-Question-@question.QuestionId">
                                             <i class="bi bi-trash"></i>Verwijder
                                         </button>
@@ -316,26 +316,26 @@ else
                                 </div>
                             </div>
                         }
-    
-                    <div class="text-center mt-3">
-                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal"
-                                data-bs-target="#extraQuestionModal">
-                            <i class="bi bi-plus-circle me-1"></i> Nieuwe Vraag Toevoegen
-                        </button>
-                    </div>
-                }
-                else
-                {
-                    <div class="text-center">
-                        <div class="alert alert-info small mb-3" role="alert">
-                            Er zijn geen extra informatieve vragen gespecificeerd voor deze rekrutering.
+
+                        <div class="text-center mt-3">
+                            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal"
+                                    data-bs-target="#extraQuestionModal">
+                                <i class="bi bi-plus-circle me-1"></i> Nieuwe Vraag Toevoegen
+                            </button>
                         </div>
-                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal"
-                                data-bs-target="#extraQuestionModal">
-                            <i class="bi bi-plus-circle me-1"></i> Nieuwe Vraag Toevoegen
-                        </button>
-                    </div>
-                }
+                    }
+                    else
+                    {
+                        <div class="text-center">
+                            <div class="alert alert-info small mb-3" role="alert">
+                                Er zijn geen extra informatieve vragen gespecificeerd voor deze rekrutering.
+                            </div>
+                            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal"
+                                    data-bs-target="#extraQuestionModal">
+                                <i class="bi bi-plus-circle me-1"></i> Nieuwe Vraag Toevoegen
+                            </button>
+                        </div>
+                    }
                 </div>
 
             </section>
@@ -345,7 +345,7 @@ else
     <div class="container-fluid py-4">
         <div class="mx-auto" style="max-width: 80%;">
             <div id="recruitmentErrors" class="alert alert-danger d-none mt-3"></div>
-            
+
             <div class="text-end mt-4 pt-3 border-top">
                 <button id="SubmitRecruitment" class="btn btn-success btn-lg">
                     <i class="bi bi-check-circle me-2"></i> Start Rekrutering
@@ -446,6 +446,7 @@ else
 {
     <script src="~/dist/RekruteringQuestionGroup.entry.js" type="module"></script>
 }
+
 @section Styles
 {
     <link rel="stylesheet" href="~/dist/RekruteringQuestionGroup.css"/>

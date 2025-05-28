@@ -1,5 +1,6 @@
 ﻿import {addNewTimeLine, laadInFaciliteiten, laadInFasen, laadInVerslag} from "../../Modules/TimeLineModule";
 import "../../../scss/TimeLine.scss"
+
 const makeNewTimeLine = document.getElementById("createPost") as HTMLButtonElement;
 
 const title = document.getElementById("newItemTitle") as HTMLInputElement;
@@ -10,7 +11,7 @@ const teVerbindenId = document.getElementById("teVerbindenId") as HTMLSelectElem
 
 makeNewTimeLine.addEventListener("click", async (e) => {
     e.preventDefault();
-    await addNewTimeLine(title,datum,context,teVerbindenId,gekozenVerbinding)
+    await addNewTimeLine(title, datum, context, teVerbindenId, gekozenVerbinding)
 })
 
 const gekozenVerbinding = document.getElementById("gekozenVerbinding") as HTMLSelectElement;
@@ -18,7 +19,7 @@ const gekozenVerbinding = document.getElementById("gekozenVerbinding") as HTMLSe
 gekozenVerbinding.addEventListener("change", async (e) => {
     e.preventDefault();
 
-    if(gekozenVerbinding) {
+    if (gekozenVerbinding) {
         switch (gekozenVerbinding.value) {
             case "Faciliteiten":
                 await laadInFaciliteiten(teVerbindenId);
@@ -29,7 +30,8 @@ gekozenVerbinding.addEventListener("change", async (e) => {
             case "fasen":
                 await laadInFasen(teVerbindenId);
                 break;
-                default: "kies een goeden hoer"
+            default:
+                "kies een goeden hoer"
         }
     }
 })

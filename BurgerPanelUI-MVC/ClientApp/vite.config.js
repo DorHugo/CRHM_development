@@ -39,7 +39,7 @@ export default defineConfig({
                 Navbar: resolve(__dirname, 'src/ts/Organization/Navbar.ts'),
                 //reflection Entrypoints
                 Enquete: resolve(__dirname, 'src/ts/Entrypoints/Reflection/Enquete.ts'),
-        
+
                 //admin Entrypoints
                 SaveTekst: resolve(__dirname, 'src/ts/Entrypoints/Admin/SaveTekst.ts'),
                 Questionaire: resolve(__dirname, 'src/ts/Entrypoints/Admin/Questionnaire.ts'),

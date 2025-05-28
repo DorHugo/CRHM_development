@@ -275,7 +275,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     }
 
     /// <summary>
-    /// Creates a new panel
+    ///     Creates a new panel
     /// </summary>
     /// <param name="topic"></param>
     /// <param name="objective"></param>
@@ -297,18 +297,18 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
 
         return await Repository.CreateAsync(panel);
     }
-    
+
     /// <summary>
-    /// Gets all phases
+    ///     Gets all phases
     /// </summary>
     /// <returns>An IEnumerable of Phase</returns>
     public Task<IEnumerable<Phase>> GetAllPhases()
     {
         return Repository.ReadAllPhasesAsync();
     }
-    
+
     /// <summary>
-    /// Adds a new PanelPhase
+    ///     Adds a new PanelPhase
     /// </summary>
     /// <param name="phase"></param>
     /// <param name="panel"></param>
@@ -324,9 +324,9 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
 
         Repository.CreatePanelPhaseAsync(phaseToAdd);
     }
-    
+
     /// <summary>
-    /// Gets all panels from an organization with its panelPhases
+    ///     Gets all panels from an organization with its panelPhases
     /// </summary>
     /// <param name="organizationId"></param>
     /// <returns></returns>
@@ -334,9 +334,9 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     {
         return Repository.ReadPanelsFromOrganizationWithPanelPhases(organizationId);
     }
-    
+
     /// <summary>
-    /// Gets a panel with all its navigation properties by id
+    ///     Gets a panel with all its navigation properties by id
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>A Panel (nullable)</returns>
@@ -344,9 +344,9 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     {
         return Repository.ReadPanelWithAllByIdAsync(panelId);
     }
-    
+
     /// <summary>
-    /// Gets the panel for the project page
+    ///     Gets the panel for the project page
     /// </summary>
     /// <param name="panelId"></param>
     /// <returns>A Panel (nullable)</returns>
@@ -354,9 +354,9 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     {
         return Repository.ReadPanelForProjectPagina(panelId);
     }
-    
+
     /// <summary>
-    /// Gets the first 15 panels with their organizations and phases
+    ///     Gets the first 15 panels with their organizations and phases
     /// </summary>
     /// <returns></returns>
     public Task<IEnumerable<PanelClass>> GetFirs15PanelsWithOrganizationAndPhases()
@@ -364,7 +364,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return Repository.ReadFirst10PanelsWithOrganizationAndPanelPhasesAsync();
     }
 
-    public IEnumerable<PanelParticipant>  GetPanelParticipantsFromPanelId(Guid panelId)
+    public IEnumerable<PanelParticipant> GetPanelParticipantsFromPanelId(Guid panelId)
     {
         return Repository.ReadPanelParticipantsFromPanelId(panelId);
     }
@@ -475,7 +475,8 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         foreach (var person in panel.Participants)
         {
             body = body.Replace("[Naam]", person.User.UserName);
-            await _emailSender.SendEmailAsync(person.User.Email ?? throw new InvalidOperationException(), subject, body);
+            await _emailSender.SendEmailAsync(person.User.Email ?? throw new InvalidOperationException(), subject,
+                body);
         }
     }
 

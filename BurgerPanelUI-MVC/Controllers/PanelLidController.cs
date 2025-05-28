@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BurgerPanelUI_MVC.Controllers;
 
-[Authorize (Roles="PanelLid")]
+[Authorize(Roles = "PanelLid")]
 [Route("{tenant}/[controller]/")]
 public class PanelLidController(
     UserManager userManager,
@@ -24,13 +24,13 @@ public class PanelLidController(
     public IActionResult Dashboard()
     {
         var user = userManager.GetUserAsync(User).GetAwaiter().GetResult();
-        if(user == null)
+        if (user == null)
             return NotFound();
-        
+
         var panel = panelManager.GetPanelFromPanelLidByUser(user).GetAwaiter().GetResult();
         if (panel == null)
             return NotFound();
-        
+
         var facilitations = panelLidManager.GetAllFacilitationsForPanelLid(panel.PanelId);
         var documents = panelLidManager.GetAllDocumentsForPanelLid(panel.PanelId);
         var announcements = panelLidManager.GetAllAnnouncementsForPanelLid(panel.PanelId);
@@ -47,7 +47,7 @@ public class PanelLidController(
             Recommendations = recommendations.ToList()
         });
     }
-    
+
     [Route("Enquete")]
     public ViewResult Enquete(Guid panelId)
     {
@@ -58,9 +58,9 @@ public class PanelLidController(
     [Route("ProjectPagina")]
     public IActionResult ProjectPagina(Guid panelId)
     {
-        return RedirectToAction("ProjectPagina","Home", new { panelId = panelId });
+        return RedirectToAction("ProjectPagina", "Home", new { panelId });
     }
-    
+
     [HttpPost("AddVote")]
     public async Task<IActionResult> AddVote(string recId, VoteDto dto)
     {
@@ -69,7 +69,7 @@ public class PanelLidController(
         var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (userIdClaim == null) return Unauthorized();
         var recommendation = (await panelManager.GetRecommendations())
-            .FirstOrDefault(r => r.RecommendationId == recGuid);    
+            .FirstOrDefault(r => r.RecommendationId == recGuid);
 
         if (recommendation == null) return NotFound("Recommendation niet gevonden.");
 
@@ -78,14 +78,14 @@ public class PanelLidController(
         var vote = recommendation.Votes.Last();
         return RedirectToAction("Dashboard", "PanelLid", new { panelId = recommendation.PanelId });
     }
-    
+
     [Route("Voting")]
     public ViewResult Voting(Guid recId)
     {
         ViewBag.Panels = panelManager.GetAllAsync().ToListAsync();
         var recommendation = panelManager.GetRecommendations().GetAwaiter().GetResult()
             .FirstOrDefault(r => r.RecommendationId == recId);
-        return View(new VoteViewModel()
+        return View(new VoteViewModel
         {
             Recommendation = recommendation
         });

@@ -9,7 +9,7 @@ public class WebTextStorageManager(IWebTextStorageRepository repository)
     : BaseManager<WebTextStorage, IWebTextStorageRepository>(repository), IWebTextStorageManager
 {
     /// <summary>
-    /// Gets the text for the home page
+    ///     Gets the text for the home page
     /// </summary>
     /// <returns>An IEnumerable of WebTextStorage</returns>
     public Task<IEnumerable<WebTextStorage>> GetHomePageText()
@@ -18,7 +18,7 @@ public class WebTextStorageManager(IWebTextStorageRepository repository)
     }
 
     /// <summary>
-    /// Gets the text for the phase page
+    ///     Gets the text for the phase page
     /// </summary>
     /// <returns>An IEnumerable of WebTextStorage</returns>
     public Task<IEnumerable<WebTextStorage>> GetPhasePageText()
