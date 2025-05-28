@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "ncR4jU5fto4YBZcL0OgSQ3wZ+f8G83tViFOH1uQeM5g=",
+  "Hash": "l7VL+kUhR7/SHZYWpDOEt2mn7JNFTaRBuCyAtEJe/ag=",
   "Source": "BurgerPanelUI-MVC",
   "BasePath": "_content/BurgerPanelUI-MVC",
   "Mode": "Default",
@@ -112,12 +112,12 @@
       "OriginalItemSpec": "wwwroot\\dist\\assets\\bootstrap.esm-CmWzEXU6.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-Dg6h4IFL.js",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-I2aMk3hU.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/assets/CodesModule-Dg6h4IFL.js",
+      "RelativePath": "dist/assets/CodesModule-I2aMk3hU.js",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -128,15 +128,15 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\assets\\CodesModule-Dg6h4IFL.js"
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\CodesModule-I2aMk3hU.js"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-Dg6h4IFL.js.map",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\CodesModule-I2aMk3hU.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/assets/CodesModule-Dg6h4IFL.js.map",
+      "RelativePath": "dist/assets/CodesModule-I2aMk3hU.js.map",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -147,15 +147,15 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\assets\\CodesModule-Dg6h4IFL.js.map"
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\CodesModule-I2aMk3hU.js.map"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\LotingModule-CBjNoHnj.js",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\LotingModule-Dg4iIVn-.js",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/assets/LotingModule-CBjNoHnj.js",
+      "RelativePath": "dist/assets/LotingModule-Dg4iIVn-.js",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -166,15 +166,15 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\assets\\LotingModule-CBjNoHnj.js"
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\LotingModule-Dg4iIVn-.js"
     },
     {
-      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\LotingModule-CBjNoHnj.js.map",
+      "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\LotingModule-Dg4iIVn-.js.map",
       "SourceId": "BurgerPanelUI-MVC",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\",
       "BasePath": "_content/BurgerPanelUI-MVC",
-      "RelativePath": "dist/assets/LotingModule-CBjNoHnj.js.map",
+      "RelativePath": "dist/assets/LotingModule-Dg4iIVn-.js.map",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -185,7 +185,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\dist\\assets\\LotingModule-CBjNoHnj.js.map"
+      "OriginalItemSpec": "wwwroot\\dist\\assets\\LotingModule-Dg4iIVn-.js.map"
     },
     {
       "Identity": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\assets\\Questions-DuG8lZHZ.js",

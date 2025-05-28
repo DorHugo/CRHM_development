@@ -93,7 +93,7 @@ public class QuestionRepository(BurgerPanelDbContext context) : BaseRepository<Q
     /// </summary>
     /// <param name="optionId"></param>
     /// <returns>The amount of options chosen in an enquete</returns>
-    public async Task<int> ReadAmountOptionChosenInEnqueteFromOptionIdAsync(Guid optionId)
+    public async Task<int> ReadAmountOptionChosenFromOptionIdAsync(Guid optionId)
     {
         return await Context.UsedQuestions.CountAsync(o => o.Option.OptionId == optionId);
     }
@@ -113,4 +113,6 @@ public class QuestionRepository(BurgerPanelDbContext context) : BaseRepository<Q
                 q.QuestionGroup == questionGroup && q.Question.QuestionText.ToLower().Equals("geslacht"))
             ?.Option.OptionText;
     }
+
+   
 }

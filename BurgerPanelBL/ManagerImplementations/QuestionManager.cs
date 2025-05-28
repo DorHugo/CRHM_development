@@ -138,9 +138,9 @@ public class QuestionManager(
     /// </summary>
     /// <param name="optionId"></param>
     /// <returns>The amount of chosen options in an enquete</returns>
-    public Task<int> GetAmountOptionChosenInEnqueteFromOptionId(Guid optionId)
+    public Task<int> GetAmountOptionChosenFromOptionId(Guid optionId)
     {
-        return Repository.ReadAmountOptionChosenInEnqueteFromOptionIdAsync(optionId);
+        return Repository.ReadAmountOptionChosenFromOptionIdAsync(optionId);
     }
 
     /// <summary>

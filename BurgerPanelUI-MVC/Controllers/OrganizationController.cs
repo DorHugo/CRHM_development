@@ -375,7 +375,37 @@ public class OrganizationController : Controller
     {
         var recruitment =
             await _recruitmentManager.GetRecruitmentWithQuestionGroupsFromPanelId(panelId);
-        return View(recruitment);
+        var questionStats = new List<QuestionStatsDto>();
+        if (recruitment != null && recruitment.ExtraQuestions != null)
+        {
+            foreach (var question in recruitment.ExtraQuestions.Questions)
+            {
+                {
+                    var questionStat = new QuestionStatsDto
+                    {
+                        QuestionText = question.QuestionText,
+                        QuestionId = question.QuestionId
+                    };
+                    foreach (var option in question.Options)
+                    {
+                        var optionStat = new OptionStatsDto
+                        {
+                            OptionText = option.OptionText,
+                            AmountChosen = await _questionManager.GetAmountOptionChosenFromOptionId(option.OptionId)
+                        };
+                        questionStat.Options.Add(optionStat);
+                    }
+
+                    questionStats.Add(questionStat);
+                }
+            }
+        }
+        
+        return View(new LotingViewModel
+        {
+            Recruitment =  recruitment,
+            QuestionStats = questionStats
+        });
     }
     
 
@@ -495,7 +525,7 @@ public class OrganizationController : Controller
                     var option = new OptionStatsDto
                     {
                         OptionText = o.OptionText,
-                        AmountChosen = await _questionManager.GetAmountOptionChosenInEnqueteFromOptionId(o.OptionId)
+                        AmountChosen = await _questionManager.GetAmountOptionChosenFromOptionId(o.OptionId)
                     };
                     totaalIngevuld += option.AmountChosen;
                     questionStat.Options.Add(option);

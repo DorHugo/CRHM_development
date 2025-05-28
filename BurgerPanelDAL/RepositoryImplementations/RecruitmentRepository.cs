@@ -129,8 +129,11 @@ public class RecruitmentRepository(BurgerPanelDbContext context)
     public async Task<Recruitment?> ReadRecruitmentWithQuestionGroupsFromPanelId(Guid panelId)
     {
         return await Context.Recruitments
-            .Include(r => r.DefaultQuestionsGroups.Where(qg => qg.isLotingGroup))
+            .Include(r => r.DefaultQuestionsGroups.Where(qg => qg.isLotingGroup))       
             .ThenInclude(qg => qg.Codes)
+            .Include(e => e.ExtraQuestions)
+            .ThenInclude(q => q!.Questions)
+            .ThenInclude(q => q.Options)
             .Include(p => p.Panel)
             .FirstOrDefaultAsync(qg => qg.Panel.PanelId == panelId);
     }

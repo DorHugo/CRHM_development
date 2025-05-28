@@ -413,7 +413,7 @@ public class OrganizationsController(
             var amountForThatgroup = recruitmentSize.SizeOfRecruitment * (questionGroup.Percentage / 100.0) / 10;
             var amountParticipating = questionGroup.Codes.Count(c => c.Participating);
             if (amountParticipating < amountForThatgroup)
-                questionGroupIds.Add(questionGroup.QuestionGroupId.ToString());
+                questionGroupIds.Add(questionGroup.Name);
         }
 
         if (!questionGroupIds.IsNullOrEmpty())
@@ -480,6 +480,7 @@ public class OrganizationsController(
                 if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
                 var panelLidRole = await userManager.GetPanelLidRoleAsync();
                 user.Roles = panelLidRole;
+                user.Role = Role.PanelLid;
                 await userManager.UpdateAsync(user);
                 await panelManager.AddUserToPanelAsync(false, user, recruitment.Panel);
             }

@@ -17,6 +17,6 @@ public interface IQuestionManager : IManager<Question>
     Task<Recruitment?> GetRecruitmentWithExtraQuestionGroup(Guid dtoRecruitmentId);
     Task<IEnumerable<Option>> GetOptionsByQuestionId(Guid questionQuestionId);
     IEnumerable<Code> GetNextTenCodesFromQuestionGroupId(Guid questionGroupId, int currentPosition);
-    Task<int> GetAmountOptionChosenInEnqueteFromOptionId(Guid optionId);
+    Task<int> GetAmountOptionChosenFromOptionId(Guid optionId);
     Task<bool> AddNewUsedQuestionAsync(QuestionGroup? questionGroup, Question question, Option option, UserClass? user);
 }

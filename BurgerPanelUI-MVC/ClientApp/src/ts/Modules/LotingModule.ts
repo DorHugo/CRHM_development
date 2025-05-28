@@ -124,16 +124,45 @@ export async function updateLotingGroup(id: string): Promise<void> {
 
 export async function startFinalLoting() {
     const recruitmentId = GetRecruitmentId();
-    let response: string[] | null = await PostRequestIfErrorReturn(`/Default/api/Organizations/startFinalLoting/${recruitmentId}`);
-    if(response == null)
+    let response: string[] | null = await PostRequestIfErrorReturn(`/api/Organizations/startFinalLoting/${recruitmentId}`);
+    if(response == null){
         window.location.reload();
+    }
+    const errorContainer = document.getElementById('recruitmentErrors');
+    if (errorContainer) {
+        errorContainer.innerHTML = '';
+        errorContainer.classList.add('d-none');
+    }
 
-    console.log(response)
+    // Valideer het formulier
+    const errors :string[] =  response!
+
+    // Als er errors zijn, toon ze
+    if (errors.length > 0) {
+        if (!errorContainer) {
+            // Maak error container aan als die nog niet bestaat
+            const newErrorContainer = document.createElement('div');
+            newErrorContainer.id = 'recruitmentErrors';
+            newErrorContainer.className = 'alert alert-danger mt-3';
+            document.querySelector('.text-end.mt-4.pt-3')?.insertAdjacentElement('beforebegin', newErrorContainer);
+        }
+
+        const visibleContainer = errorContainer || document.getElementById('recruitmentErrors');
+        if (visibleContainer) {
+            visibleContainer.classList.remove('d-none');
+            visibleContainer.innerHTML = `
+                <h5 class="alert-heading">Oeps! Er zijn problemen gevonden:</h5>
+                <ul class="mb-0">
+                    ${errors.map(error => `<li>De Deelgroep ${error} heeft nog niet genoeg aanmeldingen, als nog steeds wilt loten gebruik dan de force loting button</li>`).join('')}
+                </ul>   
+            `;
+        }
+    }
 }
 
 export async function startForceFinalLoting() {
     const recruitmentId = GetRecruitmentId();
-    await PostRequest(`/Default/api/Organizations/ForceFinalLoting/${recruitmentId}`);
+    await PostRequest(`/api/Organizations/ForceFinalLoting/${recruitmentId}`);
 }
 
 export async function fillSelectWithOptions(option: SelectOption, selectElement: HTMLSelectElement): Promise<void> {
