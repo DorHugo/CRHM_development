@@ -1,0 +1,44 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model BurgerPanelUI_MVC.Models.VoteViewModel
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="card-title mb-3 text-success">Stem op: @Model.Recommendation.Title</h2>
+            <p class="card-text">@Model.Recommendation.Description</p>
+            <form asp-action="AddVote"
+                  asp-controller="PanelLid"
+                  asp-route-recId="@Model.Recommendation.RecommendationId"
+                  method="post">
+    
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Uw keuze:</label>
+                    <div class="btn-group d-flex" role="group">
+                        <input type="radio" class="btn-check" name="Voted" id="Akkoord" value="Akkoord" autocomplete="off" required>
+                        <label class="btn btn-outline-success" for="Akkoord">Akkoord</label>
+
+                        <input type="radio" class="btn-check" name="Voted" id="Onthouden" value="Onthouden" autocomplete="off">
+                        <label class="btn btn-outline-secondary" for="Onthouden">Onthouden</label>
+
+                        <input type="radio" class="btn-check" name="Voted" id="NietAkkoord" value="NietAkkoord" autocomplete="off">
+                        <label class="btn btn-outline-danger" for="NietAkkoord">Niet Akkoord</label>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="Comment" class="form-label fw-bold">Commentaar (optioneel):</label>
+                    <textarea class="form-control" id="Comment" name="Comment" rows="3" maxlength="65"></textarea>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-success btn-lg">Bevestig stem</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/dist/Recommendation.entry.js" type="module"></script>
+}
+

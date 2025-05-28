@@ -26,4 +26,5 @@ public interface IOrganizationRepository : IRepository<OrganizationClass>
     Task<IEnumerable<Announcement>> ReadAnnoucementsFromPanelAsync(Guid panelId);
     Task CreateNewAnnouncementAsync(Announcement newAnnouncement);
     Task<OrganizationClass?> ReadOrganizationWithEverythingFromOrganizationIdAsync(Guid organizationId);
+    OrganizationClass ReadOrganizationFromPanel(Guid panelId);
 }

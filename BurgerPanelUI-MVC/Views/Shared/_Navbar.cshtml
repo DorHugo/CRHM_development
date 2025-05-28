@@ -54,7 +54,7 @@
             </li>
             <li class="nav-item">
                 <a class="nav-link link-dark" asp-area="" asp-controller="PanelManagement"
-                   asp-action="RecommendationPage">Voting</a>
+                   asp-route-panelId="@Model.PanelId" asp-action="RecommendationPage">Voting</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link link-dark" asp-area="" asp-controller="PanelManagement" asp-action="GetAllResults" asp-route-panelId="@Model.PanelId">Resultaten</a>

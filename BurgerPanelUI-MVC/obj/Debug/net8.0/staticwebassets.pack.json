@@ -89,10 +89,6 @@
       "PackagePath": "staticwebassets\\dist\\MyPanel.entry.js.map"
     },
     {
-      "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.css",
-      "PackagePath": "staticwebassets\\dist\\Navbar.css"
-    },
-    {
       "Id": "C:\\SEMESTER 2 JAAR 2 KDG\\INTERGRATIE PROJECT\\IP1\\BurgerPanelUI-MVC\\wwwroot\\dist\\Navbar.entry.js",
       "PackagePath": "staticwebassets\\dist\\Navbar.entry.js"
     },

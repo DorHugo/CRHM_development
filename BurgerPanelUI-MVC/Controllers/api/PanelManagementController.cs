@@ -29,22 +29,18 @@ public class PanelManagementController(
         return null;
     }
 
-    [HttpPost("AddFacilitation/{organizationId}")]
+    [HttpPost("AddFacilitation/{panelId}")]
     [Authorize(Roles = "Organisatie")]
-    public async Task<IActionResult> AddFacilitation(string organizationId, FacilitationDto dto)
+    public async Task<IActionResult> AddFacilitation(Guid panelId,FacilitationDto dto)
     {
-        var panel = await panelManager.GetPanelWithParticipantsByTopic(dto.PanelName);
-
-        if (!Guid.TryParse(organizationId, out var organizationGuid)) return BadRequest("Ongeldige OrganizationId.");
-
-        var resultValidation = await ValidateTenant(organizationGuid);
-        if (resultValidation != null) return resultValidation;
-
+        var panel = await panelManager.GetByIdAsync(panelId);
+        
         if (panel == null) return BadRequest();
+        var organization = organizationManager.GetOrganizationFromPanel(panelId);
 
         var facilitation = await facilitationManager.AddAsync(async void (f) =>
         {
-            f.Organization = await organizationManager.GetByIdAsync(organizationGuid) ?? throw new InvalidOperationException();
+            f.Organization = organization;
             f.Panel = panel;
             f.Date = dto.Date;
             f.Duration = dto.Duration;
@@ -211,7 +207,7 @@ public class PanelManagementController(
         var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (userIdClaim == null) return Unauthorized();
         var recommendation = (await panelManager.GetRecommendations())
-            .FirstOrDefault(r => r.RecommendationId == recGuid);
+            .FirstOrDefault(r => r.RecommendationId == recGuid);    
 
         if (recommendation == null) return NotFound("Recommendation niet gevonden.");
 
@@ -219,23 +215,6 @@ public class PanelManagementController(
             Guid.Parse(userIdClaim), dto.Comment, recommendation);
         var vote = recommendation.Votes.Last();
         return CreatedAtAction(nameof(AddVote), new { id = vote.VoteId }, vote);
-    }
-
-    [HttpPost("UpdateSettings")]
-    public IActionResult UpdateSettings(RecommendationSettingsViewModel model)
-    {
-        var recommendation = panelManager.GetRecommendations().GetAwaiter().GetResult()
-            .FirstOrDefault(r => r.RecommendationId == model.RecommendationId);
-
-        if (recommendation == null) return NotFound();
-
-        recommendation.Visibility = model.Visibility;
-        recommendation.DueDate = model.DueDate;
-
-        panelManager.UpdateRecommendation(recommendation);
-
-        TempData["SuccessMessage"] = "Instellingen succesvol opgeslagen.";
-        return RedirectToAction("RecommendationPage", new { id = model.RecommendationId });
     }
 
     [HttpGet("GetVotes/{recId}")]

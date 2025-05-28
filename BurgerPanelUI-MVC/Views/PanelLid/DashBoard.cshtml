@@ -129,6 +129,13 @@
                             <small class="text-muted">@recommendation.DueDate</small>
                         </div>
                     </div>
+                    <a class="btn btn-outline-success btn-sm mt-2"
+                       asp-controller="PanelLid"
+                       asp-action="Voting"
+                       asp-route-recId="@recommendation.RecommendationId">
+                        Stemmen
+                    </a>
+
                 }
             }
             else

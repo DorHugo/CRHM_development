@@ -32,6 +32,8 @@ export default defineConfig({
                 //facilitation Entrypoints
                 Facilitation: resolve(__dirname, 'src/ts/Entrypoints/Facilitations/Facilitation.ts'),
                 ResultTs: resolve(__dirname, 'src/ts/Entrypoints/Facilitations/Results.ts'),
+                Recommendation: resolve(__dirname, 'src/ts//Entrypoints/Facilitations/Recommendation.ts'),
+
                 //organization Entrypoints
                 Dashboard: resolve(__dirname, 'src/ts/Organization/Dashboard.ts'),
                 Navbar: resolve(__dirname, 'src/ts/Organization/Navbar.ts'),
@@ -42,7 +44,6 @@ export default defineConfig({
                 SaveTekst: resolve(__dirname, 'src/ts/Entrypoints/Admin/SaveTekst.ts'),
                 Questionaire: resolve(__dirname, 'src/ts/Entrypoints/Admin/Questionnaire.ts'),
 
-                Recommendation: resolve(__dirname, 'src/ts/PanelManagement/Recommendation.ts'),
                 Results: resolve(__dirname, 'src/ts/PanelManagement/Results.ts'),
             },
             output: {

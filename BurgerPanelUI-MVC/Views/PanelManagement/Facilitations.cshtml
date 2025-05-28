@@ -55,7 +55,7 @@
                 @foreach (var item in Model)
                 {
                     <tr>
-                        <td>@item.Panel?.Topic</td>
+                            <td>@item.Panel?.Topic</td>
                         <td>@item.Date.ToShortDateString()</td>
                         <td>@item.Duration</td>
                         <td>
@@ -125,7 +125,7 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <label class="form-label">Panelnaam</label>
-                        <select class="form-select" name="Panel" readonly="">
+                        <select class="form-select" name="Panel" readonly disabled>
                             <option value="@panel.PanelId">@panel.Topic</option>
                         </select>
                     </div>

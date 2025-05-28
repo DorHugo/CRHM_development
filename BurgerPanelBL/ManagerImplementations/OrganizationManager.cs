@@ -194,6 +194,11 @@ public class OrganizationManager(
         return Repository.ReadOrganizationWithEverythingFromOrganizationIdAsync(organizationId);
     }
 
+    public OrganizationClass GetOrganizationFromPanel(Guid panelId)
+    {
+        return Repository.ReadOrganizationFromPanel(panelId);
+    }
+
     /// <summary>
     ///     Updates an existing document
     /// </summary>

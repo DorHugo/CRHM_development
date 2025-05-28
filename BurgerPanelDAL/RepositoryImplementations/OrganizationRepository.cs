@@ -220,4 +220,10 @@ public class OrganizationRepository(BurgerPanelDbContext context)
             .ThenInclude(ou => ou.User)
             .SingleOrDefaultAsync(org => org.OrganizationId == organizationId);
     }
+
+    public OrganizationClass ReadOrganizationFromPanel(Guid panelId)
+    {
+        return Context.Panels.Include(p => p.Organization)
+            .SingleOrDefault(p => p.PanelId == panelId)?.Organization;
+    }
 }

@@ -9,15 +9,9 @@
         e.preventDefault();
 
         const formData = new FormData(facilitationForm);
-        const organizationId = organizationIdInput?.value?.trim();
-        if (!organizationId) {
-            alert("OrganizationId ontbreekt!");
-            return;
-        }
+        const PanelId = document.getElementById("PanelId") as HTMLInputElement;
 
         const dto: any = {
-            OrganizationId: organizationId,
-            PanelName: formData.get("Panel"),
             Date: formData.get("Date"),
             Duration: formData.get("Duration"),
             MeetingType: formData.get("MeetingType")
@@ -30,7 +24,7 @@
         }
 
         try {
-            const response = await fetch(`/api/PanelManagement/AddFacilitation/${organizationId}`, {
+            const response = await fetch(`/api/PanelManagement/AddFacilitation/${PanelId.value}`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -87,7 +81,7 @@
                 } else {
                     const errorText = await response.text();
                     alert("Verwijderen mislukt: " + errorText);
-                }
+        }
             } catch (error) {
                 console.error("Netwerkfout of server niet bereikbaar:", error);
                 alert("Netwerkfout of server niet bereikbaar.");

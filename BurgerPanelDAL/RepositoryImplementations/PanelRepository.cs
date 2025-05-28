@@ -67,7 +67,7 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     /// <returns>An IEnumerable of Recommendation</returns>
     public async Task<IEnumerable<Recommendation>> ReadRecommendationsAsync()
     {
-        return await Context.Recommendations.ToListAsync();
+        return await Context.Recommendations.Include(p => p.Panel).ToListAsync();
     }
 
     /// <summary>
