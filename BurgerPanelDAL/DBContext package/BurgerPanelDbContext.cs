@@ -86,7 +86,7 @@ public class BurgerPanelDbContext(DbContextOptions options, TenantContext tenant
         builder.Entity<Ticket>(entity =>
         {
             entity.HasKey(t => t.Id);
-            entity.Property(t => t.CreatedDate).HasDefaultValueSql("GETDATE()");
+            entity.Property(t => t.CreatedDate).HasDefaultValueSql("CURRENT_TIMESTAMP");
             entity.Property(t => t.Status).HasDefaultValue(TicketStatus.Open);
 
             entity.HasOne(t => t.AssignedToUser)
