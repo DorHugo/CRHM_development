@@ -2,38 +2,41 @@
 @{
     var itemCount = 0;
 }
-<link rel="stylesheet" href="~/dist/TimeLineScss.css">
-<div class="card-body timeline-container">
+
+<div class="card-body "> 
     <h2 class="card-title"><i class="fas fa-calendar-alt"></i> Tijdlijn & Proces</h2>
     <p class="timeline-description">Het burgerpanel doorliep een zorgvuldig proces van 5 maanden, van selectie tot
         aanbevelingen. Hieronder ziet u de verschillende fasen:</p>
 
     <div class="container py-5">
-        @if (Model.Any())
+        @if (Model != null && Model.Any()) // Goede gewoonte om Model ook op null te checken
         {
             <div class="main-timeline-5" id="timeline">
                 @foreach (var item in Model.OrderBy(d => d.PosTime))
                 {
                     itemCount++;
                     var sideClass = itemCount % 2 == 0 ? "left-5" : "right-5";
-                    var dotColorClass = "";
-                    var iconClass = "";
+                    var dotColorClass = ""; // Standaard geen kleur, of een default kleur
+                    var iconClass = "fas fa-question-circle"; // Default icoon
 
                     if (item.PanelPhase != null)
                     {
-                        dotColorClass = "phase-dot";
+                        dotColorClass = "phase-dot"; // Gebruikt $primary-color
                         iconClass = "fas fa-layer-group";
                     }
                     else if (item.Document != null)
                     {
-                        dotColorClass = "document-dot";
+                        dotColorClass = "document-dot"; // Gebruikt $success-color
                         iconClass = "fas fa-file-alt";
                     }
                     else if (item.Facilitation != null)
                     {
-                        dotColorClass = "facilitation-dot";
+                        dotColorClass = "facilitation-dot"; // Gebruikt $info-color
                         iconClass = "fas fa-cogs";
                     }
+                    // Je zou hier een 'else' kunnen toevoegen voor een default dot-kleur
+                    // else { dotColorClass = "default-dot"; }
+                    // en dan een .default-dot { background-color: $some-default-color; } in je SCSS
 
                     <div class="timeline-5 @sideClass">
                         <div class="card timeline-card">
@@ -50,21 +53,28 @@
                                     @if (item.PanelPhase != null)
                                     {
                                         <span class="badge phase-badge">
-                                    <i class="@iconClass me-1"></i>Fase: @(item.PanelPhase.Phase.PhaseType.ToString() ?? "Onbekend")
-                                </span>
+                                            <i class="@iconClass me-1"></i>Fase: @(item.PanelPhase.Phase?.PhaseType.ToString() ?? "Onbekend")
+                                        </span>
                                     }
                                     else if (item.Document != null)
                                     {
                                         <span class="badge document-badge">
-                                    <i class="@iconClass me-1"></i>Verslag: @(item.Document.Title ?? "Onbekend")
-                                </span>
+                                            <i class="@iconClass me-1"></i>Verslag: @(item.Document.Title ?? "Onbekend")
+                                        </span>
                                     }
                                     else if (item.Facilitation != null)
                                     {
                                         <span class="badge facilitation-badge">
-                                    <i class="@iconClass me-1"></i>Faciliteit: @(item.Facilitation.Date.ToLongDateString())
-                                </span>
+                                            <i class="@iconClass me-1"></i>Faciliteit: @(item.Facilitation.Date.ToLongDateString())
+                                        </span>
                                     }
+                                    @* Optioneel: een default badge als geen van bovenstaande matcht *@
+                                    @* else
+                                    {
+                                        <span class="badge bg-secondary text-white">
+                                            <i class="@iconClass me-1"></i>Algemeen
+                                        </span>
+                                    } *@
                                 </div>
 
                                 <div class="timeline-content">
@@ -75,14 +85,18 @@
                         <div class="timeline-dot @dotColorClass"></div>
                     </div>
                 }
-            </div>
-            <!-- sluit main-timeline-5 -->
+            </div> <!-- sluit main-timeline-5 -->
         }
         else
         {
-            <div class="alert alert-warning" role="alert">
-                <i class="fas fa-exclamation-circle me-2"></i>Er zijn nog geen tijdlijnitems beschikbaar.
+            <div class="alert alert-info" role="alert">
+                <i class="bi bi-exclamation-circle me-2"></i>Er zijn nog geen tijdlijn items beschikbaar.
             </div>
         }
     </div> <!-- sluit container py-5 -->
 </div> <!-- sluit card-body timeline-container -->
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/dist/TimeLine.css"/>
+}   

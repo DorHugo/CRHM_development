@@ -1,11 +1,9 @@
-﻿﻿
-
-// Gebruik dezelfde variabelen als in my-panels-overview.scss of definieer ze opnieuw/importeer ze
+﻿// Gebruik dezelfde variabelen als in my-panels-overview.scss of definieer ze opnieuw/importeer ze
 $primary-color: #007bff;
 $secondary-color: #6c757d;
 $light-gray: #f8f9fa; // Achtergrond van de pagina
 $medium-gray: #e9ecef;
-$dark-gray: #343a40;
+$dark-gray: #343a40; // Wordt gebruikt voor icoonkleur en ripple
 $text-color: #212529;
 $border-color: #dee2e6;
 $success-color: #28a745;
@@ -42,29 +40,28 @@ body {
     }
   }
 
-  // Fasen strip
   .phases-strip {
     display: flex;
-    align-items: flex-start; // Items bovenaan uitlijnen als ze verschillen in hoogte (door knop)
+    align-items: flex-start;
     background-color: $card-bg;
     padding: 0.75rem 1rem;
     border-radius: $card-border-radius;
     box-shadow: $card-box-shadow;
-    overflow-x: auto; // Voor smalle schermen
+    overflow-x: auto;
 
     .phase-item-dash {
       display: flex;
-      flex-direction: column; // Voor de knop eronder
+      flex-direction: column;
       align-items: center;
       text-align: center;
       padding: 0.5rem 0.75rem;
-      min-width: 120px; // Zodat ze niet te smal worden
+      min-width: 120px;
       position: relative;
 
       .phase-icon {
-        font-size: 1.5rem; // Grotere iconen
+        font-size: 1.5rem;
         margin-bottom: 0.35rem;
-        color: $secondary-color; // Standaard (upcoming)
+        color: $secondary-color;
       }
 
       .phase-details {
@@ -86,12 +83,10 @@ body {
         padding: 0.25rem 0.6rem;
       }
 
-
       &.completed {
         .phase-icon {
           color: $success-color;
         }
-
         .phase-name-dash {
           color: $success-color;
         }
@@ -101,32 +96,27 @@ body {
         .phase-icon {
           color: $primary-color;
         }
-
         .phase-name-dash {
           font-weight: 700;
           color: $primary-color;
         }
       }
-
-      // upcoming is default styling
     }
 
     .phase-connector-dash {
-      flex-grow: 1; // Neemt resterende ruimte
+      flex-grow: 1;
       height: 2px;
       background-color: $medium-gray;
-      align-self: center; // Centreer de lijn verticaal t.o.v. de iconen
-      margin-top: 1rem; // Ongeveer op hoogte van iconen
+      align-self: center;
+      margin-top: 1rem;
       min-width: 20px;
     }
 
-    // Geen connector na het laatste item
     .phase-item-dash:last-of-type + .phase-connector-dash {
       display: none;
     }
   }
 
-  // Algemene sectie styling
   .dashboard-section {
     background-color: $card-bg;
     padding: 1.25rem;
@@ -145,12 +135,13 @@ body {
         margin-bottom: 0;
         color: $dark-gray;
         font-weight: 600;
-
         i {
           margin-right: 0.5em;
         }
       }
-
+      .d-flex.align-items-center {
+        // Grouping div for title and help icon
+      }
       .btn-link {
         text-decoration: none;
         font-size: 0.9em;
@@ -158,17 +149,14 @@ body {
     }
   }
 
-  // Recente Activiteit Lijst
   .activity-list {
     .activity-item {
       display: flex;
       align-items: flex-start;
       padding: 0.75rem 0;
-
       &:not(:last-child) {
         border-bottom: 1px dashed $medium-gray;
       }
-
       .activity-icon {
         font-size: 1.1rem;
         width: 36px;
@@ -181,25 +169,19 @@ body {
         background-color: $medium-gray;
         color: $secondary-color;
         flex-shrink: 0;
-
         &.success {
-          background-color: ($success-color, 35%);
+          background-color: rgba($success-color, 0.2);
           color: $success-color;
         }
-
         &.info {
-          background-color: ($info-color, 35%);
+          background-color: rgba($info-color, 0.2);
           color: $info-color;
         }
-
         &.warning {
-          background-color: ($warning-color, 35%);
+          background-color: rgba($warning-color, 0.2);
           color: $warning-color;
         }
-
-        // etc. voor andere statussen
       }
-
       .activity-content {
         .activity-text {
           display: block;
@@ -207,7 +189,6 @@ body {
           font-size: 0.9em;
           line-height: 1.4;
         }
-
         .activity-meta {
           font-size: 0.75em;
         }
@@ -215,32 +196,26 @@ body {
     }
   }
 
-  // Snelle Statistieken
   .quick-stats-section {
     .stat-item {
       margin-bottom: 1.25rem;
-
       &:last-child {
         margin-bottom: 0;
       }
-
       .stat-label {
         font-size: 0.85em;
         color: $secondary-color;
         margin-bottom: 0.25rem;
-
         i {
           font-size: 0.9em;
         }
       }
-
       .stat-value {
         font-size: 1.5rem;
         font-weight: 600;
         color: $dark-gray;
         line-height: 1;
       }
-
       .stat-progress {
         margin-top: 0.35rem;
       }
@@ -248,84 +223,134 @@ body {
   }
 }
 
-// ... (bestaande SCSS voor panel-dashboard) ...
-
-// NIEUWE STIJLEN VOOR TAKENLIJST
 .tasks-list {
-  // margin-top: 1rem; // Al in HTML gezet via mt-3 op .tasks-list
+  // margin-top: 1rem; // Already set in HTML
 }
 
 .task-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #ffffff; // $card-bg of specifieke kleur
+  background-color: #ffffff;
   padding: 0.85rem 1.15rem;
-  border-radius: 0.35rem; // $card-border-radius / 2;
+  border-radius: 0.35rem;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
   margin-bottom: 0.85rem;
   transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
-  border: 1px solid #dee2e6; // $border-color
+  border: 1px solid $border-color;
 
   &:hover {
     transform: scale(1.015);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
-    border-color: #ced4da; // darken($border-color, 5%);
+    border-color: darken($border-color, 5%);
+  }
+
+  .task-description-left {
+    flex-grow: 1;
+    .task-title {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: $text-color;
+      margin-bottom: 0.15rem;
+      line-height: 1.3;
+    }
+    .task-date-info {
+      font-size: 0.78em;
+      color: $secondary-color;
+    }
   }
 
   .task-status-indicator {
     flex-shrink: 0;
-    margin-right: 1.15rem;
-
+    margin-left: 1.15rem;
     .task-complete-btn {
       padding: 0.2rem 0.45rem;
       line-height: 1.2;
-      border-radius: 50%; // Maak de knop rond
-      width: 28px; // Vaste breedte/hoogte voor ronde knop
+      border-radius: 50%;
+      width: 28px;
       height: 28px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-
       i {
         font-size: 0.9em;
       }
     }
-
     .task-completed-icon {
       font-size: 1.5rem;
-      line-height: 1; // Zorgt dat het vinkje goed uitlijnt als er geen knop is.
-    }
-  }
-
-  .task-description-right {
-    flex-grow: 1;
-    text-align: right;
-
-    .task-title {
-      font-weight: 500;
-      font-size: 0.9rem;
-      color: #212529; // $text-color;
-      margin-bottom: 0.15rem;
-      line-height: 1.3;
-    }
-
-    .task-date-info {
-      font-size: 0.78em;
-      color: #6c757d; // $secondary-color;
+      line-height: 1;
     }
   }
 
   &.completed {
-    background-color: #f4fef7; // lighten($success-color, 48%);
-    border-left: 4px solid #28a745; // $success-color;
+    background-color: lighten($success-color, 48%);
+    border-left: 4px solid $success-color;
     padding-left: calc(1.15rem - 4px);
-
     .task-title {
       text-decoration: line-through;
-      color: #5a6268; // lighten($text-color, 25%);
+      color: lighten($text-color, 25%);
     }
   }
 }
 
-// Einde NIEUWE STIJLEN VOOR TAKENLIJST
+// STIJLEN VOOR HELP ICOON EN RIPPLE ANIMATIE
+.help-icon {
+  font-size: 1rem;
+  line-height: 1;
+  position: relative; // CRUCIAAL voor ::after positionering
+  background: transparent;
+  border: none;
+  padding: 0;
+
+  &:hover,
+  &:focus {
+    text-decoration: none;
+    outline: none;
+    box-shadow: none;
+  }
+
+  i {
+    color: $dark-gray;
+    vertical-align: middle;
+    font-size: 1.25em; // Maakt het icoon iets groter t.o.v. de button's font-size.
+    // Als je Bootstrap fs- utility classes gebruikt in HTML, kan deze overbodig zijn/conflicteren.
+  }
+
+  // Ripple animatie
+  &::after {
+    content: ''; // CRUCIAAL: Pseudo-elementen hebben content nodig, zelfs als het leeg is
+    display: block; // CRUCIAAL: Zodat het afmetingen kan hebben en zichtbaar is
+    position: absolute; // CRUCIAAL: Positionering t.o.v. .help-icon
+    top: 50%;
+    left: 50%;
+    width: 1.25em; // Baseer op de (iets vergrote) icoongrootte
+    height: 1.25em; // Baseer op de (iets vergrote) icoongrootte
+    border-radius: 50%;
+    background-color: rgba($dark-gray, 0.25); // Ripple kleur (donkergrijs met transparantie)
+    transform: translate(-50%, -50%) scale(1); // Startpositie en -grootte
+    opacity: 0; // Start onzichtbaar
+
+    // Animatie eigenschappen:
+    animation-name: ripple;
+    animation-duration: 1.7s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-out;
+    // Korter: animation: ripple 1.7s infinite ease-out; 
+
+    z-index: -1; // Achter het icoon zelf
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.7;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(3.5);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}

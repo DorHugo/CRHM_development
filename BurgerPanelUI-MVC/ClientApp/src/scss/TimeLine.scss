@@ -1,116 +1,137 @@
-﻿﻿
-
-// Kleurenpalet
+﻿// Kleurenpalet (gebruikt binnen deze tijdlijn SCSS)
 $primary-color: #4361ee;
 $secondary-color: #3f37c9;
 $success-color: #4cc9f0;
 $info-color: #4895ef;
 $warning-color: #f72585;
-$light-color: #f8f9fa;
-$dark-color: #212529;
+$light-color: #f8f9fa; // Kan gebruikt worden voor achtergronden als nodig
+$dark-color: #212529; // Voor tekst etc.
 
-// Timeline variabelen
-$timeline-line-color: rgba(67, 97, 238, 0.2);
+// Timeline specifieke variabelen
+$timeline-line-color: rgba(67, 97, 238, 0.2); // Kleur van de centrale lijn, afgeleid van primary
 $timeline-line-width: 4px;
 $timeline-dot-size: 22px;
-$timeline-dot-border: 3px solid white;
-$timeline-arrow-size: 12px;
+$timeline-dot-border: 3px solid white; // Rand van de bolletjes
+$timeline-arrow-size: 12px; // Grootte van de pijltjes aan de kaarten
 $card-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
 $card-hover-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-$breakpoint-md: 768px;
+$breakpoint-md: 768px; // Media query breekpunt
+
+// Optioneel: Als je de $light-bg-darker-1-5 uit site.scss hier wilt gebruiken voor consistentie
+// $timeline-container-bg: #f2f3f4; // Voorbeeld, als de container een specifieke achtergrond nodig heeft
 
 .timeline-container {
+  // Als je een specifieke achtergrond voor de .timeline-container wilt, kun je die hier instellen
+  // background-color: $timeline-container-bg; // bijvoorbeeld
+  // padding: 2rem 0; // Ruimte rond de hele tijdlijn sectie
+
   .timeline-description {
-    color: #6c757d;
-    margin-bottom: 2rem;
+    color: #6c757d; // Standaard Bootstrap muted text kleur
+    margin-bottom: 2rem; // Ruimte onder de beschrijvende tekst
+    text-align: center; // Als de beschrijving gecentreerd moet zijn
+    max-width: 700px; // Voorkom dat de tekst te breed wordt
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 
 .main-timeline-5 {
   position: relative;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding-top: 20px;
+  max-width: 1000px; // Maximale breedte van de tijdlijn
+  margin: 0 auto; // Centreren van de tijdlijn
+  padding-top: 20px; // Ruimte aan de bovenkant
 
   &::before {
     content: "";
     position: absolute;
     width: $timeline-line-width;
-    background: linear-gradient(to bottom, $timeline-line-color, rgba(67, 97, 238, 0.8), $timeline-line-color);
+    // Gradient voor de lijn voor een mooier effect
+    background: linear-gradient(to bottom, $timeline-line-color, rgba($primary-color, 0.8), $timeline-line-color);
     top: 0;
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    border-radius: 10px;
+    border-radius: $timeline-line-width / 2; // Afgeronde lijn
   }
 }
 
 .timeline-5 {
   position: relative;
   width: 50%;
-  padding-bottom: 40px;
-  transition: all 0.3s ease;
+  padding-bottom: 40px; // Ruimte onder elk tijdlijn item
+  transition: opacity 0.3s ease, transform 0.3s ease; // Voor eventuele animaties
 
   .timeline-card {
-    border: none;
-    border-radius: 12px;
+    border: none; // Geen standaard rand
+    border-radius: 12px; // Afgeronde hoeken voor de kaarten
     box-shadow: $card-shadow;
-    transition: all 0.3s ease;
-    overflow: hidden;
-    background: white;
-    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden; // Zorgt dat elementen binnen de kaart blijven
+    background: white; // Achtergrond van de kaart
+    position: relative; // Nodig voor de pseudo-element pijltjes
 
     &:hover {
-      transform: translateY(-5px);
+      transform: translateY(-5px); // Lift effect bij hover
       box-shadow: $card-hover-shadow;
 
-      .timeline-title {
-        color: $primary-color;
+      .timeline-header .timeline-title { // Of .timeline-item-header .timeline-title afhankelijk van HTML structuur
+        color: $primary-color; // Titelkleur verandert bij hover
       }
     }
 
     .card-body {
-      .timeline-header {
-        margin-bottom: 12px;
+      padding: 1.25rem 1.5rem; // Interne padding van de kaart (Bootstrap default is p-3 of p-4)
+
+      // Zorg dat de class in je HTML overeenkomt (timeline-header of timeline-item-header)
+      .timeline-header, .timeline-item-header {
+        margin-bottom: 12px; // Ruimte onder de header sectie
 
         .timeline-title {
-          font-weight: 600;
+          font-weight: 600; // Semi-bold titel
+          font-size: 1.1rem; // Titelgrootte
           color: $dark-color;
           transition: color 0.3s ease;
-          margin-bottom: 5px;
+          margin-bottom: 5px; // Ruimte onder de titel
         }
 
         .timeline-date {
           font-size: 0.85em;
-          color: #6c757d;
+          color: #6c757d; // Muted kleur voor de datum
           display: flex;
           align-items: center;
+
+          i {
+            margin-right: 0.5em; // Ruimte naast het klok icoon
+          }
         }
       }
 
       .timeline-badges {
-        margin-bottom: 15px;
+        margin-bottom: 15px; // Ruimte onder de badges
 
         .badge {
           padding: 6px 10px;
           font-weight: 500;
           font-size: 0.8em;
-          border-radius: 6px;
-          margin-right: 8px;
+          border-radius: 6px; // Afgeronde badges
+          margin-right: 8px; // Ruimte tussen badges
+          margin-bottom: 5px; // Ruimte als badges wrappen
 
           i {
-            font-size: 0.9em;
+            font-size: 0.9em; // Icoongrootte binnen badge
+            margin-right: 0.4em; // Ruimte naast icoon in badge
           }
         }
 
+        // Specifieke badge kleuren
         .phase-badge {
-          background-color: rgba($primary-color, 0.1);
-          color: $primary-color;
+          background-color: rgba($primary-color, 0.1); // Lichte achtergrond
+          color: $primary-color; // Tekstkleur
         }
 
         .document-badge {
           background-color: rgba($success-color, 0.1);
-          color: darken($success-color, 15%);
+          color: darken($success-color, 15%); // Iets donkerdere tekst voor contrast
         }
 
         .facilitation-badge {
@@ -121,62 +142,67 @@ $breakpoint-md: 768px;
 
       .timeline-content {
         p {
-          color: #495057;
-          line-height: 1.7;
-          margin-bottom: 0;
+          color: #495057; // Tekstkleur voor de content
+          line-height: 1.7; // Regelafstand
+          margin-bottom: 0; // Geen extra marge onder de paragraaf in de content
+          font-size: 0.9rem; // Tekstgrootte content
         }
+        // Voeg hier eventueel styling toe voor andere elementen binnen .timeline-content (ul, li, etc.)
       }
     }
   }
 
+  // Stijling voor het bolletje op de tijdlijn
   .timeline-dot {
     position: absolute;
     width: $timeline-dot-size;
     height: $timeline-dot-size;
     border: $timeline-dot-border;
-    border-radius: 50%;
-    top: 20px;
-    z-index: 2;
-    box-shadow: 0 0 0 4px rgba($primary-color, 0.2);
-    transition: all 0.3s ease;
+    border-radius: 50%; // Perfect rond
+    top: 20px; // Verticale positie van het bolletje (pas aan indien nodig)
+    z-index: 2; // Boven de lijn, onder de kaart-pijl als die overlapt
+    box-shadow: 0 0 0 4px rgba($primary-color, 0.2); // Zachte gloed rond het bolletje
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
   }
 
+  // Styling voor items aan de linkerkant
   &.left-5 {
     left: 0;
-    padding-right: 40px;
+    padding-right: calc(50px + (#{$timeline-dot-size} / 2)); // Dynamische padding rechts
     padding-left: 0;
 
     .timeline-dot {
-      right: -($timeline-dot-size / 2);
+      right: calc(-#{$timeline-dot-size} / 2); // Positioneert het bolletje op de lijn
     }
 
     .timeline-card {
-      &::after {
+      &::after { // Pijltje naar rechts
         content: '';
         position: absolute;
-        top: 24px;
+        top: 24px; // Lijn uit met de .timeline-dot top + een beetje
         right: -$timeline-arrow-size;
         width: 0;
         height: 0;
         border-style: solid;
         border-width: $timeline-arrow-size 0 $timeline-arrow-size $timeline-arrow-size;
-        border-color: transparent transparent transparent white;
-        filter: drop-shadow(2px 0 2px rgba(0, 0, 0, 0.1));
+        border-color: transparent transparent transparent white; // Pijlkleur (match kaart achtergrond)
+        filter: drop-shadow(1px 0px 1px rgba(0, 0, 0, 0.05)); // Subtiele schaduw voor diepte
       }
     }
   }
 
+  // Styling voor items aan de rechterkant
   &.right-5 {
     left: 50%;
-    padding-left: 40px;
+    padding-left: calc(50px + (#{$timeline-dot-size} / 2)); // Dynamische padding links
     padding-right: 0;
 
     .timeline-dot {
-      left: -($timeline-dot-size / 2);
+      left: calc(-#{$timeline-dot-size} / 2); // Positioneert het bolletje op de lijn
     }
 
     .timeline-card {
-      &::after {
+      &::after { // Pijltje naar links
         content: '';
         position: absolute;
         top: 24px;
@@ -186,13 +212,13 @@ $breakpoint-md: 768px;
         border-style: solid;
         border-width: $timeline-arrow-size $timeline-arrow-size $timeline-arrow-size 0;
         border-color: transparent white transparent transparent;
-        filter: drop-shadow(-2px 0 2px rgba(0, 0, 0, 0.1));
+        filter: drop-shadow(-1px 0px 1px rgba(0, 0, 0, 0.05));
       }
     }
   }
 }
 
-// Dot kleuren op basis van item type
+// Kleuren voor de bolletjes, gebaseerd op de class die in de HTML wordt toegevoegd
 .phase-dot {
   background-color: $primary-color;
   box-shadow: 0 0 0 4px rgba($primary-color, 0.2);
@@ -208,24 +234,27 @@ $breakpoint-md: 768px;
   box-shadow: 0 0 0 4px rgba($info-color, 0.2);
 }
 
-// Responsive design
+// Responsive design aanpassingen
 @media (max-width: $breakpoint-md) {
   .main-timeline-5 {
+    padding-top: 0;
     &::before {
-      left: $timeline-dot-size;
+      // Op mobiel, lijn aan de linkerkant
+      left: $timeline-dot-size / 2 + 5px; // Lijn iets naast de dots
       transform: none;
     }
   }
 
   .timeline-5 {
     width: 100%;
-    padding-left: 60px !important;
-    padding-right: 15px !important;
+    // Padding links om ruimte te maken voor de lijn en dot
+    padding-left: ($timeline-dot-size) + 30px !important; // Vaste padding links
+    padding-right: 15px !important; // Standaard padding rechts
 
-    &.left-5, &.right-5 {
+    &.left-5, &.right-5 { // Beide kanten gedragen zich hetzelfde op mobiel
       left: 0;
 
-      .timeline-card::after {
+      .timeline-card::after { // Pijl altijd naar links op mobiel
         left: -$timeline-arrow-size !important;
         right: auto !important;
         border-width: $timeline-arrow-size $timeline-arrow-size $timeline-arrow-size 0 !important;
@@ -234,7 +263,8 @@ $breakpoint-md: 768px;
     }
 
     .timeline-dot {
-      left: ($timeline-dot-size / 2) !important;
+      // Dots aan de linkerkant van de kaart, op de lijn
+      left: calc(-#{$timeline-dot-size} / 2 - 25px) !important; // Positionering van de dot
       right: auto !important;
     }
   }

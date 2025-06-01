@@ -4,65 +4,76 @@
 <div class="card-body">
     <h2 class="card-title"><i class="fas fa-folder-open"></i> Documenten & Informatie</h2>
     <p class="intro-text">Alle publieke documenten met betrekking tot dit burgerpanel zijn hier beschikbaar:</p>
-    @if (User.IsInRole("Organisatie"))
+
+    @if (Model == null || !Model.Any()) // Controleer of Model null is of leeg
     {
-        <div class="mb-3">
-            <a asp-controller="Organization" asp-action="Verslagen" asp-route-panelId="@Model.First().PanelId"
-               class="btn btn-success">
-                <i class="fas fa-upload"></i> Nieuw document toevoegen
-            </a>
+        <div class="alert alert-info" role="alert">
+            <i class="bi bi-exclamation-circle me-2"></i>Er zijn nog geen Documenten beschikbaar.
         </div>
     }
-    @foreach (var document in Model)
+    else
     {
-        // Filter logica
-        var magZien = false;
-
-        if (document.Visibility == Visibility.Publiek)
+        // Alleen als er documenten zijn, tonen we de "Nieuw document toevoegen" knop (omdat PanelId ervan afhankelijk is)
+        @if (User.IsInRole("Organisatie"))
         {
-            magZien = true;
-        }
-        else if (document.Visibility == Visibility.PanelLeden && (User.IsInRole("PanelLid") || User.IsInRole("Organisatie")))
-        {
-            magZien = true;
-        }
-        else if (document.Visibility == Visibility.Prive && User.IsInRole("Organisatie"))
-        {
-            magZien = true;
+            <div class="mb-3">
+                <a asp-controller="Organization" asp-action="Verslagen" asp-route-panelId="@Model.First().PanelId"
+                   class="btn btn-success">
+                    <i class="fas fa-upload"></i> Nieuw document toevoegen
+                </a>
+            </div>
         }
 
-        if (!magZien)
+        @foreach (var document in Model) // Model is hier gegarandeerd niet null en heeft items
         {
-            continue; // sla over
-        }
+            // Filter logica
+            var magZien = false;
 
-        <div class="document-card card">
-            <div class="card-body">
-                <div class="d-flex flex-column flex-sm-row align-items-sm-start">
-                    <div class="flex-grow-1 mb-3 mb-sm-0 me-sm-3">
-                        <div class="document-header">
-                            <i class="fas fa-file-pdf document-icon pdf"></i>
-                            <div>
-                                <h3 class="document-title">@document.Title</h3>
-                                <div class="document-meta">
-                                    <span class="meta-badge"><i
-                                            class="far fa-calendar-alt"></i> @document.CreatedAt.ToString("dd MMMM, yyyy")</span>
-                                    <span class="meta-badge"><i class="far fa-file"></i> @document.FileType</span>
+            if (document.Visibility == Visibility.Publiek)
+            {
+                magZien = true;
+            }
+            else if (document.Visibility == Visibility.PanelLeden && (User.IsInRole("PanelLid") || User.IsInRole("Organisatie")))
+            {
+                magZien = true;
+            }
+            else if (document.Visibility == Visibility.Prive && User.IsInRole("Organisatie"))
+            {
+                magZien = true;
+            }
+
+            if (!magZien)
+            {
+                continue; // sla over
+            }
+
+            <div class="document-card card mb-3"> @* mb-3 toegevoegd voor spacing tussen kaarten *@
+                <div class="card-body">
+                    <div class="d-flex flex-column flex-sm-row align-items-sm-start">
+                        <div class="flex-grow-1 mb-3 mb-sm-0 me-sm-3">
+                            <div class="document-header d-flex align-items-center"> @* d-flex en align-items-center voor icon en tekst naast elkaar *@
+                                <i class="fas fa-file-pdf document-icon pdf fa-2x me-3"></i> @* fa-2x voor groter icoon, me-3 voor marge rechts *@
+                                <div>
+                                    <h3 class="document-title h5 mb-1">@document.Title</h3> @* h5 en mb-1 voor betere styling *@
+                                    <div class="document-meta">
+                                        <span class="meta-badge me-2"><i @* me-2 voor marge rechts *@
+                                                class="far fa-calendar-alt"></i> @document.CreatedAt.ToString("dd MMMM, yyyy")</span>
+                                        <span class="meta-badge"><i class="far fa-file"></i> @document.FileType</span>
+                                    </div>
                                 </div>
                             </div>
+                            <p class="document-excerpt mt-2"> @* mt-2 voor marge boven *@
+                                @document.Data @*  Zorg ervoor dat Data niet te lang is of gebruik een samenvatting *@
+                            </p>
                         </div>
-                        <p class="document-excerpt">
-                            @document.Data
-                            <span class="read-more">Lees verder</span>
-                        </p>
-                    </div>
-                    <div class="document-actions flex-shrink-0">
-                        <a href="#" class="btn btn-primary">
-                            <i class="fas fa-download"></i> Download
-                        </a>
+                        <div class="document-actions flex-shrink-0 align-self-sm-center"> @* align-self-sm-center voor verticale centrering op sm schermen *@
+                            <a href="#" class="btn btn-primary btn-sm"> @* btn-sm voor kleinere knop *@
+                                <i class="fas fa-download"></i> Download
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        }
     }
 </div>

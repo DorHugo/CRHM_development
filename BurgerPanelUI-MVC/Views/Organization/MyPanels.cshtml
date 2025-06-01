@@ -51,11 +51,11 @@
                     </a>
                 </div>
             }
-            <div class="col">
-                <a href="#" class="panel-card-link add-panel-card" data-bs-toggle="modal"
+            <div class="col" id="addPanelPlaceholderCol">
+                <a href="#" class="panel-card-link add-panel-card h-100" data-bs-toggle="modal"  
                    data-bs-target="#createPanelModal">
                     <div class="card panel-interactive-card h-100">
-                        <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                        <div class="card-body d-flex flex-column justify-content-center align-items-center text-center h-100"> <!-- Added h-100 -->
                             <i class="fas fa-plus fa-3x text-primary mb-3"></i>
                             <h5 class="card-title panel-title mb-0">Nieuw Panel Toevoegen</h5>
                         </div>
@@ -74,6 +74,20 @@
                     data-bs-target="#createPanelModal">
                 <i class="fas fa-plus me-2"></i>Nieuw Panel Toevoegen
             </button>
+        </div>
+         <!-- Placeholder for panels list if it starts empty -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 d-none" id="PanelsList">
+             <div class="col" id="addPanelPlaceholderCol">
+                <a href="#" class="panel-card-link add-panel-card h-100" data-bs-toggle="modal" 
+                   data-bs-target="#createPanelModal">
+                    <div class="card panel-interactive-card h-100">
+                        <div class="card-body d-flex flex-column justify-content-center align-items-center text-center h-100"> <!-- Added h-100 -->
+                            <i class="fas fa-plus fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title panel-title mb-0">Nieuw Panel Toevoegen</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
         </div>
     }
 </div>
@@ -129,8 +143,6 @@
         </div>
     </div>
 </div>
-
-<link rel="stylesheet" href="~/dist/MyPanels.css"/>
 
 @section Scripts
 {

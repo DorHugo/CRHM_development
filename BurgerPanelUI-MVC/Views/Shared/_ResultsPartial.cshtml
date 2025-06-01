@@ -1,13 +1,13 @@
 ﻿@using BurgerPanelDomain.Panel
 @model IEnumerable<BurgerPanelDomain.Panel.Recommendation>
 
-<div class="card-body timeline-container">
-    <h2 class="card-title"><i class="fas fa-calendar-alt"></i> Tijdlijn & Proces</h2>
+<div class="card-body">
+    <h2 class="card-title"><i class="fas fa-calendar-alt"></i>  Resultaten</h2>
     <p class="timeline-description">
-        Het burgerpanel doorliep een zorgvuldig proces van 5 maanden, van selectie tot aanbevelingen.
-        Hieronder ziet u de verschillende fasen:
+        Hier ziet u aanbevelingen en resultaten van het burgerpanel. Deze aanbevelingen zijn het resultaat van de votings
+        die werden uitevoerd tijdens de panelbijeenkomsten. U kunt stemmen op deze aanbevelingen en uw mening geven als u een panellid <bent class=""></bent>
     </p>
-    @if (User.IsInRole("Organisatie"))
+    @if (User.IsInRole("Organisatie") && Model.Any())
     {
         <div class="mb-3">
             <a asp-controller="PanelManagement" asp-action="GetAllResults" asp-route-panelId="@Model.First().PanelId"
@@ -104,10 +104,8 @@
     }
     else
     {
-        <div class="container py-4">
-            <div class="alert alert-warning" role="alert">
-                <i class="fas fa-exclamation-circle me-2"></i>Er zijn nog geen resultaten beschikbaar.
-            </div>
+        <div class="alert alert-info" role="alert">
+            <i class="bi bi-exclamation-circle me-2"></i>Er zijn nog geen Resultaten beschikbaar.
         </div>
     }
 </div>

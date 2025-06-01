@@ -1,12 +1,11 @@
 ﻿@model IEnumerable<BurgerPanelDomain.ContentManagement.Announcement>
 
-<div class="announcements-container">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="announcements-title">
-            <i class="fas fa-bullhorn me-2"></i>Nieuws & Updates
-        </h2>
-    </div>
-    @if (User.IsInRole("Organisatie"))
+<div class="card-body">
+    <h2 class="card-title"><i class="fas fa-calendar-alt"></i> Aankondingen</h2>
+    <p class="timeline-description">
+        Hier kunt u aankondigingen en updates vinden over het burgerpanel. Deze aankondigingen worden geplaatst door de organisatie en bevatten belangrijke informatie over het panel, zoals nieuwe bijeenkomsten, resultaten en andere relevante mededelingen.
+    </p>
+    @if (User.IsInRole("Organisatie") && Model.Any())
     {
         <div class="mb-3">
             <a asp-controller="Organization" asp-action="Announcements" asp-route-panelId="@Model.First().Panel.PanelId"
@@ -42,8 +41,8 @@
     }
     else
     {
-        <div class="alert alert-info">
-            <i class="fas fa-info-circle me-2"></i>Er zijn momenteel geen aankondigingen.
+        <div class="alert alert-info" role="alert">
+            <i class="bi bi-exclamation-circle me-2"></i>Er zijn nog geen Aankondingen beschikbaar.
         </div>
     }
 </div>

@@ -138,7 +138,12 @@ else
         </header>
         <section class="input-section card mb-5 mx-auto" style="max-width: 900px;">
             <div class="card-body">
-                <h5 class="card-title mb-4">Algemene informatie</h5>
+                <h5 class="card-title mb-4">
+                    Algemene informatie
+                    <a href="#" class="ms-1 help-icon" data-bs-toggle="modal" data-bs-target="#algemeneInfoHelpModal" aria-label="Hulp bij Algemene Informatie">
+                        <i class="bi bi-question-circle-fill text-info"></i>
+                    </a>
+                </h5>
                 <div class="row g-3 align-items-end">
                     <div class="col-md-4 position-relative">
                         <label for="Gemeente" class="form-label">Gemeente</label>
@@ -169,7 +174,12 @@ else
         </section>
         <div class="container">
             <hr class="my-5">
-            <h2 class="text-center mb-4">Vast Loting Criteria</h2>
+            <h2 class="text-center mb-4">
+                Vast Loting Criteria
+                <a href="#" class="ms-1 help-icon" data-bs-toggle="modal" data-bs-target="#vasteLotingCriteriaHelpModal" aria-label="Hulp bij Vast Loting Criteria">
+                    <i class="bi bi-question-circle-fill text-info"></i>
+                </a>
+            </h2>
             <p class="lead text-center mb-5">Definieer hieronder de naam, het gewicht en de criteria voor de loting.</p>
             <section class="questionnaire-details-section mb-5">
                 <h5 class="mb-3 section-subtitle">Details Loting</h5>
@@ -268,7 +278,7 @@ else
                                         <div class="mt-2 mt-md-0 order-md-3">
                                             <button id="delete-@questionGroup.QuestionGroupId" type="button"
                                                     class="btn btn-sm btn-outline-danger btn-delete-group deleteQuestionGroup">
-                                                <i class="fas fa-trash-alt d-md-none"></i>
+                                                <i class="fas fa-trash-alt d-md-none"></i> @* Assuming FontAwesome, use bi-trash if Bootstrap Icons preferred *@
                                                 <span class="d-none d-md-inline">Verwijder</span>
                                             </button>
                                         </div>
@@ -280,14 +290,19 @@ else
                 }
             </section>
             <section class="extra-questions-display-section mt-5" id="ExtraQuestionsDisplay">
-                <h3 class="text-center mb-4">Extra Informatieve Vragen</h3>
+                 <h3 class="text-center mb-4">
+                    Extra Informatieve Vragen
+                    <a href="#" class="ms-1 help-icon" data-bs-toggle="modal" data-bs-target="#extraVragenHelpModal" aria-label="Hulp bij Extra Informatieve Vragen">
+                        <i class="bi bi-question-circle-fill text-info"></i>
+                    </a>
+                </h3>
                 <div class="extra-questions-container" id="extra-questions-container">
 
                     @if (Model.ExtraQuestions != null && Model.ExtraQuestions.Any())
                     {
                         @foreach (var question in Model.ExtraQuestions)
                         {
-                            <div class="card mb-3 question-card" id="extraQuestion-@question.QuestionId">
+                            <div class="card mb-3 question-card" id="extraQuestion-@question.QuestionId"> @* Re-using .question-card for consistent styling *@
                                 <div class="card-body">
                                     <div class="d-flex justify-content-between align-items-start">
                                         <div class="question-content">
@@ -355,6 +370,7 @@ else
     </div>
 }
 
+@* Loading Modal *@
 <div class="modal fade" id="loadingModal" tabindex="-1" aria-labelledby="loadingModalLabel" aria-hidden="true"
      data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-centered">
@@ -374,6 +390,7 @@ else
     </div>
 </div>
 
+@* Question Group Details Modal *@
 <div class="modal fade" id="questionGroupModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -396,6 +413,7 @@ else
     </div>
 </div>
 
+@* Extra Question Modal *@
 <div class="modal fade" id="extraQuestionModal" tabindex="-1" aria-labelledby="extraQuestionModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-lg">
@@ -441,13 +459,145 @@ else
 </div>
 
 
+@* Help Modals *@
+<div class="modal fade" id="algemeneInfoHelpModal" tabindex="-1" aria-labelledby="algemeneInfoHelpModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="algemeneInfoHelpModalLabel"><i class="bi bi-info-circle me-2"></i>Hulp: Algemene Informatie</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Hier configureert u de basisgegevens voor uw rekrutering:</p>
+                <ul>
+                    <li><strong>Gemeente:</strong> De naam van de gemeente waarvoor de rekrutering plaatsvindt. Dit wordt gebruikt voor context en kan later relevant zijn voor analyses.</li>
+                    <li><strong>Grootte van gemeente:</strong> Dit veld wordt doorgaans automatisch ingevuld (indien data beschikbaar) na het ingeven van de gemeente en kan informatief zijn.</li>
+                    <li><strong>Gewenste groepsgrootte:</strong> Het totale aantal deelnemers dat u wenst te rekruteren voor het panel. Dit getal is cruciaal voor het berekenen van de verdeling over de verschillende lotingscriteria.</li>
+                </ul>
+                <p>Klik op "Laad ingegeven" om eventuele automatische gegevens te laden en de ingevoerde waarden te bevestigen voor de volgende stappen.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="vasteLotingCriteriaHelpModal" tabindex="-1" aria-labelledby="vasteLotingCriteriaHelpModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="vasteLotingCriteriaHelpModalLabel"><i class="bi bi-sliders me-2"></i>Hulp: Vast Loting Criteria</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>In deze sectie definieert u de verschillende criteria (deelgroepen) die gebruikt zullen worden bij de loting. Voor elke deelgroep specificeert u:</p>
+                <ul>
+                    <li><strong>Naam van de loting (deelgroep):</strong> Een duidelijke naam voor deze specifieke set criteria (bv. "Jongeren 18-25 jaar", "Inwoners Wijk Noord").</li>
+                    <li><strong>Gewicht/Score voor deze criteria (%):</strong> Het percentage van de totale gewenste groepsgrootte dat aan deze deelgroep wordt toegewezen. De som van alle percentages voor alle deelgroepen moet idealiter 100% zijn.</li>
+                    <li><strong>Criteria (Vragen en Antwoorden):</strong> Selecteer de antwoorden op de standaardvragen (zoals leeftijd, geslacht, etc.) die overeenkomen met deze deelgroep. Een deelnemer moet aan <em>alle</em> geselecteerde criteria binnen een deelgroep voldoen om er deel van uit te maken. U kunt een vraag leeg laten (geen optie selecteren) indien dit criterium niet relevant is voor de deelgroep.</li>
+                </ul>
+                <p><strong>Belangrijk:</strong> U kunt meerdere deelgroepen aanmaken. Klik op "Voeg Loting Criteria Toe" om een geconfigureerde deelgroep op te slaan. Deze verschijnt dan onder "Toegevoegde Loting Criteria".</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="extraVragenHelpModal" tabindex="-1" aria-labelledby="extraVragenHelpModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="extraVragenHelpModalLabel"><i class="bi bi-patch-question me-2"></i>Hulp: Extra Informatieve Vragen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Hier kunt u extra vragen toevoegen die geen directe invloed hebben op de loting zelf, maar die wel worden gesteld aan potentiële deelnemers. De antwoorden op deze vragen kunnen later gebruikt worden voor:</p>
+                <ul>
+                    <li>Segmentatie van uw panel.</li>
+                    <li>Analyse van de deelnemers.</li>
+                    <li>Betere targeting voor toekomstige bevragingen of participatietrajecten.</li>
+                </ul>
+                <p>U kunt twee types vragen toevoegen via de knop "Nieuwe Vraag Toevoegen":</p>
+                <ul>
+                    <li><strong>Meerkeuzevragen:</strong> Definieer de vraag en de mogelijke antwoordopties.</li>
+                    <li><strong>Open vragen:</strong> Definieer enkel de vraag. Deelnemers kunnen een vrij antwoord ingeven.</li>
+                </ul>
+                <p>Toegevoegde vragen verschijnen in een lijst en kunnen individueel verwijderd worden.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 @section Scripts
 {
     <script src="~/dist/RekruteringQuestionGroup.entry.js" type="module"></script>
+    <script type="module">
+        document.addEventListener('DOMContentLoaded', function () {
+            const formForRadios = document.getElementById('FormId');
+            if (formForRadios) {
+                const radiosInForm = formForRadios.querySelectorAll('input[type="radio"].form-check-input');
+
+                radiosInForm.forEach(radio => {
+                    // Store the state on mousedown for reliable toggle
+                    radio.addEventListener('mousedown', function() {
+                        this.dataset.mousedownChecked = this.checked;
+                    });
+
+                    radio.addEventListener('click', function() {
+                        const currentRadio = this; // radio that was clicked
+                        if (currentRadio.dataset.mousedownChecked === 'true' && currentRadio.checked) {
+                            // It was checked on mousedown, and it's still checked after the click's default action
+                            // This implies it was a click on an already selected radio. So, uncheck it.
+                            currentRadio.checked = false;
+                            // Dispatch change event for any listeners (e.g., if RekruteringQuestionGroup.entry.js uses it)
+                            currentRadio.dispatchEvent(new Event('change', { bubbles: true }));
+                        }
+                        
+                        // Update label active states for all radios in this specific question group
+                        const groupName = currentRadio.name;
+                        const radiosInGroup = formForRadios.querySelectorAll(`input[type="radio"][name="${groupName}"]`);
+                        
+                        radiosInGroup.forEach(rb => {
+                            const label = formForRadios.querySelector(`label[for="${rb.id}"]`);
+                            if (label) {
+                                if (rb.checked) {
+                                    label.classList.add('active-radio-label');
+                                } else {
+                                    label.classList.remove('active-radio-label');
+                                }
+                            }
+                        });
+                        delete currentRadio.dataset.mousedownChecked; // Clean up
+                    });
+
+                    // Initial state for labels on page load
+                    const label = formForRadios.querySelector(`label[for="${radio.id}"]`);
+                    if (label && radio.checked) {
+                         label.classList.add('active-radio-label');
+                    }
+                });
+            }
+        });
+    </script>
 }
 
 @section Styles
 {
     <link rel="stylesheet" href="~/dist/RekruteringQuestionGroup.css"/>
+    <style>
+        .help-icon {
+            text-decoration: none;
+        }
+        .help-icon i {
+            font-size: 1rem; /* Adjust size as needed */
+            vertical-align: middle;
+        }
+    </style>
 }
