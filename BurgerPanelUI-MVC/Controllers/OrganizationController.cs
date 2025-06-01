@@ -158,10 +158,11 @@ public class OrganizationController : Controller
     {
         var recruitment =
             await _recruitmentManager.GetRecruitmentWithQuestionGroupsFromPanelId(panelId);
-        if(recruitment == null)
+        if (recruitment == null)
         {
             return View(new LotingViewModel());
         }
+
         var questionStats = new List<QuestionStatsDto>();
         if (recruitment != null && recruitment.ExtraQuestions != null)
             foreach (var question in recruitment.ExtraQuestions.Questions)
@@ -277,16 +278,16 @@ public class OrganizationController : Controller
         var panel = _panelManager.GetByIdAsync(panelId).GetAwaiter().GetResult();
         var enquete = _panelManager.GetEnqueteFromPanelId(panelId);
 
+        if (panel is null)
+        {
+            return View();
+        }
+
         if (enquete is null)
         {
-            var newEnquete = new Enquete
-            {
-                Published = false
-            };
-            panel!.Enquete = newEnquete;
-            _panelManager.ChangeAsync(panel);
-            _panelManager.AddEnqueteAsync(false, new List<Question>(), DateOnly.FromDateTime(DateTime.Now), null);
-            enquete = newEnquete;
+            enquete = _panelManager
+                .AddEnqueteAsync(false, new List<Question>(), DateOnly.FromDateTime(DateTime.Now), null, panel)
+                .GetAwaiter().GetResult();
         }
 
         var questionStats = new List<QuestionStatsDto>();
@@ -396,15 +397,141 @@ public class OrganizationController : Controller
         }
 
         _panelManager.SendMailsTooPanelParticipantsAsync(panel, "Nieuwe enquête gepubliceerd – uw mening telt!",
-            $"Geachte [Naam]," +
-            $"\n\nGraag informeren wij u dat er een nieuwe enquête is gepubliceerd op ons panelplatform. Als gewaardeerd panellid nodigen wij u uit om deel te nemen en uw mening te geven over een belangrijk onderwerp." +
-            $"\n\nDe enquête is beschikbaar vanaf {viewModel.StartDate.ToShortDateString()} en kan ingevuld worden tot {viewModel.EndDate.ToShortDateString()}." +
-            $"\n\nU kunt de enquête bereiken via onderstaande link:\n{_userManager.GetUrlForView("PanelLid/Enquete")}\n" +
-            $"\nUw bijdrage is van groot belang en helpt ons waardevolle inzichten te verzamelen. Het invullen van de enquête neemt slechts enkele minuten van uw tijd in beslag.\n\nWij danken u bij voorbaat voor uw medewerking.\n\nMet vriendelijke groet,\nHet Panelteam\n[Naam organisatie]");
+            $@"
+<!DOCTYPE html>
+<html lang=""nl"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Nieuwe Enquête</title>
+  <style>
+    /* Algemene bovenliggende stijlen */
+    body {{
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      font-family: Arial, sans-serif;
+      color: #333333;
+    }}
+    .email-container {{
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }}
+    /* Header-stijl */
+    .email-header {{
+      background-color: #005b96;
+      padding: 20px;
+      text-align: center;
+    }}
+    .email-header h1 {{
+      margin: 0;
+      font-size: 24px;
+      color: #ffffff;
+      font-weight: normal;
+    }}
+    /* Body-stijl */
+    .email-body {{
+      padding: 20px 30px;
+      line-height: 1.6;
+    }}
+    .email-body p {{
+      margin: 0 0 16px;
+    }}
+    /* Button-stijl */
+    .cta-button {{
+      display: inline-block;
+      margin: 20px 0;
+      padding: 12px 24px;
+      background-color: #007acc;
+      color: #ffffff !important;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: bold;
+    }}
+    .cta-button:hover {{
+      background-color: #005b96;
+    }}
+    /* Footer-stijl */
+    .email-footer {{
+      background-color: #f0f0f0;
+      padding: 15px 30px;
+      font-size: 14px;
+      color: #777777;
+    }}
+    .email-footer p {{
+      margin: 0;
+    }}
+  </style>
+</head>
+
+<body>
+  <div class=""email-container"">
+    <!-- Header -->
+    <div class=""email-header"">
+      <h1>Uitnodiging voor deelname aan enquête</h1>
+    </div>
+
+    <!-- Body -->
+    <div class=""email-body"">
+      <p>Geachte <strong>[Naam]</strong>,</p>
+
+      <p>
+        Met veel plezier informeren wij u dat er een nieuwe enquête is gepubliceerd op ons panelplatform. 
+        Als gewaardeerd panellid nodigen wij u graag uit om deel te nemen en uw mening te delen over dit belangrijke onderwerp.
+      </p>
+
+      <p>
+        <strong>Beschikbaar van:</strong> <span style=""color: #005b96;"">{viewModel.StartDate.ToShortDateString()}</span><br />
+        <strong>Beschikbaar tot:</strong> <span style=""color: #005b96;"">{viewModel.EndDate.ToShortDateString()}</span>
+      </p>
+
+      <p>
+        Klik op de knop hieronder om direct naar de enquête te gaan:
+      </p>
+
+      <a 
+        href=""{_userManager.GetUrlForView("PanelLid/Enquete")}"" 
+        class=""cta-button""
+        target=""_blank""
+        rel=""noopener""
+      >
+        Naar de enquête
+      </a>
+
+      <p>
+        Uw bijdrage is van groot belang en helpt ons waardevolle inzichten te verzamelen. 
+        Het invullen van de enquête neemt slechts enkele minuten van uw tijd in beslag.
+      </p>
+
+      <p>
+        Wij danken u bij voorbaat voor uw medewerking.
+      </p>
+
+      <p>
+        Met vriendelijke groet,<br />
+        Het Panelteam<br />
+        <em>[Naam organisatie]</em>
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class=""email-footer"">
+      <p>
+        U ontvangt deze e-mail omdat u bent ingeschreven als lid van ons panelplatform. 
+        Voor vragen kunt u contact opnemen via <a href=""mailto:info@organisatie.nl"">info@organisatie.nl</a>.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
+");
 
         return RedirectToAction("Enquete", new { id = panel.PanelId });
     }
-
 
     [Route("ProjectPagina")]
     public async Task<ViewResult> ProjectPagina(Guid panelId)
@@ -568,6 +695,134 @@ public class OrganizationController : Controller
         organization.ContactPersoon.LockoutEnabled = false;
         await _organizationManager.ChangeAsync(organization);
         await _userManager.UpdateAsync(organization.ContactPersoon);
+        await _emailSender.SendEmailAsync(organization.ContactPersoon.Email ?? throw new InvalidOperationException(),
+            "Your Organization account has been approved", $@"
+<!DOCTYPE html>
+<html lang=""nl"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Account Goedgekeurd</title>
+  <style>
+    body {{
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      font-family: Arial, sans-serif;
+      color: #333333;
+    }}
+    .email-container {{
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }}
+    .email-header {{
+      background-color: #005b96;
+      padding: 20px;
+      text-align: center;
+    }}
+    .email-header h1 {{
+      margin: 0;
+      font-size: 24px;
+      color: #ffffff;
+      font-weight: normal;
+    }}
+    .email-body {{
+      padding: 20px 30px;
+      line-height: 1.6;
+    }}
+    .email-body p {{
+      margin: 0 0 16px;
+    }}
+    .cta-button {{
+      display: inline-block;
+      margin: 20px 0;
+      padding: 12px 24px;
+      background-color: #007acc;
+      color: #ffffff !important;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: bold;
+    }}
+    .cta-button:hover {{
+      background-color: #005b96;
+    }}
+    .email-footer {{
+      background-color: #f0f0f0;
+      padding: 15px 30px;
+      font-size: 14px;
+      color: #777777;
+    }}
+    .email-footer p {{
+      margin: 0;
+    }}
+  </style>
+</head>
+
+<body>
+  <div class=""email-container"">
+    <!-- Header -->
+    <div class=""email-header"">
+      <h1>Uw account is goedgekeurd</h1>
+    </div>
+
+    <!-- Body -->
+    <div class=""email-body"">
+      <p>Geachte <strong>[Organisatienaam]</strong>,</p>
+
+      <p>
+        Met veel genoegen informeren wij u dat uw account bij <strong>[Naam organisatie]</strong> is goedgekeurd. 
+        U kunt nu inloggen op onze website en gebruikmaken van alle beschikbare functionaliteiten.
+      </p>
+
+      <p>
+        <strong>Inloggegevens:</strong><br/>
+        Gebruikersnaam: <em>[Uw gebruikersnaam]</em><br/>
+        E-mailadres: <em>[Uw e-mailadres]</em>
+      </p>
+
+      <p>
+        Klik op de knop hieronder om direct naar de inlogpagina te gaan:
+      </p>
+
+      <a 
+        href=""{_userManager.GetUrlForView("Account / Login")}"" 
+        class=""cta-button""
+        target=""_blank""
+        rel=""noopener""
+      >
+        Inloggen op uw account
+      </a>
+
+      <p>
+        Na het inloggen kunt u uw profiel bekijken, instellingen aanpassen en direct aan de slag met onze diensten.
+      </p>
+
+      <p>
+        Mocht u vragen hebben of ondersteuning nodig hebben, neem dan gerust contact op met onze klantenservice.
+      </p>
+
+      <p>
+        Met vriendelijke groet,<br />
+        Het Supportteam<br />
+        <em>[Naam organisatie]</em>
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class=""email-footer"">
+      <p>
+        U ontvangt deze e-mail omdat u zich heeft geregistreerd bij <strong>[Naam organisatie]</strong>. 
+        Voor vragen kunt u contact opnemen via <a href=""mailto:info@organisatie.nl"">info@organisatie.nl</a>.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
+");
         return RedirectToAction(nameof(Pending));
     }
 
@@ -741,6 +996,129 @@ public class OrganizationController : Controller
         }
 
         return RedirectToAction("MyOrganization");
+    }
+
+
+    [HttpPost("Reject/{id}")]
+    [Authorize(Roles = "Admin")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Reject(Guid id)
+    {
+        var organization = await _organizationManager.GetOrganizationWithContactPerson(id);
+        if (organization == null)
+            return NotFound();
+
+        var contactPerson = organization.ContactPersoon;
+        if (contactPerson == null)
+            return NotFound();
+        
+        if (!string.IsNullOrWhiteSpace(contactPerson.Email))
+        {
+            await _emailSender.SendEmailAsync(
+                contactPerson.Email,
+                "Uw organisatieaccount is afgewezen",
+                $@"
+<!DOCTYPE html>
+<html lang=""nl"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Account Afgewezen</title>
+  <style>
+    body {{
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      font-family: Arial, sans-serif;
+      color: #333333;
+    }}
+    .email-container {{
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }}
+    .email-header {{
+      background-color: #c0392b;
+      padding: 20px;
+      text-align: center;
+    }}
+    .email-header h1 {{
+      margin: 0;
+      font-size: 24px;
+      color: #ffffff;
+      font-weight: normal;
+    }}
+    .email-body {{
+      padding: 20px 30px;
+      line-height: 1.6;
+    }}
+    .email-body p {{
+      margin: 0 0 16px;
+    }}
+    .email-footer {{
+      background-color: #f0f0f0;
+      padding: 15px 30px;
+      font-size: 14px;
+      color: #777777;
+    }}
+    .email-footer p {{
+      margin: 0;
+    }}
+  </style>
+</head>
+<body>
+  <div class=""email-container"">
+    <!-- Header -->
+    <div class=""email-header"">
+      <h1>Account Afgewezen</h1>
+    </div>
+
+    <!-- Body -->
+    <div class=""email-body"">
+      <p>Geachte <strong>{contactPerson.UserName}</strong>,</p>
+
+      <p>
+        Helaas moeten wij u informeren dat uw accountaanvraag voor de organisatie 
+        <strong>{organization.Name}</strong> is afgewezen. 
+      </p>
+
+      <p>
+        Indien u vragen heeft over deze beslissing of verdere toelichting wenst, 
+        kunt u contact opnemen met onze klantenservice.
+      </p>
+
+      <p>
+        Met vriendelijke groet,<br/>
+        Het Supportteam<br/>
+        <em>[Naam organisatie]</em>
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class=""email-footer"">
+      <p>
+        U ontvangt deze e-mail omdat u zich heeft geregistreerd bij <strong>[Naam organisatie]</strong>. 
+        Voor vragen kunt u contact opnemen via <a href=""mailto:info@organisatie.nl"">info@organisatie.nl</a>.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
+");
+        }
+
+        var userDeletionResult = await _userManager.DeleteAsync(contactPerson);
+        if (!userDeletionResult.Succeeded)
+        {
+            foreach (var error in userDeletionResult.Errors)
+            {
+                ModelState.AddModelError(string.Empty, $"Gebruiker verwijderen mislukt: {error.Description}");
+            }
+
+        }
+        return RedirectToAction(nameof(Pending));
     }
 
     #endregion

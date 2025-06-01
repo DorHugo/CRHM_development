@@ -198,6 +198,11 @@ public class OrganizationManager(
         return Repository.ReadOrganizationFromPanel(panelId);
     }
 
+    public async Task<bool> DeleteOrganizationAsync(OrganizationClass organizationClass)
+    {
+        return await Repository.DeleteAsync(organizationClass);
+    }
+
     /// <summary>
     ///     Updates an existing document
     /// </summary>

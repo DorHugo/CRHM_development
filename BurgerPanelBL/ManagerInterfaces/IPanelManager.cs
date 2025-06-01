@@ -39,7 +39,7 @@ public interface IPanelManager : IManager<PanelClass>
     Task<Document?> GetProjectPaginaDocumentFromPanelId(Guid panelId);
     Task UpdateRecommendation(Recommendation recommendation);
     Task<IEnumerable<Recommendation>> GetRecommendationsForPanel(Guid panelId);
-    Task<Enquete?> AddEnqueteAsync(bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate);
+    Task<Enquete?> AddEnqueteAsync(bool published, List<Question> questions, DateOnly startDate, DateOnly? endDate, PanelClass panel);
 
     Task<Recommendation> AddVoteToRecommendationAsync(VoteType voted, Guid recommendationId, Guid userId,
         string? comment, Recommendation recommendation);

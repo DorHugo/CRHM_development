@@ -141,11 +141,13 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     /// <param name="questions"></param>
     /// <param name="startDate"></param>
     /// <param name="endDate"></param>
+    /// <param name="panel"></param>
     /// <returns>The newly created enquete (nullable if creation failed)</returns>
     public async Task<Enquete?> AddEnqueteAsync(bool published, List<Question> questions, DateOnly startDate,
-        DateOnly? endDate)
+        DateOnly? endDate, PanelClass panel)
     {
         var enquete = new Enquete(published, questions, startDate, endDate);
+        panel.Enquete = enquete;
         var succeeded = await Repository.CreateEnqueteAsync(enquete);
         if (!succeeded) return null;
         return enquete;

@@ -53,8 +53,111 @@ public class PanelManagementController(
         panelManager.SendMailsTooPanelParticipantsAsync(
             panel,
             $"Nieuwe Facilitation voor {panel.Topic}",
-            $"Er is een nieuwe Facilitation toegevoegd aan {panel.Topic}. Deze zal zich plaatse vinden {facilitation.Date}," +
-            $"en zal {facilitation.Duration} minuten duren. En zal zich {facilitation.Meeting} plaast vinden.");
+            $@"
+<!DOCTYPE html>
+<html lang=""nl"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Nieuwe Facilitation</title>
+  <style>
+    body {{
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      font-family: Arial, sans-serif;
+      color: #333333;
+    }}
+    .email-container {{
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }}
+    .email-header {{
+      background-color: #005b96;
+      padding: 20px;
+      text-align: center;
+    }}
+    .email-header h1 {{
+      margin: 0;
+      font-size: 24px;
+      color: #ffffff;
+      font-weight: normal;
+    }}
+    .email-body {{
+      padding: 20px 30px;
+      line-height: 1.6;
+    }}
+    .email-body p {{
+      margin: 0 0 16px;
+    }}
+    .details {{
+      background-color: #f0f0f0;
+      padding: 15px;
+      border-radius: 4px;
+      margin: 16px 0;
+    }}
+    .details p {{
+      margin: 8px 0;
+    }}
+    .email-footer {{
+      background-color: #f0f0f0;
+      padding: 15px 30px;
+      font-size: 14px;
+      color: #777777;
+    }}
+    .email-footer p {{
+      margin: 0;
+    }}
+  </style>
+</head>
+
+<body>
+  <div class=""email-container"">
+    <!-- Header -->
+    <div class=""email-header"">
+      <h1>Nieuwe facilitation toegevoegd</h1>
+    </div>
+
+    <!-- Body -->
+    <div class=""email-body"">
+      <p>Geachte <strong>[Naam]</strong>,</p>
+
+      <p>
+        Er is een nieuwe facilitation toegevoegd aan het panel over <strong>{panel.Topic}</strong>. 
+        Hieronder vindt u de details:
+      </p>
+
+      <div class=""details"">
+        <p><strong>Datum:</strong> {facilitation.Date.ToShortDateString()}</p>
+        <p><strong>Duur:</strong> {facilitation.Duration} minuten</p>
+        <p><strong>Locatie / Meeting:</strong> {facilitation.Meeting}</p>
+      </div>
+
+      <p>
+        Mocht u vragen hebben of meer informatie nodig hebben, neem dan gerust contact met ons op.
+      </p>
+
+      <p>
+        Met vriendelijke groet,<br />
+        Het Facilitatie­team<br />
+        <em>[Naam organisatie]</em>
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class=""email-footer"">
+      <p>
+        U ontvangt deze e-mail omdat u betrokken bent bij het panel over <strong>{panel.Topic}</strong>. 
+        Voor vragen kunt u contact opnemen via <a href=""mailto:info@organisatie.nl"">info@organisatie.nl</a>.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
+");
 
         return CreatedAtAction(nameof(AddFacilitation), new { id = facilitation.FacilitationId }, facilitation);
     }
@@ -244,14 +347,14 @@ public class PanelManagementController(
         if (!Guid.TryParse(recId, out var recGuid)) return BadRequest("Invalid recommendation ID format.");
 
         var recommendation = panelManager.GetRecommendations().GetAwaiter().GetResult()
-            .FirstOrDefault(r => r.RecommendationId == recGuid);
+            .SingleOrDefault(r => r.RecommendationId == recGuid);
 
         if (recommendation == null) return NotFound("Recommendation not found.");
 
         recommendation.IsFinished = true;
         panelManager.UpdateRecommendation(recommendation);
 
-        return RedirectToAction("RecommendationPage");
+        return RedirectToAction("RecommendationPage", "PanelManagement", new { panelId = recommendation.PanelId });
     }
 
     [HttpPost("UpdateConclusionRecommendation/{recommendationId}/{panelId}/{conclusion}")]

@@ -447,7 +447,128 @@ public class OrganizationsController(
 
         panelManager.SendMailsTooPanelParticipantsAsync(recruitment.Panel,
             "Bevestiging deelname aan het burgerpanel",
-            "Geachte [Naam],\n\nMet plezier informeren wij u dat u bent geselecteerd om deel te nemen aan ons burgerpanel. Wij heten u van harte welkom en danken u voor uw bereidheid om bij te dragen aan een representatieve en betrokken samenleving.\n\nAls panellid krijgt u de kans om uw mening te geven over uiteenlopende maatschappelijke thema’s. Uw deelname helpt ons beleid en besluitvorming beter af te stemmen op de wensen en behoeften van inwoners zoals uzelf.\n\nOp uw persoonlijke dashboard vindt u meer informatie over het burgerpanel en de eerstvolgende stappen:\n[userManager.GetUrlForView(\"PanelLid/Dashboard\")]\n\nWij kijken uit naar uw betrokken inbreng en danken u nogmaals voor uw deelname.\n\nMet vriendelijke groet,\nHet Burgerpanelteam\n[Naam organisatie]");
+            $@"
+<!DOCTYPE html>
+<html lang=""nl"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Welkom bij het Burgerpanel</title>
+  <style>
+    body {{
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      font-family: Arial, sans-serif;
+      color: #333333;
+    }}
+    .email-container {{
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }}
+    .email-header {{
+      background-color: #005b96;
+      padding: 20px;
+      text-align: center;
+    }}
+    .email-header h1 {{
+      margin: 0;
+      font-size: 24px;
+      color: #ffffff;
+      font-weight: normal;
+    }}
+    .email-body {{
+      padding: 20px 30px;
+      line-height: 1.6;
+    }}
+    .email-body p {{
+      margin: 0 0 16px;
+    }}
+    .cta-button {{
+      display: inline-block;
+      margin: 20px 0;
+      padding: 12px 24px;
+      background-color: #007acc;
+      color: #ffffff !important;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: bold;
+    }}
+    .cta-button:hover {{
+      background-color: #005b96;
+    }}
+    .email-footer {{
+      background-color: #f0f0f0;
+      padding: 15px 30px;
+      font-size: 14px;
+      color: #777777;
+    }}
+    .email-footer p {{
+      margin: 0;
+    }}
+  </style>
+</head>
+
+<body>
+  <div class=""email-container"">
+    <!-- Header -->
+    <div class=""email-header"">
+      <h1>Welkom bij het Burgerpanel</h1>
+    </div>
+
+    <!-- Body -->
+    <div class=""email-body"">
+      <p>Geachte <strong>[Naam]</strong>,</p>
+
+      <p>
+        Met plezier informeren wij u dat u bent geselecteerd om deel te nemen aan ons burgerpanel. 
+        Wij heten u van harte welkom en danken u voor uw bereidheid om bij te dragen aan een representatieve en betrokken samenleving.
+      </p>
+
+      <p>
+        Als panellid krijgt u de kans om uw mening te geven over uiteenlopende maatschappelijke thema’s. 
+        Uw deelname helpt ons beleid en besluitvorming beter af te stemmen op de wensen en behoeften van inwoners zoals uzelf.
+      </p>
+
+      <p>
+        Op uw persoonlijke dashboard vindt u meer informatie over het burgerpanel en de eerstvolgende stappen:
+      </p>
+
+      <a 
+        href=""{userManager.GetUrlForView("PanelLid/Dashboard")}"" 
+        class=""cta-button""
+        target=""_blank""
+        rel=""noopener""
+      >
+        Naar uw dashboard
+      </a>
+
+      <p>
+        Wij kijken uit naar uw betrokken inbreng en danken u nogmaals voor uw deelname.
+      </p>
+
+      <p>
+        Met vriendelijke groet,<br />
+        Het Burgerpanelteam<br />
+        <em>[Naam organisatie]</em>
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class=""email-footer"">
+      <p>
+        U ontvangt deze e-mail omdat u bent geselecteerd voor ons burgerpanel. 
+        Voor vragen kunt u contact opnemen via <a href=""mailto:info@organisatie.nl"">info@organisatie.nl</a>.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
+");
         return Ok();
     }
 
