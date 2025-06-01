@@ -14,6 +14,8 @@ $border-color-standard: #ced4da;
 $participants-badge-bg: #e9ecef;
 $participants-badge-text: #495057;
 $summary-card-radius: 0.6rem; // Unified card radius
+$card-standard-shadow: 0 5px 15px rgba(0, 0, 0, 0.06); // Standard card shadow
+$card-hover-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);  // Standard card hover shadow
 
 // Base page styling
 body {
@@ -74,7 +76,7 @@ body {
   background-color: $card-bg;
   border: 1px solid $border-color-light;
   border-radius: $summary-card-radius;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06); // Softer, more diffused shadow
+  box-shadow: $card-standard-shadow; // Softer, more diffused shadow
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -264,6 +266,12 @@ $accent-border-color: $primary-color;
             color: $question-title-color;
             font-weight: 500;
           }
+          .item-description { // Added from HTML structure
+            font-size: 0.85rem;
+            color: $secondary-color;
+            display: block; // Ensure it's on a new line if needed
+            margin-top: 0.25rem;
+          }
         }
 
         .item-meta {
@@ -391,6 +399,8 @@ $accent-border-color: $primary-color;
     color: $primary-color;
     font-weight: 500;
     font-size: 1.25rem; // Slightly larger modal title
+    display: flex; // For icon alignment in help modals
+    align-items: center;
   }
 }
 
@@ -428,6 +438,17 @@ $accent-border-color: $primary-color;
   .alert {
     font-size: 0.95rem; // Slightly larger alert text
     padding: 0.9rem 1.25rem;
+  }
+
+  // Help Modal specific list styling
+  ul {
+    padding-left: 1.25rem; // Indent list items
+    li {
+      margin-bottom: 0.5rem;
+      strong {
+        color: $primary-color;
+      }
+    }
   }
 }
 
@@ -547,6 +568,16 @@ $accent-border-color: $primary-color;
   }
 }
 
+.btn-outline-danger { // Added for completeness
+  color: $danger-color;
+  border-color: $danger-color;
+  &:hover {
+    background-color: $danger-color;
+    color: white;
+    box-shadow: 0 4px 12px rgba($danger-color, 0.2);
+  }
+}
+
 
 // --- Overlay Lock ---
 .overlay-lock {
@@ -627,14 +658,11 @@ $accent-border-color: $primary-color;
 }
 
 
-// --- Rekrutering Page Specific SCSS (Copied from original, colors will update) ---
+// --- Rekrutering Page Specific SCSS ---
 .input-section {
   &.card {
-    // This structure can now use .theme-card for consistency
-    // If specific overrides are needed for .input-section on top of .theme-card, add them here.
-    // For now, assume .theme-card covers it.
-    border: 1px solid $border-color-standard; // From original
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03); // From original
+    border: 1px solid $border-color-standard;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); // Enhanced shadow
   }
 
   .card-title {
@@ -673,9 +701,9 @@ $accent-border-color: $primary-color;
   background-color: $card-bg;
   border: 1px solid $border-color-light;
   border-radius: 0.5rem;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: $card-standard-shadow;
   transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-  height: 100%;
+  height: 100%; // Important for flex column layout
 
   .card-body {
     padding: 1.5rem;
@@ -687,31 +715,59 @@ $accent-border-color: $primary-color;
     color: $question-title-color;
     margin-bottom: 1rem;
     font-size: 1.1rem;
+    font-weight: 500; // Make title a bit bolder
   }
 
   .form-check {
-    padding: 0.4rem 0.75rem;
-    margin-bottom: 0.25rem;
-    border-radius: 0.25rem;
-    transition: background-color 0.2s ease-in-out;
+    // No specific hover here as label handles it
+    // Removed default form-check hover to avoid conflict
+    .form-check-input[type="radio"] {
+      opacity: 0;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
 
-    &:hover {
-      background-color: $hover-bg-color;
-    }
-
-    .form-check-input {
-      margin-top: 0.35em;
+      &:focus + .form-check-label {
+        outline: 2px solid rgba($primary-color, 0.5);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 0.2rem rgba($primary-color, 0.25);
+      }
     }
 
     .form-check-label {
       cursor: pointer;
+      padding: 0.6rem 1rem;
+      border: 1px solid $border-color-light;
+      border-radius: 0.3rem;
+      transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+      display: block;
+      margin-bottom: 0.35rem;
+      background-color: $card-bg;
+      color: $question-title-color;
       font-size: 0.95rem;
+
+      &:hover {
+        background-color: $hover-bg-color;
+        border-color: darken($border-color-light, 10%);
+      }
+
+      &.active-radio-label {
+        background-color: lighten($primary-color, 50%); // Lighter blue, very subtle
+        color: $primary-color;
+        border-color: lighten($primary-color, 25%);
+        font-weight: 500;
+      }
     }
   }
 
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: $card-hover-shadow;
   }
 }
 
@@ -732,27 +788,28 @@ $accent-border-color: $primary-color;
 .criteria-group-card {
   background-color: $card-bg;
   border: 1px solid $border-color-light;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06); // Slightly softer than question-card
   border-radius: 0.5rem;
-  transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
+  transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out, border-left-color 0.2s ease-in-out;
 
   .card-body {
     padding: 0.8rem 1rem;
   }
 
-  .group-name {
+  .question-group-link { // Target the link for group name
     color: $primary-color;
     font-weight: 500;
     font-size: 1.05rem;
-    margin-bottom: 0 !important;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
   .btn-delete-group {
     font-size: 0.8rem;
     padding: 0.2rem 0.5rem;
-
-    i {
-    }
+    // Specific styling for .btn-outline-danger will apply
   }
 
   .form-label {
@@ -781,65 +838,44 @@ $accent-border-color: $primary-color;
 
   &.clickable-card {
     cursor: pointer;
+    border-left: 3px solid transparent; // For hover effect
 
     &:hover {
-      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
-      transform: translateY(-3px);
-      border-left: 3px solid $primary-color;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+      border-left-color: $primary-color;
     }
   }
 }
 
-.extra-questions-section { // Original name from user's SCSS
-  margin-top: 2rem;
-  border-top: 1px solid $border-color-light;
-  padding-top: 1.5rem;
-
-  h4 {
-    color: $secondary-color;
-    font-weight: 400;
-    margin-bottom: 1.5rem !important;
-  }
-}
-
-.extra-question-card { // Original name from user's SCSS
-  background-color: $card-bg;
-  border: 1px solid $border-color-light;
-  border-left: 3px solid $info-color;
-
-  .card-body {
-    padding: 0.8rem 1.25rem;
-  }
-
-  .extra-question-text {
-    font-size: 0.95rem;
-    color: $question-title-color;
-    line-height: 1.5;
-  }
-
-  .btn-delete-extra-question {
-    font-size: 0.75rem;
-    padding: 0.15rem 0.4rem;
-
-    i.fas.fa-trash-alt {
-      font-size: 0.9em;
+// Extra Questions Display styling (using .question-card for consistency)
+.extra-questions-display-section {
+  .question-card { // If reusing .question-card for extra questions
+    border-left: 3px solid $info-color; // Differentiate them slightly
+    .card-title { // h5 in this case
+      font-weight: 500; // Consistent title weight
+    }
+    .options-list {
+      .option-item {
+        font-size: 0.9rem;
+        color: $secondary-color;
+        padding: 0.2rem 0;
+      }
+    }
+    .delete-question { // Specific styling for this delete button if needed
+      // .btn-sm and .btn-outline-danger will apply
     }
   }
 }
 
-.extra-questions-display-section { // From user's SCSS
-  .card {
-    border-left: 3px solid $info-color;
-  }
-}
 
 .invalid-feedback {
-  position: absolute;
+  position: absolute; // Default Bootstrap, check if it's being overridden
   width: 100%;
   font-size: 0.875em;
 }
 
-.completed-page-actions { // From original Rekrutering SCSS
+.completed-page-actions {
   border-top: 1px solid $border-color-light;
   padding-top: 2.5rem;
   margin-top: 1.5rem;
@@ -853,10 +889,59 @@ $accent-border-color: $primary-color;
     i {
       margin-right: 0.6rem;
     }
+    // Hover effects handled by general .btn and specific .btn-* styles
+  }
+}
+
+
+// --- Help Icon Styling ---
+.help-icon {
+  text-decoration: none;
+  display: inline-block;
+  line-height: 1;
+
+  i.bi-question-circle-fill {
+    font-size: 0.9em; // Relative to heading size
+    vertical-align: text-bottom; // Align better with text
+    transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
+    color: $info-color; // Default color
 
     &:hover {
-      transform: translateY(-2px);
-      // Specific shadows are applied by .btn-primary, .btn-outline-secondary etc.
+      transform: scale(1.15);
+      color: darken($info-color, 10%);
     }
   }
+}
+
+// --- Adjust headings to accommodate help icons ---
+.card-title, // For "Algemene informatie" in card
+h2.text-center, // For "Vast Loting Criteria"
+h3.text-center { // For "Toegevoegde Loting Criteria" and "Extra Informatieve Vragen"
+  display: flex;
+  align-items: center;
+  justify-content: center; // If text-center is on the heading itself
+
+  .help-icon {
+    margin-left: 0.5rem;
+  }
+}
+// If card-title is not text-centered, remove justify-content: center from above
+.input-section .card-body .card-title { // Specific for Algemene Informatie
+  justify-content: flex-start; // Align to start if not centered
+}
+
+// Ensure options placeholder in modal is styled
+#optionsContainer {
+  .options-placeholder {
+    line-height: normal; // Reset if min-height affects it
+  }
+  // Add styling for added option items if needed here
+}
+
+// Styles for .extra-questions-container内の.question-card (as per your HTML)
+// This rule ensures that question cards within the "Extra Informatieve Vragen" section
+// get the specific border and any other desired styles for this context.
+#ExtraQuestionsDisplay .extra-questions-container .question-card {
+  border-left: 3px solid $info-color; // Differentiates these cards
+  // Add any other specific styles for these extra question cards here
 }

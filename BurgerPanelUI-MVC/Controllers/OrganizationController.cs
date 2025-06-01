@@ -158,6 +158,10 @@ public class OrganizationController : Controller
     {
         var recruitment =
             await _recruitmentManager.GetRecruitmentWithQuestionGroupsFromPanelId(panelId);
+        if(recruitment == null)
+        {
+            return View(new LotingViewModel());
+        }
         var questionStats = new List<QuestionStatsDto>();
         if (recruitment != null && recruitment.ExtraQuestions != null)
             foreach (var question in recruitment.ExtraQuestions.Questions)

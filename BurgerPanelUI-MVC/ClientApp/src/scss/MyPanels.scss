@@ -86,3 +86,19 @@ $phase-current-color: var(--bs-primary);
 .fa-arrow-right {
   font-size: 1.2em;
 }
+
+// Animatie voor nieuw toegevoegde panelen
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-added-fade-in {
+  animation: panelFadeIn 0.5s ease-out forwards;
+}
