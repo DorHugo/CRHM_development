@@ -364,7 +364,7 @@ public class AdminController(
         if (result.Succeeded)
         {
             TempData["Success"] = $"Password reset successful. New password: {newPassword}";
-            await emailSender.SendEmailAsync(user.Email, "Your password has been reset", $@"
+            await emailSender.SendEmailAsync(user.Email!, "Your password has been reset", $@"
 <!DOCTYPE html>
 <html lang=""nl"">
 <head>
