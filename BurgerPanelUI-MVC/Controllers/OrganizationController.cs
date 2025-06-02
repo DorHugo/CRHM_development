@@ -118,6 +118,8 @@ public class OrganizationController : Controller
 
             newRecruitment.ExtraQuestions = extraQuestionGroup;
             recruitment = newRecruitment;
+            
+            await _recruitmentManager.ChangeAsync(recruitment);
         }
 
         var questionGroups = await _recruitmentManager.GetQuestionGroupsByRecruitmentId(recruitment.RecruitmentId);

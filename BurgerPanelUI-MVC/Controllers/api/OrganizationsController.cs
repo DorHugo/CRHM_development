@@ -216,8 +216,6 @@ public class OrganizationsController(
 
         if (extraQuestions is null) return NotFound();
 
-        await questionGroupManager.ChangeAsync(extraQuestions);
-
         if (dto.QuestionText is null || dto.OptionIds is null)
             return BadRequest();
 
@@ -233,7 +231,11 @@ public class OrganizationsController(
                     OptionText = optDto.Text ?? "No Text Provided"
                 });
         });
-
+        
+        extraQuestions.Questions.Add(addedQuestion);
+        
+        await questionGroupManager.ChangeAsync(extraQuestions);
+        
         return Ok(addedQuestion.QuestionId);
     }
 
