@@ -168,7 +168,150 @@ public class RegisterModel : PageModel
                     Request.Scheme);
 
                 await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
-                    $"<!DOCTYPE html>\n<html lang=\"nl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <style>\n        body {{\n            font-family: Arial, sans-serif;\n            background-color: #f4f4f7;\n            margin: 0;\n            padding: 0;\n            -webkit-text-size-adjust: none;\n            -ms-text-size-adjust: none;\n        }}\n        .email-container {{\n            max-width: 600px;\n            margin: 0 auto;\n            background-color: #ffffff;\n            padding: 20px;\n            border-radius: 8px;\n            box-shadow: 0 2px 4px rgba(0,0,0,0.1);\n        }}\n        .header {{\n            text-align: center;\n            padding-bottom: 20px;\n        }}\n        .header img {{\n            max-width: 120px;\n        }}\n        .content {{\n            color: #51545E;\n            line-height: 1.5;\n            font-size: 16px;\n        }}\n        .button {{\n            display: block;\n            width: 200px;\n            margin: 30px auto;\n            text-decoration: none;\n            background-color: #3869D4;\n            color: #ffffff;\n            text-align: center;\n            padding: 12px 0;\n            border-radius: 6px;\n            font-weight: bold;\n        }}\n        .footer {{\n            text-align: center;\n            color: #A8AAAF;\n            font-size: 12px;\n            padding-top: 20px;\n        }}\n        @media only screen and (max-width: 600px) {{\n            .email-container {{\n                padding: 15px;\n            }}\n            .button {{\n                width: 100%;\n            }}\n        }}\n    </style>\n</head>\n<body>\n    <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n        <tr>\n            <td align=\"center\">\n                <div class=\"email-container\">\n                    <div class=\"header\">\n                        <h1>Bevestig je e-mailadres</h1>\n                    </div>\n                    <div class=\"content\">\n                        <p>Beste gebruiker,</p>\n                        <p>Bedankt voor het aanmaken van een account bij ons. Voordat we je account kunnen activeren, willen we graag bevestigen dat dit e-mailadres van jou is.</p>\n                        <p>Klik op de knop hieronder om je e-mailadres te bevestigen en je registratie te voltooien:</p>\n                        <a href=\"{callbackUrl}\" class=\"button\">E-mail bevestigen</a>\n                        <p>Als de knop niet werkt, kopieer dan de volgende link en plak deze in je browser:</p>\n                        <p style=\"word-break: break-all;\"><a href=\"{callbackUrl}\">{callbackUrl}</a></p>\n                        <p>Mocht je geen account hebben aangemaakt, dan kun je deze e-mail negeren.</p>\n                        <p>Met vriendelijke groet,<br>Het Team</p>\n                    </div>\n                    <div class=\"footer\">\n                        <p>&copy; 2025 samenbeslissen.be. Alle rechten voorbehouden.</p>\n                    </div>\n                </div>\n            </td>\n        </tr>\n    </table>\n</body>\n</html>\n");
+                    $@"
+<!DOCTYPE html>
+<html lang=""nl"">
+<head>
+    <meta charset=""UTF-8"">
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+    <style>
+        body {{
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f7;
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: none;
+            -ms-text-size-adjust: none;
+        }}
+        .email-container {{
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }}
+        .preheader {{
+            display: none;
+            visibility: hidden;
+            opacity: 0;
+            color: transparent;
+            height: 0;
+            width: 0;
+            font-size: 1px;
+            line-height: 1px;
+        }}
+        .header {{
+            background-color: #3869D4;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 20px;
+        }}
+        .header h1 {{
+            margin: 0;
+            font-size: 28px;
+            line-height: 1.2;
+        }}
+        .content {{
+            color: #51545E;
+            line-height: 1.5;
+            font-size: 16px;
+            padding: 20px 30px;
+        }}
+        .content p {{
+            margin: 0 0 16px;
+        }}
+        .button {{
+            display: block;
+            width: 220px;
+            margin: 30px auto;
+            text-decoration: none;
+            background-color: #3869D4;
+            color: #ffffff;
+            text-align: center;
+            padding: 14px 0;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+        }}
+        .button:hover {{
+            background-color: #2d57a2;
+        }}
+        .footer {{
+            text-align: center;
+            color: #A8AAAF;
+            font-size: 12px;
+            padding: 20px 30px;
+            background-color: #f4f4f7;
+        }}
+        .footer p {{
+            margin: 0;
+        }}
+        @media only screen and (max-width: 600px) {{
+            .email-container {{
+                border-radius: 0;
+            }}
+            .content {{
+                padding: 15px 20px;
+            }}
+            .button {{
+                width: 100%;
+                margin: 20px 0;
+            }}
+        }}
+    </style>
+</head>
+<body>
+    <div class=""preheader"">
+        Bevestig je e-mailadres om je registratie te voltooien.
+    </div>
+
+    <table width=""100%"" cellpadding=""0"" cellspacing=""0"">
+        <tr>
+            <td align=""center"">
+                <div class=""email-container"">
+                    <!-- Header -->
+                    <div class=""header"">
+                        <h1>Bevestig je e-mailadres</h1>
+                    </div>
+
+                    <!-- Content -->
+                    <div class=""content"">
+                        <p>Beste gebruiker,</p>
+                        <p>
+                            Bedankt voor het aanmaken van een account bij ons. Voordat we je account kunnen activeren, willen we graag bevestigen dat dit e-mailadres van jou is.
+                        </p>
+                        <p>
+                            Klik op de knop hieronder om je e-mailadres te bevestigen en je registratie te voltooien:
+                        </p>
+                        <a href=""{callbackUrl}"" class=""button"">E-mail bevestigen</a>
+                        <p>
+                            Werkt de knop niet? Kopieer dan de volgende link en plak deze in je browser:
+                        </p>
+                        <p style=""word-break: break-all; color: #3869D4;"">
+                            <a href=""{callbackUrl}"" style=""color: #3869D4; text-decoration: none;"">{callbackUrl}</a>
+                        </p>
+                        <p>
+                            Als je geen account hebt aangemaakt, kun je deze e-mail gerust negeren. Er worden geen verdere stappen ondernomen.
+                            Indien u een account hebt aangemaakt als een organisatie, gelieve dan te onthouden dat uw account gelocked blijft tot een administrator je organisatie heeft goedgekeurd.
+                        </p>
+                        <p>
+                            Met vriendelijke groet,<br>
+                            Het Team
+                        </p>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class=""footer"">
+                        <p>&copy; 2025 samenbeslissen.be. Alle rechten voorbehouden.</p>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+");
 
                 if (user.IsActive)
                 {

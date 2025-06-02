@@ -35,7 +35,9 @@ public class AdminController(
             tickets = await ticketManager.GetAllTicketsWithAssignedUser();
         else
             tickets = await ticketManager.GetAllTicketsThatAreOpenWithoutAnAssignedUser();
-
+        
+        tickets = tickets.OrderBy(t => t.Priority);
+        
         return View(new AdminTicketViewModel(tickets.ToList(), showAll, await ticketManager.CountTickets(),
             await ticketManager.CountTickets(TicketStatus.Open),
             await ticketManager.CountTickets(TicketStatus.Assigned) +
@@ -360,7 +362,143 @@ public class AdminController(
         var result = await userManager.ResetPasswordAsync(user, token, newPassword);
 
         if (result.Succeeded)
+        {
             TempData["Success"] = $"Password reset successful. New password: {newPassword}";
+            await emailSender.SendEmailAsync(user.Email, "Your password has been reset", $@"
+<!DOCTYPE html>
+<html lang=""nl"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Wachtwoord Resetten</title>
+  <style>
+    body {{
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      font-family: Arial, sans-serif;
+      color: #333333;
+    }}
+    .email-container {{
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }}
+    .email-header {{
+      background-color: #005b96;
+      padding: 20px;
+      text-align: center;
+    }}
+    .email-header h1 {{
+      margin: 0;
+      font-size: 24px;
+      color: #ffffff;
+      font-weight: normal;
+    }}
+    .email-body {{
+      padding: 20px 30px;
+      line-height: 1.6;
+    }}
+    .email-body p {{
+      margin: 0 0 16px;
+    }}
+    .credential-box {{
+      background-color: #f0f0f0;
+      padding: 15px;
+      border-radius: 4px;
+      margin: 16px 0;
+      font-family: monospace;
+      font-size: 16px;
+    }}
+    .cta-button {{
+      display: inline-block;
+      margin: 20px 0;
+      padding: 12px 24px;
+      background-color: #007acc;
+      color: #ffffff !important;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: bold;
+    }}
+    .cta-button:hover {{
+      background-color: #005b96;
+    }}
+    .email-footer {{
+      background-color: #f0f0f0;
+      padding: 15px 30px;
+      font-size: 14px;
+      color: #777777;
+    }}
+    .email-footer p {{
+      margin: 0;
+    }}
+  </style>
+</head>
+
+<body>
+  <div class=""email-container"">
+    <!-- Header -->
+    <div class=""email-header"">
+      <h1>Wachtwoord Resetten</h1>
+    </div>
+
+    <!-- Body -->
+    <div class=""email-body"">
+      <p>Geachte <strong>{user.UserName}</strong>,</p>
+
+      <p>
+        U ontvangt deze e-mail omdat uw wachtwoord is gereset. Hieronder vindt u uw nieuwe inloggegevens:
+      </p>
+
+      <div class=""credential-box"">
+        <p><strong>Gebruikersnaam:</strong> {user.UserName}</p>
+        <p><strong>Nieuw wachtwoord:</strong> {newPassword}</p>
+      </div>
+
+      <p>
+        Klik op de knop hieronder om direct in te loggen met uw nieuwe wachtwoord:
+      </p>
+
+      <a 
+        href=""{userManager.GetUrlForView("Account/Login")}"" 
+        class=""cta-button""
+        target=""_blank""
+        rel=""noopener""
+      >
+        Inloggen
+      </a>
+
+      <p>
+        Na het inloggen raden wij u aan het nieuwe wachtwoord te wijzigen naar een wachtwoord dat u zelf kiest. 
+        U kunt dit doen via uw accountinstellingen.
+      </p>
+
+      <p>
+        Als u geen wachtwoordreset heeft aangevraagd, neem dan zo snel mogelijk contact op met onze supportafdeling.
+      </p>
+
+      <p>
+        Met vriendelijke groet,<br />
+        Het Supportteam<br />
+        <em>samen beslissen</em>
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class=""email-footer"">
+      <p>
+        U ontvangt deze e-mail omdat er een wachtwoordreset is aangevraagd voor uw account. 
+        Voor vragen kunt u contact opnemen via onze website of via de mail <a href=""mailto:burgerpanelplatforminfo@gmail.com"">burgerpanelplatforminfo@gmail.com</a>.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
+");
+        }
         else
             TempData["Error"] = "Failed to reset password.";
 
