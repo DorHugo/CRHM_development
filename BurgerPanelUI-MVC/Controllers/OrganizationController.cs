@@ -69,10 +69,15 @@ public class OrganizationController : Controller
             newUser.TenantId = organization.TenantId;
             newUser.EmailConfirmed = true;
             var organizationUser = new OrganizationUser(organization, newUser);
+            organizationUser.TenantId = organization.TenantId;
             newUser.Organization = organizationUser;
             organization.OrganizationUsers.Add(organizationUser);
             await _userManager.CreateAsync(newUser, newUserModel.Password);
             await _userManager.AddToRoleAsync(newUser, "Organisatie");
+            if (!newUser.TenantId.Equals(organization.TenantId))
+            {
+                newUser.TenantId = organization.TenantId;
+            }
             await _organizationManager.ChangeAsync(organization);
             TempData["SuccessMessage"] = "User created successfully!";
             return RedirectToAction("MyOrganization");
