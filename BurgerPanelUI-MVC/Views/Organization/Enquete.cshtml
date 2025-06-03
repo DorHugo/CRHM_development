@@ -2,7 +2,6 @@
 @{
     ViewBag.Title = "Enquête";
     Layout = "_Layout";
-    var tenant = ViewContext.RouteData.Values["tenant"]?.ToString();
 }
 <div id="navbar-placeholder"></div>
 
@@ -33,10 +32,7 @@
                         </div>
 
                         <form asp-action="PublishEnquete" asp-controller="Organization" method="post"
-                              asp-route-tenant="@tenant"
-                              asp-route-EnqueteId="@Model.EnqueteId"
-                              onsubmit="return confirm('Weet je zeker dat je deze enquête wilt publiceren? Na publicatie kunnen geen vragen of datums meer worden gewijzigd, en worden de huidige vragen vastgezet.');">
-
+                              asp-route-EnqueteId="@Model.EnqueteId">
                             <div class="row mb-4 g-3">
                                 <div class="col-md-6">
                                     <label asp-for="StartDate" class="form-label fw-semibold">Startdatum:</label>

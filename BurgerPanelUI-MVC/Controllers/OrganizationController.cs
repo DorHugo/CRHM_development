@@ -293,7 +293,7 @@ public class OrganizationController : Controller
         if (enquete is null)
         {
             enquete = _panelManager
-                .AddEnqueteAsync(false, new List<Question>(), DateOnly.FromDateTime(DateTime.Now), null, panel)
+                .AddEnqueteAsync(false, new List<Question>(), DateOnly.FromDateTime(DateTime.UtcNow), null, panel)
                 .GetAwaiter().GetResult();
         }
 
@@ -336,12 +336,11 @@ public class OrganizationController : Controller
             Published = enquete.Published,
             AantalIngevulde = totaalIngevuld,
             AntalDoorgestuurt = panelParticipants.Count(),
-            StartDate = enquete.StartDate.ToDateTime(TimeOnly.MinValue),
-            EndDate = (enquete.EndDate?.ToDateTime(TimeOnly.MaxValue)) ?? enquete.StartDate.ToDateTime(TimeOnly.MaxValue),
+            EndDate = enquete.EndDate ?? enquete.StartDate,
+            StartDate = enquete.StartDate,
             Questions = enquete.Questions,
             QuestionStats = questionStats
         });
-
     }
 
 
@@ -383,7 +382,7 @@ public class OrganizationController : Controller
     }
 
     [Route("PublishEnquete/{enqueteId}")]
-    public async Task<RedirectToActionResult> PublishEnquete(Guid enqueteId,EnqueteViewModel viewModel)
+    public async Task<RedirectToActionResult> PublishEnquete(Guid enqueteId, EnqueteViewModel viewModel)
     {
         var enquete = await _panelManager.GetEnqueteById(enqueteId);
         
@@ -399,11 +398,11 @@ public class OrganizationController : Controller
             return RedirectToAction("Enquete", new { id = panel.PanelId });
             
         }
-        var startUtc = viewModel.StartDate.ToUniversalTime();
-        var endUtc = viewModel.EndDate.ToUniversalTime();
+        var startUtc = viewModel.StartDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
+        var endUtc = viewModel.EndDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
         
         enquete.Published = true;
-        enquete.EndDate = DateOnly.FromDateTime(endUtc);
+        enquete.EndDate = DateOnly.FromDateTime(endUtc);;
         enquete.StartDate = DateOnly.FromDateTime(startUtc);
         _panelManager.ChangeEnquete(enquete);
 
