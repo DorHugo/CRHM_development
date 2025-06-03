@@ -382,28 +382,30 @@ public class OrganizationController : Controller
     }
 
     [Route("PublishEnquete/{enqueteId}")]
-    public async Task<RedirectToActionResult> PublishEnquete(Guid enqueteId, EnqueteViewModel viewModel)
+    public async Task<RedirectToActionResult> PublishEnquete(Guid enqueteId,[Bind("StartDate,EndDate")] EnqueteViewModel viewModel)
     {
         var enquete = await _panelManager.GetEnqueteById(enqueteId);
-
-        if (!ModelState.IsValid)
-        {
-            return RedirectToAction("Index", "Home");
-        }
-        var startUtc = viewModel.StartDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
-        var endUtc = viewModel.EndDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
         
         if (enquete is null)
             return RedirectToAction("Enquete", new { id = Guid.Empty });
         
-            
+        var panel = await _panelManager.GetPanelFromEnquete(enquete.EnqueteId);
 
+        if (!ModelState.IsValid)
+        {
+            _logger.LogWarning("Panel could not be found");
+            TempData["ErrorMessage"] = "The given panel could not be published. Please try again later.";
+            return RedirectToAction("Enquete", new { id = panel.PanelId });
+            
+        }
+        var startUtc = viewModel.StartDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
+        var endUtc = viewModel.EndDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
+        
         enquete.Published = true;
-        enquete.EndDate = DateOnly.FromDateTime(startUtc);;
-        enquete.StartDate = DateOnly.FromDateTime(endUtc);
+        enquete.EndDate = DateOnly.FromDateTime(endUtc);;
+        enquete.StartDate = DateOnly.FromDateTime(startUtc);
         _panelManager.ChangeEnquete(enquete);
 
-        var panel = await _panelManager.GetPanelFromEnquete(enquete.EnqueteId);
 
         if (panel == null)
         {
