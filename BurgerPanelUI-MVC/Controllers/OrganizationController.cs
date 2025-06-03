@@ -396,7 +396,6 @@ public class OrganizationController : Controller
             _logger.LogWarning("Panel could not be found");
             TempData["ErrorMessage"] = "The given panel could not be published. Please try again later.";
             return RedirectToAction("Enquete", new { id = panel.PanelId });
-            
         }
         
         enquete.Published = true;

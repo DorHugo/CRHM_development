@@ -403,10 +403,10 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
     /// </summary>
     /// <param name="enquete"></param>
     /// <returns>Returns whether the update succeeded or not</returns>
-    public async Task<bool> UpdateEnqueteAsync(Enquete enquete)
+    public void UpdateEnquete(Enquete enquete)
     {
         Context.Enquetes.Update(enquete);
-        return await Context.SaveChangesAsync() > 0;
+        Context.SaveChanges();
     }
 
     /// <summary>

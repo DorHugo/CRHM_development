@@ -20,7 +20,7 @@ public interface IPanelRepository : IRepository<PanelClass>
     Enquete? ReadEnqueteFromPanelId(Guid panelId);
     Task<Enquete?> ReadEnqueteByIdAsync(Guid enqueteId);
     Task<bool> CreateEnqueteAsync(Enquete enquete);
-    Task<bool> UpdateEnqueteAsync(Enquete enquete);
+    void UpdateEnquete(Enquete enquete);
     Task<PanelClass?> ReadPanelFromEnqueteAsync(Guid enqueteId);
     Task<IEnumerable<Document>> ReadAllDocumentsFromPanelAsync(Guid panelId);
     Task<IEnumerable<Document>> ReadDocumentsFromPanelAsync(Guid panelId);

@@ -463,7 +463,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     /// <param name="enquete"></param>
     public void ChangeEnquete(Enquete enquete)
     {
-        Repository.UpdateEnqueteAsync(enquete);
+        Repository.UpdateEnquete(enquete);
     }
 
     /// <summary>
