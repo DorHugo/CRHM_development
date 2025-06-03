@@ -189,6 +189,14 @@ public class PanelManagementController(
     {
         var panel = await panelManager.GetPanelWithParticipantsByTopic(dto.PanelName);
         if (panel == null) return NotFound();
+        if (dto.DueDate.Kind == DateTimeKind.Unspecified)
+        {
+            // Neem aan dat de datum in Local tijd is
+            dto.DueDate = DateTime.SpecifyKind(dto.DueDate, DateTimeKind.Local);
+        }
+
+        // Converteer naar UTC
+        dto.DueDate = dto.DueDate.ToUniversalTime();
         await panelManager.AddRecommendationToPanelAsync(dto.Title, dto.Description, dto.DueDate, new List<Vote>(),
             panel, dto.Visibility, false);
         return Ok();

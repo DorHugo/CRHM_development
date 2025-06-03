@@ -386,12 +386,21 @@ public class OrganizationController : Controller
     {
         var enquete = await _panelManager.GetEnqueteById(enqueteId);
 
+        if (!ModelState.IsValid)
+        {
+            return View();
+        }
+        var startUtc = viewModel.StartDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
+        var endUtc = viewModel.EndDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
+        
         if (enquete is null)
             return RedirectToAction("Enquete", new { id = Guid.Empty });
+        
+            
 
         enquete.Published = true;
-        enquete.EndDate = viewModel.EndDate;
-        enquete.StartDate = viewModel.StartDate;
+        enquete.EndDate = DateOnly.FromDateTime(endUtc);;
+        enquete.StartDate = DateOnly.FromDateTime(endUtc);
         _panelManager.ChangeEnquete(enquete);
 
         var panel = await _panelManager.GetPanelFromEnquete(enquete.EnqueteId);
