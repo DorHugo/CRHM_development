@@ -371,6 +371,16 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return Repository.ReadPanelParticipantsFromPanelId(panelId);
     }
 
+    public void DeleteTimeLine(Guid timelineid)
+    {
+        Repository.RemoveTimeLine(timelineid);
+    }
+
+    public void DeleteAnnouncement(Guid announcementId)
+    {
+        Repository.RemoveAnnouncement(announcementId);
+    }
+
 
     /// <summary>
     ///     gets the panel from a user that is also a panellid

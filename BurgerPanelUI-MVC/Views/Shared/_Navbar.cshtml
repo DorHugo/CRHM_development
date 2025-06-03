@@ -1,11 +1,13 @@
 ﻿@model BurgerPanelDomain.Panel.PanelClass
 <input id="PanelId" value="@Model.PanelId" type="hidden"/>
 <nav class="offcanvas offcanvas-start text-bg-light shadow" tabindex="-1" id="appSidebar"
-     aria-labelledby="appSidebarLabel">
+     aria-labelledby="appSidebarLabel" >
     <div class="offcanvas-header border-bottom">
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body p-0">
+    <div class="offcanvas-body p-0" >
+        <div style="height: 55px; width: 100%;"></div>
+
         <ul class="nav nav-pills flex-column mb-auto py-3 px-2"> @* Horizontale padding van ul verkleind *@
             <li class="nav-item-header">Panel Dashboard</li>
             <li class="nav-item">
@@ -73,8 +75,9 @@
 </nav>
 
 <!-- Knop om de sidebar te togglen - Linksboven (zwevend) -->
-<button id="toggleSidebarBtn" class="btn btn-outline-primary position-fixed top-0 start-0 m-3" type="button"
-        data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar" style="z-index: 1051;">
+<button id="toggleSidebarBtn" class="btn btn-outline-primary position-fixed start-0 m-3"
+        type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar"
+        aria-controls="appSidebar" style="top: 55px; z-index: 1051;">
     Menu
 </button>
 <script src="~/dist/Navbar.entry.js" type="module"></script>
@@ -84,3 +87,4 @@
     <link rel="stylesheet" href="~/dist/site.css"/>
 
 }
+

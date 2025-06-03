@@ -28,33 +28,30 @@
             </button>
 
 
-            <div class="collapse navbar-collapse" id="navbarContent">
+           <div class="collapse navbar-collapse" id="navbarContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
                     @* Nav items zoals voorheen *@
                     <li class="nav-item">
                         <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="ProjectPaginas">Project
-                            Pagina's</a>
-                    </li>
-                    <li class="nav-item">
                         <a class="nav-link" asp-area="" asp-controller="Home"
-                           asp-action="Questionnaire">Questionnaire</a>
+                           asp-action="Questionnaire">Is een burgerpanel voor Jou?</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Phase">Leer meer over
                             fasen</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Budget">Budget</a>
+                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Budget">Leer meer over Budget</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="ProjectPaginas">Project
+                            Pagina's</a>
                     </li>
                     <li>
                         <a class="nav-link" asp-area="" asp-controller="Ticket" asp-action="Create">Maak een ticket
                             aan</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                     </li>
                     @if (User.IsInRole("Admin"))
                     {
@@ -71,8 +68,6 @@
                                 <li><a class="dropdown-item" asp-area="" asp-controller="Admin"
                                        asp-action="Questionnaire">Questionnaire</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-controller="Admin" asp-action="Tickets">Tickets</a>
-                                </li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Admin" asp-action="Users">Users</a>
                                 </li>
                             </ul>
                         </li>

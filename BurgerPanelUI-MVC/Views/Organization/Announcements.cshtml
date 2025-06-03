@@ -5,31 +5,39 @@
 }
 <div id="navbar-placeholder"></div>
 
-<link rel="stylesheet" href="~/dist/AnnouncementsScss.css"/>
 <div class="announcements-container">
-    <h1>Announcements</h1>
+    <h1>Aankondigingen</h1>
 
     <div class="announcements-grid" id="PostList">
         @foreach (var announcement in Model)
         {
-            <div class="announcement-card">
+            <div class="announcement-card position-relative">
+                <form method="post" 
+                      action="@Url.Action("DeleteAnnouncement", new { panelId = announcement.Panel.PanelId, announcementId = announcement.AnnouncementId })" 
+                      class="position-absolute top-0 end-0 m-2" 
+                      style="z-index: 1;">
+                    <button type="submit" 
+                            class="btn btn-danger btn-sm" 
+                            title="Verwijder aankondiging" 
+                            aria-label="Verwijder aankondiging">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </form>
                 <h3 class="announcement-title">@announcement.Title</h3>
                 <p class="announcement-message">@announcement.Message</p>
                 <p class="announcement-date">@announcement.CreatedAt.ToString("dd MMM yyyy")</p>
             </div>
         }
 
-        <!-- Button trigger modal -->
         <div class="add-announcement-card" data-bs-toggle="modal" data-bs-target="#announcementModal">
             <div class="add-button">
                 <span class="plus-icon">+</span>
-                <span>New Announcement</span>
+                <span>Nieuwe Aankondiging</span>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Modal -->
 <div class="modal fade" id="announcementModal" tabindex="-1" aria-labelledby="announcementModalLabel"
      aria-hidden="true">
     <div class="modal-dialog">

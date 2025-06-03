@@ -1127,6 +1127,22 @@ public class OrganizationController : Controller
         }
         return RedirectToAction(nameof(Pending));
     }
+   
+    [HttpPost]
+    [Route("DeleteTimelijn")]
+    public IActionResult DeleteTimelijn(Guid panelId, Guid timelineid)
+    {
+        _panelManager.DeleteTimeLine(timelineid);
+        return RedirectToAction("TimeLine", new { panelId });
+    }
+     
+    [HttpPost]
+    [Route("DeleteAnnouncement")]
+    public IActionResult DeleteAnnouncement(Guid panelId, Guid announcementId)
+    {
+        _panelManager.DeleteAnnouncement(announcementId);
+        return RedirectToAction("Announcements", new { panelId });
+    }
 
     #endregion
 }

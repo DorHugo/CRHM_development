@@ -28,20 +28,10 @@ document.getElementById('btnFinishRec')?.addEventListener('click', async functio
             }
         });
 
-        if (response.redirected) {
-            window.location.href = response.url;
-            return;
-        }
-
-        if (!response.ok) {
-            const error = await response.text();
-            throw new Error(error || 'Failed to end voting');
-        }
-
-        const result = await response.json();
-        if (result.panelId) {
-            window.location.href = `/PanelManagement/GetAllResults?panelId=${result.panelId}`;
-        }
+        const result = await response.text();
+    
+            window.location.href = `/PanelManagement/GetAllResults?panelId=${result}`;
+        
     } catch (error) {
         console.error('Error ending voting:', error);
         alert(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);

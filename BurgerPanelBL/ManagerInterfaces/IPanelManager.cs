@@ -64,4 +64,6 @@ public interface IPanelManager : IManager<PanelClass>
     Task<PanelClass?> GetPanelForProjectPagina(Guid panelId);
     Task<IEnumerable<PanelClass>> GetFirs15PanelsWithOrganizationAndPhases();
     IEnumerable<PanelParticipant> GetPanelParticipantsFromPanelId(Guid panelId);
+    void DeleteTimeLine(Guid timelineid);
+    void DeleteAnnouncement(Guid announcementId);
 }

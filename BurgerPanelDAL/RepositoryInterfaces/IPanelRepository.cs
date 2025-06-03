@@ -46,4 +46,6 @@ public interface IPanelRepository : IRepository<PanelClass>
     Task<PanelClass?> ReadPanelForProjectPagina(Guid panelId);
     Task<IEnumerable<PanelClass>> ReadFirst10PanelsWithOrganizationAndPanelPhasesAsync();
     IEnumerable<PanelParticipant> ReadPanelParticipantsFromPanelId(Guid panelId);
+    void RemoveTimeLine(Guid timelineid);
+    void RemoveAnnouncement(Guid announcementId);
 }

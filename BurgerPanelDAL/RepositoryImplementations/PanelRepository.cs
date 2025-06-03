@@ -209,6 +209,26 @@ public class PanelRepository(BurgerPanelDbContext context) : BaseRepository<Pane
         return Context.PanelParticipants.Where(p => p.Panel.PanelId == panelId).ToList();
     }
 
+    public void RemoveTimeLine(Guid timelineid)
+    {
+        var timeline = Context.TimeLines.Find(timelineid);
+        if (timeline != null)
+        {
+            Context.TimeLines.Remove(timeline);
+            Context.SaveChanges();
+        }
+    }
+
+    public void RemoveAnnouncement(Guid announcementId)
+    {
+        var announcement = Context.Announcements.Find(announcementId);
+        if (announcement != null)
+        {
+            Context.Announcements.Remove(announcement);
+            Context.SaveChanges();
+        }
+    }
+
     public async Task<IEnumerable<TimeLine>> ReadTimeLineFromPanelIdAsync(Guid panelId)
     {
         return await Context.TimeLines.Include(p => p.Panel).Where(tl => tl.Panel.PanelId == panelId).ToListAsync();
