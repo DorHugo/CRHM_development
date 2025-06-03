@@ -382,7 +382,7 @@ public class OrganizationController : Controller
     }
 
     [Route("PublishEnquete")]
-    public async Task<RedirectToActionResult> PublishEnquete(Guid enqueteId, EnqueteViewModel viewModel)
+    public async Task<RedirectToActionResult> PublishEnquete(Guid enqueteId)
     {
         var enquete = await _panelManager.GetEnqueteById(enqueteId);
         
@@ -398,12 +398,10 @@ public class OrganizationController : Controller
             return RedirectToAction("Enquete", new { id = panel.PanelId });
             
         }
-        var startUtc = viewModel.StartDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
-        var endUtc = viewModel.EndDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
         
         enquete.Published = true;
-        enquete.EndDate = DateOnly.FromDateTime(endUtc);;
-        enquete.StartDate = DateOnly.FromDateTime(startUtc);
+        enquete.EndDate = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(1));
+        enquete.StartDate = DateOnly.FromDateTime(DateTime.UtcNow);
         _panelManager.ChangeEnquete(enquete);
 
 
@@ -503,8 +501,6 @@ public class OrganizationController : Controller
       </p>
 
       <p>
-        <strong>Beschikbaar van:</strong> <span style=""color: #005b96;"">{viewModel.StartDate.ToShortDateString()}</span><br />
-        <strong>Beschikbaar tot:</strong> <span style=""color: #005b96;"">{viewModel.EndDate.ToShortDateString()}</span>
       </p>
 
       <p>
