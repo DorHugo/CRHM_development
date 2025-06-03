@@ -388,7 +388,7 @@ public class OrganizationController : Controller
 
         if (!ModelState.IsValid)
         {
-            return View();
+            return RedirectToAction("Index", "Home");
         }
         var startUtc = viewModel.StartDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
         var endUtc = viewModel.EndDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
@@ -399,7 +399,7 @@ public class OrganizationController : Controller
             
 
         enquete.Published = true;
-        enquete.EndDate = DateOnly.FromDateTime(endUtc);;
+        enquete.EndDate = DateOnly.FromDateTime(startUtc);;
         enquete.StartDate = DateOnly.FromDateTime(endUtc);
         _panelManager.ChangeEnquete(enquete);
 
