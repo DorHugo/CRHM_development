@@ -336,11 +336,12 @@ public class OrganizationController : Controller
             Published = enquete.Published,
             AantalIngevulde = totaalIngevuld,
             AntalDoorgestuurt = panelParticipants.Count(),
-            EndDate = enquete.EndDate ?? enquete.StartDate,
-            StartDate = enquete.StartDate,
+            StartDate = enquete.StartDate.ToDateTime(TimeOnly.MinValue),
+            EndDate = (enquete.EndDate?.ToDateTime(TimeOnly.MaxValue)) ?? enquete.StartDate.ToDateTime(TimeOnly.MaxValue),
             Questions = enquete.Questions,
             QuestionStats = questionStats
         });
+
     }
 
 
@@ -382,7 +383,7 @@ public class OrganizationController : Controller
     }
 
     [Route("PublishEnquete/{enqueteId}")]
-    public async Task<RedirectToActionResult> PublishEnquete(Guid enqueteId,[Bind("StartDate,EndDate")] EnqueteViewModel viewModel)
+    public async Task<RedirectToActionResult> PublishEnquete(Guid enqueteId,EnqueteViewModel viewModel)
     {
         var enquete = await _panelManager.GetEnqueteById(enqueteId);
         
@@ -398,11 +399,11 @@ public class OrganizationController : Controller
             return RedirectToAction("Enquete", new { id = panel.PanelId });
             
         }
-        var startUtc = viewModel.StartDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
-        var endUtc = viewModel.EndDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
+        var startUtc = viewModel.StartDate.ToUniversalTime();
+        var endUtc = viewModel.EndDate.ToUniversalTime();
         
         enquete.Published = true;
-        enquete.EndDate = DateOnly.FromDateTime(endUtc);;
+        enquete.EndDate = DateOnly.FromDateTime(endUtc);
         enquete.StartDate = DateOnly.FromDateTime(startUtc);
         _panelManager.ChangeEnquete(enquete);
 
