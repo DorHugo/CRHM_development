@@ -381,7 +381,7 @@ public class OrganizationController : Controller
         });
     }
 
-    [Route("PublishEnquete/{enqueteId}")]
+    [Route("PublishEnquete")]
     public async Task<RedirectToActionResult> PublishEnquete(Guid enqueteId, EnqueteViewModel viewModel)
     {
         var enquete = await _panelManager.GetEnqueteById(enqueteId);
