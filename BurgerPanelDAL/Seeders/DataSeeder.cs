@@ -804,6 +804,192 @@ foreach (var todoItem in currentPhase.Phase.PhaseTasks)
 await context.SaveChangesAsync();
 #endregion
 
+
+        for (int i = 0; i < 101; i++)
+        {
+            var newUser = new UserClass
+            {
+                Email = $"participant{Guid.NewGuid().ToString("N").Substring(0, 6)}@example.com",
+                UserName = $"participant{Guid.NewGuid().ToString("N").Substring(0, 8)}",
+                BirthDate = RandomBirthDate(),
+                Role = Role.PanelLid,
+                EmailConfirmed = true
+            };
+
+            var password = $"Participant{i}At&";
+
+            var createResult = await userManager.CreateAsync(newUser, password);
+
+            if (createResult.Succeeded)
+            {
+                var participant = new PanelParticipant(false, newUser, panelLlLClass);
+                context.PanelParticipants.Add(participant);
+            }
+            else
+            {
+                Console.WriteLine(
+                    $"Failed to create user: {string.Join(", ", createResult.Errors.Select(e => e.Description))}");
+            }
+        }
+
+        var recommendation2 = new Recommendation(
+            title: "Verbetering fietsinfrastructuur in Mortsel",
+            description:
+            "Dit voorstel beoogt de aanleg van veilige fietspaden en fietsenstallingen in het centrum van Mortsel, " +
+            "met speciale aandacht voor schoolroutes en verbindingen naar openbaar vervoer.",
+            dueDate: DateTime.UtcNow.AddDays(30),
+            votes: new List<Vote>(),
+            panel: panelLlLClass,
+            panelId: panel.PanelId,
+            visibility: "Publiek",
+            isFinished: false
+        );
+
+        context.Recommendations.Add(recommendation2);
+        await context.SaveChangesAsync();
+
+        // Lijst van realistische commentaren
+        var realisticComments = new List<string?>
+        {
+            "Eindelijk! Fietsen in Mortsel is nu echt gevaarlijk.",
+            "Goed plan, maar wat met de parkeerplaatsen voor auto's?",
+            "Als dit betekent dat er minder auto's rijden, ben ik volledig voor!",
+            "Niet akkoord - dit gaat ten koste van de winkels in het centrum.",
+            "Prima idee, maar zorg voor voldoende verlichting 's nachts.",
+            "Waarom niet eerst de bestaande fietspaden onderhouden?",
+            "Als ouder van schoolgaande kinderen steun ik dit volledig.",
+            "Te duur voor wat het oplevert. Er zijn belangrijkere zaken.",
+            "Akkoord, maar alleen als er ook voldoende fietsenstallingen komen.",
+            "Dit past perfect in het klimaatbeleid van de gemeente.",
+            "Ik onthoud me - er is niet genoeg overleg geweest met bewoners.",
+            "Fantastisch initiatief! Mortsel wordt zo veel leefbaarder.",
+            "Niet nodig - er zijn al voldoende fietspaden.",
+            "Alleen doen als er ook handhaving komt op foutparkeren.",
+            ""
+        };
+
+        // Creëer stemmen voor alle paneldeelnemers
+        var random = new Random();
+        var panelParticipants = context.PanelParticipants.ToList();
+        foreach (var participant in panelParticipants)
+        {
+            // Willekeurig stemtype kiezen
+            var voteType = (VoteType)random.Next(0, 3);
+
+            // Willekeurig commentaar kiezen (30% kans op geen commentaar)
+            string? comment = random.Next(0, 10) < 3 ? null : realisticComments[random.Next(realisticComments.Count)];
+
+            var vote = new Vote(
+                voted: voteType,
+                recommendationId: recommendation2.RecommendationId,
+                userId: Guid.Parse(participant.User.Id),
+                comment: comment
+            );
+
+            context.Votes.Add(vote);
+            recommendation2.Votes.Add(vote);
+        }
+        #region Enquete with 4 General Questions
+
+        var generalEnquete = new Enquete
+        {
+            Published = false,
+           StartDate = DateOnly.FromDateTime(DateTime.UtcNow),
+            EndDate = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(30))
+        };
+
+        var generalQuestions = new List<Question>
+        {
+            new()
+            {
+                Enquete = generalEnquete,
+                QuestionText = "Hoe tevreden bent u over het verloop van het burgerpanel?",
+                Options = new List<Option>
+                {
+                    new("Zeer tevreden", 1),
+                    new("Tevreden", 2),
+                    new("Neutraal", 3),
+                    new("Ontevreden", 4),
+                    new("Zeer ontevreden", 5)
+                }
+            },
+            new()
+            {
+                Enquete = generalEnquete,
+                QuestionText = "Hoe duidelijk vond u de informatie die werd verstrekt?",
+                Options = new List<Option>
+                {
+                    new("Zeer duidelijk", 1),
+                    new("Duidelijk", 2),
+                    new("Neutraal", 3),
+                    new("Onvoldoende duidelijk", 4),
+                    new("Helemaal niet duidelijk", 5)
+                }
+            },
+            new()
+            {
+                Enquete = generalEnquete,
+                QuestionText = "In hoeverre voelde u zich betrokken bij het proces?",
+                Options = new List<Option>
+                {
+                    new("Zeer betrokken", 1),
+                    new("Redelijk betrokken", 2),
+                    new("Neutraal", 3),
+                    new("Weinig betrokken", 4),
+                    new("Helemaal niet betrokken", 5)
+                }
+            },
+            new()
+            {
+                Enquete = generalEnquete,
+                QuestionText = "Zou u in de toekomst opnieuw willen deelnemen aan een burgerpanel?",
+                Options = new List<Option>
+                {
+                    new("Zeker wel", 1),
+                    new("Waarschijnlijk wel", 2),
+                    new("Weet niet", 3),
+                    new("Waarschijnlijk niet", 4),
+                    new("Zeker niet", 5)
+                }
+            }
+        };
+
+        context.Enquetes.Add(generalEnquete);
+        context.Questions.AddRange(generalQuestions);
+
+        panelLlLClass.Enquete = generalEnquete;
+        
+        context.Panels.Update(panelLlLClass);
+
+        
+        foreach (var participant in panelParticipants)
+        {
+            foreach (var question in enquete.Questions)
+            {
+                // Selecteer een willekeurige optie
+                var randomOptionIndex = random.Next(question.Options.Count);
+                var selectedOption = question.Options.ToList()[randomOptionIndex];
+
+                // Maak een nieuw UsedQuestion antwoord aan
+                var answer = new UsedQuestion
+                {
+                    Question = question,
+                    Option = selectedOption,
+                    User = participant.User,
+                };
+
+                context.UsedQuestions.Add(answer);
+            }
+        }
+
+// 4. Sla alle antwoorden op
+        await context.SaveChangesAsync();
+
+        #endregion
+        await context.SaveChangesAsync();
+
+        context.ChangeTracker.Clear();
+
         
         context.ChangeTracker.Clear();
     }
