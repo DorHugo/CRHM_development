@@ -371,6 +371,16 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         return Repository.ReadPanelParticipantsFromPanelId(panelId);
     }
 
+    public void DeleteTimeLine(Guid timelineid)
+    {
+        Repository.RemoveTimeLine(timelineid);
+    }
+
+    public void DeleteAnnouncement(Guid announcementId)
+    {
+        Repository.RemoveAnnouncement(announcementId);
+    }
+
 
     /// <summary>
     ///     gets the panel from a user that is also a panellid
@@ -453,7 +463,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
     /// <param name="enquete"></param>
     public void ChangeEnquete(Enquete enquete)
     {
-        Repository.UpdateEnqueteAsync(enquete);
+        Repository.UpdateEnquete(enquete);
     }
 
     /// <summary>
@@ -477,8 +487,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         foreach (var person in panel.Participants)
         {
             body = body.Replace("[Naam]", person.User.UserName);
-            await _emailSender.SendEmailAsync(person.User.Email ?? throw new InvalidOperationException(), subject,
-                body);
+           // await _emailSender.SendEmailAsync(person.User.Email ?? throw new InvalidOperationException(), subject, body);
         }
     }
 

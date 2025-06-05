@@ -1,10 +1,12 @@
-﻿using BurgerPanelDomain.User;
+﻿using BurgerPanelDAL.DBContext_package;
+using BurgerPanelDomain;
+using BurgerPanelDomain.User;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 
 namespace BurgerPanelDAL.Seeders;
 
-public class UserSeeder(UserManager<UserClass> userManager, RoleManager<Roles> roleManager)
+public class UserSeeder(UserManager<UserClass> userManager, RoleManager<Roles> roleManager,BurgerPanelDbContext context)
 {
     public async Task SeedAsync(IConfiguration config)
     {
@@ -78,5 +80,55 @@ public class UserSeeder(UserManager<UserClass> userManager, RoleManager<Roles> r
         }
 
         #endregion
+        
+        #region OrganizationUsersWithRealNames
+
+        Tenant gemeenteAmsterdamTenant = new Tenant("Gemeente Mortsel", "Gemeente Mortsel");
+        context.Tenants.Add(gemeenteAmsterdamTenant);
+        
+        var amsterdamUser = new UserClass
+        {
+            UserName = "j.vandermeer@mortsel.be",
+            Email = "j.vandermeer@mortsel.be",
+            EmailConfirmed = true,
+            Roles = organisatieRole,
+            Role = Role.Organisatie,
+            TenantId = gemeenteAmsterdamTenant.Id,
+        };
+
+        var rotterdamUser = new UserClass
+        {
+            UserName = "j.vandermer@mortsel.be",
+            Email = "j.vandermer@mortsel.be",
+            EmailConfirmed = true,
+            Roles = organisatieRole,
+            Role = Role.Organisatie,
+            TenantId = gemeenteAmsterdamTenant.Id,
+        };
+
+        result = await userManager.CreateAsync(amsterdamUser, "Gemeente123!");
+        if (result.Succeeded)
+        {
+            result = await userManager.AddToRoleAsync(amsterdamUser, "Organisatie");
+            if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
+        }
+        else
+        {
+            throw new Exception(result.Errors.First().Description);
+        }
+
+        result = await userManager.CreateAsync(rotterdamUser, "Gemeente456!");
+        if (result.Succeeded)
+        {
+            result = await userManager.AddToRoleAsync(rotterdamUser, "Organisatie");
+            if (!result.Succeeded) throw new Exception(result.Errors.First().Description);
+        }
+        else
+        {
+            throw new Exception(result.Errors.First().Description);
+        }
+
+        #endregion
+
     }
 }

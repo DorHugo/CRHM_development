@@ -293,7 +293,7 @@ public class OrganizationController : Controller
         if (enquete is null)
         {
             enquete = _panelManager
-                .AddEnqueteAsync(false, new List<Question>(), DateOnly.FromDateTime(DateTime.Now), null, panel)
+                .AddEnqueteAsync(false, new List<Question>(), DateOnly.FromDateTime(DateTime.UtcNow), null, panel)
                 .GetAwaiter().GetResult();
         }
 
@@ -381,20 +381,28 @@ public class OrganizationController : Controller
         });
     }
 
-    [Route("PublishEnquete/{enqueteId}")]
-    public async Task<RedirectToActionResult> PublishEnquete(Guid enqueteId, EnqueteViewModel viewModel)
+    [Route("PublishEnquete")]
+    public async Task<RedirectToActionResult> PublishEnquete(Guid enqueteId)
     {
         var enquete = await _panelManager.GetEnqueteById(enqueteId);
-
+        
         if (enquete is null)
             return RedirectToAction("Enquete", new { id = Guid.Empty });
+        
+        var panel = await _panelManager.GetPanelFromEnquete(enquete.EnqueteId);
 
+        if (!ModelState.IsValid)
+        {
+            _logger.LogWarning("Panel could not be found");
+            TempData["ErrorMessage"] = "The given panel could not be published. Please try again later.";
+            return RedirectToAction("Enquete", new { id = panel.PanelId });
+        }
+        
         enquete.Published = true;
-        enquete.EndDate = viewModel.EndDate;
-        enquete.StartDate = viewModel.StartDate;
+        enquete.EndDate = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(1));
+        enquete.StartDate = DateOnly.FromDateTime(DateTime.UtcNow);
         _panelManager.ChangeEnquete(enquete);
 
-        var panel = await _panelManager.GetPanelFromEnquete(enquete.EnqueteId);
 
         if (panel == null)
         {
@@ -492,8 +500,6 @@ public class OrganizationController : Controller
       </p>
 
       <p>
-        <strong>Beschikbaar van:</strong> <span style=""color: #005b96;"">{viewModel.StartDate.ToShortDateString()}</span><br />
-        <strong>Beschikbaar tot:</strong> <span style=""color: #005b96;"">{viewModel.EndDate.ToShortDateString()}</span>
       </p>
 
       <p>
@@ -1126,6 +1132,22 @@ public class OrganizationController : Controller
 
         }
         return RedirectToAction(nameof(Pending));
+    }
+   
+    [HttpPost]
+    [Route("DeleteTimelijn")]
+    public IActionResult DeleteTimelijn(Guid panelId, Guid timelineid)
+    {
+        _panelManager.DeleteTimeLine(timelineid);
+        return RedirectToAction("TimeLine", new { panelId });
+    }
+     
+    [HttpPost]
+    [Route("DeleteAnnouncement")]
+    public IActionResult DeleteAnnouncement(Guid panelId, Guid announcementId)
+    {
+        _panelManager.DeleteAnnouncement(announcementId);
+        return RedirectToAction("Announcements", new { panelId });
     }
 
     #endregion

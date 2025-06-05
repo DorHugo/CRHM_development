@@ -20,7 +20,7 @@ public interface IPanelRepository : IRepository<PanelClass>
     Enquete? ReadEnqueteFromPanelId(Guid panelId);
     Task<Enquete?> ReadEnqueteByIdAsync(Guid enqueteId);
     Task<bool> CreateEnqueteAsync(Enquete enquete);
-    Task<bool> UpdateEnqueteAsync(Enquete enquete);
+    void UpdateEnquete(Enquete enquete);
     Task<PanelClass?> ReadPanelFromEnqueteAsync(Guid enqueteId);
     Task<IEnumerable<Document>> ReadAllDocumentsFromPanelAsync(Guid panelId);
     Task<IEnumerable<Document>> ReadDocumentsFromPanelAsync(Guid panelId);
@@ -46,4 +46,6 @@ public interface IPanelRepository : IRepository<PanelClass>
     Task<PanelClass?> ReadPanelForProjectPagina(Guid panelId);
     Task<IEnumerable<PanelClass>> ReadFirst10PanelsWithOrganizationAndPanelPhasesAsync();
     IEnumerable<PanelParticipant> ReadPanelParticipantsFromPanelId(Guid panelId);
+    void RemoveTimeLine(Guid timelineid);
+    void RemoveAnnouncement(Guid announcementId);
 }

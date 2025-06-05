@@ -33,6 +33,16 @@ public class PanelManagementController(
     [Authorize(Roles = "Organisatie")]
     public async Task<IActionResult> AddFacilitation(Guid panelId, FacilitationDto dto)
     {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+        if (dto.Date.Kind == DateTimeKind.Unspecified)
+        {
+            dto.Date = DateTime.SpecifyKind(dto.Date, DateTimeKind.Local);
+        }
+        dto.Date = dto.Date.ToUniversalTime();
+
         var panel = await panelManager.GetByIdAsync(panelId);
 
         if (panel == null) return BadRequest();
@@ -179,6 +189,14 @@ public class PanelManagementController(
     {
         var panel = await panelManager.GetPanelWithParticipantsByTopic(dto.PanelName);
         if (panel == null) return NotFound();
+        if (dto.DueDate.Kind == DateTimeKind.Unspecified)
+        {
+            // Neem aan dat de datum in Local tijd is
+            dto.DueDate = DateTime.SpecifyKind(dto.DueDate, DateTimeKind.Local);
+        }
+
+        // Converteer naar UTC
+        dto.DueDate = dto.DueDate.ToUniversalTime();
         await panelManager.AddRecommendationToPanelAsync(dto.Title, dto.Description, dto.DueDate, new List<Vote>(),
             panel, dto.Visibility, false);
         return Ok();
@@ -347,15 +365,16 @@ public class PanelManagementController(
         if (!Guid.TryParse(recId, out var recGuid)) return BadRequest("Invalid recommendation ID format.");
 
         var recommendation = panelManager.GetRecommendations().GetAwaiter().GetResult()
-            .SingleOrDefault(r => r.RecommendationId == recGuid);
+            .FirstOrDefault(r => r.RecommendationId == recGuid);
 
         if (recommendation == null) return NotFound("Recommendation not found.");
 
         recommendation.IsFinished = true;
         panelManager.UpdateRecommendation(recommendation);
 
-        return RedirectToAction("RecommendationPage", "PanelManagement", new { panelId = recommendation.PanelId });
+        return Ok(recommendation.PanelId.ToString());
     }
+
 
     [HttpPost("UpdateConclusionRecommendation/{recommendationId}/{panelId}/{conclusion}")]
     public async Task<IActionResult> UpdateConclusionRecommendation(Guid recommendationId, Guid panelId,
