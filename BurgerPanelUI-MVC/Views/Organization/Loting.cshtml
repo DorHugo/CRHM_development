@@ -83,7 +83,7 @@
                                     @foreach (var group in Model.Recruitment.DefaultQuestionsGroups)
                                     {
                                         var neededForGroup = (int)Math.Round(Convert.ToDouble(group.Percentage ?? 0) / 100.0 * targetRecruitmentSize / 10);
-                                        var selectedInGroup = group.Codes.Count(c => c.Participating);
+                                        var selectedInGroup = group.Codes.Where(c => c.Participating).Take(neededForGroup).Count();
                                         <tr>
                                             <td>@group.Name</td>
                                             <td>@neededForGroup</td>

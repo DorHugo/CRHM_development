@@ -487,8 +487,7 @@ public class PanelManager : BaseManager<PanelClass, IPanelRepository>, IPanelMan
         foreach (var person in panel.Participants)
         {
             body = body.Replace("[Naam]", person.User.UserName);
-            await _emailSender.SendEmailAsync(person.User.Email ?? throw new InvalidOperationException(), subject,
-                body);
+           // await _emailSender.SendEmailAsync(person.User.Email ?? throw new InvalidOperationException(), subject, body);
         }
     }
 

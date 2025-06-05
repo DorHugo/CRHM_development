@@ -4,11 +4,13 @@ using BurgerPanelDomain.ContentManagement;
 using BurgerPanelDomain.Organization;
 using BurgerPanelDomain.Panel;
 using BurgerPanelDomain.Recruitment;
+using BurgerPanelDomain.User;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 
 namespace BurgerPanelDAL.Seeders;
 
-public class DataSeeder(BurgerPanelDbContext context)
+public class DataSeeder(BurgerPanelDbContext context,UserManager<UserClass> userManager)
 {
     public async Task Seed(IConfiguration config)
     {
@@ -553,7 +555,256 @@ public class DataSeeder(BurgerPanelDbContext context)
 
         #endregion
 
+         #region Tenant and User Setup
+var organisationName = "Gemeente Mortsel";
 
+var gemeenteMortselTenant = context.Tenants.SingleOrDefault(t => t.Name == organisationName);
+var mortselUser1 = context.Users.SingleOrDefault(u => u.UserName == "j.vandermeer@mortsel.be");
+var mortselUser2 = context.Users.SingleOrDefault(u => u.UserName == "j.vandermer@mortsel.be");
+#endregion
+
+        #region Organization Setup
+// Organisatie voor eerste gebruiker
+var organisation1 = new OrganizationClass(organisationName)
+{ 
+    TenantId = gemeenteMortselTenant.Id, 
+    IsActive = true 
+};
+organisation1.ContactPersoon = mortselUser1;
+var organizationUser1 = new OrganizationUser(organisation1, mortselUser1) 
+{ 
+    TenantId = gemeenteMortselTenant.Id 
+};
+organisation1.OrganizationUsers.Add(organizationUser1);
+context.Organizations.Add(organisation1);
+
+// Organisatie voor tweede gebruiker
+var organisation2 = new OrganizationClass(organisationName)
+{ 
+    TenantId = gemeenteMortselTenant.Id, 
+    IsActive = true 
+};
+organisation2.ContactPersoon = mortselUser2;
+var organizationUser2 = new OrganizationUser(organisation2, mortselUser2) 
+{ 
+    TenantId = gemeenteMortselTenant.Id 
+};
+organisation2.OrganizationUsers.Add(organizationUser2);
+context.Organizations.Add(organisation2);
+
+await context.SaveChangesAsync();
+#endregion
+
+        #region Panel Setup
+var panelLlLClass = new PanelClass()
+{
+    TenantId = gemeenteMortselTenant.Id,
+    Organization = organisation2,
+    StartDate = DateOnly.FromDateTime(DateTime.UtcNow),
+    EndDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(6)),
+    Topic = "Mobiliteit in Mortsel",
+    Phases = new List<PanelPhase>(),
+    Objective = "Verbetering van de mobiliteit in Mortsel"
+};
+#endregion
+
+        #region Recruitment Setup
+var recruitment = new Recruitment
+{
+    Panel = panelLlLClass,
+    Gemeente = "Mortsel",
+    SizeOfRecruitment = 1000,
+};
+#endregion
+
+        #region Question Groups Setup
+        var questionGroup1 = new QuestionGroup
+        {
+            Name = "Demografische vragen",
+            isLotingGroup = true,
+            isExtraQuestions = false,
+            Percentage = 60,
+            TenantId = gemeenteMortselTenant.Id,
+            Recruitment = recruitment
+        };
+
+// (A) 124 GEBRUIKTE CODES (72 meedoen, 52 niet)
+        for (int i = 0; i < 124; i++)
+        {
+            var code = new Code(questionGroup1, GenerateUniqueCode())
+            {
+                SignedUp = true,
+                Participating = (i < 72)  // Eerste 72 doen mee
+            };
+            questionGroup1.Codes.Add(code);
+
+            if (code.Participating)
+            {
+                await userManager.CreateAsync(
+                    new UserClass
+                    {
+                        Email = $"user{Guid.NewGuid().ToString("N").Substring(0, 6)}@example.com",
+                        UserName = $"user{Guid.NewGuid().ToString("N").Substring(0, 6)}",
+                        BirthDate = RandomBirthDate(),
+                        PersonalCode = code.Value,
+                        Role = Role.Burger,
+                        EmailConfirmed = true
+                    },
+                    $"{code.Value}At&"
+                );
+            }
+        }
+
+// (B) 476 NIET-GEBRUIKTE CODES (SignedUp = false)
+        for (int i = 0; i < 476; i++)
+        {
+            questionGroup1.Codes.Add(new Code(questionGroup1, GenerateUniqueCode())
+            {
+                SignedUp = false,  // Nog niet gebruikt
+                Participating = false
+            });
+        }
+
+        var questionGroup2 = new QuestionGroup
+        {
+            Name = "Mobiliteitsvragen",
+            isLotingGroup = true,
+            isExtraQuestions = false,
+            Percentage = 40,
+            TenantId = gemeenteMortselTenant.Id,
+            Recruitment = recruitment
+        };
+
+// (A) 84 GEBRUIKTE CODES (39 meedoen, 45 niet)
+        for (int i = 0; i < 84; i++)
+        {
+            var code = new Code(questionGroup2, GenerateUniqueCode())
+            {
+                SignedUp = true,
+                Participating = (i < 40)  // Eerste 40 doen mee
+            };
+            questionGroup2.Codes.Add(code);
+
+            if (code.Participating)
+            {
+                await userManager.CreateAsync(
+                    new UserClass
+                    {
+                        Email = $"user{Guid.NewGuid().ToString("N").Substring(0, 6)}@example.com",
+                        UserName = $"user{Guid.NewGuid().ToString("N").Substring(0, 6)}",
+                        BirthDate = RandomBirthDate(),
+                        PersonalCode = code.Value,
+                        Role = Role.Burger,
+                        EmailConfirmed = true
+                    },
+                    $"{code.Value}At&"
+                );
+            }
+        }
+
+// (B) 316 NIET-GEBRUIKTE CODES (SignedUp = false)
+        for (int i = 0; i < 316; i++)
+        {
+            questionGroup2.Codes.Add(new Code(questionGroup2, GenerateUniqueCode())
+            {
+                SignedUp = false,  // Nog niet gebruikt
+                Participating = false
+            });
+        }
+string GenerateUniqueCode()
+{
+    return Guid.NewGuid().ToString("N").Substring(0, 8).ToUpper();
+}
+DateOnly RandomBirthDate()
+{
+    var random = new Random();
+    int age = random.Next(18, 80);
+    int year = DateTime.UtcNow.Year - age;
+    int month = random.Next(1, 13);
+    int day = random.Next(1, DateTime.DaysInMonth(year, month) + 1);
+    return new DateOnly(year, month, day);
+}
+var extraQuestion = new Question("Hoe vaak gebruikt u het openbaar vervoer?", new List<Option>(), null);
+extraQuestion.Options.Add(new Option("Dagelijks", 1));
+extraQuestion.Options.Add(new Option("Enkele keren per week", 2));
+extraQuestion.Options.Add(new Option("Enkele keren per maand", 3));
+extraQuestion.Options.Add(new Option("Zelden of nooit", 4));
+
+var extraQuestionGroup = new QuestionGroup
+{
+    Name = "Extra vragen",
+    isLotingGroup = false,
+    isExtraQuestions = true,
+    Questions = new List<Question>(),
+    TenantId = gemeenteMortselTenant.Id,
+    Recruitment = recruitment
+};
+
+extraQuestionGroup.Questions.Add(extraQuestion);
+
+context.QuestionGroups.Add(questionGroup1);
+context.QuestionGroups.Add(questionGroup2);
+context.QuestionGroups.Add(extraQuestionGroup);
+#endregion
+
+        #region Used Questions Setup
+var useda = new UsedQuestion
+{
+    Option = defaultQuestion1.Options.First(),
+    Question = defaultQuestion1,
+    QuestionGroup = questionGroup2 
+};
+
+var usedb = new UsedQuestion
+{
+    Option = defaultQuestion2.Options.First(),
+    Question = defaultQuestion2,
+    QuestionGroup = questionGroup1
+};
+
+context.UsedQuestions.Add(useda);
+context.UsedQuestions.Add(usedb);
+#endregion
+
+        #region Finalize Recruitment
+recruitment.ExtraQuestions = extraQuestions;
+context.Recruitments.Add(recruitment);
+context.Questions.Add(extraQuestion);
+#endregion
+
+        #region Create Codes
+
+
+        #endregion
+
+        #region Panel Phases Setup
+var panelPhase22 = new List<PanelPhase>
+{
+    new(panelLlLClass, rekrutingPhase, DateTime.UtcNow),
+    new(panelLlLClass, projectpaginaPhase),
+    new(panelLlLClass, faciliterenPhase),
+    new(panelLlLClass, reflecterenPhase)
+};
+panelLlLClass.Phases = panelPhase22;
+var currentPhase = panelLlLClass.GetCurrentPhase();
+
+context.Panels.Add(panelLlLClass);
+await context.SaveChangesAsync();
+#endregion
+
+        #region ToDo Items Setup
+foreach (var todoItem in currentPhase.Phase.PhaseTasks)
+    context.PhaseToDoItems.Add(new PhaseToDoItems
+    {
+        ToDoItems = todoItem,
+        PanelPhase = currentPhase,
+        IsFinished = false
+    });
+
+await context.SaveChangesAsync();
+#endregion
+
+        
         context.ChangeTracker.Clear();
     }
 }

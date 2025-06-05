@@ -206,9 +206,9 @@ using (var scope = app.Services.CreateScope())
 
     if (dbContext?.Database.EnsureCreated() == true)
     {
-        var userSeeder = new UserSeeder(userManager, roleManager);
+        var userSeeder = new UserSeeder(userManager, roleManager, dbContext);
         await userSeeder.SeedAsync(config);
-        var dataSeeder = new DataSeeder(dbContext);
+        var dataSeeder = new DataSeeder(dbContext,userManager);
         await dataSeeder.Seed(config);
         var webDataSeeder = new WebTextSeeder(dbContext);
         webDataSeeder.Seed();
